@@ -1,0 +1,32 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.input.gyro
+
+require "java/lang/JavaOverload"
+require "org/allbinary/canvas/Processor"
+
+module ::Org; module Allbinary; module Input; module Gyro
+
+class GyroSensorUpdateProcessor < ::Org::Allbinary::Canvas::Processor
+    
+
+    # throws Exception
+    def process()
+    end
+    java_overload :process, 0
+end
+
+end; end; end; end
+

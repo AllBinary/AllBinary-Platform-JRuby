@@ -1,0 +1,62 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.animation
+
+require "java/lang/JavaOverload"
+require "org/allbinary/animation/AnimationInterfaceFactoryInterface"
+require "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface"
+
+module ::Org; module Allbinary; module Animation
+
+class SingletonAnimationInterfaceFactory
+    include AnimationInterfaceFactoryInterface
+    include ProceduralAnimationInterfaceFactoryInterface
+    attr_accessor :animationInterface
+
+    def jfields_org_allbinary_animation_SingletonAnimationInterfaceFactory
+        @animationInterface = nil unless instance_variable_defined?(:@animationInterface)
+    end
+    
+
+    def initialize(animationInterface)
+        jfields_org_allbinary_animation_SingletonAnimationInterfaceFactory
+        @animationInterface = animationInterface
+    end
+    
+
+    # throws Exception
+    def getInstance(instanceId)
+        return @animationInterface
+    end
+    java_overload :getInstance, 1
+    
+
+    # throws Exception
+    def getInstanceAnimation(animationInterface)
+        return @animationInterface
+    end
+    java_overload :getInstanceAnimation, 1
+    
+
+    def setInitialScale(scaleProperties)
+    end
+    java_overload :setInitialScale, 1
+end
+
+module ::Org; module Allbinary; module Media; autoload :ScaleProperties, "org/allbinary/media/ScaleProperties" unless const_defined?(:ScaleProperties, false); end; end; end
+autoload :Animation, "org/allbinary/animation/Animation" unless const_defined?(:Animation, false)
+
+end; end; end
+

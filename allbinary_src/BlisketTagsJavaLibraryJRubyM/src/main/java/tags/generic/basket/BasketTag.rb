@@ -1,0 +1,56 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package tags.generic.basket
+
+require "java/lang/JavaOverload"
+# require "javax/servlet/jsp/JspTagException"
+require "tags/StoreValidationTransformTag"
+
+module ::Tags; module Generic; module Basket
+
+class BasketTag < ::Tags::StoreValidationTransformTag
+    
+
+    def initialize()
+        super()
+    end
+    
+
+    # throws JspTagException
+    def doStartTag()
+        begin
+            self.setName("Basic Basket View")
+            self.setObjectFile("views.generic.basket.ValidationView")
+            if self.getCommand() != nil
+                if self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::VIEW) == 0
+                else
+                    raise StandardError.new("No Such View Command: " + (self.getCommand()).to_s)
+                end
+                return BasketTag.superclass.java_super_method(:doStartTag, 0).bind(self).call()
+            end
+            raise StandardError.new("Command Null")
+        rescue StandardError => e
+            ::Org::Allbinary::Logic::Communication::Http::Request::AbResponseHandler.sendJspTagRedirect(@pageContext, e)
+            return SKIP_BODY
+        end
+    end
+    java_overload :doStartTag, 0
+end
+
+module ::Org; module Allbinary; module Logic; module Communication; module Http; module Request; autoload :AbResponseHandler, "org/allbinary/logic/communication/http/request/AbResponseHandler" unless const_defined?(:AbResponseHandler, false); end; end; end; end; end; end
+module ::Org; module Allbinary; module Globals; autoload :GLOBALS2, "org/allbinary/globals/GLOBALS2" unless const_defined?(:GLOBALS2, false); end; end; end
+
+end; end; end
+

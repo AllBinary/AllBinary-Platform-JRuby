@@ -1,0 +1,37 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.media.image
+
+require "java/lang/JavaOverload"
+# require "java/awt/image/BufferedImage"
+# require "java/io/IOException"
+require "org/allbinary/media/image/ImageProcessorInputCompositeInterface"
+
+module ::Org; module Allbinary; module Media; module Image
+
+module ImageProcessedVisitor
+    include ImageProcessorInputCompositeInterface
+    
+
+    # throws IOException
+    def visit(generatedBufferedImage, nameEnding, index)
+        return super if defined?(super)
+        raise NotImplementedError
+    end
+    java_overload :visit, 3 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
+end
+
+end; end; end; end
+

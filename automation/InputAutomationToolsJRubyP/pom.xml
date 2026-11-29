@@ -1,0 +1,61 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>InputAutomationToolsJRuby</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>InputAutomationToolsJRuby</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <!--
+        <module>../AllBinaryCoreJavaLibraryJRubyM</module>        
+        -->
+
+        <module>../../replace_these_stub_projects/osgi/YourOSGIComponentLibraryJRubyM</module>
+        <module>../../allbinary_src/AllBinaryOSGIJavaLibraryJRubyM</module>
+
+        <module>../../graphics/ColorJavaLibraryJRubyM</module>
+        <module>../../graphics/ImageJavaLibraryJRubyM</module>
+        <module>../../graphics/ImageComparisonJavaLibraryJRubyM</module>
+        <module>../../graphics/AdvancedImageJ2SEJavaLibraryJRubyM</module>
+        
+        <module>../InputAutomationModuleJavaLibraryJRubyM</module>
+        
+        <module>../InputAutomationActionScriptJavaLibraryJRubyM</module>
+        <module>../InputAutomationGenericModuleJavaLibraryJRubyM</module>
+        <module>../InputAutomationGeneric2ModuleJavaLibraryJRubyM</module>
+
+        <module>../../allbinary_src/HelpJavaLibraryJRubyM</module>
+        <module>../InputAutomationJavaLibraryJRubyM</module>
+
+        <module>../InputAutomationJavaApplicationJRubyM</module>
+        
+        <module>../../game/InputAutomationGameModulesJavaLibraryJRubyM</module>
+        
+        <module>../AllBinaryCoreJavaLibraryJRubyM</module>
+    </modules>
+
+</project>
+

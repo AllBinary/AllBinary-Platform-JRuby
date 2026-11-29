@@ -1,0 +1,29 @@
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2026 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.util
+
+
+module ::Org; module Allbinary; module Util
+
+class ABCharacter
+    
+
+    def self.toString(ch)
+        return (ch).to_s
+    end
+end
+
+end; end; end
+

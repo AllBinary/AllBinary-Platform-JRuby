@@ -1,0 +1,19 @@
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.device
+
+
+module ::Org; module Allbinary; module Device
+
+class OpenGLESGraphicsFactory
+    
+
+    def getOpenGLESGraphicsInstance()
+        return nil
+    end
+end
+
+autoload :OpenGLESGraphics, "org/allbinary/device/OpenGLESGraphics" unless const_defined?(:OpenGLESGraphics, false)
+
+end; end; end
+

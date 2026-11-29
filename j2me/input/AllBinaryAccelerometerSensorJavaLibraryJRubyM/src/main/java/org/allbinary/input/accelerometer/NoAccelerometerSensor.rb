@@ -1,0 +1,45 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.input.accelerometer
+
+require "java/lang/JavaOverload"
+require "org/allbinary/input/gyro/AllBinaryOrientationSensor"
+
+module ::Org; module Allbinary; module Input; module Accelerometer
+
+class NoAccelerometerSensor < ::Org::Allbinary::Input::Gyro::AllBinaryOrientationSensor
+    
+
+    def initialize()
+        super()
+    end
+    
+
+    # throws Exception
+    def getOrientation()
+        return ::Org::Allbinary::Logic::MathPackage::Orientation::NONE
+    end
+    java_overload :getOrientation, 0
+    
+
+    def onSensorChange()
+    end
+    java_overload :onSensorChange, 0
+end
+
+module ::Org; module Allbinary; module Logic; module MathPackage; autoload :Orientation, "org/allbinary/logic/math/Orientation" unless const_defined?(:Orientation, false); end; end; end; end
+
+end; end; end; end
+

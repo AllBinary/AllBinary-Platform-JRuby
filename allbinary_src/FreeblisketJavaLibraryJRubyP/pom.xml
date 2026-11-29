@@ -1,0 +1,64 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>FreeblisketJavaLibraryPJRuby</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+    <name>FreeblisketJavaLibraryPJRuby</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <module>../BlisketJavaLibraryJRubyP</module>
+
+        <!--
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryJRubyM</module>
+        -->
+        
+        <!--
+        <module>../TagsBaseJavaLibraryJRubyM</module>
+        -->
+        <module>../CustomLoaderFakeJavaLibraryJRubyM</module>
+
+        <module>../ViewsJavaLibraryJRubyM</module>
+
+        <module>../data/NullSQLAllBinaryJavaLibraryJRubyM</module>
+        <module>../BlisketTagHelpersJavaLibraryJRubyM</module>
+        <module>../BlisketTagHelperFactoriesJavaLibraryJRubyM</module>
+        <module>../BlisketTagsJavaLibraryJRubyM</module>
+        
+        <!--
+        <module>../WorkflowJavaLibraryJRubyM</module>
+        -->
+
+        <module>../FreeblisketJavaLibraryJRubyM</module>
+
+    </modules>
+
+</project>
+

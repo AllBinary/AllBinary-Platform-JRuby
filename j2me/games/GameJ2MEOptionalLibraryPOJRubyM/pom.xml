@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameJ2MEOptionalLibraryPOMJRuby</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GameJ2MEOptionalLibraryPOMJRuby</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+        
+        <!--<module>../../ProgressLazyJ2MEJavaLibraryJRubyM</module>-->
+        <!--
+                <module>../../games/GameScoresBaseHTMLLibraryJRubyM</module>
+                <module>../../games/GameScoresJ2MEJavaLibraryJRubyM</module>
+                <module>../../../allbinary_src/licensing/RemoteXmlRpcJavaLibraryJRubyM</module>
+                <module>../../games/GameScoresLocalLibraryJRubyM</module>
+                <module>../../games/GameScoresRemoteAndLocalLibraryJRubyM</module>
+        -->
+<!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryJRubyM</module>-->
+        <!--<module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryJRubyM</module>-->
+        <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryJRubyM</module>-->
+        <module>../../media/graphics/LazyGameResourceNoneJavaLibraryJRubyM</module>
+
+<!-- in GameJ2MELibraryPOM <module>../../../graphics/opengl/OpenGLNoneJavaLibraryJRubyM</module>-->
+
+        <!--
+                <module>../../../graphics/opengl/OpenGLESJavaLibraryJRubyM</module>
+        -->
+
+<!-- in GameJ2MELibraryPOM <module>../../input/JSEGyroSensorJavaLibraryJRubyM</module>-->
+        <!--        
+                <module>../../ProgressJ2MEJavaLibraryJRubyM</module>
+        -->
+        <!--        
+                //At some point the GameInput libraries were here
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../work/j2me/media/graphics/FormJMEJavaLibraryJRubyM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../work/j2me/media/graphics/FormJSEJavaLibraryJRubyM</module>
+        -->
+
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryJRubyM</module>
+<!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryJRubyM</module>-->
+        <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryJRubyM</module>-->
+
+        <!--
+                <module>../../../../work/j2me/ScreenCaptureAndroidJavaLibraryJRubyM</module>
+        -->
+    </modules>
+
+</project>
+

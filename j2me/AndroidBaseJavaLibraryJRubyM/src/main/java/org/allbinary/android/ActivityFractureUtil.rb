@@ -1,0 +1,35 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.android
+
+
+module ::Org; module Allbinary; module Android
+
+class ActivityFractureUtil
+    
+
+    # throws Exception
+    def process(activity)
+    end
+    
+
+    def setFullScreen(activity)
+    end
+end
+
+module ::Android; module App; autoload :Activity, "android/app/Activity" unless const_defined?(:Activity, false); end; end
+
+end; end; end
+

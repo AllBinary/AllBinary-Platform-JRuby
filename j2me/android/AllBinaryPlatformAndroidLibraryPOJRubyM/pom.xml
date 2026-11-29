@@ -1,0 +1,53 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPlatformAndroidLibraryPOMJRuby</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPlatformAndroidLibraryPOMJRuby</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <module>../../../j2me/AndroidBaseJavaLibraryJRubyM</module>
+        <module>../../../j2me/input/platform/android/GameInputAndroidBaseJavaLibraryJRubyM</module>
+        <module>../../../j2me/android/AndroidThroughAPI4JavaLibraryJRubyM</module>
+        <module>../../../j2me/android/AndroidAPI5AndUpJavaLibraryJRubyM</module>
+        <module>../../../j2me/android/AndroidAPI16UpTo19JavaLibraryJRubyM</module>        
+        <module>../../../j2me/android/AndroidAPI19UpTo29JavaLibraryJRubyM</module>
+        
+        <module>../../../j2me/input/android/MotionInputAndroidJavaLibraryJRubyM</module>
+        <module>../../../j2me/input/android/MotionInputAPI5AndUpAndroidJavaLibraryJRubyM</module>
+        <module>../../../j2me/input/android/MotionInputThroughAPI4AndroidJavaLibraryJRubyM</module>
+        
+<!--        <module>../j2me/input/android/MotionInputAndroidxAPI21OnUpDynamicJavaLibraryJRubyM</module>-->
+        <module>../../../j2me/input/android/MotionInputAndroidDynamicJavaLibraryJRubyM</module>
+
+        <module>../../../j2me/android/AndroidAPI3AndUpJavaLibraryJRubyM</module>
+        <module>../../../j2me/FullScreenAndroidJavaLibraryJRubyM</module>
+        
+                
+        <module>../../../j2me/AndroidToJ2MELibraryJRubyM</module>
+                
+    </modules>
+
+</project>
+

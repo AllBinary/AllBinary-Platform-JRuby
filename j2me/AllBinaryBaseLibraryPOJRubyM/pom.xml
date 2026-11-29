@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMJRuby</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMJRuby</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryJRubyM</module>
+        <module>../TempBaseJavaLibraryJRubyM</module>
+        
+        <module>../../allbinary_src/LogJRubyM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcJRubyM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryJRubyM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryJRubyM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryJRubyM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryJRubyM</module>
+
+        <module>../ExceptionHTMLJavaLibraryJRubyM</module>
+        <module>../J2MEExceptionLibraryJRubyM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryJRubyM</module>
+        <module>../J2MEUtilJavaLibraryJRubyM</module>
+        <module>../J2MEColorJavaLibraryJRubyM</module>
+        <module>../EventJ2MELibraryJRubyM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryJRubyM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryJRubyM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryJRubyM</module>
+<!--        <module>../../allbinary_src/LogAndroidJavaLibraryJRubyM</module>-->
+        <module>../logging/LoggingNoneJRubyM</module>
+        <module>../logging/LoggingJ2MEAllJRubyM</module>
+        <module>../logging/LoggingJ2MEExceptionJRubyM</module>
+<!--        <module>../logging/LoggingAndroidAllJRubyM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionJRubyM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryJRubyM</module>
+        
+        <module>../lib/BaseMathLibraryJRubyM</module>
+        <module>../lib/BasicMathLibraryJRubyM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryJRubyM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryJRubyM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryJRubyM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryJRubyM</module>
+        <module>../time/TimeJavaLibraryJRubyM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryJRubyM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryJRubyM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryJRubyM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryJRubyM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryJRubyM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOJRubyM</module>
+
+        <module>../lib/TrigBaseLibraryJRubyM</module>
+
+    </modules>
+
+</project>
+

@@ -1,0 +1,153 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <name>BasicLogConfigTypeJavaLibraryJRuby</name>
+    <groupId>org.allbinary.logging</groupId>
+    <artifactId>BasicLogConfigTypeJavaLibraryJRuby</artifactId>
+    <packaging>jar</packaging>
+    <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <properties>
+        <!-- JRuby 10 (Ruby on the JVM) -->
+        <jruby.executable>C:/jruby-10.1.3.0/bin/jruby.exe</jruby.executable>
+        <!-- Require each file after compiling. Loading runs the class bodies so it finds errors compiling does not. -->
+        <jruby.load.check>true</jruby.load.check>
+        <!-- Set to false to continue the Maven build when the generated Ruby does not compile or load -->
+        <jruby.fail.on.error>true</jruby.fail.on.error>
+        <jruby.dependency.directory>${project.build.directory}/jruby-dependencies/META-INF/jruby/lib</jruby.dependency.directory>
+        <!-- Hand written runtime for generated Ruby code such as java/util/Vector -->
+        <jruby.runtime.directory>G:/mnt/bc/mydev/workjruby/j2me/J2SEForJRubyLibraryJRubyM/src/main/java</jruby.runtime.directory>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LoggingJ2MEAllJRuby</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEUtilJavaLibraryJRuby</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.8.1</version>
+                <executions>
+                    <execution>
+                        <id>unpack-jruby-dependencies</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <includeScope>runtime</includeScope>
+                            <includeTypes>jar</includeTypes>
+                            <excludeClassifiers>sources</excludeClassifiers>
+                            <includes>META-INF/jruby/**</includes>
+                            <outputDirectory>${project.build.directory}/jruby-dependencies</outputDirectory>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>compile-jruby-sources</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${jruby.executable}</executable>
+                            <workingDirectory>${project.basedir}</workingDirectory>
+                            <arguments>
+                                <argument>--dev</argument>
+                                <argument>${project.basedir}/build.rb</argument>
+                                <argument>${project.basedir}/src/main/java</argument>
+                                <argument>${project.build.outputDirectory}/META-INF/jruby/lib</argument>
+                                <argument>${jruby.load.check}</argument>
+                                <argument>${jruby.fail.on.error}</argument>
+                                <!-- Sources of the dependency closure since Maven does not unpack the optional dependencies of dependencies. Written by RubyPomUpdater. -->
+                                <argument>G:/mnt/bc/mydev/workingjruby/j2me/logging/LoggingJ2MEAllJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/j2me/J2MEUtilJavaLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/j2me/TempBaseJavaLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/allbinary_src/LogJ2MEJavaLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/allbinary_src/LogJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/allbinary_src/LogNoPlatformJavaLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/j2me/lib/BaseMathLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/j2me/CommonJavaLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/j2me/J2MEExceptionLibraryJRubyM/src/main/java</argument>
+                                <argument>G:/mnt/bc/mydev/workingjruby/j2me/logging/LoggingJ2MEExceptionJRubyM/src/main/java</argument>
+                                <argument>${jruby.dependency.directory}</argument>
+                                <argument>${jruby.runtime.directory}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+
+    </build>
+
+</project>
+

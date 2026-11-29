@@ -1,0 +1,87 @@
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# frozen_string_literal: false
+# package org.allbinary.canvas
+
+
+module ::Org; module Allbinary; module Canvas
+
+class FullScreenUtil
+    
+
+    def self.getInstance()
+        return @@jfields_org_allbinary_canvas_FullScreenUtil_instance
+    end
+    
+
+    # throws Exception
+    def initOnRun(fullScreenInterface, commandListener)
+    end
+    
+
+    def init(fullScreenInterface)
+    end
+    
+
+    def isScreenChange(isFullScreen)
+        return false
+    end
+    
+
+    def isScreenChangeCanvas(fullScreenInterface)
+        return self.isScreenChange(fullScreenInterface.isFullScreenMode())
+    end
+
+    def self.instance()
+        FullScreenUtil.java_static_fields unless @java_static_fields_started
+        return defined?(@@jfields_org_allbinary_canvas_FullScreenUtil_instance) ? @@jfields_org_allbinary_canvas_FullScreenUtil_instance : nil
+    end
+
+    def self.instance=(value)
+        FullScreenUtil.java_static_fields unless @java_static_fields_started
+        @@jfields_org_allbinary_canvas_FullScreenUtil_instance = value
+    end
+
+    def self.java_static_fields
+        return if @java_static_fields_started
+        @java_static_fields_started = true
+        begin
+            @@jfields_org_allbinary_canvas_FullScreenUtil_instance = FullScreenUtil.new()
+        rescue StandardError
+            @java_static_fields_started = false
+            raise
+        end
+    end
+
+    def self.const_missing(name)
+        if [].include?(name)
+            FullScreenUtil.java_static_fields
+            return FullScreenUtil.const_get(name, false) if FullScreenUtil.const_defined?(name, false)
+            return nil
+        end
+        super
+    end
+end
+
+module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end
+module ::Javax; module Microedition; module Lcdui; autoload :CommandListener, "javax/microedition/lcdui/CommandListener" unless const_defined?(:CommandListener, false); end; end; end
+
+begin
+    FullScreenUtil.java_static_fields
+rescue StandardError
+    # Like Java the class is initialized again when it is used
+end
+
+end; end; end
+

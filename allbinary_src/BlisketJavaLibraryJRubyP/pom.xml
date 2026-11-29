@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPJRuby</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPJRuby</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryJRubyM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryJRubyM</module>        
+
+        <module>../data/DataTableInterfacesJRubyM</module>
+        
+        <module>../QueueJavaLibraryJRubyM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryJRubyM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryJRubyM</module>
+
+        <module>../JavaUtilLibraryJRubyM</module>
+        <module>../NullInitInfoJavaLibraryJRubyM</module>        
+        <module>../InitInfoJavaLibraryJRubyM</module>
+        <module>../PreLoaderHttpJavaLibraryJRubyM</module>
+        
+        <module>../TagsBaseJavaLibraryJRubyM</module>
+        <module>../CustomLoaderJavaLibraryJRubyM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryJRubyM</module>
+        <module>../logic/data/file/FileJavaLibraryJRubyM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryJRubyM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryJRubyM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryJRubyM</module>
+
+        <module>../VisualStyleJavaLibraryJRubyM</module>
+
+        <module>../ConfigurationJavaLibraryJRubyM</module>
+
+        <module>../VisualTransformBaseJavaLibraryJRubyM</module>
+
+        <module>../CategoryBaseJavaLibraryJRubyM</module>
+        <module>../CategoryJavaLibraryJRubyM</module>
+
+        <module>../UserJavaLibraryJRubyM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryJRubyM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryJRubyM</module>
+        <module>../PaymentGatewayJavaLibraryJRubyM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryJRubyM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryJRubyM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryJRubyM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryJRubyM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryJRubyM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryJRubyM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryJRubyM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryJRubyM</module>
+        <module>../data/EntityVisualTransformJavaLibraryJRubyM</module>
+        <module>../data/EntityUserJavaLibraryJRubyM</module>
+        <module>../data/EntityWorkflowJavaLibraryJRubyM</module>
+
+        <module>../SMTPConfigurationJavaLibraryJRubyM</module>
+        <module>../SMTPBaseJavaLibraryJRubyM</module>
+
+        <module>../VisualTransformJavaLibraryJRubyM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryJRubyM</module>
+        <module>../GatewayJavaLibraryJRubyM</module>
+        
+        <module>../WorkflowBaseJavaLibraryJRubyM</module>
+        <module>../WorkflowJavaLibraryJRubyM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryJRubyM</module>
+        <module>../BlisketPreVOJavaLibraryJRubyM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryJRubyM</module>
+
+        <module>../UserCommerceJavaLibraryJRubyM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryJRubyM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryJRubyM</module>
+        <module>../BlisketBaseJavaLibraryJRubyM</module>
+
+        <module>../logging/LoggingGAEAllJRubyM</module>
+        <module>../BlisketJavaLibraryJRubyM</module>
+        
+    </modules>
+
+</project>
+
