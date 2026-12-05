@@ -27,7 +27,7 @@ class OpenGLBitmapFactory < ::Org::Allbinary::Platform::Graphics::PlatformBitmap
     
 
     def createBitmap_j3(width, height, config)
-        return OpenGLBitmap.new(::Javax::Microedition::Lcdui::Image.createImage(width, height))
+        return OpenGLBitmap.new(::Javax::Microedition::Lcdui::Image.createImageWH(width, height))
     end
     
 

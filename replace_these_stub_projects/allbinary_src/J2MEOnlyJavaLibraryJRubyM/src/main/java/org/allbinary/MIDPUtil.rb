@@ -28,29 +28,29 @@ class MIDPUtil
     
 
     def createImageWH(width, height)
-        return ::Javax::Microedition::Lcdui::Image.createImage(width, height)
+        return ::Javax::Microedition::Lcdui::Image.createImageWH(width, height)
     end
     
 
     def createImageFromByteArray(imageData, imageOffset, imageLength)
-        return ::Javax::Microedition::Lcdui::Image.createImage(imageData, imageOffset, imageLength)
+        return ::Javax::Microedition::Lcdui::Image.createImageFromByteArray(imageData, imageOffset, imageLength)
     end
     
 
     # throws IOException
     def createImageFromInputStream(inputStream)
-        return ::Javax::Microedition::Lcdui::Image.createImage(inputStream)
+        return ::Javax::Microedition::Lcdui::Image.createImageFromInputStream(inputStream)
     end
     
 
     # throws IOException, MediaException
     def createPlayerFromInputStream(inputStream, type)
-        return ::Javax::Microedition::Media::Manager.createPlayer(inputStream, type)
+        return ::Javax::Microedition::Media::Manager.createPlayerFromInputStream(inputStream, type)
     end
     
 
     def appendItem(form, item)
-        return form.append(item)
+        return form.appendItem(item)
     end
 
     def self.instance()

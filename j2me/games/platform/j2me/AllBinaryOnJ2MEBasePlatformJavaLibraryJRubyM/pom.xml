@@ -191,6 +191,15 @@
             <!-- AllBinary Platform Version End -->
         </dependency>
 
+        <!-- JRuby (as GNU Awk): TsUtil of J2MEOnlyJavaLibraryJRuby (getRecord, getByteArray) is used by KeyValuePersistance of GameConfigurationJ2MEJavaLibraryJRuby, which has it as an optional dependency (not transitive); the TsUtil of TempBaseJavaLibraryJRuby lacks those methods, so the strict check reports jm_getRecord_2__hOI and jm_getByteArray_1__hS unresolved without it -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibraryJRuby</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <build>

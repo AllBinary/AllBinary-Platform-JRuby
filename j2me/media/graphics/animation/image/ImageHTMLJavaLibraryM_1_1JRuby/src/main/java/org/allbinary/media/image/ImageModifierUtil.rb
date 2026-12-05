@@ -129,7 +129,7 @@ class ImageModifierUtil
 
     def copy(imageArray, index, image, image3)
         begin
-            image2 = ::Javax::Microedition::Lcdui::Image.createImage(image3.width(), image3.height())
+            image2 = ::Javax::Microedition::Lcdui::Image.createImageWH(image3.width(), image3.height())
             graphics = image2.getGraphics()
             graphics.drawImage(image, 0, 0, ::Org::Allbinary::Graphics::Anchor::TOP_LEFT)
             imageArray[index] = image2

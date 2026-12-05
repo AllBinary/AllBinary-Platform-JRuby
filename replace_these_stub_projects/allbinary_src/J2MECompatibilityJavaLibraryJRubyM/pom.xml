@@ -85,6 +85,7 @@
                             <executable>${jruby.executable}</executable>
                             <workingDirectory>${project.basedir}</workingDirectory>
                             <arguments>
+                                <argument>-J-Xmx2g</argument>
                                 <argument>--dev</argument>
                                 <argument>${project.basedir}/build.rb</argument>
                                 <argument>${project.basedir}/src/main/java</argument>

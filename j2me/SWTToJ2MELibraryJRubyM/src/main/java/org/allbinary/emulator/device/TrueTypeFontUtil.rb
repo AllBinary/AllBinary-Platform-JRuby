@@ -111,7 +111,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         cellsPerRow5 = @CELLS_PER_ROW * 5
         cellsPerRow6 = @CELLS_PER_ROW * 6
         cellsPerRow7 = @CELLS_PER_ROW * 7
-        image = ::Javax::Microedition::Lcdui::Image.createImage(@textureSize, @textureSize)
+        image = ::Javax::Microedition::Lcdui::Image.createImageWH(@textureSize, @textureSize)
         graphics = image.getGraphics()
         graphics.setColor(basicColor.to_i)
         biggestHeight = 0

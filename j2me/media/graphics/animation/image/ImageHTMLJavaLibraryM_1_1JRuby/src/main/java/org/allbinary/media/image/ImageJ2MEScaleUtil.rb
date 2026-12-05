@@ -56,7 +56,7 @@ class ImageJ2MEScaleUtil
             originalHTMLImage = image
             originalPlayNImage = originalHTMLImage.getImage()
         end
-        scaledImage = ::Javax::Microedition::Lcdui::Image.createImage(width, height)
+        scaledImage = ::Javax::Microedition::Lcdui::Image.createImageWH(width, height)
         htmlImage = scaledImage
         canvasImage = htmlImage.getImage()
         canvasSurface = htmlImage.getCanvasSurface(canvasImage)
