@@ -21,7 +21,7 @@ class FullScreenPaintableFactory
     attr_accessor :paintable
 
     def jfields_org_allbinary_graphics_displayable_screen_FullScreenPaintableFactory
-        @paintable = ::Org::Allbinary::Graphics::Paint::NullPaintable.getInstance()
+        @paintable = ::Org::Allbinary::Game::Paint::FullScreenPaintable.getInstance()
     end
 
     def initialize
@@ -64,7 +64,7 @@ class FullScreenPaintableFactory
     end
 end
 
-module ::Org; module Allbinary; module Graphics; module Paint; autoload :NullPaintable, "org/allbinary/graphics/paint/NullPaintable" unless const_defined?(:NullPaintable, false); end; end; end; end
+module ::Org; module Allbinary; module Game; module Paint; autoload :FullScreenPaintable, "org/allbinary/game/paint/FullScreenPaintable" unless const_defined?(:FullScreenPaintable, false); end; end; end; end
 module ::Org; module Allbinary; module Graphics; module Paint; autoload :Paintable, "org/allbinary/graphics/paint/Paintable" unless const_defined?(:Paintable, false); end; end; end; end
 
 begin
