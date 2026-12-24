@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles
 
@@ -83,7 +85,8 @@ class OpenGLCapabilities
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             @glVersionString = gl.glGetString(::Javax::Microedition::Khronos::Opengles::GL10::GL_VERSION)
             _GL_SHADING_LANGUAGE_VERSION = 0x8b8c
-            @glShaderVersionString = gl.glGetString(_GL_SHADING_LANGUAGE_VERSION)
+            fixedES = @glVersionString != nil && (@glVersionString.start_with?("OpenGL ES-CM 1.") || @glVersionString.start_with?("OpenGL ES-CL 1.") || @glVersionString.start_with?("OpenGL ES 1."))
+            @glShaderVersionString = (fixedES ? nil : gl.glGetString(_GL_SHADING_LANGUAGE_VERSION))
             if @glShaderVersionString == nil
                 @glShaderVersionString = @stringUtil.EMPTY_STRING
             end
@@ -91,9 +94,9 @@ class OpenGLCapabilities
                 if @glShaderVersionString != nil && (@glShaderVersionString.index(".") || -1) >= 0
                     startIndex = (@glShaderVersionString.rindex(" ") || -1)
                     if startIndex >= 0
-                        @glShaderVersionString = @glShaderVersionString[startIndex + 1..]
+                        @glShaderVersionString = @glShaderVersionString[((((startIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
                     end
-                    @shaderVersion = Integer(@glShaderVersionString.gsub(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
+                    @shaderVersion = Integer(@glShaderVersionString.gsub(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING), 10)
                 end
             rescue StandardError => e
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
@@ -116,10 +119,10 @@ class OpenGLCapabilities
                 @glRenderer = @stringUtil.EMPTY_STRING
             end
             if (@glRenderer.downcase.index("pixelflinger") || -1) >= 0
-                @acceleratedString = "Probably Not for " + @glRenderer
+                @acceleratedString = "Probably Not for " + (@glRenderer).java_text
                 @possiblyAccelerated = false
             else
-                @acceleratedString = "Probably for " + @glRenderer
+                @acceleratedString = "Probably for " + (@glRenderer).java_text
                 @possiblyAccelerated = true
             end
             @glExtensionDrawTexture = false
@@ -130,6 +133,14 @@ class OpenGLCapabilities
                 @glVersion = @VERSION_1_0
             elsif (@glVersionString.index(" 1.1") || -1) >= 0
                 @glVersion = @VERSION_1_1
+            elsif @glVersionString.start_with?("OpenGL ES 2.0")
+                @glVersion = @VERSION_2_0
+            elsif @glVersionString.start_with?("OpenGL ES 3.0")
+                @glVersion = @VERSION_3_0
+            elsif @glVersionString.start_with?("OpenGL ES 3.1")
+                @glVersion = @VERSION_3_1
+            elsif @glVersionString.start_with?("OpenGL ES 3.2")
+                @glVersion = @VERSION_3_2
             else
                 @glVersion = @VERSION_UNK
             end
@@ -280,9 +291,11 @@ class OpenGLCapabilities
             tokenizer = ::Org::Allbinary::Logic::StringPackage::Tokens::Tokenizer.new(commonSeps.SPACE)
             list = tokenizer.getTokensFromString(@glExtensions, ::Org::Allbinary::Util::BasicArrayListD.new())
             size = list.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 stringBuffer.append(commonSeps.NEW_LINE)
                 stringBuffer.append(@stringUtil.toString(list.objectArray[index]))
+                index += 1
             end
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()

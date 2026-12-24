@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic; module Configuration; module Profile; module Actions
@@ -73,7 +75,7 @@ class GenericProfileAction
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         hashMap.put(GenericProfileActionData::NAME, @name)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0

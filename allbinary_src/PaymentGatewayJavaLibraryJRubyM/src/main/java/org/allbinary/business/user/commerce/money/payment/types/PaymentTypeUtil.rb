@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment.types
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment; module Types
 
@@ -69,20 +71,22 @@ class PaymentTypeUtil
     # throws Exception
     def get(paymentTypeString)
         size = @paymentTypeVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             paymentType = @paymentTypeVector.get(i)
             if paymentType.getBasicPaymentType().getName().compareTo(paymentTypeString) == 0
                 return paymentType
             end
+            i += 1
         end
-        raise StandardError.new("Unknown PaymentType: " + paymentTypeString)
+        raise StandardError.new("Unknown PaymentType: " + (paymentTypeString).java_text)
     end
     
 
     # throws Exception
     def initDefault(storeName)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENT)
-            @logUtil.putF("initDefault Payment: " + @defaultName, self, "initDefault")
+            @logUtil.putF("initDefault Payment: " + (@defaultName).java_text, self, "initDefault")
         end
         if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@defaultName)
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
@@ -95,16 +99,18 @@ class PaymentTypeUtil
             data = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
             document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data)
             nodeList = document.getElementsByTagName(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewaysData::NAME)
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 node = nodeList.item(index)
                 defaultPaymentGatewayNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::Entry::EntryData.getInstance().DEFAULT, node.getChildNodes())
                 defaultPaymentGatewayNodeValue = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENT)
-                    @logUtil.putF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, self, "initDefault")
+                    @logUtil.putF("DefaultPaymentGatewayNodeValue: " + (defaultPaymentGatewayNodeValue).java_text, self, "initDefault")
                 end
                 if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue))
                     @defaultName = defaultPaymentGatewayNodeValue
                 end
+                index += 1
             end
         end
     end
@@ -119,7 +125,7 @@ class PaymentTypeUtil
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@defaultName))
             return self.get(@defaultName)
         end
-        raise StandardError.new("No Default: " + @defaultName)
+        raise StandardError.new("No Default: " + (@defaultName).java_text)
     end
     
 
@@ -131,11 +137,13 @@ class PaymentTypeUtil
     def difference(a_PaymentTypeVector)
         diff = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = @paymentTypeVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             paymentType = @paymentTypeVector.get(i)
             if !(a_PaymentTypeVector.contains(paymentType))
                 diff.add(paymentType)
             end
+            i += 1
         end
         return diff
     end

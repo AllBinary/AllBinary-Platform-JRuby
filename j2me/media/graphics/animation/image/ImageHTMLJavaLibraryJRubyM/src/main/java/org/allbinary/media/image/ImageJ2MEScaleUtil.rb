@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -33,7 +35,7 @@ class ImageJ2MEScaleUtil
     def scaleArray(images, width, height)
         scaledImages = Array.new(images.length, nil)
         index = images.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             scaledImages[index] = self.scale(images[index], width, height)
         end
         return scaledImages

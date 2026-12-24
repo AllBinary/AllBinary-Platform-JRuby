@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "taghelpers/ViewHelper"

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
@@ -62,7 +64,7 @@ class LogUtil
         className = @LABEL
         className = anyType.class.java_name
         message = @logFormatUtil.get(className, functionName, specialMessage, exception)
-        ::Android::Util::Log.i(@LABEL, @LOG_SUCCESS + message)
+        ::Android::Util::Log.i(@LABEL, (@LOG_SUCCESS).java_text + (message).java_text)
     end
 
     def self.instance()

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration.feature
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/Canvas"
 
 module ::Org; module Allbinary; module Game; module Configuration; module Feature

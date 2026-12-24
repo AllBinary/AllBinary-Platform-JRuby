@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/motion/MotionRecognizer"
 
 module ::Org; module Allbinary; module Input; module Motion
@@ -31,7 +33,7 @@ class GestureOnlyMotionRecognizer < MotionRecognizer
     def initialize()
         super()
         jfields_org_allbinary_input_motion_GestureOnlyMotionRecognizer
-        @id = ((@@index += 1) - 1)
+        @id = (jp = @@index; @@index = ((((@@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)
         @motionGestureRecognizer = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureRecognizer.new(@id)
     end
     

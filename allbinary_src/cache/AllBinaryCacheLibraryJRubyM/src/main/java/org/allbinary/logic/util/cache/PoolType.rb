@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.cache
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Util; module Cache
 
@@ -38,7 +40,7 @@ class PoolType
 
     def toString()
         _POOL_TYPE = "PoolType: "
-        return _POOL_TYPE + self.getCacheType().to_s
+        return (_POOL_TYPE).java_text + (self.getCacheType().to_s).java_text
     end
     alias_method :to_s, :toString
 end

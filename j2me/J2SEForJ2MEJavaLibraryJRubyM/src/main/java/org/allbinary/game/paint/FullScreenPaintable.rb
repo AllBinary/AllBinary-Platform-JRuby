@@ -14,13 +14,15 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/Paintable"
 
 module ::Org; module Allbinary; module Game; module Paint
 
-#J2SE Swing
+# J2SE Swing
 class FullScreenPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
     include ::Org::Allbinary::Graphics::Font::UpdateMyFontInterface
     attr_accessor :displayInfo, :myFontProcessor, :FULLSCREEN_TEXT, :anchor, :Y, :beginWidth
@@ -59,7 +61,7 @@ class FullScreenPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @myFontProcessor.process(graphics)
         halfWidth = @displayInfo.getLastHalfWidth()
         height = @displayInfo.getLastHeight()
-        graphics.drawString(@FULLSCREEN_TEXT, halfWidth - @beginWidth, height - @Y, @anchor)
+        graphics.drawString(@FULLSCREEN_TEXT, ((((halfWidth - @beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((height - @Y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.system
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module System
 
@@ -28,13 +30,13 @@ class Memory
         stringBuffer.append("APK Memory: Available: ")
         stringBuffer.appendlong(maxUtilizedMemoryAvailable)
         stringBuffer.append("/")
-        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().maxMemory()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().maxMemory()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
         stringBuffer.append(" Used: ")
         stringBuffer.appendlong(memoryUsed)
         stringBuffer.append(" Free: ")
-        stringBuffer.appendlong(maxUtilizedMemoryAvailable - memoryUsed)
+        stringBuffer.appendlong(((jw = (maxUtilizedMemoryAvailable - memoryUsed)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
         stringBuffer.append("/")
-        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().maxMemory() - memoryUsed).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().maxMemory() - memoryUsed).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
         return stringBuffer.to_s
     end
 end

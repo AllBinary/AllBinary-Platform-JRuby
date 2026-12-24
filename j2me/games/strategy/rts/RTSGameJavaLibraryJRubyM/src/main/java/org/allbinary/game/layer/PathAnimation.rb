@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/Animation"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -68,8 +70,9 @@ class PathAnimation < ::Org::Allbinary::Animation::Animation
                     geographicMapCellPosition = ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
                     nextPoint = nil
                     point = nil
-                    start = size - 2
-                    (0...size - 1).each do |index|
+                    start = ((((size - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    index = 0
+                    while index < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         if index == start
                             self.setBasicColorP(@startColor)
                             @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
@@ -82,9 +85,10 @@ class PathAnimation < ::Org::Allbinary::Animation::Animation
                         end
                         geographicMapCellPosition = list.get(index)
                         point = geographicMapCellPosition.getMidPoint()
-                        geographicMapCellPosition = list.get(index + 1)
+                        geographicMapCellPosition = list.get(((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                         nextPoint = geographicMapCellPosition.getMidPoint()
                         @linePathAnimation.paint(graphics, point, nextPoint, tiledLayer)
+                        index += 1
                     end
                 end
             end

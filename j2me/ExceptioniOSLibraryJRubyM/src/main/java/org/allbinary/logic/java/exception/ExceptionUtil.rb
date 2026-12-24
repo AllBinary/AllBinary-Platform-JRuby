@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.exception
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module ExceptionPackage
 
@@ -38,11 +40,13 @@ class ExceptionUtil
     
 
     def getStackTrace(e)
-        bs = ::JavaRuntime::Io::ByteArrayOutputStream.new()
-        puts(e.full_message)
-        output = bs.to_s
-        if output != nil
-            return String.new(output)
+        if e != nil
+            bs = ::JavaRuntime::Io::ByteArrayOutputStream.new()
+            puts(e.full_message)
+            output = bs.to_s
+            if output != nil
+                return String.new(output)
+            end
         end
         return @NONE
     end

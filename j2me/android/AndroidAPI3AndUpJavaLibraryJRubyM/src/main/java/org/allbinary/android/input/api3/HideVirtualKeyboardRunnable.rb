@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.api3
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/lang/Runnable"
 
 module ::Org; module Allbinary; module Android; module Input; module Api3

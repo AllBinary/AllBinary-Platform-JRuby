@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package taghelpers
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Taghelpers

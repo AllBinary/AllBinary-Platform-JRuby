@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.building
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/AdvancedRTSGameLayer"
 require "org/allbinary/animation/RotationAnimationInterfaceCompositeInterface"
 require "org/allbinary/game/tracking/TrackingEventListenerInterface"
@@ -141,31 +143,31 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     
 
     def getCost()
-        total = ::Org::Allbinary::Game::Layer::RTSLayerUtil.getInstance().getCostExponential((((self.getLevel() * self.getBuildingLevelCost())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-        return total
+        total = ::Org::Allbinary::Game::Layer::RTSLayerUtil.getInstance().getCostExponential((((self.getLevel() * self.getBuildingLevelCost())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
+        return ((((total) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getCost, 0
     
 
     def getDowngradeCost()
-        downgradeCost = ::Org::Allbinary::Game::Layer::RTSLayerUtil.getInstance().getCostExponential(((((self.getLevel() - 1) * self.getBuildingLevelCost())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        downgradeCost = ::Org::Allbinary::Game::Layer::RTSLayerUtil.getInstance().getCostExponential(((((self.getLevel() - 1) * self.getBuildingLevelCost())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
         @logUtil.putF("Cost: " + (downgradeCost).to_s, self, "getDowngradeCost")
-        return downgradeCost * 9 / 10
+        return (((((((((downgradeCost) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(10)
     end
     java_overload :getDowngradeCost, 0
     
 
     def getUpgradeCost()
-        upgradeCost = ::Org::Allbinary::Game::Layer::RTSLayerUtil.getInstance().getCostExponential(((((self.getLevel() + 1) * self.getBuildingLevelCost())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-        return upgradeCost
+        upgradeCost = ::Org::Allbinary::Game::Layer::RTSLayerUtil.getInstance().getCostExponential(((((self.getLevel() + 1) * self.getBuildingLevelCost())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
+        return ((((upgradeCost) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getUpgradeCost, 0
     
 
     def downgrade()
         BuildingLayer.superclass.java_super_method(:downgrade, 0).bind(self).call()
-        self.setProductivity(self.getProductivity() - 1)
-        self.setEfficiency(self.getEfficiency() - self.calculateEfficiency())
+        self.setProductivity(((((self.getProductivity() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.setEfficiency(((((self.getEfficiency() - self.calculateEfficiency()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.getHealthInterface().setMaxHealth(self.getHealthInterface().getMaxHealth() - ((self.getLevel() + 1) * 100))
     end
     java_overload :downgrade, 0
@@ -173,8 +175,8 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
 
     def upgrade()
         BuildingLayer.superclass.java_super_method(:upgrade, 0).bind(self).call()
-        self.setProductivity(self.getProductivity() + 1)
-        self.setEfficiency(self.getEfficiency() + self.calculateEfficiency())
+        self.setProductivity(((((self.getProductivity() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.setEfficiency(((((self.getEfficiency() + self.calculateEfficiency()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.getHealthInterface().setMaxHealth(self.getHealthInterface().getMaxHealth() + (self.getLevel() * 100))
     end
     java_overload :upgrade, 0
@@ -226,18 +228,22 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         occupyGeographicMapCellPosition = nil
         surroundGeographicMapCellPosition = nil
         list = nil
-        (occupyList.size() - 1).step(0, -(1)) do |index2|
+        index2 = ((((occupyList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index2 >= 0
             pathsList = ::Org::Allbinary::Util::BasicArrayListD.new()
             occupyGeographicMapCellPosition = occupyList.get(index2)
-            (surroundList.size() - 1).step(0, -(1)) do |index|
+            index = ((((surroundList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 surroundGeographicMapCellPosition = surroundList.get(index)
                 if geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) != _NO_DIRECTION
                     list = ::Org::Allbinary::Util::BasicArrayListS.new(1)
                     list.add(surroundGeographicMapCellPosition)
                     pathsList.add(list)
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             @pathsHashtable.put(occupyGeographicMapCellPosition, pathsList)
+            index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :generateMoveOutOfBuildAreaPaths, 0
@@ -327,10 +333,10 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
                         @vibration.vibrate(@duration, 0, 0)
                     elsif damage < 1000
                         @shakeListener.onMediumShakeEvent()
-                        @vibration.vibrate(@duration * 2, 0, 0)
+                        @vibration.vibrate(((((@duration * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
                     elsif damage < 3000
                         @shakeListener.onLargeShakeEvent()
-                        @vibration.vibrate(@duration * 4, 0, 0)
+                        @vibration.vibrate(((((@duration * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
                     end
                 end
             end

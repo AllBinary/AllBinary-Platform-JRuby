@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.unit
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/AdvancedRTSGameLayer"
 require "org/allbinary/game/layer/building/event/BuildingEventListenerInterface"
 require "org/allbinary/game/tracking/TrackingEventListenerInterface"
@@ -135,37 +137,41 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             currentGeographicMapCellPosition = self.getCurrentGeographicMapCellPosition()
             @sensorGeographicMapCellPositionList.clear()
             @sensorGeographicMapCellPositionList.add(currentGeographicMapCellPosition)
-            sensorRange = @weaponRange * SENSOR_RANGE_MULTIPLIER
+            sensorRange = ((((@weaponRange * SENSOR_RANGE_MULTIPLIER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             geographicMapCompositeInterface = @allBinaryGameLayerManagerP
             geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-            totalCells = (sensorRange / tiledLayer.getCellHeight()) / 2
+            totalCells = (((sensorRange).java_div(tiledLayer.getCellHeight()))).java_div(2)
             geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
             column = currentGeographicMapCellPosition.getColumn()
             row = currentGeographicMapCellPosition.getRow()
-            lastColumn = column + totalCells
-            lastRow = row + totalCells
+            lastColumn = ((((column + totalCells) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            lastRow = ((((row + totalCells) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if lastColumn > tiledLayer.getColumns()
                 lastColumn = tiledLayer.getColumns()
             end
             if lastRow > tiledLayer.getRows()
                 lastRow = tiledLayer.getRows()
             end
-            firstColumn = column - totalCells
-            firstRow = row - totalCells
+            firstColumn = ((((column - totalCells) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            firstRow = ((((row - totalCells) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if firstColumn < 0
                 firstColumn = 0
             end
             if firstRow < 0
                 firstRow = 0
             end
-            (lastColumn - 1).step(firstColumn, -(1)) do |index|
-                (lastRow - 1).step(firstRow, -(1)) do |index2|
+            index = ((((lastColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= firstColumn
+                index2 = ((((lastRow - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                while index2 >= firstRow
                     geographicMapCellPosition = geographicMapCellPositionFactory.getAt(index, index2)
                     if !(@sensorGeographicMapCellPositionList.contains(geographicMapCellPosition))
                         @sensorGeographicMapCellPositionList.add(geographicMapCellPosition)
                     end
+                    index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
     end
@@ -215,14 +221,16 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         closestIndex = -1
         shortestDistance = 2147483647
         currentDistance = 2147483647
-        (pathsList.size() - 1).step(0, -(1)) do |index|
+        index = ((((pathsList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             geographicMapCellPositionBasicArrayList = pathsList.get(index)
-            geographicMapCellPosition = geographicMapCellPositionBasicArrayList.get(geographicMapCellPositionBasicArrayList.size() - 1)
+            geographicMapCellPosition = geographicMapCellPositionBasicArrayList.get(((((geographicMapCellPositionBasicArrayList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             currentDistance = @layerDistanceUtil.getDistanceAt(self, geographicMapCellPosition.getMidPoint())
             if currentDistance < shortestDistance
                 shortestDistance = currentDistance
                 closestIndex = index
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if closestIndex >= 0
             geographicMapCellPositionBasicArrayList = pathsList.get(closestIndex)
@@ -269,10 +277,10 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         weaponProperties = basicWeaponPart.getWeaponProperties()
         @weaponRange = weaponProperties.getRange()
         @initRangeAnimation = ::Org::Allbinary::Animation::Vector::AdjustedCircleAnimation.createW(@weaponRange, @weaponRange, self.getWidth(), @basicColorFactory.GREEN)
-        sensorRange = @weaponRange * SENSOR_RANGE_MULTIPLIER
+        sensorRange = ((((@weaponRange * SENSOR_RANGE_MULTIPLIER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @initSensorRangeAnimation = ::Org::Allbinary::Animation::Vector::AdjustedCircleAnimation.createW(sensorRange, sensorRange, self.getWidth(), @basicColorFactory.RED)
         self.getUnitWaypointBehavior().initRange(@weaponRange)
-        @fireTimeHelper.delay = (((weaponProperties.getReloadTime()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        @fireTimeHelper.delay = (((weaponProperties.getReloadTime()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
     end
     java_overload :initRangeHack, 0
     
@@ -320,7 +328,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(@x + self.getHalfWidth(), @y + self.getHalfHeight())
         raceTrackGeographicMap = geographicMapInterface
         if !(raceTrackGeographicMap.isValid(geographicMapCellPosition))
-            raise StandardError.new("Position is not really on the map: " + (geographicMapCellPosition).to_s)
+            raise StandardError.new("Position is not really on the map: " + (geographicMapCellPosition).java_text)
         end
         return geographicMapCellPosition
     end
@@ -390,10 +398,12 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def processInput(layerManager)
         list = self.getGameKeyEventList()
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = list.get(index)
             key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
             @inputProcessorArray[key].processEvent(layerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
+            index += 1
         end
         list.clear()
         self.groundFriction()
@@ -403,7 +413,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     
 
     def accelerate(accelerate)
-        self.getVehicleProperties().getVelocityProperties().addVelocityi(accelerate.getUnscaled(), ((@rotationAnimationInterfaceP.getAngleInfoP().getAngle()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), 90)
+        self.getVehicleProperties().getVelocityProperties().addVelocityi(accelerate.getUnscaled(), ((@rotationAnimationInterfaceP.getAngleInfoP().getAngle()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }), 90)
     end
     java_overload :accelerate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
     
@@ -411,8 +421,8 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     # throws Exception
     def fireAll(layerManager)
         angleInfo = @rotationAnimationInterfaceP.getAngleInfoP()
-        angle = (((angleInfo.getAngle() + @slightAngle)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        @hashtable.put(::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(1), ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(((::Org::Allbinary::MathPackage::AngleFactory.getInstance().getAt(angle).getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })))
+        angle = (((angleInfo.getAngle() + @slightAngle)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        @hashtable.put(::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(1), ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(((::Org::Allbinary::MathPackage::AngleFactory.getInstance().getAt(angle).getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })))
         salvoInterface = self.getPartInterfaceArray()[0]
         salvoInterface.process(layerManager, (((angle).to_i + 32768) % 65536 - 32768), (((90).to_i + 32768) % 65536 - 32768))
     end
@@ -470,7 +480,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         if self.getUnitWaypointBehavior().getSensorAction() == ::Org::Allbinary::Game::Layer::SensorActionFactory.getInstance().EVADE
             @rtsLogHelper.evade(self)
             evading = true
-            targetAngle += 180
+            targetAngle = ((((targetAngle + 180) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         angleInfo = @rotationAnimationInterfaceP.getAngleInfoP()
         angle = ::Org::Allbinary::MathPackage::FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() - 270)
@@ -479,7 +489,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         if dx == 0 && dy == 0
             @rtsLogHelper.doneMoving(self)
             return true
-        elsif (((@movementAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })) == angle
+        elsif (((@movementAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })) == angle
             if dx > 0 && @movementAngle == @angleFactory.LEFT
                 @rtsLogHelper.movingLeft(self)
                 return false
@@ -566,12 +576,14 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def trackToDXYTargetAngle(dx, dy, targetAngle)
         list = self.getUnitWaypointBehavior().getSteeringVisitorList()
         if list.size() > 0
-            (list.size() - 1).step(0, -(1)) do |index|
+            index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 steeringVisitor = list.get(index)
                 anyType = steeringVisitor.visit(self)
                 if anyType == nil
                     list.removeAt(index)
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             self.fireOrMove()
         elsif !(self.turnTo(dx, dy, targetAngle))
@@ -604,20 +616,20 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def move()
         begin
             velocityProperties = self.getVehicleProperties().getVelocityProperties()
-            velocityXScaled = ((velocityProperties.getVelocityXBasicDecimalP().getScaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            velocityYScaled = ((velocityProperties.getVelocityYBasicDecimalP().getScaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            velocityXScaled = ((velocityProperties.getVelocityXBasicDecimalP().getScaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
+            velocityYScaled = ((velocityProperties.getVelocityYBasicDecimalP().getScaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
             self.getUnitWaypointBehavior().move()
             if velocityXScaled != 0 || velocityYScaled != 0
                 self.getUnitWaypointBehavior().setMoving(true)
                 geographicMapCompositeInterface = @allBinaryGameLayerManagerP
                 geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-                @layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, self, velocityXScaled, velocityYScaled, UnitLayer.getPartialpositionlist())
+                @layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, self, ((((velocityXScaled) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((velocityYScaled) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), UnitLayer.getPartialpositionlist())
                 cellPosition = ::Org::Allbinary::Media::Graphics::Geography::Map::Drop::DropCellPositionHistory.getInstance().getCellPositionWithDrop(UnitLayer.getPartialpositionlist())
                 if cellPosition == @cellPositionFactory.NONE
                     tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
                     tiledLayerUtil = ::Org::Allbinary::Game::Layer::TiledLayerUtil.getInstance()
-                    x = @x + velocityXScaled
-                    y = @y + velocityYScaled
+                    x = ((((@x + ((((velocityXScaled) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y = ((((@y + ((((velocityYScaled) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     x = tiledLayerUtil.keepOnMapX(tiledLayer, x, self.getWidth())
                     y = tiledLayerUtil.keepOnMapY(tiledLayer, y, self.getHeight())
                     self.setPosition(x, y, @z)
@@ -718,10 +730,10 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
                         @vibration.vibrate(@duration, 0, 0)
                     elsif damage < 1000
                         @shakeListener.onMediumShakeEvent()
-                        @vibration.vibrate(@duration * 2, 0, 0)
+                        @vibration.vibrate(((((@duration * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
                     elsif damage < 3000
                         @shakeListener.onLargeShakeEvent()
-                        @vibration.vibrate(@duration * 4, 0, 0)
+                        @vibration.vibrate(((((@duration * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, 0)
                     end
                 end
             end
@@ -756,7 +768,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     
 
     def addLoad(resource)
-        @resourceLoad += resource
+        @resourceLoad = ((((@resourceLoad + resource) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :addLoad, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     

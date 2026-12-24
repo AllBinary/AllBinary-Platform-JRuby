@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.part.weapon
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/part/weapon/BasicWeaponPart"
 
 module ::Org; module Allbinary; module Game; module Part; module Weapon
@@ -45,8 +47,8 @@ class StraightMultiProjectileWeaponPart < BasicWeaponPart
     # throws Exception
     def processScore(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface)
         sourceLayerInterface = self.getOwnerLayerInterface()
-        reducedWidth = (sourceLayerInterface.getWidth() * 8 / 10)
-        halfWidth = (reducedWidth >> 1)
+        reducedWidth = ((sourceLayerInterface.getWidth() * 8).java_div(10))
+        halfWidth = ((reducedWidth) >> ((1) & 31))
         x = @relativeRelationship.getX()
         y = @relativeRelationship.getY()
         sine = 0
@@ -54,16 +56,18 @@ class StraightMultiProjectileWeaponPart < BasicWeaponPart
         cosine = 0
         beamY = 0
         weaponLayer = nil
-        increment = reducedWidth / (@total - 1)
-        next_ = -halfWidth
-        (0...@total).each do |index|
-            sine = (((next_ * @noDecimalTrigTable.sin(angle))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            beamX = (((sine / @noDecimalTrigTable.SCALE)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            cosine = (((next_ * @noDecimalTrigTable.cos(angle))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            beamY = -(((cosine / @noDecimalTrigTable.SCALE)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            weaponLayer = @weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, angle, otherAngle, weaponProperties, scoreableInterface)
+        increment = (reducedWidth).java_idiv((((((@total - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        next_ = ((((-halfWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        index = 0
+        while index < @total
+            sine = (((next_ * @noDecimalTrigTable.sin(angle))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
+            beamX = ((((((sine).java_div(@noDecimalTrigTable.SCALE))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cosine = (((next_ * @noDecimalTrigTable.cos(angle))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
+            beamY = ((((-((((((cosine).java_div(@noDecimalTrigTable.SCALE))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            weaponLayer = @weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, ((((x + beamX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + beamY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, angle, otherAngle, weaponProperties, scoreableInterface)
             allbinaryLayerManager.append(weaponLayer)
-            next_ += increment
+            next_ = ((((next_ + increment) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
     end
     java_overload :processScore, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Game::Combat::Weapon::WeaponProperties)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Game::Score::ScoreableInterface)) end

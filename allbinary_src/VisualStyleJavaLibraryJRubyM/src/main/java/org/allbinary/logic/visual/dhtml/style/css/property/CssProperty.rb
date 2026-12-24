@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Css; module Property
@@ -55,7 +57,7 @@ class CssProperty
         propertyNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::DataPackage::Tree::Dom::DomData::VALUE, node.getChildNodes())
         @propertyName = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(propertyNode)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().STYLE)
-            @logUtil.putF("Name: " + self.getName(), self, "CssProperty()")
+            @logUtil.putF("Name: " + (self.getName()).java_text, self, "CssProperty()")
         end
         propertyValuesNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node.getChildNodes())
         @cssPropertyValues = CssPropertyValues.new(propertyValuesNode)
@@ -80,7 +82,7 @@ class CssProperty
     def toXmlNode(document)
         hashMap = self.toHashMap()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("CssView HashMap: " + hashMap.to_s, self, "toXmlNode()")
+            @logUtil.putF("CssView HashMap: " + (hashMap.to_s).java_text, self, "toXmlNode()")
         end
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, @propertyName)
         node.appendChild(@cssPropertyValues.toXmlNode(document))

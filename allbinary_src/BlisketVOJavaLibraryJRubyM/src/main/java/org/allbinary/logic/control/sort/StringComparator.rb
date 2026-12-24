@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.sort
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/util/Comparator"
 
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Sort

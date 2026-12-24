@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.analysis
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/image/BufferedImage"
 
@@ -40,10 +42,12 @@ class ImageAnalysis
     # throws Exception
     def process(bufferedImageArray, colorRangeInterface)
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).to_s + colorRangeInterface.to_s, self, commonStrings.PROCESS)
+        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (colorRangeInterface.to_s).java_text, self, commonStrings.PROCESS)
         imageAnalysisResultsArray = Array.new(bufferedImageArray.length, nil)
-        (0...bufferedImageArray.length).each do |index|
+        index = 0
+        while index < bufferedImageArray.length
             imageAnalysisResultsArray[index] = ImageAnalysis.process(bufferedImageArray[index], colorRangeInterface)
+            index += 1
         end
         return imageAnalysisResultsArray
     end
@@ -55,17 +59,21 @@ class ImageAnalysis
         redTotal = 0
         greenTotal = 0
         blueTotal = 0
-        (0...bufferedImage.getHeight()).each do |indexY|
-            (0...bufferedImage.getWidth()).each do |indexX|
+        indexY = 0
+        while indexY < bufferedImage.getHeight()
+            indexX = 0
+            while indexX < bufferedImage.getWidth()
                 keyInteger = (bufferedImage.getRGB(indexX, indexY)).to_s
                 colorCacheable = ::Org::Allbinary::Graphics::Color::ColorCacheFactory.getInstance().get(keyInteger)
                 color = colorCacheable.getColor()
                 ImageAnalysis.processColorRangeResults(imageAnalysisResults, colorRangeInterface, color)
                 ImageAnalysis.processImageColorResults(imageAnalysisResults.getImageColorResults(), colorRangeInterface, color)
-                redTotal += color.getRed()
-                greenTotal += color.getGreen()
-                blueTotal += color.getBlue()
+                redTotal = ((jw = (redTotal + color.getRed())) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                greenTotal = ((jw = (greenTotal + color.getGreen())) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                blueTotal = ((jw = (blueTotal + color.getBlue())) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                indexX += 1
             end
+            indexY += 1
         end
         totalPixels = imageAnalysisResults.getImageColorRangeResults().getTotalPixelsChecked()
         colorAverage = imageAnalysisResults.getImageColorResults().getColorAverage()

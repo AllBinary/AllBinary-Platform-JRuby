@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.html.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/dhtml/html/HtmlTag"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html; module Input
@@ -53,26 +55,28 @@ class HtmlInput < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         attributeKeys = @otherAttributes.keySet().toArray()
         attributeSize = attributeKeys.length
         result = @before
-        result += (@STARTINPUT).to_s
-        result += (@TYPE).to_s
-        result += (@type).to_s
-        result += ("\" ").to_s
-        result += (@NAME).to_s
-        result += (@name).to_s
-        result += ("\" ").to_s
-        (0...attributeSize).each do |i|
+        result += (@STARTINPUT).java_text
+        result += (@TYPE).java_text
+        result += (@type).java_text
+        result += ("\" ").java_text
+        result += (@NAME).java_text
+        result += (@name).java_text
+        result += ("\" ").java_text
+        i = 0
+        while i < attributeSize
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && (value <=> stringUtil.EMPTY_STRING) != 0
-                result += (key).to_s
-                result += ("=\"").to_s
-                result += (value).to_s
-                result += ("\" ").to_s
+                result += (key).java_text
+                result += ("=\"").java_text
+                result += (value).java_text
+                result += ("\" ").java_text
             end
+            i += 1
         end
-        result += (@END).to_s
-        result += (@ENDINPUT).to_s
-        result += (@after).to_s
+        result += (@END).java_text
+        result += (@ENDINPUT).java_text
+        result += (@after).java_text
         return result
     end
     java_overload :toString, 0

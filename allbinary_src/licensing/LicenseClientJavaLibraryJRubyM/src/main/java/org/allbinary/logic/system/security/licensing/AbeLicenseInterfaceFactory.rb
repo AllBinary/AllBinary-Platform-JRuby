@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
@@ -60,7 +62,7 @@ class AbeLicenseInterfaceFactory
             licenseClient = ::Org::Allbinary::Logic::System::Security::Licensing::Client::AbeLicenseClient.new()
             @abeLicenseInterface = licenseClient.get(abeClientInformation)
             if @abeLicenseInterface != nil
-                @logUtil.putF("Default Key: " + (@abeLicenseInterface.getKey(AbeClientInformationData.getInstance().KEY)).to_s, self, @commonStrings.GET)
+                @logUtil.putF("Default Key: " + (@abeLicenseInterface.getKey(AbeClientInformationData.getInstance().KEY)).java_text, self, @commonStrings.GET)
             end
             return @abeLicenseInterface
         rescue IOError => e
@@ -68,7 +70,7 @@ class AbeLicenseInterfaceFactory
             raise LicensingException.new("License Server Connection Error")
         rescue StandardError => e
             @logUtil.put("Licensing Failure", self, @commonStrings.GET, e)
-            raise LicensingException.new("Unknown License Failure: " + self.class.java_name)
+            raise LicensingException.new("Unknown License Failure: " + (self.class.java_name).java_text)
         end
     end
     
@@ -76,7 +78,7 @@ class AbeLicenseInterfaceFactory
     def isTimeToGetKey()
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
         currentTime = calendar.getTimeInMillis()
-        if @abeLicenseInterface == nil || @abeLicenseInterface == AbeNoLicense.getInstance() || !(@abeLicenseInterface.hasKey()) || isCheck() || currentTime - @checkPeriod > @time
+        if @abeLicenseInterface == nil || @abeLicenseInterface == AbeNoLicense.getInstance() || !(@abeLicenseInterface.hasKey()) || isCheck() || ((jw = (currentTime - @checkPeriod)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808) > @time
             @abeLicenseInterface = nil
             @time = currentTime
             return true

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/module/osgi/InputAutomationModuleServiceFactory"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic

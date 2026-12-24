@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.pickup
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/pickup/PickupLayer"
 require "org/allbinary/game/tick/TickableInterface"
 
@@ -30,7 +32,7 @@ class FallingPickupLayer < ::Org::Allbinary::Game::Layer::Pickup::PickupLayer
     
 
     def processTick(allBinaryLayerManager)
-        self.setPosition(@x, @y + 1, @z)
+        self.setPosition(@x, ((((@y + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @z)
     end
     java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     

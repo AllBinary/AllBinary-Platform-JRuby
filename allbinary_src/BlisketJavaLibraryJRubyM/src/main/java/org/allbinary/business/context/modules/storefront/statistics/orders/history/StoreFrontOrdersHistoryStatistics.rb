@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatisticsInterface"
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefront; module Statistics; module Orders; module History
@@ -43,13 +45,15 @@ class StoreFrontOrdersHistoryStatistics
         numberOfOrders = 0
         orderHistoryInterface = nil
         size = orderHistoryInterfaceVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             orderHistoryInterface = orderHistoryInterfaceVector.get(index)
-            numberOfOrders = numberOfOrders + 1
+            numberOfOrders = ((jw = (numberOfOrders + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
             @subTotalMoney.add(orderHistoryInterface.getSubTotal())
             @shippingCostMoney.add(orderHistoryInterface.getShippingCost())
             @taxesMoney.add(orderHistoryInterface.getTaxes())
             @totalMoney.add(orderHistoryInterface.getTotal())
+            index += 1
         end
         @numberOfOrdersLong = numberOfOrders
     end

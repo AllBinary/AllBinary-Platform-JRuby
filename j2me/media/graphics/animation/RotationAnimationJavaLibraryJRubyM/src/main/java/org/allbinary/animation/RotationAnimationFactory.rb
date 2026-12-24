@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/AnimationInterfaceFactoryInterface"
 require "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface"
 
@@ -33,7 +35,7 @@ class RotationAnimationFactory
 
     def self.createFactory()
         totalAngle = ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE
-        return RotationAnimationFactory.new(totalAngle, (((((totalAngle / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768))
+        return RotationAnimationFactory.new(totalAngle, ((((((totalAngle).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768))
     end
     
 

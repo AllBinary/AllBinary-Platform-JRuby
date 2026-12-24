@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/globals/UrlGlobalsInterface"
 
 module ::Org; module Allbinary; module Globals
@@ -50,7 +51,7 @@ class AppUrlGlobals < UrlGlobalsInterface
         java_monitor.synchronize do
         @path = path
         if !(@path.end_with?("\\") || @path.end_with?("/"))
-            @path = @path + "\\"
+            @path = (@path).java_text + "\\"
         end
         end
     end

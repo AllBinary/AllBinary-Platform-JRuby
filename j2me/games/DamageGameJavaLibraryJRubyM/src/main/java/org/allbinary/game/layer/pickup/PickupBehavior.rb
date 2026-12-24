@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.pickup
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/pickup/PickupBehaviorInterface"
 
 module ::Org; module Allbinary; module Game; module Layer; module Pickup
@@ -104,17 +106,19 @@ class PickupBehavior
         size = partInterfaceArray.length
         nextCountedLayerInterfaceFactory = nil
         countedPickedUpLayerInterfaceFactory = nil
-        (@countedIndex...size).each do |index|
+        index = @countedIndex
+        while index < size
             nextCountedLayerInterfaceFactory = collidableDestroyableDamageableLayer.getPartInterfaceArray()[index]
             countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory()
             index2 = pickedUpLayerTypeArray.length
-            while (index2 -= 1) >= 0
+            while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 if countedPickedUpLayerInterfaceFactory.getPickedUpLayerType() == pickedUpLayerTypeArray[index2]
                     if nextCountedLayerInterfaceFactory.getTotal() > 0
                         return nextCountedLayerInterfaceFactory
                     end
                 end
             end
+            index += 1
         end
         return ::Org::Allbinary::Game::Part::CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY
     end
@@ -128,15 +132,17 @@ class PickupBehavior
         partInterfaceArray = collidableDestroyableDamageableLayer.getPartInterfaceArray()
         size = partInterfaceArray.length
         nextCountedLayerInterfaceFactory = nil
-        (@countedIndex...size).each do |index|
+        index = @countedIndex
+        while index < size
             nextCountedLayerInterfaceFactory = collidableDestroyableDamageableLayer.getPartInterfaceArray()[index]
             if nextCountedLayerInterfaceFactory.getTotal() > 0
                 if currentSlot == slotIndex
                     return nextCountedLayerInterfaceFactory
                 else
-                    currentSlot += 1
+                    currentSlot = ((((currentSlot + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             end
+            index += 1
         end
         return ::Org::Allbinary::Game::Part::CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY
     end

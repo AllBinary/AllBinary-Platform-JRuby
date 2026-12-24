@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type
 
@@ -38,7 +39,7 @@ class LogConfigTypes
             LogConfigTypeFactory.getInstance()
             loggingInitInfo = ::Org::Allbinary::Logic::Communication::Log::Config::LoggingInitInfo.new()
             logConfigTypeVector = loggingInitInfo.getTypeList()
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Number Of Log Configs: " + (loggingInitInfo.getNumberOfLogConfigs()).to_s, "LogConfigTypes", "init()")
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Number Of Log Configs: " + (loggingInitInfo.getNumberOfLogConfigs()).java_text, "LogConfigTypes", "init()")
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Number Of Log Config Type Names: " + (logConfigTypeVector.size()).to_s, "LogConfigTypes", "init()")
             LogConfigTypes::LOGGING.addAllList(logConfigTypeVector)
             LogConfigTypes::LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
@@ -60,13 +61,15 @@ class LogConfigTypes
         availableLogConfigTypes = LogConfigType.availableLogConfigTypes
         size = availableLogConfigTypes.size()
         logConfigType = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             logConfigType = availableLogConfigTypes.get(index)
             if logConfigType.getName().compareTo(name) == 0
                 return logConfigType
             end
+            index += 1
         end
-        raise StandardError.new("No Such LogConfigType: " + name)
+        raise StandardError.new("No Such LogConfigType: " + (name).java_text)
     end
 
     def self.java_static_fields

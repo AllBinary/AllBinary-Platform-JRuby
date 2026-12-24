@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -60,18 +62,22 @@ class ImageModifierUtil
             gx = 0
             bx = 0
             index3 = 0
-            (0...width).each do |index|
-                (0...height).each do |index2|
-                    index3 = (index2 * imageData.bytesPerLine) + (index * 4)
-                    rx = (imageData.data[index3] & 0xFF) << 16
-                    gx = (imageData.data[index3 + 1] & 0xFF) << 8
+            index = 0
+            while index < width
+                index2 = 0
+                while index2 < height
+                    index3 = (((((index2 * imageData.bytesPerLine) + (index * 4)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    rx = (((((imageData.data[index3] & 0xFF)) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
+                    gx = (((((imageData.data[index3 + 1] & 0xFF)) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
                     bx = (imageData.data[index3 + 2] & 0xFF)
                     if rx != 0 || gx != 0 || bx != 0
                         imageData.data[index3] = (((r).to_i + 128) % 256 - 128)
                         imageData.data[index3 + 1] = (((g).to_i + 128) % 256 - 128)
                         imageData.data[index3 + 2] = (((b).to_i + 128) % 256 - 128)
                     end
+                    index2 += 1
                 end
+                index += 1
             end
         end
     end
@@ -106,16 +112,18 @@ class ImageModifierUtil
         imageData = newBufferedImage.getImageData()
         if imageData.depth == 24
             size = imageData.data.length
-            (0...size).step(4) do |index|
-                rx = (imageData.data[index] & 0xFF) << 16
-                gx = (imageData.data[index + 1] & 0xFF) << 8
+            index = 0
+            while index < size
+                rx = (((((imageData.data[index] & 0xFF)) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
+                gx = (((((imageData.data[index + 1] & 0xFF)) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)
                 bx = (imageData.data[index + 2] & 0xFF)
-                rx = (rx * r).to_i
-                gx = (gx * g).to_i
-                bx = (bx * b).to_i
+                rx = (rx * r).java_d2i
+                gx = (gx * g).java_d2i
+                bx = (bx * b).java_d2i
                 imageData.data[index] = (((rx).to_i + 128) % 256 - 128)
                 imageData.data[index + 1] = (((gx).to_i + 128) % 256 - 128)
                 imageData.data[index + 2] = (((bx).to_i + 128) % 256 - 128)
+                index = ((((index + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
     end
@@ -153,10 +161,12 @@ class ImageModifierUtil
             newImageArray = Array.new(originalImageArray.length, nil)
             size = newImageArray.length
             originalImage = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 originalImage = originalImageArray[index]
                 image = @imageCopyUtil.createImage(originalImage)
                 newImageArray[index] = image
+                index += 1
             end
             return newImageArray
         rescue StandardError => e

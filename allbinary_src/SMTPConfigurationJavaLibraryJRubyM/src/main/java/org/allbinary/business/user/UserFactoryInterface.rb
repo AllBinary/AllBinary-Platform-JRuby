@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/io/Serializable"
 
 module ::Org; module Allbinary; module Business; module User

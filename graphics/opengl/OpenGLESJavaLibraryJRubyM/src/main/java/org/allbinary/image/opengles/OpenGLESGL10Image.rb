@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/nio/ByteBuffer"
 # require "java/nio/ByteOrder"
 # require "java/nio/FloatBuffer"
@@ -29,14 +31,17 @@ class OpenGLESGL10Image < OpenGLESImage
         @textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
         @realOpenGLESImageDraw = ->(java_outer_self) { Class.new(OpenGLESImageDraw.is_a?(Class) ? OpenGLESImageDraw : Object) do
         include(OpenGLESImageDraw) unless OpenGLESImageDraw.is_a?(Class)
-        @glUtil = ::Org::Allbinary::Opengles::GLUtil.getInstance()
-        @displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
-        @textureVertexFloatBuffer = @textureVertexFloatBuffer
-        @regionTextureRectangleFloatArray = (Array.new(8, 0.0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :F) }
-        @regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        @regionRectangleFloatArray = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-        @regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        @openGLESImageProperties = @openGLESImageProperties
+        define_method(:initialize) do |*java_arguments|
+            super(*java_arguments)
+            @glUtil = ::Org::Allbinary::Opengles::GLUtil.getInstance()
+            @displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
+            @textureVertexFloatBuffer = @textureVertexFloatBuffer
+            @regionTextureRectangleFloatArray = (Array.new(8, 0.0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :F) }
+            @regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
+            @regionRectangleFloatArray = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+            @regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer()
+            @openGLESImageProperties = @openGLESImageProperties
+        end
         
 
         define_method(:drawRegion) do |gl, viewHeight, x_src, y_src, width, height, x, y, z|
@@ -48,20 +53,20 @@ class OpenGLESGL10Image < OpenGLESImage
             @regionRectangleFloatArray[4] = @regionRectangleFloatArray[1]
             @regionRectangleFloatArray[9] = @regionRectangleFloatArray[3]
             @regionRectangleFloatArray[10] = @regionRectangleFloatArray[7]
-            @regionTextureRectangleFloatArray[0] = x_src / imageWidth
-            @regionTextureRectangleFloatArray[1] = (y_src + height) / imageHeight
-            @regionTextureRectangleFloatArray[2] = (x_src + width) / imageWidth
+            @regionTextureRectangleFloatArray[0] = x_src / (imageWidth).to_f
+            @regionTextureRectangleFloatArray[1] = (y_src + (height).to_f) / (imageHeight).to_f
+            @regionTextureRectangleFloatArray[2] = (x_src + (width).to_f) / (imageWidth).to_f
             @regionTextureRectangleFloatArray[3] = @regionTextureRectangleFloatArray[1]
             @regionTextureRectangleFloatArray[4] = @regionTextureRectangleFloatArray[0]
-            @regionTextureRectangleFloatArray[5] = y_src / imageHeight
+            @regionTextureRectangleFloatArray[5] = y_src / (imageHeight).to_f
             @regionTextureRectangleFloatArray[6] = @regionTextureRectangleFloatArray[2]
             @regionTextureRectangleFloatArray[7] = @regionTextureRectangleFloatArray[5]
             u_center = (@regionTextureRectangleFloatArray[0] + @regionTextureRectangleFloatArray[2]) / 2.0
             v_center = (@regionTextureRectangleFloatArray[5] + @regionTextureRectangleFloatArray[1]) / 2.0
-            @glUtil.rotateUVs(@regionTextureRectangleFloatArray, (-@openGLESImageProperties.angle).to_f, u_center, v_center)
+            @glUtil.rotateUVs(@regionTextureRectangleFloatArray, (((((-@openGLESImageProperties.angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f, u_center, v_center)
             gl.glPushMatrix()
             imageProcessor = @imageProcessor
-            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (-y).to_f)
+            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f)
             imageProcessor.scale(gl, @openGLESImageProperties.scaleX, @openGLESImageProperties.scaleY)
             imageProcessor.colorMask(gl, @openGLESImageProperties.redf, @openGLESImageProperties.greenf, @openGLESImageProperties.bluef, @openGLESImageProperties.alphaf)
             @openGLESImageTranslate.translate2(gl, java_outer_self)
@@ -102,7 +107,7 @@ class OpenGLESGL10Image < OpenGLESImage
             @regionTextureRectangleFloatArray[6] = 1.0
             @regionTextureRectangleFloatArray[7] = 0.0
             gl.glPushMatrix()
-            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (-y).to_f)
+            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f)
             imageProcessor = @imageProcessor
             imageProcessor.scale(gl, @openGLESImageProperties.scaleX, @openGLESImageProperties.scaleY)
             imageProcessor.colorMask(gl, @openGLESImageProperties.redf, @openGLESImageProperties.greenf, @openGLESImageProperties.bluef, @openGLESImageProperties.alphaf)
@@ -114,7 +119,7 @@ class OpenGLESGL10Image < OpenGLESImage
             gl.glEnable(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_2D)
             gl.glBindTexture(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_2D, @openGLESImageProperties.textureID)
             gl.glEnableClientState(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_COORD_ARRAY)
-            @glUtil.rotateUVs(@regionTextureRectangleFloatArray, (-@openGLESImageProperties.angle).to_f, 0.5, 0.5)
+            @glUtil.rotateUVs(@regionTextureRectangleFloatArray, (((((-@openGLESImageProperties.angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f, 0.5, 0.5)
             @glUtil.position(@textureVertexFloatBuffer, 0)
             @textureVertexFloatBuffer.put(@regionTextureRectangleFloatArray)
             @glUtil.position(@textureVertexFloatBuffer, 0)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Css; module Property

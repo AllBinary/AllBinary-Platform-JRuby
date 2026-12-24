@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/Processor"
 require "org/allbinary/thread/ABRunnable"
 require "org/allbinary/game/input/GameInputProcessorInterface"
@@ -94,7 +96,8 @@ class MapSelectionGameInputProcessor < ::Org::Allbinary::Canvas::Processor
     # throws Exception
     def onInput(list)
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = list.get(index)
             key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
             if key == ::Javax::Microedition::Lcdui::Canvas::LEFT || key == ::Javax::Microedition::Lcdui::Canvas::RIGHT || key == ::Javax::Microedition::Lcdui::Canvas::UP || key == ::Javax::Microedition::Lcdui::Canvas::DOWN
@@ -116,6 +119,7 @@ class MapSelectionGameInputProcessor < ::Org::Allbinary::Canvas::Processor
                 end
             end
             list.clear()
+            index += 1
         end
     end
     java_overload :onInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end

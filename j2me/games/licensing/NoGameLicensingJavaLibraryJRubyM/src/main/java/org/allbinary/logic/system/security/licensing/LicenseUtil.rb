@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.security.licensing
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
 

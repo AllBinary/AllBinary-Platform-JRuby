@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration.feature
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Configuration; module Feature
 
@@ -50,7 +52,8 @@ class GameFeatureUtil
         stringBuffer.appendint(total)
         @logUtil.putF(stringBuffer.to_s, self, _METHOD_NAME)
         features = Features.getInstance()
-        (0...selectedArray_return.length).each do |index|
+        index = 0
+        while index < selectedArray_return.length
             isSelected = selectedArray_return[index]
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(_SELECTED_ARRAY_RETURN)
@@ -67,6 +70,7 @@ class GameFeatureUtil
                 features.remove(gameFeature)
                 choiceGroup.setSelectedIndex(index, false)
             end
+            index += 1
         end
     end
     
@@ -83,7 +87,8 @@ class GameFeatureUtil
         stringBuffer.appendint(total)
         @logUtil.putF(stringBuffer.to_s, self, _METHOD_NAME)
         features = Features.getInstance()
-        (0...selectedArray_return.length).each do |index|
+        index = 0
+        while index < selectedArray_return.length
             isSelected = selectedArray_return[index]
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(_SELECTED_ARRAY_RETURN)
@@ -98,6 +103,7 @@ class GameFeatureUtil
             elsif isSelected && !(features.isFeature(gameFeature))
                 features.add(gameFeature)
             end
+            index += 1
         end
     end
     
@@ -113,7 +119,8 @@ class GameFeatureUtil
         stringBuffer.append("Exclusive Total Choices: 1==")
         stringBuffer.appendint(total)
         @logUtil.putF(stringBuffer.to_s, self, _METHOD_NAME)
-        (0...selectedArray_return.length).each do |index|
+        index = 0
+        while index < selectedArray_return.length
             isSelected = selectedArray_return[index]
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(_SELECTED_ARRAY_RETURN)
@@ -125,6 +132,7 @@ class GameFeatureUtil
                 selectedChoiceLabel = choiceGroup.getString(index)
                 self.updateExclusive(selectedChoiceLabel)
             end
+            index += 1
         end
     end
     
@@ -151,10 +159,12 @@ class GameFeatureUtil
         basicArrayList = nil
         anyType = nil
         size = objectArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = objectArray[index]
             basicArrayList = hashtable.get(anyType)
             self.updateExclusiveList(gameFeature, basicArrayList)
+            index += 1
         end
     end
     
@@ -165,12 +175,14 @@ class GameFeatureUtil
             features = Features.getInstance()
             addIndex = list.indexOf(gameFeature)
             size = list.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 if addIndex != index
                     features.remove(list.objectArray[index])
                 else
                     features.add(list.objectArray[index])
                 end
+                index += 1
             end
         end
     end

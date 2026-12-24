@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.os
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os
 
@@ -42,7 +43,7 @@ class OperatingSystemFactory
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         begin
             osString = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OperatingSystem Info: ").append(@genericOperatingSystem.to_s).to_s
-            puts(osString)
+            puts((osString).java_text)
             @logUtil.putF(osString, self, commonStrings.GET_INSTANCE)
         rescue StandardError => e
             @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)

@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "javax/imageio/ImageIO"
 require "org/allbinary/input/media/image/capture/CaptureWorkerInterface"
@@ -80,18 +81,18 @@ class SavedCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::
                 filePathStringBuffer.append(::Org::Allbinary::Logic::Java::Number::LongUtil.fillIn(frame.to_s))
                 filePathStringBuffer.append(::Org::Allbinary::Logic::Visual::Media::MediaDataFactory.getInstance().JPG.getExtension())
                 filePath = filePathStringBuffer.to_s
-                @logUtil.putF("Loading Image File Path: " + filePath, self, @commonStrings.RUN)
+                @logUtil.putF("Loading Image File Path: " + (filePath).java_text, self, @commonStrings.RUN)
                 file = ::JavaRuntime::Io::File.new(filePath)
                 if file.isFile()
                     bufferedImage = ImageIO.read(file)
-                    @@index += 1
+                    @@index = ((jw = (@@index + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                     ::Org::Allbinary::Input::Media::Image::Capture::CapturedBufferedImagesCacheSingleton.getInstance().add(::Org::Allbinary::Media::Image::Cache::BufferedImageFrameCacheable.new(bufferedImage, frame))
                     capturedImageEvent = ::Org::Allbinary::Input::Media::Image::Capture::CapturedImageWorkerResultsEvent.new(self, frame, bufferedImage)
                     self.fireEvent(capturedImageEvent)
                 else
-                    @logUtil.putF("Could Not Load File: " + filePath, self, @commonStrings.RUN)
+                    @logUtil.putF("Could Not Load File: " + (filePath).java_text, self, @commonStrings.RUN)
                 end
-                @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+                @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
                 self.setRunning(false)
             end
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)

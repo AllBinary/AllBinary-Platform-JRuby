@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.inventory.order
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/ListIterator"
 # require "java/util/Set"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
@@ -50,7 +52,8 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             inventoryEntity = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntityFactory.getInstance().getInventoryEntityInstance()
             itemsArray = items.toArray()
             itemsSize = itemsArray.length
-            (0...itemsSize).each do |i|
+            i = 0
+            while i < itemsSize
                 item = itemsArray[i]
                 itemInterface = inventoryEntity.getItem(item)
                 vector = ::Org::Allbinary::Util::BasicArrayListD.new()
@@ -98,13 +101,14 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
                 vector.add(_ZERO_STRING)
                 vector.add(_ZERO_STRING)
                 self.insert(vector)
+                i += 1
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
                 @logUtil.putF("Command Success Added: " + (items.size()).to_s, self, INSERT)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put("Command Failed: " + vector.to_s, self, INSERT, e)
+                @logUtil.put("Command Failed: " + (vector.to_s).java_text, self, INSERT, e)
             end
         end
     end
@@ -131,11 +135,13 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         begin
             itemStatusVector = OrderItemsEntity.superclass.java_super_method(:getColumnWhere, 3).bind(self).call(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::STATUS, ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderData::ID, orderId)
             size = itemStatusVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 status = itemStatusVector.get(index)
                 if (status <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::SHIPPED) != 0
                     return false
                 end
+                index += 1
             end
             return true
         rescue StandardError => e
@@ -159,7 +165,8 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
                 _EMPTY_STRING = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
                 itemsArray = items.toArray()
                 itemsSize = itemsArray.length
-                (0...itemsSize).each do |i|
+                i = 0
+                while i < itemsSize
                     itemHashMap = itemsArray[i]
                     itemHashMap.put(@basicItemData.INBASKETS, _EMPTY_STRING)
                     itemHashMap.put(entryData.ENABLE, _EMPTY_STRING)
@@ -171,6 +178,7 @@ class OrderItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
                     itemHashMap.put(@basicItemData.SPECIALS, _EMPTY_STRING)
                     item = ::Org::Allbinary::Business::User::Commerce::Inventory::Item::Item.new(itemHashMap)
                     basketReview.addItem(item)
+                    i += 1
                 end
                 return basketReview
             else

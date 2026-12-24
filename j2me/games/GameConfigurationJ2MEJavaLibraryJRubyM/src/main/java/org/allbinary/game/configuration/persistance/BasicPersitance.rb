@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration.persistance
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Configuration; module Persistance
 
@@ -46,9 +48,11 @@ class BasicPersitance
     # throws Exception
     def deleteAll(abeClientInformation)
         size = @idList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             integer = @idList.objectArray[index]
             self.delete(abeClientInformation, integer.to_i)
+            index += 1
         end
         self.clear()
     end

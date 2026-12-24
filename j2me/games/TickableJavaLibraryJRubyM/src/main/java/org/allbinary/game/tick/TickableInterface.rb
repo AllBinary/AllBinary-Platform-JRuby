@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.tick
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/NamedInterface"
 
 module ::Org; module Allbinary; module Game; module Tick

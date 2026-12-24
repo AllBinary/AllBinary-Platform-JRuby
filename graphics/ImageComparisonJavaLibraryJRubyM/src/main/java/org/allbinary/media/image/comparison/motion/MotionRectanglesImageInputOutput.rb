@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison.motion
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics"
 # require "java/awt/Rectangle"
 # require "java/awt/Color"
@@ -77,16 +79,18 @@ class MotionRectanglesImageInputOutput
         filePathStringBuffer3 = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         filePathStringBuffer3.append(filePathStringBuffer.to_s)
         filePathStringBuffer3.append(::Org::Allbinary::Logic::Visual::Media::MediaDataFactory.getInstance().JPG.getExtension())
-        @logUtil.putF("Motion Image File Path 1: " + filePathStringBuffer1.to_s, self, commonStrings.SAVE)
-        @logUtil.putF("Motion Image File Path 2: " + filePathStringBuffer2.to_s, self, commonStrings.SAVE)
-        @logUtil.putF("Motion Image File Path 2: " + filePathStringBuffer3.to_s, self, commonStrings.SAVE)
+        @logUtil.putF("Motion Image File Path 1: " + (filePathStringBuffer1.to_s).java_text, self, commonStrings.SAVE)
+        @logUtil.putF("Motion Image File Path 2: " + (filePathStringBuffer2.to_s).java_text, self, commonStrings.SAVE)
+        @logUtil.putF("Motion Image File Path 2: " + (filePathStringBuffer3.to_s).java_text, self, commonStrings.SAVE)
         bufferedImageCacheables = Array.new(@NUMBER_OF_IMAGES, nil)
         imageComparisonInfo = motionRectangles.getImageComparisonResult()
         originalBufferedImage = imageComparisonInfo.getBufferedImages()[0]
         bufferedImageInfo = ::Org::Allbinary::Media::Image::Cache::BufferedImageInfoFactory.getInstance(imageComparisonInfo.imageWidth, imageComparisonInfo.imageHeight, originalBufferedImage.getType())
         poolInterface = ::Org::Allbinary::Media::Image::Cache::BufferedImagePoolSingleton.getInstance()
-        (0...@NUMBER_OF_IMAGES).each do |index|
+        index = 0
+        while index < @NUMBER_OF_IMAGES
             bufferedImageCacheables[index] = poolInterface.remove(bufferedImageInfo)
+            index += 1
         end
         bufferedImageCacheables[0].getBufferedImage().setData(imageComparisonInfo.getBufferedImages()[1].getData())
         if @NUMBER_OF_IMAGES > 1
@@ -94,18 +98,24 @@ class MotionRectanglesImageInputOutput
         end
         bufferedImageGraphicsArray = nil
         bufferedImageGraphicsArray = Array.new(@NUMBER_OF_IMAGES, nil)
-        (0...@NUMBER_OF_IMAGES).each do |index|
+        index = 0
+        while index < @NUMBER_OF_IMAGES
             bufferedImageGraphicsArray[index] = bufferedImageCacheables[index].getBufferedImage().getGraphics()
+            index += 1
         end
         rectangelList = motionRectangles.getVector()
         size = rectangelList.size()
-        (0...size).each do |index2|
+        index2 = 0
+        while index2 < size
             motionRectangle = rectangelList.get(index2)
             rectangle = motionRectangle.getRectangle()
-            (0...@NUMBER_OF_IMAGES).each do |index|
+            index = 0
+            while index < @NUMBER_OF_IMAGES
                 bufferedImageGraphicsArray[index].setColor(Color::ORANGE)
                 bufferedImageGraphicsArray[index].drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height)
+                index += 1
             end
+            index2 += 1
         end
         imagePersistanceUtil = ::Org::Allbinary::Media::Image::ImagePersistanceUtil.getInstance()
         if @NUMBER_OF_IMAGES > 1

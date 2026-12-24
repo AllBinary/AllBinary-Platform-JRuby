@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ag/ai/tactical/LurchAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai

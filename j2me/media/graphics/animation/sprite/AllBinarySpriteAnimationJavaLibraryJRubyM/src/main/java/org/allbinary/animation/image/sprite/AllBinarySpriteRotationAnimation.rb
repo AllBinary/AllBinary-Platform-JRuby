@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image; module Sprite
@@ -23,7 +25,7 @@ class AllBinarySpriteRotationAnimation < HackRotationSpriteIndexedAnimation
     
 
     def initialize(sprite, image, animationBehavior)
-        super(sprite, image, ::Org::Allbinary::MathPackage::AngleInfo.getInstance((((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE / sprite.getRawFrameCount())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768)), animationBehavior)
+        super(sprite, image, ::Org::Allbinary::MathPackage::AngleInfo.getInstance(((((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).java_div(sprite.getRawFrameCount()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768)), animationBehavior)
         @angleInfo.adjustAngle(@sprite.getFrame())
     end
     
@@ -69,7 +71,7 @@ class AllBinarySpriteRotationAnimation < HackRotationSpriteIndexedAnimation
     
 
     def adjustFrame(angle)
-        self.setFrame(@frameUtil.getFrameForAngle(angle, ((@angleInfo.getAngleIncrementInfo().getAngleIncrement()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })))
+        self.setFrame(@frameUtil.getFrameForAngle(angle, ((@angleInfo.getAngleIncrementInfo().getAngleIncrement()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })))
     end
     java_overload :adjustFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end

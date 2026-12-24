@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.displayable
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Displayable
 
@@ -38,12 +40,12 @@ class ScreenRelationalUtil
     
 
     def getScaledHeight(aWidth, aHeight)
-        return ((self.getScaleWH(aWidth, aHeight) * (aHeight).to_f)).to_i
+        return ((self.getScaleWH(aWidth, aHeight) * (aHeight).to_f)).java_d2i
     end
     
 
     def getScaledHeightAdd(aWidth, aHeight, add)
-        return ((self.getScaleWHA(aWidth, aHeight, add) * (aHeight).to_f)).to_i
+        return ((self.getScaleWHA(aWidth, aHeight, add) * (aHeight).to_f)).java_d2i
     end
 
     def self.instance()

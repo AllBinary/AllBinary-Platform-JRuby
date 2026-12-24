@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.resources
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Resources
 
@@ -36,7 +38,7 @@ class BasicGameResources
     def init(_ROOT, _SIZE)
         begin
             scale = ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().SCALE.getValue().to_i
-            if scale > 1 && scale - 1 < _SIZE.length
+            if scale > 1 && ((((scale - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < _SIZE.length
                 self.append(_ROOT, _SIZE[scale - 1])
             else
                 raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Invalid Value: ").appendint(scale).to_s)

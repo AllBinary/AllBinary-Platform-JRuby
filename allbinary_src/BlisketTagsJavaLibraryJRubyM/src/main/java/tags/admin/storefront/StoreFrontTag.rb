@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.admin.storefront
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/StoreValidationTransformTag"
 
@@ -55,7 +57,7 @@ class StoreFrontTag < ::Tags::StoreValidationTransformTag
                 elsif self.getCommand().compareTo(@commonStrings.CREATE) == 0
                     raise StandardError.new("View not implemented")
                 else
-                    raise StandardError.new("No Such View Command: " + (self.getCommand()).to_s)
+                    raise StandardError.new("No Such View Command: " + (self.getCommand()).java_text)
                 end
                 return StoreFrontTag.superclass.java_super_method(:doStartTag, 0).bind(self).call()
             end

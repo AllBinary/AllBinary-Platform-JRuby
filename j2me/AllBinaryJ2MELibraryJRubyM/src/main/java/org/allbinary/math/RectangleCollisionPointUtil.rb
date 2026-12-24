@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module MathPackage
 
@@ -28,7 +30,7 @@ class RectangleCollisionPointUtil
         rectangleCollisionUtil = RectangleCollisionUtil.getInstance()
         point = nil
         index = list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             point = list.objectArray[index]
             if !(rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY()))
                 return false
@@ -42,7 +44,7 @@ class RectangleCollisionPointUtil
         rectangleCollisionUtil = RectangleCollisionUtil.getInstance()
         point = nil
         index = list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             point = list.objectArray[index]
             if !(rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize))
                 return false

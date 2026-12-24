@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.address
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/address/StreetAddressesEntityInterface"
 
@@ -144,12 +146,14 @@ class StreetAddressesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSql
             keyAndValue.put(::Org::Allbinary::Business::User::UserData::USERNAME, @userName)
             addressList = StreetAddressesEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keyAndValue)
             size = addressList.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 addressHashMap = addressList.get(index)
                 streetAddress = ::Org::Allbinary::Business::User::Address::StreetAddress.new(addressHashMap)
                 if streetAddress != nil
                     streetAddressVector.add(streetAddress)
                 end
+                index += 1
             end
             return streetAddressVector
         rescue StandardError => e

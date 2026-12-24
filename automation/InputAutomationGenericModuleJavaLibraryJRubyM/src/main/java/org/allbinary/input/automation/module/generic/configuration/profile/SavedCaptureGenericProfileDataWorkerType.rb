@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerType"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic; module Configuration; module Profile
@@ -64,7 +66,7 @@ class SavedCaptureGenericProfileDataWorkerType < GenericProfileDataWorkerType
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            const_set(:SAVED_CAPTURE, SavedCaptureGenericProfileDataWorkerType.new("Saved " + ::Org::Allbinary::Input::Media::Image::InputImageType::CAPTURE.getName(), "c:\\share\\captures\\2\\", 100))
+            const_set(:SAVED_CAPTURE, SavedCaptureGenericProfileDataWorkerType.new("Saved " + (::Org::Allbinary::Input::Media::Image::InputImageType::CAPTURE.getName()).java_text, "c:\\share\\captures\\2\\", 100))
         rescue StandardError
             @java_static_fields_started = false
             raise

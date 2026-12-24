@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/TransformInfoInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info
@@ -105,7 +107,7 @@ class TransformInfo
         aObject = hashMap.get(transformInfoData.OBJECT)
         if !(stringValidationUtil.isEmpty(aObject))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("TransformInfo override view Object for: " + self.getName(), self, "override(HashMap hashMap)")
+                @logUtil.putF("TransformInfo override view Object for: " + (self.getName()).java_text, self, "override(HashMap hashMap)")
             end
             fileDataString = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::ViewObject::TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::ViewObject::TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION).get(::Org::Allbinary::Logic::Io::Path::AbPath.new(fileAbPath.to_s, aObject))
             if fileDataString != nil
@@ -114,14 +116,14 @@ class TransformInfo
         end
         if !(stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIG)))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("TransformInfo override ObjectConfig for: " + self.getName(), self, "override(HashMap hashMap)")
+                @logUtil.putF("TransformInfo override ObjectConfig for: " + (self.getName()).java_text, self, "override(HashMap hashMap)")
             end
             self.setObjectConfig(hashMap.get(transformInfoData.OBJECTCONFIG))
         end
         objectConfigFileName = hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)
         if !(stringValidationUtil.isEmpty(objectConfigFileName))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("TransformInfo override ObjectConfig File for: " + self.getName(), self, "override(HashMap hashMap)")
+                @logUtil.putF("TransformInfo override ObjectConfig File for: " + (self.getName()).java_text, self, "override(HashMap hashMap)")
             end
             self.setObjectConfigFile(objectConfigFileName)
         end
@@ -139,7 +141,7 @@ class TransformInfo
         aTemplate = hashMap.get(transformInfoData.TEMPLATE)
         if !(stringValidationUtil.isEmpty(aTemplate))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("TransformInfo override Template for: " + self.getName(), self, "override(HashMap hashMap)")
+                @logUtil.putF("TransformInfo override Template for: " + (self.getName()).java_text, self, "override(HashMap hashMap)")
             end
             fileDataString = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::Template::TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::Template::TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(::Org::Allbinary::Logic::Io::Path::AbPath.new(fileAbPath.to_s, aTemplate))
             if !(stringValidationUtil.isEmpty(fileDataString))
@@ -153,7 +155,7 @@ class TransformInfo
         aData = hashMap.get(transformInfoData.DATA)
         if !(stringValidationUtil.isEmpty(aData))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("TransformInfo override Data for: " + self.getName(), self, "override(HashMap hashMap)")
+                @logUtil.putF("TransformInfo override Data for: " + (self.getName()).java_text, self, "override(HashMap hashMap)")
             end
             fileDataString = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(::Org::Allbinary::Logic::Io::Path::AbPath.new(fileAbPath.to_s, aData))
             if !(stringValidationUtil.isEmpty(fileDataString))
@@ -351,20 +353,20 @@ class TransformInfo
                 fileData = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::DataPackage::TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(self.getDataFilePath())
                 if !(stringValidationUtil.isEmpty(@data))
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                        @logUtil.putF("Data File overriding existing data: " + (self.getDataFilePath()).to_s, self, "getData()")
+                        @logUtil.putF("Data File overriding existing data: " + (self.getDataFilePath()).java_text, self, "getData()")
                     end
                 end
                 @data = fileData
             rescue StandardError => e
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
-                    @logUtil.put("Could Not Load Data from: " + (self.getDataFile()).to_s, self, "getData()", e)
+                    @logUtil.put("Could Not Load Data from: " + (self.getDataFile()).java_text, self, "getData()", e)
                 end
             end
         end
         begin
             if !(stringValidationUtil.isEmpty(@data))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
-                    @logUtil.putF("Data: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(@data)), self, "getData()")
+                    @logUtil.putF("Data: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(@data))).java_text, self, "getData()")
                 end
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
@@ -382,7 +384,7 @@ class TransformInfo
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
-                @logUtil.put("Could Not Preview Data: " + @data, self, "getData()", e)
+                @logUtil.put("Could Not Preview Data: " + (@data).java_text, self, "getData()", e)
             end
         end
         return @data

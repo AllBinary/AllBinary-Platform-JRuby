@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -66,7 +67,8 @@ class SVGAsJSONSimpleLoader
             pointVector = ::Org::Allbinary::Util::BasicArrayListD.new()
             objectArray = svg.keysAsArray()
             size = objectArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 key = objectArray[index]
                 value = svg.opt(key)
                 if @shapeTypeFactory.KEY_LINE.equals(key)
@@ -76,6 +78,7 @@ class SVGAsJSONSimpleLoader
                 elsif @shapeTypeFactory.KEY_RECT.equals(key) || @shapeTypeFactory.KEY_RECTANGLE.equals(key)
                     self.addShapes(pointVector, value, @shapeTypeFactory.RECTANGLE)
                 end
+                index += 1
             end
             return self.toPoints(pointVector)
         rescue ::Org::Json::Me::JSONException => e
@@ -89,8 +92,10 @@ class SVGAsJSONSimpleLoader
         if value.is_a?(::Org::Json::Me::JSONArray)
             array = value
             size = array.length()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 self.addShape(pointVector, array.opt(index), shapeType)
+                index += 1
             end
         else
             self.addShape(pointVector, value, shapeType)
@@ -124,11 +129,13 @@ class SVGAsJSONSimpleLoader
         cx = self.readInt(circle, @KEY_CX)
         cy = self.readInt(circle, @KEY_CY)
         radius = self.readInt(circle, @KEY_R)
-        (0..@CIRCLE_SEGMENTS).each do |index|
-            angle = (Math::PI * 2.0 * index) / @CIRCLE_SEGMENTS
-            x = (((cx + (Math.cos(angle) * radius)).round).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            y = (((cy + (Math.sin(angle) * radius)).round).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        index = 0
+        while index <= @CIRCLE_SEGMENTS
+            angle = ((Math::PI * 2.0 * index)).java_div(@CIRCLE_SEGMENTS)
+            x = ((((((cx).to_f + (Math.cos(angle) * (radius).to_f)).java_round) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((((cy).to_f + (Math.sin(angle) * (radius).to_f)).java_round) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.addPoint(pointVector, x, y)
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         self.addSeparator(pointVector)
     end
@@ -141,9 +148,9 @@ class SVGAsJSONSimpleLoader
         width = self.readInt(rectangle, @graphicsStrings.WIDTH)
         height = self.readInt(rectangle, @graphicsStrings.HEIGHT)
         self.addPoint(pointVector, x, y)
-        self.addPoint(pointVector, x + width, y)
-        self.addPoint(pointVector, x + width, y + height)
-        self.addPoint(pointVector, x, y + height)
+        self.addPoint(pointVector, ((((x + width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y)
+        self.addPoint(pointVector, ((((x + width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.addPoint(pointVector, x, ((((y + height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.addPoint(pointVector, x, y)
         self.addSeparator(pointVector)
     end
@@ -163,7 +170,7 @@ class SVGAsJSONSimpleLoader
     def readInt_j2(anyType, key)
         value = anyType.get(key)
         if value == nil
-            raise ArgumentError.new(@ERROR_MISSING_KEY_PREFIX + key)
+            raise ArgumentError.new((@ERROR_MISSING_KEY_PREFIX).java_text + (key).java_text)
         end
         return self.toInt(value, key)
     end
@@ -190,12 +197,12 @@ class SVGAsJSONSimpleLoader
 
     def toInt(value, key)
         if value.is_a?(Number)
-            return ((((value).to_f).round).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            return ((((((value).to_f).java_round) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if value.is_a?(String)
-            return (((Float(value)).round).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            return (((((Float(value)).java_round) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        raise ArgumentError.new(@ERROR_INVALID_NUMBER_PREFIX + key)
+        raise ArgumentError.new((@ERROR_INVALID_NUMBER_PREFIX).java_text + (key).java_text)
     end
     
 
@@ -203,7 +210,7 @@ class SVGAsJSONSimpleLoader
         if value.is_a?(::Org::Json::Me::JSONObject)
             return value
         end
-        raise ArgumentError.new(@ERROR_EXPECTED_OBJECT_PREFIX + name)
+        raise ArgumentError.new((@ERROR_EXPECTED_OBJECT_PREFIX).java_text + (name).java_text)
     end
     
 
@@ -212,9 +219,11 @@ class SVGAsJSONSimpleLoader
             return @EMPTY_POINTS
         end
         points = Array.new(pointVector.size()) { Array.new(2, 0) }
-        (0...pointVector.size()).each do |index|
+        index = 0
+        while index < pointVector.size()
             point = pointVector.get(index)
             points[index] = point
+            index += 1
         end
         return points
     end
@@ -226,14 +235,18 @@ class SVGAsJSONSimpleLoader
         points = SVGAsJSONSimpleLoader.getInstance().load(svgAsJson)
         stringBuilder = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = points.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             size2 = points[index].length
-            (0...size2).each do |index2|
-                stringBuilder.appendint(((points[index][index2]).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            index2 = 0
+            while index2 < size2
+                stringBuilder.appendint(points[index][index2])
                 stringBuilder.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COMMA)
+                index2 += 1
             end
+            index += 1
         end
-        puts(stringBuilder.to_s)
+        puts((stringBuilder.to_s).java_text)
     end
 
     def self.instance()

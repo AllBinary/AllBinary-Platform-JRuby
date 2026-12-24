@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.generator
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/generator/UniqueIdGenerator"
 
 module ::Org; module Allbinary; module DataPackage; module Generator

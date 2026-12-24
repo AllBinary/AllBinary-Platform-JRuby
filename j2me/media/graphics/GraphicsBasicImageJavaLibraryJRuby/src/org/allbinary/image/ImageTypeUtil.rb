@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
 
@@ -38,11 +40,13 @@ class ImageTypeUtil
 
     def isSupported(mediaFileType)
         mediaFileType = mediaFileType.downcase
-        (@list.size() - 1).step(0, -(1)) do |index|
+        index = ((((@list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             name = @list.objectArray[index]
             if (mediaFileType <=> name) == 0
                 return true
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return false
     end

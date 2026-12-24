@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.modules.customer.affiliate
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/user/UserFactoryInterface"
 
 module ::Org; module Allbinary; module Business; module User; module Modules; module Customer; module Affiliate

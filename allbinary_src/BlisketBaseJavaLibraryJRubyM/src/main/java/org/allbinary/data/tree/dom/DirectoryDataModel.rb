@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/TransformInterface"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
@@ -70,10 +72,12 @@ class DirectoryDataModel
         size = @fileBasicArrayList.size()
         nextFile = nil
         fileNode = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextFile = @fileBasicArrayList.get(index)
             fileNode = FileDomDataModel.new(nextFile).toXmlNode(document)
             dirNode.appendChild(fileNode)
+            index += 1
         end
         return dirNode
     end

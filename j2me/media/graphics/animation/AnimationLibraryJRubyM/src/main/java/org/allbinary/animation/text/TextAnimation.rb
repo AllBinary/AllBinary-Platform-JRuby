@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.text
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
@@ -45,7 +47,7 @@ class TextAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     def updateMeasurement(graphics)
         font = graphics.getFont()
         @fontHeight = font.getHeight()
-        adjustedFontHeight = (-(@fontHeight).to_f * 2.00).to_i
+        adjustedFontHeight = (-(@fontHeight).to_f * 2.00).java_d2i
         @offsetY = (::Org::Allbinary::Graphics::Threed::SWTJOGLProcessor.getInstance().isJOGL() ? adjustedFontHeight : 0)
         @textChangeListener.onMeasure()
         @textChangeListener = TextChangeListener.getInstance()
@@ -70,8 +72,10 @@ class TextAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     def paintXYNoUpdate(graphics, x, y)
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         size = @textArrayP.length
-        (0...size).each do |index|
-            graphics.drawString(@textArrayP[index], x, y + @offsetY + (index * @fontHeight), @anchor)
+        index = 0
+        while index < size
+            graphics.drawString(@textArrayP[index], x, ((((y + @offsetY + (index * @fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
+            index += 1
         end
     end
     java_overload :paintXYNoUpdate, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
@@ -101,14 +105,16 @@ class TextAnimation < ::Org::Allbinary::Animation::IndexedAnimation
                 if index < 0
                     break
                 end
-                index += 1
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         if list.size() > 0
             textArray = Array.new(list.size(), nil)
             size = list.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 textArray[index] = list.get(index)
+                index += 1
             end
             @textArrayP = textArray
         else

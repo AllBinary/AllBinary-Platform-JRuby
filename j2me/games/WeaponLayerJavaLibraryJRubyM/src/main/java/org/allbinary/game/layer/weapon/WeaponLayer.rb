@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.weapon
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer"
 require "org/allbinary/game/tick/TickableInterface"
 
@@ -120,7 +122,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
             end
         end
         @movement.process(self)
-        @totalDamage += @weaponProperties.getDissipation()
+        @totalDamage = ((((@totalDamage + @weaponProperties.getDissipation()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
@@ -132,7 +134,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
     
 
     def damage(damage, damageType)
-        @totalDamage += damage * damage
+        @totalDamage = ((((@totalDamage + damage * damage) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
@@ -155,7 +157,7 @@ class WeaponLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameL
 
     def getDamage(damageType)
         if !(self.isExhausted())
-            total = self.getInitDamage() - @totalDamage
+            total = ((((self.getInitDamage() - @totalDamage) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.givePoints(total)
             return total
         end

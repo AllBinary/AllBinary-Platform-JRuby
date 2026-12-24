@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.components.linux
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/hardware/components/interfaces/BridgeInterface"
 require "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface"
 

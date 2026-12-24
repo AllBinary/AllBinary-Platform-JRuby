@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefronts
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/context/modules/storefronts/BasicStoreFrontInterface"
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefronts
@@ -103,7 +105,7 @@ class BasicStoreFront
     
 
     def getTestHtmlPath()
-        return ::Org::Allbinary::Globals::URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
+        return (::Org::Allbinary::Globals::URLGLOBALS.getTestHtmlPath()).java_text + (self.getCurrentHostNamePath()).java_text
     end
     java_overload :getTestHtmlPath, 0
     

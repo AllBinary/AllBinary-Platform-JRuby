@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package bundle.input.automation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Collection"
 # require "java/util/Map"
 # require "java/util/Set"

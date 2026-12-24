@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 
 module ::Org; module Allbinary; module Media; module Audio
@@ -66,7 +67,8 @@ class AllBinaryMediaManager
             player = nil
             player2 = nil
             androidMediaPlayerWrapper = nil
-            (0...soundInterfaceArray.length).each do |i|
+            i = 0
+            while i < soundInterfaceArray.length
                 if soundInterfaceArray[i] != nil
                     player = soundInterfaceArray[i].getPlayerP()
                     if player != nil
@@ -75,10 +77,11 @@ class AllBinaryMediaManager
                             androidMediaPlayerWrapper = player2
                             MediaPlayerUtil.getInstance().waitForMediaPlayer(androidMediaPlayerWrapper.getMediaPlayer())
                         else
-                            raise StandardError.new("Unknown Property Player: " + player.class.java_name)
+                            raise StandardError.new("Unknown Property Player: " + (player.class.java_name).java_text)
                         end
                     end
                 end
+                i += 1
             end
             Sounds.new(soundsFactoryInterface).closeAll()
             ::Org::Allbinary::TsUtil.getInstance().gc()
@@ -91,13 +94,13 @@ class AllBinaryMediaManager
 
     # throws Exception
     def self.createPlayer(resource)
-        @@mostUsedTotal += 1
+        @@mostUsedTotal = ((((@@mostUsedTotal + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         if ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance().isFeature(::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance().SOUND)
             begin
                 return AndroidMediaPlayerWrapper.new(resource)
             rescue StandardError => e
-                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + (::Org::Allbinary::StringPackage::CommonLabels.getInstance().TOTAL_LABEL).to_s + (@@mostUsedTotal).to_s, THIS, "createPlayer", e)
+                logUtil.put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " + (::Org::Allbinary::StringPackage::CommonLabels.getInstance().TOTAL_LABEL).java_text + (@@mostUsedTotal).to_s, THIS, "createPlayer", e)
                 return NoPlayer::NO_PLAYER
             end
         else

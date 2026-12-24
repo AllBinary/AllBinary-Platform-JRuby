@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/audio/BasicPlayer"
 
 module ::Org; module Allbinary; module Media; module Audio
@@ -53,7 +54,7 @@ class AndroidMediaPlayerWrapper < BasicPlayer
                 @mediaPlayer.setLooping(false)
             end
         rescue StandardError => e
-            @logUtil.put((@commonStrings.EXCEPTION_LABEL).to_s + resource, self, @commonStrings.CONSTRUCTOR, e)
+            @logUtil.put((@commonStrings.EXCEPTION_LABEL).java_text + (resource).java_text, self, @commonStrings.CONSTRUCTOR, e)
             raise e
         end
     end
@@ -140,11 +141,13 @@ class AndroidMediaPlayerWrapper < BasicPlayer
     
 
     def update(event)
-        @logUtil.putF("LineEvent: " + event, self, @commonStrings.UPDATE)
+        @logUtil.putF("LineEvent: " + (event).java_text, self, @commonStrings.UPDATE)
         size = @listenersList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             listener = @listenersList.objectArray[index]
             listener.playerUpdate(self, event, ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT)
+            index += 1
         end
     end
     java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
@@ -157,7 +160,7 @@ class AndroidMediaPlayerWrapper < BasicPlayer
     
 
     def getDuration()
-        return ((@mediaPlayer.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return ((@mediaPlayer.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
     end
     java_overload :getDuration, 0
     

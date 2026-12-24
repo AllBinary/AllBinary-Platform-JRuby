@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface"
 require "org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface"
 

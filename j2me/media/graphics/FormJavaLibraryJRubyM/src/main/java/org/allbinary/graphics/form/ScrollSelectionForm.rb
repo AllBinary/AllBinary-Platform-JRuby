@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/form/PaintableForm"
 
 module ::Org; module Allbinary; module Graphics; module Form
@@ -75,7 +77,7 @@ class ScrollSelectionForm < PaintableForm
         @adjustedExtraBorder = adjustedExtraBorder
         @buttonBasicColor = foregroundBasicColor
         @border = border
-        @halfBorder = (border >> 1)
+        @halfBorder = ((border) >> ((1) & 31))
         @paintable = formPaintableFactory.getInstanceItemPaintable(self)
     end
     
@@ -103,14 +105,14 @@ class ScrollSelectionForm < PaintableForm
 
     def paintItemHorizontal(graphics, index, item, x, y)
         width = item.getMinimumWidth()
-        return x + width + @border
+        return ((((x + width + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :paintItemHorizontal, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def paintItemVertical(graphics, index, item, x, y)
         height = item.getMinimumHeight()
-        return y + height + @border
+        return ((((y + height + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :paintItemVertical, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
@@ -122,19 +124,19 @@ class ScrollSelectionForm < PaintableForm
     
 
     def getSelectedIndexForPointHorizontalDx(index, item, dx, dy)
-        return dx - @halfBorder
+        return ((((dx - @halfBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getSelectedIndexForPointHorizontalDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getSelectedIndexForPointVerticalDx(index, item, dx, dy)
-        return dx + self.getDiffX(item)
+        return ((((dx + self.getDiffX(item)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getSelectedIndexForPointVerticalDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getSelectedIndexForPointTempHorizontalDx(index, item, dx, dy)
-        return dx + self.getDiffX(item)
+        return ((((dx + self.getDiffX(item)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getSelectedIndexForPointTempHorizontalDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
@@ -161,11 +163,13 @@ class ScrollSelectionForm < PaintableForm
     def getItemIndex(item)
         nextItem = nil
         size = self.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextItem = self.get(index)
             if nextItem == item
                 return index
             end
+            index += 1
         end
         return -1
     end
@@ -197,12 +201,13 @@ class ScrollSelectionForm < PaintableForm
         width = 0
         height = 0
         diffX = 0
-        (start...size).each do |index|
+        index = start
+        while index < size
             item = self.get(index)
             width = item.getMinimumWidth()
             height = item.getMinimumHeight()
             diffX = @formTypeItemIndexDx.getDx(index, item, dx, dy)
-            if @rectangleCollisionUtil.isInside(diffX, dy - @halfBorder, diffX + width + @border, dy + height + @halfBorder + 1, point.getX(), point.getY())
+            if @rectangleCollisionUtil.isInside(diffX, ((((dy - @halfBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((diffX + width + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((dy + height + @halfBorder + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), point.getX(), point.getY())
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(commonLabels.ITEM_LABEL)
                 stringBuffer.append(item.getLabel())
@@ -213,12 +218,12 @@ class ScrollSelectionForm < PaintableForm
                 return index
             end
             if @formType == formTypeFactory.HORIZONTAL_FORM
-                dx = dx + width + @border
+                dx = ((((dx + width + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if dx > @rectangle.getMaxX()
                     break
                 end
             elsif @formType == formTypeFactory.VERTICAL_CENTER_FORM
-                dy = dy + height + @border
+                dy = ((((dy + height + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if dy > @rectangle.getMaxY()
                     break
                 end
@@ -226,6 +231,7 @@ class ScrollSelectionForm < PaintableForm
             else
                 raise StandardError.new(formTypeFactory.UNK)
             end
+            index += 1
         end
         return -1
     end
@@ -241,21 +247,21 @@ class ScrollSelectionForm < PaintableForm
         index = self.getSelectedIndex()
         if @formType == formTypeFactory.HORIZONTAL_FORM || @formType == formTypeFactory.TEMP_HORIZONTAL_FORM
             if gameKeyCode == ::Javax::Microedition::Lcdui::Canvas::RIGHT
-                index += 1
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif gameKeyCode == ::Javax::Microedition::Lcdui::Canvas::LEFT
-                index -= 1
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         elsif @formType == formTypeFactory.VERTICAL_CENTER_FORM
             if gameKeyCode == ::Javax::Microedition::Lcdui::Canvas::DOWN
-                index += 1
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif gameKeyCode == ::Javax::Microedition::Lcdui::Canvas::UP
-                index -= 1
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         elsif @formType == formTypeFactory.NULL_FORM_TYPE
         else
             raise StandardError.new(formTypeFactory.UNK)
         end
-        max = self.size() - 1
+        max = ((((self.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if index < 0
             self.setSelectedIndex(0)
         elsif index > max
@@ -269,7 +275,7 @@ class ScrollSelectionForm < PaintableForm
     
 
     def isInForm(point)
-        if @rectangleCollisionUtil.isInside(@x, @y - @halfBorder, @rectangle.getMaxX() + @border, @rectangle.getMaxY() + @border, point.getX(), point.getY())
+        if @rectangleCollisionUtil.isInside(@x, ((((@y - @halfBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @rectangle.getMaxX() + @border, @rectangle.getMaxY() + @border, point.getX(), point.getY())
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(point)).append(INSIDE_FORM).to_s, self, IS_IN_FORM)
             return true
         end
@@ -285,7 +291,7 @@ class ScrollSelectionForm < PaintableForm
         height = item.getMinimumHeight()
         graphics.setColor(self.getButtonBasicColor().to_i)
         adjustedBorder = 3
-        graphics.drawRect(x - @halfBorder - adjustedBorder, y - @halfBorder - adjustedBorder, width + @border + @adjustedExtraBorder, height + @border + @adjustedExtraBorder)
+        graphics.drawRect(((((x - @halfBorder - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y - @halfBorder - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((width + @border + @adjustedExtraBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((height + @border + @adjustedExtraBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         return @scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
     end
     java_overload :paintItem, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end

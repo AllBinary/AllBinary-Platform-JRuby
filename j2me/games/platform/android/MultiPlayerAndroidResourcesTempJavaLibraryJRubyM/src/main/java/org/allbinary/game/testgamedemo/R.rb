@@ -7,6 +7,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.testgamedemo
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Testgamedemo
 
@@ -16,526 +18,760 @@ class R
     class Drawable
 
         def self.testgamedemo_icon()
+            Drawable.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_icon) ? @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_icon : nil
         end
 
         def self.testgamedemo_icon=(value)
+            Drawable.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_icon = value
         end
 
         def self.testgamedemo_wait_256_by_256()
+            Drawable.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_wait_256_by_256) ? @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_wait_256_by_256 : nil
         end
 
         def self.testgamedemo_wait_256_by_256=(value)
+            Drawable.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_wait_256_by_256 = value
         end
-        @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_icon = 0x7f020000
-        @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_wait_256_by_256 = 0x7f020001
+
+        def self.java_static_fields
+            return if @java_static_fields_started
+            @java_static_fields_started = true
+            @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_icon = 0x7f020000
+            @@jfields_org_allbinary_game_testgamedemo_R_Drawable_testgamedemo_wait_256_by_256 = 0x7f020001
+            begin
+            rescue StandardError
+                @java_static_fields_started = false
+                raise
+            end
+        end
+
+        def self.const_missing(name)
+            if [].include?(name)
+                Drawable.java_static_fields
+                return Drawable.const_get(name, false) if Drawable.const_defined?(name, false)
+                return nil
+            end
+            super
+        end
     end
     class Id
 
         def self.ad_area_bottom()
+            Id.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_bottom) ? @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_bottom : nil
         end
 
         def self.ad_area_bottom=(value)
+            Id.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_bottom = value
         end
 
         def self.ad_area_left()
+            Id.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_left) ? @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_left : nil
         end
 
         def self.ad_area_left=(value)
+            Id.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_left = value
         end
 
         def self.ad_area_right()
+            Id.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_right) ? @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_right : nil
         end
 
         def self.ad_area_right=(value)
+            Id.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_right = value
         end
 
         def self.ad_area_top()
+            Id.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_top) ? @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_top : nil
         end
 
         def self.ad_area_top=(value)
+            Id.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_top = value
         end
 
         def self.testgamedemo()
+            Id.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo) ? @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo : nil
         end
 
         def self.testgamedemo=(value)
+            Id.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo = value
         end
 
         def self.testgamedemo_gl()
+            Id.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo_gl) ? @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo_gl : nil
         end
 
         def self.testgamedemo_gl=(value)
+            Id.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo_gl = value
         end
-        @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_bottom = 0x7f060002
-        @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_left = 0x7f060003
-        @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_right = 0x7f060004
-        @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_top = 0x7f060001
-        @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo = 0x7f060000
-        @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo_gl = 0x7f060005
+
+        def self.java_static_fields
+            return if @java_static_fields_started
+            @java_static_fields_started = true
+            @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_bottom = 0x7f060002
+            @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_left = 0x7f060003
+            @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_right = 0x7f060004
+            @@jfields_org_allbinary_game_testgamedemo_R_Id_ad_area_top = 0x7f060001
+            @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo = 0x7f060000
+            @@jfields_org_allbinary_game_testgamedemo_R_Id_testgamedemo_gl = 0x7f060005
+            begin
+            rescue StandardError
+                @java_static_fields_started = false
+                raise
+            end
+        end
+
+        def self.const_missing(name)
+            if [].include?(name)
+                Id.java_static_fields
+                return Id.const_get(name, false) if Id.const_defined?(name, false)
+                return nil
+            end
+            super
+        end
     end
     class Layout
 
         def self.testgamedemo_ad_overlay_layout()
+            Layout.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_ad_overlay_layout) ? @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_ad_overlay_layout : nil
         end
 
         def self.testgamedemo_ad_overlay_layout=(value)
+            Layout.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_ad_overlay_layout = value
         end
 
         def self.testgamedemo_gl_layout()
+            Layout.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_gl_layout) ? @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_gl_layout : nil
         end
 
         def self.testgamedemo_gl_layout=(value)
+            Layout.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_gl_layout = value
         end
 
         def self.testgamedemo_layout()
+            Layout.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_layout) ? @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_layout : nil
         end
 
         def self.testgamedemo_layout=(value)
+            Layout.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_layout = value
         end
-        @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_ad_overlay_layout = 0x7f030000
-        @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_gl_layout = 0x7f030001
-        @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_layout = 0x7f030002
+
+        def self.java_static_fields
+            return if @java_static_fields_started
+            @java_static_fields_started = true
+            @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_ad_overlay_layout = 0x7f030000
+            @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_gl_layout = 0x7f030001
+            @@jfields_org_allbinary_game_testgamedemo_R_Layout_testgamedemo_layout = 0x7f030002
+            begin
+            rescue StandardError
+                @java_static_fields_started = false
+                raise
+            end
+        end
+
+        def self.const_missing(name)
+            if [].include?(name)
+                Layout.java_static_fields
+                return Layout.const_get(name, false) if Layout.const_defined?(name, false)
+                return nil
+            end
+            super
+        end
     end
     class Raw
 
         def self.error()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_error) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_error : nil
         end
 
         def self.error=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_error = value
         end
 
         def self.licenseinitdata()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_licenseinitdata) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_licenseinitdata : nil
         end
 
         def self.licenseinitdata=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_licenseinitdata = value
         end
 
         def self.partner()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_partner) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_partner : nil
         end
 
         def self.partner=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_partner = value
         end
 
         def self.select()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_select) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_select : nil
         end
 
         def self.select=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_select = value
         end
 
         def self.test()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_test) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_test : nil
         end
 
         def self.test=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_test = value
         end
 
         def self.testgamedemo_wait_256_by_256()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_testgamedemo_wait_256_by_256) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_testgamedemo_wait_256_by_256 : nil
         end
 
         def self.testgamedemo_wait_256_by_256=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_testgamedemo_wait_256_by_256 = value
         end
 
         def self.ouya_a()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_a) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_a : nil
         end
 
         def self.ouya_a=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_a = value
         end
 
         def self.ouya_key()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_key) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_key : nil
         end
 
         def self.ouya_key=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_key = value
         end
 
         def self.ouya_o()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_o) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_o : nil
         end
 
         def self.ouya_o=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_o = value
         end
 
         def self.ouya_u()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_u) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_u : nil
         end
 
         def self.ouya_u=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_u = value
         end
 
         def self.ouya_y()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_y) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_y : nil
         end
 
         def self.ouya_y=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_y = value
         end
 
         def self.touch_button_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_128_by_128 : nil
         end
 
         def self.touch_button_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_128_by_128 = value
         end
 
         def self.touch_button_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_64_by_64 : nil
         end
 
         def self.touch_button_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_64_by_64 = value
         end
 
         def self.touch_button_create_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_128_by_128 : nil
         end
 
         def self.touch_button_create_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_128_by_128 = value
         end
 
         def self.touch_button_create_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_64_by_64 : nil
         end
 
         def self.touch_button_create_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_64_by_64 = value
         end
 
         def self.touch_button_down_arrow_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_128_by_128 : nil
         end
 
         def self.touch_button_down_arrow_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_128_by_128 = value
         end
 
         def self.touch_button_down_arrow_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_64_by_64 : nil
         end
 
         def self.touch_button_down_arrow_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_64_by_64 = value
         end
 
         def self.touch_button_generic_action_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_128_by_128 : nil
         end
 
         def self.touch_button_generic_action_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_128_by_128 = value
         end
 
         def self.touch_button_generic_action_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_64_by_64 : nil
         end
 
         def self.touch_button_generic_action_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_64_by_64 = value
         end
 
         def self.touch_button_join_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_128_by_128 : nil
         end
 
         def self.touch_button_join_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_128_by_128 = value
         end
 
         def self.touch_button_join_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_64_by_64 : nil
         end
 
         def self.touch_button_join_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_64_by_64 = value
         end
 
         def self.touch_button_leave_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_128_by_128 : nil
         end
 
         def self.touch_button_leave_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_128_by_128 = value
         end
 
         def self.touch_button_leave_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_64_by_64 : nil
         end
 
         def self.touch_button_leave_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_64_by_64 = value
         end
 
         def self.touch_button_login_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_128_by_128 : nil
         end
 
         def self.touch_button_login_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_128_by_128 = value
         end
 
         def self.touch_button_login_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_64_by_64 : nil
         end
 
         def self.touch_button_login_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_64_by_64 = value
         end
 
         def self.touch_button_next_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_128_by_128 : nil
         end
 
         def self.touch_button_next_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_128_by_128 = value
         end
 
         def self.touch_button_next_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_64_by_64 : nil
         end
 
         def self.touch_button_next_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_64_by_64 = value
         end
 
         def self.touch_button_refresh_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_128_by_128 : nil
         end
 
         def self.touch_button_refresh_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_128_by_128 = value
         end
 
         def self.touch_button_refresh_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_64_by_64 : nil
         end
 
         def self.touch_button_refresh_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_64_by_64 = value
         end
 
         def self.touch_button_start_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_128_by_128 : nil
         end
 
         def self.touch_button_start_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_128_by_128 = value
         end
 
         def self.touch_button_start_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_64_by_64 : nil
         end
 
         def self.touch_button_start_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_64_by_64 = value
         end
 
         def self.touch_button_add_local_player_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_128_by_128 : nil
         end
 
         def self.touch_button_add_local_player_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_128_by_128 = value
         end
 
         def self.touch_button_add_local_player_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_64_by_64 : nil
         end
 
         def self.touch_button_add_local_player_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_64_by_64 = value
         end
 
         def self.touch_button_strafe_left_arrow_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_128_by_128 : nil
         end
 
         def self.touch_button_strafe_left_arrow_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_128_by_128 = value
         end
 
         def self.touch_button_strafe_left_arrow_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_64_by_64 : nil
         end
 
         def self.touch_button_strafe_left_arrow_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_64_by_64 = value
         end
 
         def self.touch_button_strafe_right_arrow_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_128_by_128 : nil
         end
 
         def self.touch_button_strafe_right_arrow_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_128_by_128 = value
         end
 
         def self.touch_button_strafe_right_arrow_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_64_by_64 : nil
         end
 
         def self.touch_button_strafe_right_arrow_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_64_by_64 = value
         end
 
         def self.touch_button_turn_left_arrow_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_128_by_128 : nil
         end
 
         def self.touch_button_turn_left_arrow_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_128_by_128 = value
         end
 
         def self.touch_button_turn_left_arrow_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_64_by_64 : nil
         end
 
         def self.touch_button_turn_left_arrow_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_64_by_64 = value
         end
 
         def self.touch_button_turn_right_arrow_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_128_by_128 : nil
         end
 
         def self.touch_button_turn_right_arrow_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_128_by_128 = value
         end
 
         def self.touch_button_turn_right_arrow_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_64_by_64 : nil
         end
 
         def self.touch_button_turn_right_arrow_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_64_by_64 = value
         end
 
         def self.touch_button_up_arrow_128_by_128()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_128_by_128) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_128_by_128 : nil
         end
 
         def self.touch_button_up_arrow_128_by_128=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_128_by_128 = value
         end
 
         def self.touch_button_up_arrow_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_64_by_64 : nil
         end
 
         def self.touch_button_up_arrow_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_64_by_64 = value
         end
 
         def self.touch_button_generic_action_arrow_64_by_64()
+            Raw.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_arrow_64_by_64) ? @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_arrow_64_by_64 : nil
         end
 
         def self.touch_button_generic_action_arrow_64_by_64=(value)
+            Raw.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_arrow_64_by_64 = value
         end
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_error = 0x7f040000
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_licenseinitdata = 0x7f040001
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_partner = 0x7f040002
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_select = 0x7f040003
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_test = 0x7f040004
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_testgamedemo_wait_256_by_256 = 0x7f040005
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_a = 0x7f040012
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_key = 0x7f040013
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_o = 0x7f040014
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_u = 0x7f040015
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_y = 0x7f040016
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_128_by_128 = 0x7f040026
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_64_by_64 = 0x7f040027
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_128_by_128 = 0x7f040028
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_64_by_64 = 0x7f040029
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_128_by_128 = 0x7f04002a
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_64_by_64 = 0x7f04002b
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_128_by_128 = 0x7f04002c
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_64_by_64 = 0x7f04002d
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_128_by_128 = 0x7f04002e
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_64_by_64 = 0x7f04002f
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_128_by_128 = 0x7f040030
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_64_by_64 = 0x7f040031
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_128_by_128 = 0x7f040032
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_64_by_64 = 0x7f040033
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_128_by_128 = 0x7f040034
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_64_by_64 = 0x7f040035
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_128_by_128 = 0x7f040036
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_64_by_64 = 0x7f040037
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_128_by_128 = 0x7f040038
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_64_by_64 = 0x7f040039
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_128_by_128 = 0x7f040038
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_64_by_64 = 0x7f040039
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_128_by_128 = 0x7f04003a
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_64_by_64 = 0x7f04003b
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_128_by_128 = 0x7f04003c
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_64_by_64 = 0x7f04003d
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_128_by_128 = 0x7f04003e
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_64_by_64 = 0x7f04003f
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_128_by_128 = 0x7f040040
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_64_by_64 = 0x7f040041
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_128_by_128 = 0x7f040042
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_64_by_64 = 0x7f040043
-        @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_arrow_64_by_64 = 0x7f040009
+
+        def self.java_static_fields
+            return if @java_static_fields_started
+            @java_static_fields_started = true
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_error = 0x7f040000
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_licenseinitdata = 0x7f040001
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_partner = 0x7f040002
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_select = 0x7f040003
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_test = 0x7f040004
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_testgamedemo_wait_256_by_256 = 0x7f040005
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_a = 0x7f040012
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_key = 0x7f040013
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_o = 0x7f040014
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_u = 0x7f040015
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_ouya_y = 0x7f040016
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_128_by_128 = 0x7f040026
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_64_by_64 = 0x7f040027
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_128_by_128 = 0x7f040028
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_create_64_by_64 = 0x7f040029
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_128_by_128 = 0x7f04002a
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_down_arrow_64_by_64 = 0x7f04002b
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_128_by_128 = 0x7f04002c
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_64_by_64 = 0x7f04002d
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_128_by_128 = 0x7f04002e
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_join_64_by_64 = 0x7f04002f
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_128_by_128 = 0x7f040030
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_leave_64_by_64 = 0x7f040031
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_128_by_128 = 0x7f040032
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_login_64_by_64 = 0x7f040033
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_128_by_128 = 0x7f040034
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_next_64_by_64 = 0x7f040035
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_128_by_128 = 0x7f040036
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_refresh_64_by_64 = 0x7f040037
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_128_by_128 = 0x7f040038
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_start_64_by_64 = 0x7f040039
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_128_by_128 = 0x7f040038
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_add_local_player_64_by_64 = 0x7f040039
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_128_by_128 = 0x7f04003a
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_left_arrow_64_by_64 = 0x7f04003b
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_128_by_128 = 0x7f04003c
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_strafe_right_arrow_64_by_64 = 0x7f04003d
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_128_by_128 = 0x7f04003e
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_left_arrow_64_by_64 = 0x7f04003f
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_128_by_128 = 0x7f040040
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_turn_right_arrow_64_by_64 = 0x7f040041
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_128_by_128 = 0x7f040042
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_up_arrow_64_by_64 = 0x7f040043
+            @@jfields_org_allbinary_game_testgamedemo_R_Raw_touch_button_generic_action_arrow_64_by_64 = 0x7f040009
+            begin
+            rescue StandardError
+                @java_static_fields_started = false
+                raise
+            end
+        end
+
+        def self.const_missing(name)
+            if [].include?(name)
+                Raw.java_static_fields
+                return Raw.const_get(name, false) if Raw.const_defined?(name, false)
+                return nil
+            end
+            super
+        end
     end
     class String
 
         def self.progressbar_in_title_string()
+            String.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_String_progressbar_in_title_string) ? @@jfields_org_allbinary_game_testgamedemo_R_String_progressbar_in_title_string : nil
         end
 
         def self.progressbar_in_title_string=(value)
+            String.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_String_progressbar_in_title_string = value
         end
 
         def self.testgamedemo_app_name()
+            String.java_static_fields unless @java_static_fields_started
             return defined?(@@jfields_org_allbinary_game_testgamedemo_R_String_testgamedemo_app_name) ? @@jfields_org_allbinary_game_testgamedemo_R_String_testgamedemo_app_name : nil
         end
 
         def self.testgamedemo_app_name=(value)
+            String.java_static_fields unless @java_static_fields_started
             @@jfields_org_allbinary_game_testgamedemo_R_String_testgamedemo_app_name = value
         end
-        @@jfields_org_allbinary_game_testgamedemo_R_String_progressbar_in_title_string = 0x7f050001
-        @@jfields_org_allbinary_game_testgamedemo_R_String_testgamedemo_app_name = 0x7f050000
+
+        def self.java_static_fields
+            return if @java_static_fields_started
+            @java_static_fields_started = true
+            @@jfields_org_allbinary_game_testgamedemo_R_String_progressbar_in_title_string = 0x7f050001
+            @@jfields_org_allbinary_game_testgamedemo_R_String_testgamedemo_app_name = 0x7f050000
+            begin
+            rescue StandardError
+                @java_static_fields_started = false
+                raise
+            end
+        end
+
+        def self.const_missing(name)
+            if [].include?(name)
+                String.java_static_fields
+                return String.const_get(name, false) if String.const_defined?(name, false)
+                return nil
+            end
+            super
+        end
     end
+end
+
+begin
+    R::Drawable.java_static_fields
+rescue StandardError
+end
+
+begin
+    R::Id.java_static_fields
+rescue StandardError
+end
+
+begin
+    R::Layout.java_static_fields
+rescue StandardError
+end
+
+begin
+    R::Raw.java_static_fields
+rescue StandardError
+end
+
+begin
+    R::String.java_static_fields
+rescue StandardError
 end
 
 end; end; end; end

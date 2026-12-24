@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.robot
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 # require "java/awt/Color"
 # require "java/awt/Point"

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.configuration
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/List"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Configuration
@@ -49,14 +51,16 @@ class InputAutomationModuleConfigurations
         length = idFile.read(bytes)
         data = bytes.pack("c*").force_encoding("UTF-8")
         endIndex = (data.rindex(">") || -1)
-        document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...endIndex + 1])
+        document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
         nodeList = document.getElementsByTagName(::Org::Allbinary::Input::Automation::ModulePackage::NewInputAutomationModulesData::NAME)
         if nodeList.getLength() > 0
             nameNodeList = document.getElementsByTagName(::Org::Allbinary::Input::Automation::ModulePackage::InputAutomationModuleData::NAME)
-            @logUtil.putF("Number Of Module(s) Specified: " + (nameNodeList.getLength()).to_s, self, "Contructor")
-            (0...nameNodeList.getLength()).each do |index|
+            @logUtil.putF("Number Of Module(s) Specified: " + (nameNodeList.getLength()).java_text, self, "Contructor")
+            index = 0
+            while index < nameNodeList.getLength()
                 node = nameNodeList.item(index)
                 self.add(InputAutomationModuleConfiguration.new(abeClientInformation, node))
+                index += 1
             end
         end
     end
@@ -66,10 +70,12 @@ class InputAutomationModuleConfigurations
         jfields_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations
         self.setHashMap(::JavaRuntime::Util::HashMap.new())
         nameNodeList = document.getElementsByTagName(::Org::Allbinary::Input::Automation::ModulePackage::InputAutomationModuleData::NAME)
-        @logUtil.putF("Number Of Module(s) Specified: " + (nameNodeList.getLength()).to_s, self, "Contructor")
-        (0...nameNodeList.getLength()).each do |index|
+        @logUtil.putF("Number Of Module(s) Specified: " + (nameNodeList.getLength()).java_text, self, "Contructor")
+        index = 0
+        while index < nameNodeList.getLength()
             node = nameNodeList.item(index)
             self.add(InputAutomationModuleConfiguration.new(abeClientInformation, node))
+            index += 1
         end
     end
     
@@ -79,9 +85,11 @@ class InputAutomationModuleConfigurations
         self.setHashMap(::JavaRuntime::Util::HashMap.new())
         size = inputAutomationModuleConfigurationList.size()
         inputAutomationModuleConfiguration = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.get(index)
             self.add(inputAutomationModuleConfiguration)
+            index += 1
         end
     end
     

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.magnetic.field
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/AllBinarySensorListener"
 require "org/allbinary/input/magnetic/field/AllBinaryMagneticFieldSensor"
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/tree/DefaultMutableTreeNode"
 require "org/allbinary/input/automation/actions/script/ProfileActionScriptNodeInterface"
 
@@ -48,11 +50,13 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         actionScriptNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::GenericProfileActionData::SCRIPT, node.getChildNodes())
         if actionScriptNode != nil
             nodeList = actionScriptNode.getChildNodes()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 actionConditionNode = nodeList.item(index)
                 if actionConditionNode.getNodeType() == ::Org::W3c::Dom::Node::ELEMENT_NODE
                     self.addCondition(::Org::Allbinary::Input::Automation::Actions::Script::Condition::ProfileActionScriptConditionFactory.getInstance(actionConditionNode))
                 end
+                index += 1
             end
         else
             raise StandardError.new("Profile Action Script Node Null")
@@ -86,7 +90,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
 
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0
@@ -109,9 +113,11 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         node = document.createElement(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::GenericProfileActionData::SCRIPT)
         vector = self.getProfileActionConditionInterfaceVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             profileActionConditionInterface = vector.get(index)
             node.appendChild(profileActionConditionInterface.toXmlNode(document))
+            index += 1
         end
         return node
     end

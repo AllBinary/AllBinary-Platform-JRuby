@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.html
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/dhtml/html/HtmlForm"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html

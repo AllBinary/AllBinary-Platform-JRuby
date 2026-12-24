@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/Gauge"
 
 module ::Org; module Allbinary; module Game; module Configuration
@@ -24,7 +26,7 @@ class GameConfigurationGauge < ::Javax::Microedition::Lcdui::Gauge
     
 
     def initialize(gameConfiguration)
-        super(gameConfiguration.getName(), gameConfiguration.isModifiable(), gameConfiguration.getMaxValue().to_i - gameConfiguration.getMinValue().to_i, gameConfiguration.getValue().to_i - gameConfiguration.getMinValue().to_i)
+        super(gameConfiguration.getName(), gameConfiguration.isModifiable(), ((((gameConfiguration.getMaxValue().to_i - gameConfiguration.getMinValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((gameConfiguration.getValue().to_i - gameConfiguration.getMinValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
 end
 

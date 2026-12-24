@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.data
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/logic/visual/transform/data/TransformHttpRequestDocument"
@@ -44,7 +46,7 @@ class TransformStoreDocument < TransformHttpRequestDocument
         begin
             storeName = weblisketSession.getStoreName()
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Using Session StoreName: " + storeName, self, @commonStrings.CONSTRUCTOR)
+                @logUtil.putF("Using Session StoreName: " + (storeName).java_text, self, @commonStrings.CONSTRUCTOR)
             end
             self.getBaseNode().appendChild(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontViewFactory.getInstance(storeName).toXmlNode(self.getDoc()))
             self.getBaseNode().appendChild(::Org::Allbinary::Logic::Communication::Http::Request::RequestParams.new(pageContext.getRequest()).toXmlNode(self.getDoc()))

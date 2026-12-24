@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.generator
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 
 module ::Org; module Allbinary; module DataPackage; module Generator

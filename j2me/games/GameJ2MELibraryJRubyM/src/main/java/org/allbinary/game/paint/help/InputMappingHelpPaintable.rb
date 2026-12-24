@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint.help
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/paint/help/HelpPaintable"
 
 module ::Org; module Allbinary; module Game; module Paint; module Help
@@ -71,7 +73,8 @@ class InputMappingHelpPaintable < HelpPaintable
         actionString = nil
         input = nil
         size2 = 0
-        (0...size).each do |index|
+        index = 0
+        while index < size
             list = @keyMappingArray[index]
             keyMappings = self.get(list)
             stringMaker.delete(0, stringMaker.length())
@@ -84,15 +87,16 @@ class InputMappingHelpPaintable < HelpPaintable
             updateMyFontProperties.inputDeltaXArray[index] = (Array.new(size2, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
             updateMyFontProperties.sepArray[index] = Array.new(size2, nil)
             updateMyFontProperties.sepWidthArray[index] = (Array.new(size2, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-            (0...size2).each do |index2|
+            index2 = 0
+            while index2 < size2
                 input = list.objectArray[index2]
                 updateMyFontProperties.inputDeltaXArray[index][index2] = font.stringWidth(input.getName())
                 updateMyFontProperties.sepArray[index][index2] = @EMPTY_STRING
-                if index2 + 1 < list.size()
+                if ((((index2 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < list.size()
                     if list.size() == 2
                         updateMyFontProperties.sepArray[index][index2] = AND
                     else
-                        if index2 + 2 == list.size()
+                        if ((((index2 + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == list.size()
                             updateMyFontProperties.sepArray[index][index2] = MORE_THAN_TWO_IN_LIST_AND
                         else
                             updateMyFontProperties.sepArray[index][index2] = SEP
@@ -102,7 +106,9 @@ class InputMappingHelpPaintable < HelpPaintable
                 if updateMyFontProperties.sepArray[index][index2] != @EMPTY_STRING
                     updateMyFontProperties.sepWidthArray[index][index2] = font.stringWidth(updateMyFontProperties.sepArray[index][index2])
                 end
+                index2 += 1
             end
+            index += 1
         end
         @updateMyFontProperties = updateMyFontProperties
         InputMappingHelpPaintable.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
@@ -122,14 +128,17 @@ class InputMappingHelpPaintable < HelpPaintable
         gameInputMapping = nil
         gameKey = nil
         list = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameInputMapping = @gameInputMappingArray[index]
             gameKey = gameInputMapping.getGameKey()
             list = gameKeyMapping.getInputMapping().getMappedInput(gameKey)
             size2 = list.size()
             inputBasicColorArray[index] = Array.new(size2, nil)
-            (0...size2).each do |index2|
+            index2 = 0
+            while index2 < size2
                 inputBasicColorArray[index][index2] = @basicColor
+                index2 += 1
             end
             if gameKey == selectedGameKey
                 stringMaker.delete(0, stringMaker.length())
@@ -146,6 +155,7 @@ class InputMappingHelpPaintable < HelpPaintable
             end
             keyInfo[index] = gameInputMapping.getName()
             keyMappingArray[index] = list
+            index += 1
         end
         @keyMappingArray = keyMappingArray
         @actionBasicColor = actionBasicColor
@@ -160,20 +170,22 @@ class InputMappingHelpPaintable < HelpPaintable
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         key = nil
         size = keyList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             key = keyList.objectArray[index]
             stringBuffer.append(key.getName())
-            if index + 1 < keyList.size()
+            if ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < keyList.size()
                 if keyList.size() == 2
                     stringBuffer.append(AND)
                 else
-                    if index + 2 == keyList.size()
+                    if ((((index + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == keyList.size()
                         stringBuffer.append(MORE_THAN_TWO_IN_LIST_AND)
                     else
                         stringBuffer.append(SEP)
                     end
                 end
             end
+            index += 1
         end
         return stringBuffer.to_s
     end
@@ -184,7 +196,7 @@ class InputMappingHelpPaintable < HelpPaintable
         @myFontProcessor.process(graphics)
         halfWidth = @displayInfo.getLastHalfWidth()
         graphics.setColor(@basicColor.to_i)
-        graphics.drawString(@title, halfWidth - @titleBeginWidth, @updateMyFontProperties.charHeight, @anchor)
+        graphics.drawString(@title, ((((halfWidth - @titleBeginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @updateMyFontProperties.charHeight, @anchor)
         inputInfo = @inputInfo
         size = inputInfo.length
         y = 0
@@ -195,26 +207,30 @@ class InputMappingHelpPaintable < HelpPaintable
         list = nil
         sep = nil
         beginWidth = 0
-        (0...size).each do |index|
-            y = (index + 3) * @updateMyFontProperties.charHeight
+        index = 0
+        while index < size
+            y = (((((index + 3) * @updateMyFontProperties.charHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             deltaX = 0
             list = @keyMappingArray[index]
             size2 = list.size()
             beginWidth = @updateMyFontProperties.keymappingBeginWidthArray[index]
             graphics.setColor(@actionBasicColor[index].to_i)
             actionString = @updateMyFontProperties.actionStringArray[index]
-            graphics.drawString(actionString, halfWidth - beginWidth + deltaX, y, @anchor)
-            deltaX += @updateMyFontProperties.actionStringDeltaXArray[index]
-            (0...size2).each do |index2|
+            graphics.drawString(actionString, ((((halfWidth - beginWidth + deltaX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @anchor)
+            deltaX = ((((deltaX + @updateMyFontProperties.actionStringDeltaXArray[index]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index2 = 0
+            while index2 < size2
                 input = list.objectArray[index2]
                 graphics.setColor(@inputBasicColorArray[index][index2].to_i)
-                graphics.drawString(input.getName(), halfWidth - beginWidth + deltaX, y, @anchor)
-                deltaX += @updateMyFontProperties.inputDeltaXArray[index][index2]
+                graphics.drawString(input.getName(), ((((halfWidth - beginWidth + deltaX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @anchor)
+                deltaX = ((((deltaX + @updateMyFontProperties.inputDeltaXArray[index][index2]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 sep = @updateMyFontProperties.sepArray[index][index2]
                 graphics.setColor(@basicColor.to_i)
-                graphics.drawString(sep, halfWidth - beginWidth + deltaX, y, @anchor)
-                deltaX += @updateMyFontProperties.sepWidthArray[index][index2]
+                graphics.drawString(sep, ((((halfWidth - beginWidth + deltaX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @anchor)
+                deltaX = ((((deltaX + @updateMyFontProperties.sepWidthArray[index][index2]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                index2 += 1
             end
+            index += 1
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

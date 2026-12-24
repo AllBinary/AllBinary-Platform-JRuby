@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom
 
@@ -28,11 +30,13 @@ class DomNodeHelper
         node = parentNode.getFirstChild()
         if node != nil && node.getNodeType() != ::Org::W3c::Dom::Node::ELEMENT_NODE
             nodeList = parentNode.getChildNodes()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 node = nodeList.item(index)
                 if node.getNodeType() == 1
                     break
                 end
+                index += 1
             end
         end
         return node
@@ -65,13 +69,15 @@ class DomNodeHelper
     def self.getTextNodesValue(node)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         nodeList = node.getChildNodes()
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             nodeTextNode = nodeList.item(index)
             if nodeTextNode.getNodeType() == ::Org::W3c::Dom::Node::TEXT_NODE
                 if nodeTextNode != nil
                     stringBuffer.append(nodeTextNode.getNodeValue())
                 end
             end
+            index += 1
         end
         return stringBuffer.to_s
     end

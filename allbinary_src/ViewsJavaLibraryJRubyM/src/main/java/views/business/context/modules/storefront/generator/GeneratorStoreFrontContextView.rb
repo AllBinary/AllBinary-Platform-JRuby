@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.generator
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Generator
@@ -32,7 +34,7 @@ class GeneratorStoreFrontContextView < ::Views::Business::Context::Modules::Stor
         super(transformInfoInterface)
         jfields_views_business_context_modules_storefront_generator_GeneratorStoreFrontContextView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     

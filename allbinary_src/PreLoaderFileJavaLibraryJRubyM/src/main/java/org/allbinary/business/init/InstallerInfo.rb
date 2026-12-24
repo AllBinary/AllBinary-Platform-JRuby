@@ -15,6 +15,7 @@
 # package org.allbinary.business.init
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Init
 
@@ -34,7 +35,7 @@ class InstallerInfo
     # throws Exception
     def write()
         java_monitor.synchronize do
-        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + PACKAGE, INITFILENAME)
+        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (PACKAGE).java_text, INITFILENAME)
         begin
             newFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
             newFile.createNewFile()
@@ -57,7 +58,7 @@ class InstallerInfo
     # throws Exception
     def read()
         java_monitor.synchronize do
-        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + PACKAGE, INITFILENAME)
+        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (PACKAGE).java_text, INITFILENAME)
         begin
             file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
             if file.isFile()
@@ -69,7 +70,7 @@ class InstallerInfo
                 self.setPassword(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(2).decrypt(decryptedPassword))
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-                    @logUtil.putF("Not a File - Failed Loading: " + _FILEABPATH.to_s, self, "read")
+                    @logUtil.putF("Not a File - Failed Loading: " + (_FILEABPATH.to_s).java_text, self, "read")
                 end
             end
         rescue StandardError => e

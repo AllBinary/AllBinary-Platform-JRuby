@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Audio
 
@@ -42,7 +44,7 @@ class MediaPlayerUtil
         while mediaPlayer.isPlaying() && index < 50
             @logUtil.putF(_MESSAGE, self, _METHOD_NAME)
             sleep((100) / 1000.0)
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 

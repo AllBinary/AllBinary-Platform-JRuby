@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.behavior.topview
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/behavior/GameLayerBehavior"
 
 module ::Org; module Allbinary; module Game; module Behavior; module Topview
@@ -40,7 +42,7 @@ class TopViewGameLayerBehavior < ::Org::Allbinary::Game::Layer::Behavior::GameLa
 
     def gravity()
         if @gravityActionIndex == 0
-            @gravityActionIndex += 1
+            @gravityActionIndex = ((((@gravityActionIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @isFallingWithoutJumpAttempt = true
         end
     end
@@ -69,7 +71,7 @@ class TopViewGameLayerBehavior < ::Org::Allbinary::Game::Layer::Behavior::GameLa
                 acceleration2 = -acceleration.getForward() * accelerationMultiplier
                 velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2)
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity()
-                @gravityActionIndex += 1
+                @gravityActionIndex = ((((@gravityActionIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             else
             end
         else

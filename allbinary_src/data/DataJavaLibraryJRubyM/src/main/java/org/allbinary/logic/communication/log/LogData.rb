@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
@@ -23,7 +25,7 @@ class LogData
     def jfields_org_allbinary_logic_communication_log_LogData
         @MAX = 5000000
         @extension = "log"
-        @backupFileExt = (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + "bak" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + "txt"
+        @backupFileExt = (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + "bak" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + "txt"
         @ALLBINARY = "allbinary"
         @NAME = "LOG_NAME"
         @DESCRIPTION = "LOG_DESCRIPTION"

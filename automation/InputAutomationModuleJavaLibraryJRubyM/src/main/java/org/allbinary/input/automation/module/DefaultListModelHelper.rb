@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/DefaultListModel"
 # require "javax/swing/ListModel"
 
@@ -38,9 +40,11 @@ class DefaultListModelHelper
     def initDefaultModelList()
         @defaultListModel = DefaultListModel.new()
         size = @vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             moduleName = @vector.get(index)
             @defaultListModel.addElement(moduleName)
+            index += 1
         end
     end
     

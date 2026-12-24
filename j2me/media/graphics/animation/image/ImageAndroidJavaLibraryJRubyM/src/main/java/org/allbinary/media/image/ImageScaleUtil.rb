@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -60,8 +62,8 @@ class ImageScaleUtil
     def createImage(imageCache, originalImage, scaleX, scaleY, cached)
         originalAndroidImage = originalImage
         originalBitmap = originalAndroidImage.getBitmap()
-        width = (((originalBitmap.getWidth() * scaleX)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        height = (((originalBitmap.getHeight() * scaleY)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        width = (((originalBitmap.getWidth() * scaleX)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        height = (((originalBitmap.getHeight() * scaleY)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         index = @imageBasicArrayList.indexOf(originalImage)
         alreadyAvailable = false
         if index >= 0

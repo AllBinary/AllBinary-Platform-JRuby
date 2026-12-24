@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/ImageArrayBaseRotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -43,7 +45,7 @@ class ImageArrayRotationAnimation < ImageArrayBaseRotationAnimation
 
     # throws Exception
     def initImageArray(imageArray, angleInfo, totalAngle)
-        @expectedTotalFrames = totalAngle / @angleInfo.getAngleIncrementInfo().getAngleIncrement()
+        @expectedTotalFrames = (totalAngle).java_div(@angleInfo.getAngleIncrementInfo().getAngleIncrement())
         @angleInfo.adjustAngle(0)
         if @expectedTotalFrames != self.getSize()
             raise StandardError.new("Wrong Number of Frames")

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationInterface"
 require "org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleView"
 

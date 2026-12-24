@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.collision.layer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Collision; module Layer
 
@@ -32,9 +34,11 @@ class AllBinaryCollisionManager
     # throws Exception
     def process(layerManager, collidableInterfaceCompositeInterface, startIndex)
         size = layerManager.getSize()
-        (startIndex + 1...size).each do |index|
+        index = ((((startIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index < size
             collidableInterfaceCompositeInterface2 = layerManager.getLayerAt(index)
             self.collide(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
+            index += 1
         end
     end
     

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.security.licensing.registration
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; module Registration
 
@@ -29,7 +30,7 @@ class LicenseRegistrationUtil
         java_monitor.synchronize do
         begin
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).to_s + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS)
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).java_text + "License Registration", "LicenseRegistrationUtil", commonStrings.PROCESS)
             registrationConfiguration = RegistrationConfiguration.getInstance()
             registrationConfiguration.setRegistrationCode(registrationId)
             registrationConfiguration.write()

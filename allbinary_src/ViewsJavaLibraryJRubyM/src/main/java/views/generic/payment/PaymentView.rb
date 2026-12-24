@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.payment
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -42,9 +44,11 @@ class PaymentView < ::Views::Business::Context::Modules::Storefront::HttpStoreCo
             document.appendChild(paymentNode)
             paymentVector = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Money::Payment::PaymentEntityFactory.getInstance().getPaymentEntityInstance().get(self.getWeblisketSession().getUserName())
             size = paymentVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 payment = paymentVector.get(index)
                 paymentNode.appendChild(payment.toXmlNode(document))
+                index += 1
             end
             return paymentNode
         rescue StandardError => e

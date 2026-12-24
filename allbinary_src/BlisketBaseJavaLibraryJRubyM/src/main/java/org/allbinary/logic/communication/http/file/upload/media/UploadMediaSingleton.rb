@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module FilePackage; module Upload; module Media
@@ -39,20 +40,26 @@ class UploadMediaSingleton
         set = hashMap.keySet()
         mediaDataNameArray = set.toArray()
         size = mediaDataNameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             mediaDataName = mediaDataNameArray[index]
             mediaData = hashMap.get(mediaDataName)
             @readerFileTypesHashMap.put(mediaData.getName(), mediaData.getType())
+            index += 1
         end
         mediaIOUtil = ::Org::Allbinary::Logic::Visual::Media::MediaIOUtil.getInstance()
         _RESIZABLE_MEDIA = ::Org::Allbinary::Logic::Visual::Media::MediaTypeData.getInstance().RESIZABLE_MEDIA
         readerFileTypes = mediaIOUtil.getReaderFormatNames()
-        (0...readerFileTypes.length).each do |index|
+        index = 0
+        while index < readerFileTypes.length
             @readerFileTypesHashMap.put(readerFileTypes[index], _RESIZABLE_MEDIA)
+            index += 1
         end
         writerFileTypes = mediaIOUtil.getWriterFormatNames()
-        (0...writerFileTypes.length).each do |index|
+        index = 0
+        while index < writerFileTypes.length
             @writerFileTypesHashMap.put(writerFileTypes[index], _RESIZABLE_MEDIA)
+            index += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()

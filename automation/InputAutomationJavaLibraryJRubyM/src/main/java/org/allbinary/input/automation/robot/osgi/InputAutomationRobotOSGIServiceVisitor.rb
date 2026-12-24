@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.robot.osgi
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/osgi/OSGIServiceVisitorInterface"
 
 module ::Org; module Allbinary; module Input; module Automation; module Robot; module Osgi
@@ -45,9 +47,11 @@ class InputAutomationRobotOSGIServiceVisitor
             @logUtil.putF(@commonStrings.START, self, "visit")
             inputAutomationRobotServiceInterface = osgiServiceInterface
             inputRobotInterfaceArray = inputAutomationRobotServiceInterface.getInputRobotInterfaceArray()
-            (0...inputRobotInterfaceArray.length).each do |index|
-                @logUtil.putF("Adding: " + inputRobotInterfaceArray[index].getName(), self, "visit")
+            index = 0
+            while index < inputRobotInterfaceArray.length
+                @logUtil.putF("Adding: " + (inputRobotInterfaceArray[index].getName()).java_text, self, "visit")
                 ::Org::Allbinary::Input::Automation::Robot::InputRobotFactory.getInstance().add(inputRobotInterfaceArray[index])
+                index += 1
             end
             return true
         rescue StandardError => e

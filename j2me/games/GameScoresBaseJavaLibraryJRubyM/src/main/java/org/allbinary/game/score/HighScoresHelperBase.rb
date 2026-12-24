@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/score/HighScoresHelperBaseInterface"
 
 module ::Org; module Allbinary; module Game; module Score
@@ -34,7 +36,7 @@ class HighScoresHelperBase
     
 
     def setHighScoresArray(highScoresArrayP)
-        if highScoresArrayP != nil
+        if !(highScoresArrayP).equal?(nil)
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(commonStrings.START).appendint(highScoresArrayP.length).to_s, self, "setHighScoresArray")
         else

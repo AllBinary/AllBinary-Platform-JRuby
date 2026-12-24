@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Configuration
 
@@ -47,7 +49,7 @@ class GameConfiguration
         if @value != value
             oldValue = @value
             @value = value
-            ::Org::Allbinary::Game::Configuration::Event::GameFeatureEventHandler.getInstance().fireEvent(::Org::Allbinary::Game::Configuration::Event::GameFeatureEvent.new(self, ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@name).append(" value: from: ").appendint(((oldValue.to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(" to ").appendint(((@value.to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s))
+            ::Org::Allbinary::Game::Configuration::Event::GameFeatureEventHandler.getInstance().fireEvent(::Org::Allbinary::Game::Configuration::Event::GameFeatureEvent.new(self, ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@name).append(" value: from: ").appendint(oldValue.to_i).append(" to ").appendint(@value.to_i).to_s))
         end
     end
     
@@ -108,13 +110,13 @@ class GameConfiguration
         stringBuffer.append("Name: ")
         stringBuffer.append(@name)
         stringBuffer.append(" Min: ")
-        stringBuffer.appendint(((self.getMinValue().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(self.getMinValue().to_i)
         stringBuffer.append(" Max: ")
-        stringBuffer.appendint(((self.getMaxValue().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(self.getMaxValue().to_i)
         stringBuffer.append(" Value: ")
-        stringBuffer.appendint(((self.getValue().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(self.getValue().to_i)
         stringBuffer.append(" Default: ")
-        stringBuffer.appendint(((self.getDefaultValue().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(self.getDefaultValue().to_i)
         stringBuffer.append(" Modifiable: ")
         stringBuffer.appendboolean(self.isModifiable())
         return stringBuffer.to_s

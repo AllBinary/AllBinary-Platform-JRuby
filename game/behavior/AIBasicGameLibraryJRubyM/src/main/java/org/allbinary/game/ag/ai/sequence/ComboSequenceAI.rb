@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.sequence
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ag/ai/sequence/SequenceAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Sequence
@@ -31,9 +33,11 @@ class ComboSequenceAI < SequenceAI
     def processAI(allBinaryLayerManager)
         artificialIntelligenceInterfaceArray = self.getArtificialIntelligenceInterface()
         size = artificialIntelligenceInterfaceArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             self.setIndex(index)
             ComboSequenceAI.superclass.java_super_method(:processAI, 1).bind(self).call(allBinaryLayerManager)
+            index += 1
         end
     end
     java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end

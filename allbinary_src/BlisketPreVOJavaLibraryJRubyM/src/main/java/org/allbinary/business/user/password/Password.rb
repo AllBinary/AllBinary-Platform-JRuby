@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.password
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Password
 
@@ -47,7 +49,7 @@ class Password
         begin
             valid = true
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VALIDATION)
-                @logUtil.putF("Password: " + @password, self, commonStrings.IS_VALID)
+                @logUtil.putF("Password: " + (@password).java_text, self, commonStrings.IS_VALID)
             end
             if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@password, 6, ::Org::Allbinary::Business::User::UserData::MAXLEN))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VALIDATION)

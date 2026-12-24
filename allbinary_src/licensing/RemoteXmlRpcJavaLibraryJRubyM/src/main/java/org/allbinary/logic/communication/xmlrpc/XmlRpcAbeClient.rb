@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.xmlrpc
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Xmlrpc
 
@@ -34,7 +36,7 @@ class XmlRpcAbeClient
         @TRYING = "Trying Server #"
         @SEP = ::Org::Allbinary::StringPackage::CommonLabels.getInstance().COLON_SEP
         @CLIENT_INFO = "Client Info: \n"
-        @RESULT = ::Org::Allbinary::StringPackage::CommonLabels.getInstance().RESULT_ + ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE
+        @RESULT = (::Org::Allbinary::StringPackage::CommonLabels.getInstance().RESULT_).java_text + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE).java_text
         @INVALID = "License data is Invalid Trying Other Servers"
         @EXCEPTION_IN_CLIENT = "Exception in client"
         @SERVER_REPORTED_ERROR = "Server reported error"
@@ -78,7 +80,7 @@ class XmlRpcAbeClient
     # throws Exception
     def tryAnother(anyType)
         if getServer() < getMaxServers()
-            self.setServer(getServer() + 1)
+            self.setServer(((((getServer() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else
             self.setServer(0)
         end

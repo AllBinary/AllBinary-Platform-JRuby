@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.contraints.size
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/contraints/MinMaxIntConstraintInterface"
 
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Contraints; module Size

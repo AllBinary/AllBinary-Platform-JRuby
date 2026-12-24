@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -46,7 +48,8 @@ class InventoryView < ::Views::Business::Context::Modules::Storefront::HttpStore
             itemVector = inventoryEntityInterface.getItems(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(self.getTransformInfoInterface().getStoreName()))
             inventoryNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, itemVector.size().to_s))
             size = itemVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 itemInterface = itemVector.get(index)
                 if itemInterface != nil
                     node = ::Org::Allbinary::Business::User::Commerce::Inventory::Item::BasicItemView.new(itemInterface, ::Org::Allbinary::Util::BasicArrayListD.new()).toXmlNode(document)
@@ -54,6 +57,7 @@ class InventoryView < ::Views::Business::Context::Modules::Storefront::HttpStore
                 else
                     @logUtil.putF("Inventory", self, "toXmlNode")
                 end
+                index += 1
             end
             return inventoryNode
         rescue StandardError => e

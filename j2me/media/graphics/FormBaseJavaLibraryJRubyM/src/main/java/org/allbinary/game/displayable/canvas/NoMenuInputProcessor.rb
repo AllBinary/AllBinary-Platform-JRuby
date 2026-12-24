@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas

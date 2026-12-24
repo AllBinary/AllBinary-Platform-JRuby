@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 require "org/allbinary/input/media/image/capture/CapturedImageWorkerResultsListener"
@@ -79,7 +80,7 @@ class SaveCapturedImageWorker < ::Org::Allbinary::Logic::Util::Event::Handler::B
             screenBufferedImage = capturedImageWorkerResultsEvent.getBufferedImage()
             CapturedImageInputOutput.new().save(screenBufferedImage, capturedImageWorkerResultsEvent.getFrame())
             @capturedImageWorkerResultsEventVector.remove(capturedImageWorkerResultsEvent)
-            @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
             self.setRunning(false)
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)
         rescue StandardError => e

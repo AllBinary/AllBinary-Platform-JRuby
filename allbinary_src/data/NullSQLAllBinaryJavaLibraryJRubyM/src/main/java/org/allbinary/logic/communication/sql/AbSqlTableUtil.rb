@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.sql
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Sql
 
@@ -42,7 +43,7 @@ class AbSqlTableUtil
     def backupTable(abSqlTable)
         java_monitor.synchronize do
         tableName = abSqlTable.getTableName()
-        return @TABLE_LABEL + tableName + " Backup Failed"
+        return (@TABLE_LABEL).java_text + (tableName).java_text + " Backup Failed"
         end
     end
     

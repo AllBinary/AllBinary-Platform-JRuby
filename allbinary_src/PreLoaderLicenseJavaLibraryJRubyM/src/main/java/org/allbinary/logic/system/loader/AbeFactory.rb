@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Constructor"
 
 module ::Org; module Allbinary; module Logic; module System; module Loader
@@ -46,12 +47,12 @@ class AbeFactory
             return self.getClass(abeClientInformation, className).newInstance()
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
+                @logUtil.put("Failure for: " + (className).java_text, self, "getInstance(classname)", e)
             end
             raise e
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
+                @logUtil.put("Failure for: " + (className).java_text, self, "getInstance(classname)", e)
             end
             return nil
         end
@@ -121,12 +122,12 @@ class AbeFactory
             end
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.put("Failure for: " + className, self, "getClass(className)", e)
+                @logUtil.put("Failure for: " + (className).java_text, self, "getClass(className)", e)
             end
             raise e
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.put("Failure for: " + className, self, "getClass(className)", e)
+                @logUtil.put("Failure for: " + (className).java_text, self, "getClass(className)", e)
             end
             return nil
         end

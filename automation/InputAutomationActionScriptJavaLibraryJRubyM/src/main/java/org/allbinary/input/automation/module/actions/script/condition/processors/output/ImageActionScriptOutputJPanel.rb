@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/DefaultListModel"
 # require "java/awt/Dimension"
 # require "java/awt/Insets"
@@ -70,9 +72,11 @@ class ImageActionScriptOutputJPanel < JPanel
         vector = imageTypes.getVector()
         selectedArray = (Array.new(vector.size(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             imageType = vector.get(index)
-            selectedArray[((index += 1) - 1)] = imageType.getIndex()
+            selectedArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = imageType.getIndex()
+            index += 1
         end
         @itemTypesJList.setSelectedIndices(selectedArray)
         if @capturedImageActionScriptOutputInterface.isSaved()
@@ -109,9 +113,11 @@ class ImageActionScriptOutputJPanel < JPanel
         defaultListModel = DefaultListModel.new()
         vector = ::Org::Allbinary::Input::Media::Image::InputImageType.getAllAsVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             imageType = vector.get(index)
             defaultListModel.addElement(imageType.getName())
+            index += 1
         end
         @itemTypesJList.setModel(defaultListModel)
     end
@@ -169,17 +175,20 @@ class ImageActionScriptOutputJPanel < JPanel
         end.new() }.call(self))
         @itemTypesJList.setModel(Class.new(AbstractListModel.is_a?(Class) ? AbstractListModel : Object) do
             include(AbstractListModel) unless AbstractListModel.is_a?(Class)
-            @strings = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
+            define_method(:initialize) do |*java_arguments|
+                super(*java_arguments)
+                @strings = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
+            end
             
 
             define_method(:getSize) do ||
-                return strings.length
+                return @strings.length
             end
             java_overload :getSize, 0
             
 
             define_method(:getElementAt) do |i|
-                return strings[i]
+                return @strings[i]
             end
             java_overload :getElementAt, 1
         end.new())

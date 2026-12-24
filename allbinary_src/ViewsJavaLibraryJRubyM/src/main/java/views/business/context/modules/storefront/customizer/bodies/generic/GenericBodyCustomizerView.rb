@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.bodies.generic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 

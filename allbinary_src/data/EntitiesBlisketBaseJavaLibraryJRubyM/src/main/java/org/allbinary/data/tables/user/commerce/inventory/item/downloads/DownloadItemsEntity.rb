@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.inventory.item.downloads
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/inventory/item/downloads/DownloadItemsEntityInterface"
 
@@ -80,9 +82,11 @@ class DownloadItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         keysAndValues.put(@basicItemData.ID, id)
         vector = DownloadItemsEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             hashMap = vector.get(index)
             returnVector.add(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Download::DownloadableItem.new(hashMap))
+            index += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
             @logUtil.putF("Found: " + (size).to_s, self, "getForItem")
@@ -98,9 +102,11 @@ class DownloadItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         keysAndValues.put(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Download::DownloadItemData::ID, downloadItemId)
         vector = DownloadItemsEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             hashMap = vector.get(index)
             returnVector.add(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Download::DownloadableItem.new(hashMap))
+            index += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
             @logUtil.putF("Found: " + (size).to_s, self, "getForItem")

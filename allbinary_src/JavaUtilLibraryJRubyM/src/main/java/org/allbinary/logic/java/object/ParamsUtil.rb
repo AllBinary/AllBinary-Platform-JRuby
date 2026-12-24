@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.anyType
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module AnyType
 
@@ -26,11 +28,13 @@ class ParamsUtil
     
 
     def self.viewParams(params)
-        if params != nil
+        if !(params).equal?(nil)
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            (0...params.length).each do |index|
+            index = 0
+            while index < params.length
                 stringBuffer.append(" ")
                 stringBuffer.append(params[index].getName())
+                index += 1
             end
             return stringBuffer.to_s
         else

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/Animation"
 require "org/allbinary/animation/IndexedAnimationInterface"
 
@@ -81,7 +83,7 @@ class IndexedAnimation < Animation
     
 
     def isLastFrame()
-        if self.getFrame() == self.getSize() - 1
+        if self.getFrame() == ((((self.getSize() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return true
         else
             return false

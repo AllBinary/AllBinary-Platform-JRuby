@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.resource
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/resource/FeaturedResourceFactory"
 
 module ::Org; module Allbinary; module Game; module Resource
@@ -42,7 +44,8 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
     def getRelativeRelationshipList(resource, layer)
         featureReleaseList = self.getList()
         size = self.getList().size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             featureInterface = featureReleaseList.objectArray[index]
             if featureInterface.isFeature()
                 list = featureInterface.getResourceRelativeRelationshipList(resource)
@@ -50,6 +53,7 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
                     return self.duplicate(list, layer)
                 end
             end
+            index += 1
         end
         raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Not available for current feature selection or Resource: ").append(resource).to_s)
     end
@@ -61,9 +65,11 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
         pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
         newList = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             relativeRelationship = list.objectArray[index]
             newList.add(::Org::Allbinary::Layer::Relationship::RelativeLayerRelationship.new(layer, pointFactory.createXY(relativeRelationship.getX(), relativeRelationship.getY()), ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance()))
+            index += 1
         end
         return newList
     end

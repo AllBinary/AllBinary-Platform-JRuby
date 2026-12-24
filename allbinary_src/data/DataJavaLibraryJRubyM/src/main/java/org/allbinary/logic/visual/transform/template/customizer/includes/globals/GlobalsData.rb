@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.includes.globals
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Template; module Customizer; module Includes; module Globals
 

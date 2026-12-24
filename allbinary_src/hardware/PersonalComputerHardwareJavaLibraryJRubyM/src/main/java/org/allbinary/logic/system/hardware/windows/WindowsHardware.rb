@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.windows
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/hardware/HardwareInterface"
 
 module ::Org; module Allbinary; module Logic; module System; module Hardware; module Windows
@@ -163,10 +165,12 @@ class WindowsHardware
     def toString()
         hardwareBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = @componentInterfaceVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             componentInterface = @componentInterfaceVector.get(index)
             hardwareBuffer.append(componentInterface.to_s)
             hardwareBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
+            index += 1
         end
         return hardwareBuffer.to_s
     end

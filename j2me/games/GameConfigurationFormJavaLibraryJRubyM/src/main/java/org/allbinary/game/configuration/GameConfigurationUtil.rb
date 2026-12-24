@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Configuration
 
@@ -59,9 +61,9 @@ class GameConfigurationUtil
         stringBuffer.append(@GAUGE_UPDATE)
         stringBuffer.append(gameConfiguration.getName())
         stringBuffer.append(@FROM)
-        stringBuffer.appendint(((gameConfiguration.getValue().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(gameConfiguration.getValue().to_i)
         stringBuffer.append(@TO)
-        stringBuffer.appendint(((value.to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(value.to_i)
         @logUtil.putF(stringBuffer.to_s, self, @commonStrings.UPDATE)
         gameConfiguration.setValue(value)
     end
@@ -75,9 +77,9 @@ class GameConfigurationUtil
         stringBuffer.append("Gauge Default: ")
         stringBuffer.append(gameConfiguration.getName())
         stringBuffer.append(@TO)
-        stringBuffer.appendint(((gameConfiguration.getDefaultValue().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(gameConfiguration.getDefaultValue().to_i)
         @logUtil.putF(stringBuffer.to_s, self, "setDefault")
-        gauge.setValue(gameConfiguration.getDefaultValue().to_i - gameConfiguration.getMinValue().to_i)
+        gauge.setValue(((((gameConfiguration.getDefaultValue().to_i - gameConfiguration.getMinValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         gameConfiguration.setValue(gameConfiguration.getDefaultValue())
     end
     
@@ -93,22 +95,24 @@ class GameConfigurationUtil
             gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue())
             gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue())
             size = gameOptionsForm.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 item = gameOptionsForm.get(index)
                 if item.is_a?(GameConfigurationGauge)
                     gauge = item
                     name = item.getLabel()
                     nextGameConfiguration = gameConfigurationSingleton.getInstanceByName(name)
                     if nextGameConfiguration == gameConfigurationCentral.COLLIDE_DAMAGE
-                        gauge.setValue(gameConfigurationCentral.COLLIDE_DAMAGE.getValue().to_i - gameConfiguration.getMinValue().to_i)
+                        gauge.setValue(((((gameConfigurationCentral.COLLIDE_DAMAGE.getValue().to_i - gameConfiguration.getMinValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     elsif nextGameConfiguration == gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL
-                        gauge.setValue(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().to_i - gameConfiguration.getMinValue().to_i)
+                        gauge.setValue(((((gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().to_i - gameConfiguration.getMinValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     elsif nextGameConfiguration == gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL
-                        gauge.setValue(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().to_i - gameConfiguration.getMinValue().to_i)
+                        gauge.setValue(((((gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().to_i - gameConfiguration.getMinValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     elsif nextGameConfiguration == gameConfigurationCentral.SPEED_CHALLENGE_LEVEL
-                        gauge.setValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().to_i - gameConfiguration.getMinValue().to_i)
+                        gauge.setValue(((((gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().to_i - gameConfiguration.getMinValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     end
                 end
+                index += 1
             end
         end
     end
@@ -117,8 +121,8 @@ class GameConfigurationUtil
     def updateCompetitionValue()
         @logUtil.putF(@commonStrings.START, self, "updateCompetitionValue")
         gameConfigurationCentral = GameConfigurationCentral.getInstance()
-        @COMPETITION_VALUE = gameConfigurationCentral.COLLIDE_DAMAGE.getValue().to_i + gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().to_i + gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().to_i + gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().to_i
-        @COMPETITION_VALUE = (@COMPETITION_VALUE >> 2)
+        @COMPETITION_VALUE = ((((gameConfigurationCentral.COLLIDE_DAMAGE.getValue().to_i + gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().to_i + gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().to_i + gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @COMPETITION_VALUE = ((@COMPETITION_VALUE) >> ((2) & 31))
     end
     
 

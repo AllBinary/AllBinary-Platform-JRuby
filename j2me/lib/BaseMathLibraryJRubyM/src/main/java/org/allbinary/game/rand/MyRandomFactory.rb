@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.rand
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -47,8 +49,8 @@ class MyRandomFactory
     
 
     def getNextInt(range)
-        div = (2147483647 / range) + 1
-        return (((@rand.nextInt() / div)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        div = ((((((2147483647).java_idiv(range)) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return ((@rand.nextInt()).java_idiv(div))
     end
     
 
@@ -67,7 +69,7 @@ class MyRandomFactory
     
 
     def shuffle(intArray)
-        self.shuffleTotal(intArray, intArray.length * 7)
+        self.shuffleTotal(intArray, ((((intArray.length * 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     
 
@@ -76,18 +78,20 @@ class MyRandomFactory
         randomIndex = 0
         randomIndex2 = 0
         value = 0
-        (0...shuffleTotal).each do |index|
+        index = 0
+        while index < shuffleTotal
             randomIndex = self.getAbsoluteNextIntAllowZero(size)
             randomIndex2 = self.getAbsoluteNextIntAllowZero(size)
             value = intArray[randomIndex]
             intArray[randomIndex] = intArray[randomIndex2]
             intArray[randomIndex2] = value
+            index += 1
         end
     end
     
 
     def shuffle2(intArray, intArray2)
-        self.shuffle2Total(intArray, intArray2, intArray.length * 7)
+        self.shuffle2Total(intArray, intArray2, ((((intArray.length * 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     
 
@@ -97,7 +101,8 @@ class MyRandomFactory
         randomIndex2 = 0
         value = 0
         value2 = 0
-        (0...shuffleTotal).each do |index|
+        index = 0
+        while index < shuffleTotal
             randomIndex = self.getAbsoluteNextIntAllowZero(size)
             randomIndex2 = self.getAbsoluteNextIntAllowZero(size)
             value = intArray[randomIndex]
@@ -106,6 +111,7 @@ class MyRandomFactory
             intArray[randomIndex2] = value
             intArray2[randomIndex] = intArray2[randomIndex2]
             intArray2[randomIndex2] = value2
+            index += 1
         end
     end
     
@@ -115,39 +121,51 @@ class MyRandomFactory
         stringBuilder = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
         size2 = 100
-        (0...size2).each do |index|
-            stringBuilder.appendint(((randomFactory.getAbsoluteNextInt(3)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(commonSeps.COMMA)
+        index = 0
+        while index < size2
+            stringBuilder.appendint(randomFactory.getAbsoluteNextInt(3)).append(commonSeps.COMMA)
+            index += 1
         end
-        puts(stringBuilder.to_s)
+        puts((stringBuilder.to_s).java_text)
         stringBuilder.delete(0, stringBuilder.length())
         intArray = (Array.new(52, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         intArray2 = (Array.new(52, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         size = intArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             intArray[index] = index
             intArray2[index] = index
+            index += 1
         end
         randomFactory.shuffle2(intArray, intArray2)
-        (0...size).each do |index|
+        index = 0
+        while index < size
             stringBuilder.appendint(intArray[index]).append(commonSeps.COMMA)
+            index += 1
         end
-        puts(stringBuilder.to_s)
+        puts((stringBuilder.to_s).java_text)
         stringBuilder.delete(0, stringBuilder.length())
-        (0...size).each do |index|
+        index = 0
+        while index < size
             stringBuilder.appendint(intArray2[index]).append(commonSeps.COMMA)
+            index += 1
         end
-        puts(stringBuilder.to_s)
+        puts((stringBuilder.to_s).java_text)
         found = false
-        (0...size).each do |index|
+        index = 0
+        while index < size
             found = false
-            (0...size).each do |index2|
+            index2 = 0
+            while index2 < size
                 if intArray[index2] == index
                     found = true
                 end
+                index2 += 1
             end
             if !(found)
                 raise RuntimeError.new()
             end
+            index += 1
         end
     end
 

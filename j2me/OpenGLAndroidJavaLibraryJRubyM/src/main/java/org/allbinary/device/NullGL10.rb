@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.device
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/khronos/opengles/GL10"
 # require "java/nio/Buffer"
 # require "java/nio/FloatBuffer"

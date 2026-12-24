@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/TransformInterface"
 
 module ::Views
@@ -37,7 +39,7 @@ class BasicComponentView
     def initialize(transformInfoInterface)
         jfields_views_BasicComponentView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         self.setTransformInfoInterface(transformInfoInterface)
         self.setTransformDocumentInterface(::Org::Allbinary::Logic::Visual::Transform::DataPackage::TransformDocumentFactory.getInstance())

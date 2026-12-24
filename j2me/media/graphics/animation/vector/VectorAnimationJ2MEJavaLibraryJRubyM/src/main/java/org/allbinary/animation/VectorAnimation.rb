@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 require "org/allbinary/animation/VectorAnimationInterface"
 
@@ -33,9 +35,11 @@ class VectorAnimation < IndexedAnimation
     def self.createVectorAnimation(currentPoints2, basicColor, animationBehavior)
         currentPoints = Array.new(1) { Array.new(currentPoints2.length) { Array.new(2, 0) } }
         size = currentPoints2.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             currentPoints[0][index][0] = currentPoints2[index][0]
             currentPoints[0][index][1] = currentPoints2[index][1]
+            index += 1
         end
         return VectorAnimation.new(currentPoints, basicColor, animationBehavior)
     end
@@ -147,16 +151,16 @@ class VectorAnimation < IndexedAnimation
             point = nil
             currentPointsFrame = @currentPoints[@circularIndexUtil.getIndex()]
             size = currentPointsFrame.length
-            index = size - 2
-            while (index -= 1) >= 0
+            index = ((((size - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 nextPoint = currentPointsFrame[index]
                 point = currentPointsFrame[index + 1]
                 nextPointX = nextPoint[0]
                 nextPointY = nextPoint[1]
                 if nextPointX != 1000
-                    graphics.drawLine(point[0] + x, point[1] + y, nextPointX + x, nextPointY + y)
+                    graphics.drawLine(((((point[0] + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((point[1] + y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((nextPointX + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((nextPointY + y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 else
-                    index -= 1
+                    index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             end
         rescue StandardError => e

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.part
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/game/part/PartInterface"
 
@@ -62,7 +64,7 @@ class CountedLayerInterfaceFactoryPart
     # throws Exception
     def getInstance(hashtable, x, y, z)
         if @total > 0
-            self.setTotal(@total - 1)
+            self.setTotal(((((@total - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             return self.getCountedPickedUpLayerInterfaceFactory().getNextInstance(hashtable, x, y, z)
         else
             raise StandardError.new("No more left. Could use a listener to automatically remove")

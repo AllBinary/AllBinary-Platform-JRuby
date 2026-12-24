@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/ValidationInterface"
 require "org/allbinary/logic/visual/transform/template/customizer/includes/style/css/template/retail/CssStyleValidation"
@@ -85,9 +87,11 @@ class EditCssStyleValidation < CssStyleValidation
         node.appendChild(styleNode)
         styleNode.appendChild(::Org::Allbinary::Logic::Visual::Dhtml::Style::Color::ColorsView.new().toXmlNode(document))
         size = @cssStyleElementVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             styleDomNodeInterface = @cssStyleElementVector.get(i)
             styleNode.appendChild(styleDomNodeInterface.toXmlNode(document))
+            i += 1
         end
         return node
     end

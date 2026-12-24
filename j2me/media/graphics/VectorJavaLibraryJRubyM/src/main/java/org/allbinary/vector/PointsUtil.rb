@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.vector
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Vector
 
@@ -28,18 +30,22 @@ class PointsUtil
     def adjustXY(points, x, y)
         size = points.length
         newPoints = Array.new(size) { Array.new(0) { Array.new(0, 0) } }
-        (0...size).each do |index|
+        index = 0
+        while index < size
             size2 = points[index].length
             newPoints[index] = Array.new(size2) { Array.new(2, 0) }
-            (0...size2).each do |index2|
+            index2 = 0
+            while index2 < size2
                 if points[index][index2][0] != 1000
-                    newPoints[index][index2][0] = points[index][index2][0] + x
-                    newPoints[index][index2][1] = points[index][index2][1] + y
+                    newPoints[index][index2][0] = ((((points[index][index2][0] + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    newPoints[index][index2][1] = ((((points[index][index2][1] + y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 else
                     newPoints[index][index2][0] = 1000
                     newPoints[index][index2][1] = 1000
                 end
+                index2 += 1
             end
+            index += 1
         end
         return newPoints
     end
@@ -52,14 +58,16 @@ class PointsUtil
 
     def adjust_j3(points, x, y)
         newPoints = Array.new(points.length) { Array.new(2, 0) }
-        (0...points.length).each do |index2|
+        index2 = 0
+        while index2 < points.length
             if points[index2][0] != 1000
-                newPoints[index2][0] = points[index2][0] + x
-                newPoints[index2][1] = points[index2][1] + y
+                newPoints[index2][0] = ((((points[index2][0] + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                newPoints[index2][1] = ((((points[index2][1] + y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             else
                 newPoints[index2][0] = 1000
                 newPoints[index2][1] = 1000
             end
+            index2 += 1
         end
         return newPoints
     end

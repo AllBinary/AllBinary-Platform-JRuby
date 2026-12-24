@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
@@ -37,8 +39,8 @@ class CommonButtons
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         commonButtonSize = 128
         while commonButtonSize > 64
-            totalColumns = displayInfo.getLastWidth() / commonButtonSize
-            totalRows = displayInfo.getLastHeight() / commonButtonSize
+            totalColumns = (displayInfo.getLastWidth()).java_div(commonButtonSize)
+            totalRows = (displayInfo.getLastHeight()).java_div(commonButtonSize)
             max = totalColumns
             if totalRows > max
                 max = totalRows
@@ -46,7 +48,7 @@ class CommonButtons
             if max > 9
                 break
             end
-            commonButtonSize = commonButtonSize >> 1
+            commonButtonSize = (commonButtonSize) >> ((1) & 31)
         end
         @STANDARD_BUTTON_SIZE = commonButtonSize
         @NORMAL_BUTTON = ::Org::Allbinary::Graphics::Rectangle.new(::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO, @STANDARD_BUTTON_SIZE, @STANDARD_BUTTON_SIZE)

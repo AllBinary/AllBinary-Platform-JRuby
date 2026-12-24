@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.properties.root.store.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/business/category/properties/root/store/RootStoreCategoryProperties"
 
@@ -70,8 +72,8 @@ class RootStoreThemeCategoryProperties < ::Org::Allbinary::Business::Category::P
         stringBuffer.append(::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().THEMEPATH)
         abPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         httpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest()
-        @webAppAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((httpServletRequest.getContextPath()).to_s + abPath.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-        self.setRootFilePath(::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).to_s + abPath.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
+        @webAppAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((httpServletRequest.getContextPath()).java_text + (abPath.to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        self.setRootFilePath(::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (abPath.to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
     end
     java_overload :initPath, 0
 end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.util
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Template; module Util
 
@@ -42,14 +44,14 @@ class TransformTemplateCustomizerUtil
         jfields_org_allbinary_logic_visual_transform_template_util_TransformTemplateCustomizerUtil
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         _SPACE = ::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE
-        @CUSTOMIZER_NAME = _SPACE + (::Org::Allbinary::Logic::Visual::Transform::Info::CustomizerTransformInfoData::NAME).to_s
-        @BODY_VIEWNAMEKEY = _SPACE + (::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().VIEWNAMEKEY).to_s
-        @TITLE_VIEWNAMEKEY = _SPACE + (::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().VIEWNAMEKEY).to_s
-        @GLOBALS_NEW = (::Org::Allbinary::Globals::GLOBALS2::NEW).to_s + _SPACE
-        @GLOBALS_INSERT = (commonStrings.INSERT).to_s + _SPACE
-        @GLOBALS_DELETE = (commonStrings.DELETE).to_s + _SPACE
-        @GLOBALS_EDIT = (::Org::Allbinary::Globals::GLOBALS2::EDIT).to_s + _SPACE
-        @GLOBALS_UPDATE = (commonStrings.UPDATE).to_s + _SPACE
+        @CUSTOMIZER_NAME = (_SPACE).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::CustomizerTransformInfoData::NAME).java_text
+        @BODY_VIEWNAMEKEY = (_SPACE).java_text + (::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().VIEWNAMEKEY).java_text
+        @TITLE_VIEWNAMEKEY = (_SPACE).java_text + (::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().VIEWNAMEKEY).java_text
+        @GLOBALS_NEW = (::Org::Allbinary::Globals::GLOBALS2::NEW).java_text + (_SPACE).java_text
+        @GLOBALS_INSERT = (commonStrings.INSERT).java_text + (_SPACE).java_text
+        @GLOBALS_DELETE = (commonStrings.DELETE).java_text + (_SPACE).java_text
+        @GLOBALS_EDIT = (::Org::Allbinary::Globals::GLOBALS2::EDIT).java_text + (_SPACE).java_text
+        @GLOBALS_UPDATE = (commonStrings.UPDATE).java_text + (_SPACE).java_text
     end
     
 
@@ -57,8 +59,8 @@ class TransformTemplateCustomizerUtil
         _SPACE = ::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE
         _ONE_EMPTY_STRING_ARRAY = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
-        hashMap.put([viewName + _SPACE], _ONE_EMPTY_STRING_ARRAY)
-        hashMap.put([storeName + _SPACE], _ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([(viewName).java_text + (_SPACE).java_text], _ONE_EMPTY_STRING_ARRAY)
+        hashMap.put([(storeName).java_text + (_SPACE).java_text], _ONE_EMPTY_STRING_ARRAY)
         hashMap.put([@CUSTOMIZER_NAME], _ONE_EMPTY_STRING_ARRAY)
         hashMap.put([@BODY_VIEWNAMEKEY], _ONE_EMPTY_STRING_ARRAY)
         hashMap.put([@TITLE_VIEWNAMEKEY], _ONE_EMPTY_STRING_ARRAY)
@@ -70,7 +72,7 @@ class TransformTemplateCustomizerUtil
         replace = nil
         rootViewName = replace.all(viewName)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("RootViewName for ObjectConfig: " + rootViewName, self, "getPageNameHack")
+            @logUtil.putF("RootViewName for ObjectConfig: " + (rootViewName).java_text, self, "getPageNameHack")
         end
         return rootViewName
     end

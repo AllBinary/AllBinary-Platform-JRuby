@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -93,9 +95,9 @@ class TweenedImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
 
     def paintXY(graphics, x, y)
         frame = self.getFrame()
-        currentX = @dx * frame
-        currentY = @dy * frame
-        graphics.drawImage(@image, x + currentX, y + currentY, @anchor)
+        currentX = ((((@dx * frame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        currentY = ((((@dy * frame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        graphics.drawImage(@image, ((((x + currentX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + currentY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     

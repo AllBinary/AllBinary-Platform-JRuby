@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/init/Init"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion; module Button

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package views.generic.inventory
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Generic; module Inventory
 

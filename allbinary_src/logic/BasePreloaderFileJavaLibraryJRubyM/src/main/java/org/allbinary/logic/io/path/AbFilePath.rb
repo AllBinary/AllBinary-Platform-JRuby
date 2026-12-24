@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.path
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/io/path/AbPath"
 
 module ::Org; module Allbinary; module Logic; module Io; module Path

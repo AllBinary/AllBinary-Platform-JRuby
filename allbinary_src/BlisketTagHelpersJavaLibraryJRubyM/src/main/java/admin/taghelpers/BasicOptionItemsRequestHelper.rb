@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/ModifyTable"
@@ -114,20 +116,22 @@ class BasicOptionItemsRequestHelper < ModifyTable
             values = ::Org::Allbinary::Util::BasicArrayListD.new()
             values.add(@id)
             size = @optionValue.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 values.add(@optionValue.get(index))
                 values.add(@optionItem.get(index))
+                index += 1
             end
             values.add(time)
             values.add(time)
             ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::Options::BasicOptionItemsEntityFactory.getInstance().getBasicOptionItemsEntityInstance().insert(values)
-            success = "Successfully inserted " + @id + " into items table"
+            success = "Successfully inserted " + (@id).java_text + " into items table"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "insert()")
             end
             return success
         rescue StandardError => e
-            error = "Failed to insert " + @id + " into items table"
+            error = "Failed to insert " + (@id).java_text + " into items table"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "inserts()", e)
             end
@@ -166,7 +170,7 @@ class BasicOptionItemsRequestHelper < ModifyTable
             end
             return success
         rescue StandardError => e
-            error = "Failed to update: " + @id
+            error = "Failed to update: " + (@id).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "update()", e)
             end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas
@@ -32,9 +34,11 @@ class DemoCanvasBasicStartInputProcessor < BasicMenuInputProcessor
         list = self.getGameKeyEventList()
         size = list.size()
         gameKeyEvent = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameKeyEvent = list.objectArray[index]
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Start GameKey: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(gameKeyEvent)).to_s, self, ::Org::Allbinary::Game::Input::GameInputStrings.getInstance().PROCESS_INPUT)
+            index += 1
         end
         self.getCanvas().getCustomCommandListener().commandAction(::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance().START_COMMAND, ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS)
         return size

@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/Layer"
 require "org/allbinary/layer/LayerInterface"
 
@@ -39,12 +40,12 @@ class AllBinaryLayer < Layer
         super(rectangle.getWidth(), rectangle.getHeight())
         jfields_org_allbinary_layer_AllBinaryLayer
         localName = nil
-        localName = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).to_s(16)).to_s
+        localName = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)) & 0xFFFFFFFF).to_s(16)).to_s
         @name = localName
         point = rectangle.getPoint()
         self.setPosition(point.getX(), point.getY(), point.getZ())
-        self.setHalfWidth((self.getWidth() >> 1))
-        self.setHalfHeight((self.getHeight() >> 1))
+        self.setHalfWidth(((self.getWidth()) >> ((1) & 31)))
+        self.setHalfHeight(((self.getHeight()) >> ((1) & 31)))
         @viewPosition = viewPosition
         @viewPosition.setAllbinaryLayer(self)
     end
@@ -121,20 +122,26 @@ class AllBinaryLayer < Layer
     java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
+    # throws Exception
+    def release()
+    end
+    java_overload :release, 0
+    
+
     def getX2()
-        return self.getXP() + self.getWidth()
+        return ((((self.getXP() + self.getWidth()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getX2, 0
     
 
     def getY2()
-        return self.getYP() + self.getHeight()
+        return ((((self.getYP() + self.getHeight()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getY2, 0
     
 
     def getZ2()
-        return (((self.getZP() + self.getDepth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return (((self.getZP() + self.getDepth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
     java_overload :getZ2, 0
     
@@ -170,7 +177,7 @@ class AllBinaryLayer < Layer
     
 
     def getHalfDepth()
-        return ((self.getDepth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) / 2
+        return (((self.getDepth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).java_div(2)
     end
     java_overload :getHalfDepth, 0
     

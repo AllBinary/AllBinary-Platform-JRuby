@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.color
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 
 module ::Org; module Allbinary; module Graphics; module Color

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.combat.destroy
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/BasicLayerProcessor"
 
 module ::Org; module Allbinary; module Game; module Combat; module Destroy
@@ -45,16 +47,19 @@ class DestroyedLayerProcessor < ::Org::Allbinary::Layer::BasicLayerProcessor
         destroyEventCircularStaticPool = ::Org::Allbinary::Game::Combat::Destroy::Event::DestroyEventCircularStaticPool.getInstance()
         destroyedEvent = nil
         layerInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerInterfaceCanBeNull = list.objectArray[index]
             if layerInterfaceCanBeNull != nil
                 layerInterface = layerInterfaceCanBeNull
                 allBinaryLayerManager.remove(layerInterface)
                 destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer(layerInterface)
                 destroyedEventHandler.fireEvent(destroyedEvent)
+                layerInterface.release()
             else
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             end
+            index += 1
         end
         list.clear()
     end

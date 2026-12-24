@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.item
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/rts/technology/event/TechEventListenerInterface"
 require "org/allbinary/animation/Animation"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
@@ -88,9 +90,9 @@ class RTSLayerCostAnimation < ::Org::Allbinary::Animation::Animation
         @myFontProcessor.process(graphics)
         RTSLayerCostAnimation.superclass.java_super_method(:paintXY, 3).bind(self).call(graphics, x, y)
         adjustedCostY = @image.getHeight() - @fontHeight
-        xa = x + 2
-        graphics.drawString(@DOLLAR, xa, y + adjustedCostY, 0)
-        graphics.drawChars(@costString, 0, @len, x + @adjustedCostX, y + adjustedCostY, 0)
+        xa = ((((x + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        graphics.drawString(@DOLLAR, xa, ((((y + adjustedCostY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawChars(@costString, 0, @len, ((((x + @adjustedCostX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + adjustedCostY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.vector
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/vector/CircleAnimation"
 
 module ::Org; module Allbinary; module Animation; module Vector
@@ -57,11 +59,11 @@ class AdjustedCircleAnimation < CircleAnimation
 
     def init(innerWidth)
         if ::Org::Allbinary::AndroidUtil.isAndroid()
-            widthPortion = (((innerWidth / 3) * 10) / 7)
-            @xAdjustment = -(@width >> 1) - widthPortion
+            widthPortion = (((((((((innerWidth).java_div(3)) * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_div(7))
+            @xAdjustment = ((((-((((((@width) >> ((1) & 31)) - widthPortion) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @yAdjustment = @xAdjustment
         else
-            @xAdjustment = -(@width >> 1) - innerWidth
+            @xAdjustment = ((((-((((((@width) >> ((1) & 31)) - innerWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @yAdjustment = @xAdjustment
         end
     end
@@ -70,7 +72,7 @@ class AdjustedCircleAnimation < CircleAnimation
 
     def paintXY(graphics, x, y)
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
-        graphics.drawArc(x + @xAdjustment, y + @yAdjustment, @width, @height, 0, @TOTAL_ANGLE)
+        graphics.drawArc(((((x + @xAdjustment) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @yAdjustment) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @width, @height, 0, @TOTAL_ANGLE)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end

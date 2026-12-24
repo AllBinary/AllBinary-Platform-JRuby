@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/StringBufferInputStream"
 # require "javax/xml/transform/URIResolver"
 # require "javax/xml/transform/stream/StreamSource"
@@ -81,14 +83,14 @@ class AbTransformer
     def translate(xmlDocumentStr)
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().XMLLOGGING)
-                @logUtil.putF("xml: \n" + xmlDocumentStr, self, "translate(String xmlDocumentStr)")
+                @logUtil.putF("xml: \n" + (xmlDocumentStr).java_text, self, "translate(String xmlDocumentStr)")
             end
             if self.getURIResolver() == nil
                 raise StandardError.new("No URIResolver")
             end
             result = ::Org::Allbinary::DataPackage::Tree::Dom::XslHelper.getInstance().translate(self.getURIResolver(), StreamSource.new(self.getInputStream()), StreamSource.new(StringBufferInputStream.new(xmlDocumentStr)))
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().XSLLOGGING)
-                @logUtil.putF("translated xml: " + result, self, "translate(String xmlDocumentStr)")
+                @logUtil.putF("translated xml: " + (result).java_text, self, "translate(String xmlDocumentStr)")
             end
             transformInfoObjectConfigGeneratorInterface = ::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::Generator::TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(self.getTransformInfoInterface())
             return transformInfoObjectConfigGeneratorInterface.process(result)

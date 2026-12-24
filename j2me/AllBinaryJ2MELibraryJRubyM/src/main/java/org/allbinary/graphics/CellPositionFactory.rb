@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics
 
@@ -50,10 +52,14 @@ class CellPositionFactory
         @cellPositionArray = Array.new(columns) { Array.new(rows, nil) }
         @columns = columns
         @rows = rows
-        (0...columns).each do |column|
-            (0...rows).each do |row|
+        column = 0
+        while column < columns
+            row = 0
+            while row < rows
                 self.createInstance(column, row)
+                row += 1
             end
+            column += 1
         end
     end
     

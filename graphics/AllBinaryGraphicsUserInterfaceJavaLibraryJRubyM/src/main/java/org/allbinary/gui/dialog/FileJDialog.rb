@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.gui.dialog
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/EventQueue"
 # require "java/awt/Frame"
 # require "java/awt/event/ActionEvent"
@@ -88,13 +90,13 @@ class FileJDialog < JDialog
     
 
     def jFileChooser1ActionPerformed(evt)
-        @logUtil.putF("Starting Action Command: " + (evt.getActionCommand()).to_s, self, "ActionPerformed")
+        @logUtil.putF("Starting Action Command: " + (evt.getActionCommand()).java_text, self, "ActionPerformed")
         files = self.getJFileChooser1().getSelectedFiles()
         if evt.getActionCommand() == self.getJFileChooser1().CANCEL_SELECTION
             self.setVisible(false)
         end
         if evt.getActionCommand() == self.getJFileChooser1().APPROVE_SELECTION
-            if files != nil && files.length > 0
+            if !(files).equal?(nil) && files.length > 0
                 @finishedListenerInterface.onFiles(files)
             end
         end
@@ -130,9 +132,8 @@ end
 module ::Org; module Allbinary; module ThreadPackage; autoload :ARunnable, "org/allbinary/thread/ARunnable" unless const_defined?(:ARunnable, false); end; end; end
 module ::JavaRuntime; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
+module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
 autoload :FileJDialogListenerInterface, "org/allbinary/gui/dialog/FileJDialogListenerInterface" unless const_defined?(:FileJDialogListenerInterface, false)
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
 
 end; end; end; end
 

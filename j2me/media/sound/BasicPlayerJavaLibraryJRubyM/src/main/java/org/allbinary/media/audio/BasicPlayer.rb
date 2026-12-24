@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/media/Player"
 require "org/allbinary/media/audio/Controllable2"
 

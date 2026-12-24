@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score.displayable
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/displayable/canvas/GameCommandCanvas"
 require "org/allbinary/game/score/HighScoresResultsListener"
 
@@ -114,7 +116,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
 
     def setHighScoresArray(highScoresArray)
         begin
-            if highScoresArray != nil
+            if !(highScoresArray).equal?(nil)
                 @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).appendint(highScoresArray.length).to_s, self, "setHighScoresArray")
             else
                 @logUtil.putF(@commonStrings.START, self, "setHighScoresArray")
@@ -135,7 +137,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
         gameCommandsFactory = ::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance()
         if @highScoreCommandsFactory.isHighScoreCommand(command)
             index = @highScoreCommandsFactory.getIndex(command)
-            nextIndex = index + 1
+            nextIndex = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             highScoresArray = @highScoresHelper.getHighScoresArray()
             if nextIndex >= highScoresArray.length
                 nextIndex = 0

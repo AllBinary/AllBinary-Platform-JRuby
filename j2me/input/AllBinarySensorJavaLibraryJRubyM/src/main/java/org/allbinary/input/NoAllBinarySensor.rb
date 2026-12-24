@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/AllBinarySensor"
 
 module ::Org; module Allbinary; module Input

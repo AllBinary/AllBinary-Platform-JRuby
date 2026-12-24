@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.system
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module System
 
@@ -24,9 +26,9 @@ class Memory
     def self.getInfo()
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("Memory: Free: ")
-        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().freeMemory()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().freeMemory()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
         stringBuffer.append(" Total: ")
-        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().totalMemory()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendlong(((::JavaRuntime::Lang::Runtime.getRuntime().totalMemory()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
         return stringBuffer.to_s
     end
 end

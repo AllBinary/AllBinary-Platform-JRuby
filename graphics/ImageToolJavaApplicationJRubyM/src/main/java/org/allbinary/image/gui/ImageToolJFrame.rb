@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.image.gui
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/util/Arrays"
 # require "javax/imageio/ImageIO"
@@ -358,7 +360,7 @@ class ImageToolJFrame < JFrame
                 define_method(:compare) do |file1, file2|
                     fileNameIndexValue1 = extractIndexNumberIfAnyFromFileName(file1.getName())
                     fileNameIndexValue2 = extractIndexNumberIfAnyFromFileName(file2.getName())
-                    return fileNameIndexValue1 - fileNameIndexValue2
+                    return ((((fileNameIndexValue1 - fileNameIndexValue2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 java_overload :compare, 2
                 
@@ -369,7 +371,7 @@ class ImageToolJFrame < JFrame
                         start = (name.rindex("_") || -1) + 1
                         end_ = (name.rindex(".") || -1)
                         number = name[start...end_]
-                        i = Integer(number)
+                        i = Integer(number, 10)
                     rescue StandardError => e
                         i = 0
                     end
@@ -378,11 +380,13 @@ class ImageToolJFrame < JFrame
                 java_overload :extractIndexNumberIfAnyFromFileName, 1
             end.new())
             bufferedImageArray = Array.new(files.length, nil)
-            (0...files.length).each do |index|
+            index = 0
+            while index < files.length
                 bufferedImageArray[index] = ImageIO.read(files[index])
                 if bufferedImageArray[index] == nil
-                    raise StandardError.new("Unable to read file: " + (files[index].getPath()).to_s)
+                    raise StandardError.new("Unable to read file: " + (files[index].getPath()).java_text)
                 end
+                index += 1
             end
             @imageProcessorInput = ::Org::Allbinary::Media::Image::ImageProcessorInput.new(files, bufferedImageArray)
             @fileJDialog.setVisible(false)
@@ -659,6 +663,8 @@ module ::Org; module Allbinary; module Media; module Image; module Analysis; aut
 module ::Org; module Allbinary; module Media; module Image; module Analysis; autoload :ImageAnalysisResults, "org/allbinary/media/image/analysis/ImageAnalysisResults" unless const_defined?(:ImageAnalysisResults, false); end; end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonPhoneStrings, "org/allbinary/string/CommonPhoneStrings" unless const_defined?(:CommonPhoneStrings, false); end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
+module ::Org; module Jdesktop; module Layout; autoload :LayoutStyle, "org/jdesktop/layout/LayoutStyle" unless const_defined?(:LayoutStyle, false); end; end; end
 autoload :CanvasImageJPanel, "org/allbinary/image/gui/CanvasImageJPanel" unless const_defined?(:CanvasImageJPanel, false)
 autoload :CreateIconImagesJPanel, "org/allbinary/image/gui/CreateIconImagesJPanel" unless const_defined?(:CreateIconImagesJPanel, false)
 autoload :ImageAnalysisResultsJPanel, "org/allbinary/image/gui/ImageAnalysisResultsJPanel" unless const_defined?(:ImageAnalysisResultsJPanel, false)
@@ -669,8 +675,6 @@ autoload :ResizeImageJPanel, "org/allbinary/image/gui/ResizeImageJPanel" unless 
 autoload :RotationImageJPanel, "org/allbinary/image/gui/RotationImageJPanel" unless const_defined?(:RotationImageJPanel, false)
 autoload :RotationSpriteImageJPanel, "org/allbinary/image/gui/RotationSpriteImageJPanel" unless const_defined?(:RotationSpriteImageJPanel, false)
 autoload :SpriteSplitterImageJPanel, "org/allbinary/image/gui/SpriteSplitterImageJPanel" unless const_defined?(:SpriteSplitterImageJPanel, false)
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
 
 begin
     ImageToolJFrame.java_static_fields

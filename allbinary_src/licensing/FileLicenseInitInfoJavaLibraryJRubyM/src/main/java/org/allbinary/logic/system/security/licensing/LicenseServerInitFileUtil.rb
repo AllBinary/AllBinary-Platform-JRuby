@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
 
@@ -64,7 +66,7 @@ class LicenseServerInitFileUtil
                     break
                 end
                 fileOutputStream.write(b)
-                index += 1
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             @logUtil.putF("Wrote Bytes: " + (index).to_s, self, @commonStrings.INIT)
             fileOutputStream.flush()

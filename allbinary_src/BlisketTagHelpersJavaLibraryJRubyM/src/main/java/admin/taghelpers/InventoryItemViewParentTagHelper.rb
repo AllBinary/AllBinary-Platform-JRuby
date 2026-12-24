@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Admin; module Taghelpers
 

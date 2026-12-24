@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/BaseImageAnimationFactory"
 
 module ::Org; module Allbinary; module Animation; module Image; module Sprite
@@ -70,7 +72,7 @@ class OneRowSpriteIndexedAnimationFactory < ::Org::Allbinary::Animation::Image::
 
     def initW(dx)
         self.init(dx, 0)
-        @animationFactoryInitializationVisitor.dx += -@animationFactoryInitializationVisitor.width >> 2
+        @animationFactoryInitializationVisitor.dx = ((((@animationFactoryInitializationVisitor.dx + ((((-(@animationFactoryInitializationVisitor.width) >> ((2) & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :initW, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.item.download
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
@@ -58,22 +60,24 @@ class DownloadableItemView
         hourDelta = calendar.get(::JavaRuntime::Util::Calendar::HOUR)
         minuteDelta = calendar.get(::JavaRuntime::Util::Calendar::MINUTE)
         secondDelta = calendar.get(::JavaRuntime::Util::Calendar::SECOND)
-        hashMap.put(DownloadItemData::VALID_TIME_YEARS, (yearDelta - year).to_s)
-        hashMap.put(DownloadItemData::VALID_TIME_MONTHS, (monthDelta - month).to_s)
-        hashMap.put(DownloadItemData::VALID_TIME_DAYS, (dayDelta - day).to_s)
-        hashMap.put(DownloadItemData::VALID_TIME_HOURS, (hourDelta - hour).to_s)
-        hashMap.put(DownloadItemData::VALID_TIME_MINUTES, (minuteDelta - minute).to_s)
-        hashMap.put(DownloadItemData::VALID_TIME_SECONDS, (secondDelta - second).to_s)
+        hashMap.put(DownloadItemData::VALID_TIME_YEARS, (((((yearDelta - year) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_s)
+        hashMap.put(DownloadItemData::VALID_TIME_MONTHS, (((((monthDelta - month) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_s)
+        hashMap.put(DownloadItemData::VALID_TIME_DAYS, (((((dayDelta - day) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_s)
+        hashMap.put(DownloadItemData::VALID_TIME_HOURS, (((((hourDelta - hour) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_s)
+        hashMap.put(DownloadItemData::VALID_TIME_MINUTES, (((((minuteDelta - minute) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_s)
+        hashMap.put(DownloadItemData::VALID_TIME_SECONDS, (((((secondDelta - second) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_s)
         keySet = hashMap.keySet()
         node = document.createElement(DownloadItemData::NAME)
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         nameArray = keySet.toArray()
         size = nameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             name = nameArray[index]
             value = hashMap.get(name)
             value = stringUtil.getNonNull(value)
             node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, name, value))
+            index += 1
         end
         return node
     end

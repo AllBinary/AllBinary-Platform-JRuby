@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 

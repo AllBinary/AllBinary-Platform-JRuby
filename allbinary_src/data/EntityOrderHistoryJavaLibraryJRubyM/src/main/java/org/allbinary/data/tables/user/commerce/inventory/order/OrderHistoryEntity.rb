@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.inventory.order
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityInterface"
 
@@ -132,7 +134,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put("Command Failed: " + (vector).to_s, self, INSERT, e)
+                @logUtil.put("Command Failed: " + (vector).java_text, self, INSERT, e)
             end
         end
     end
@@ -205,10 +207,12 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
         whereHashMap.put(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, storeFrontInterface.getName())
         orderHashMapVector = OrderHistoryEntity.superclass.java_super_method(:getRows, 1).bind(self).call(whereHashMap)
         size = orderHashMapVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             orderReviewHashMap = orderHashMapVector.get(i)
             orderReview = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistory.new(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::Basket.new(), orderReviewHashMap)
             orderReviewVector.add(orderReview)
+            i += 1
         end
         return orderReviewVector
     end
@@ -222,10 +226,12 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
         whereHashMap.put(::Org::Allbinary::Business::User::UserData::USERNAME, userName)
         orderHashMapVector = OrderHistoryEntity.superclass.java_super_method(:getRows, 1).bind(self).call(whereHashMap)
         size = orderHashMapVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             orderReviewHashMap = orderHashMapVector.get(index)
             orderReview = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistory.new(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::Basket.new(), orderReviewHashMap)
             orderReviewVector.add(orderReview)
+            index += 1
         end
         return orderReviewVector
     end
@@ -238,10 +244,12 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
         whereHashMap.put(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::STATUS, status)
         orderHashMapVector = OrderHistoryEntity.superclass.java_super_method(:getRowsWhereBetween, 4).bind(self).call(whereHashMap, ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::ORDERDATE, fromDate, toDate)
         size = orderHashMapVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             orderReviewHashMap = orderHashMapVector.get(index)
             orderReview = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistory.new(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::Basket.new(), orderReviewHashMap)
             orderReviewVector.add(orderReview)
+            index += 1
         end
         return orderReviewVector
     end
@@ -252,10 +260,12 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
         orderReviewVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         orderHashMapVector = OrderHistoryEntity.superclass.java_super_method(:getRowsWhereBetween, 3).bind(self).call(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::ORDERDATE, fromDate, toDate)
         size = orderHashMapVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             orderReviewHashMap = orderHashMapVector.get(index)
             orderReview = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistory.new(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::Basket.new(), orderReviewHashMap)
             orderReviewVector.add(orderReview)
+            index += 1
         end
         return orderReviewVector
     end

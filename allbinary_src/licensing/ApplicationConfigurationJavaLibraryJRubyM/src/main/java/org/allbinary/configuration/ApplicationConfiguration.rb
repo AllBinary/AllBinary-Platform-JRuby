@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.configuration
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Configuration
 
@@ -69,7 +71,7 @@ class ApplicationConfiguration
         else
             raise StandardError.new("Invalid ShowTitleBar ActivityConfiguration")
         end
-        @logUtil.putF("Read Configuration: " + self.to_s, self, "read")
+        @logUtil.putF("Read Configuration: " + (self.to_s).java_text, self, "read")
     end
     
 
@@ -77,7 +79,7 @@ class ApplicationConfiguration
     def write()
         closeable = ::Org::Allbinary::Logic::Io::NullCloseable::NULL_CLOSEABLE
         begin
-            @logUtil.putF("Write Configuration: " + self.to_s, self, "write")
+            @logUtil.putF("Write Configuration: " + (self.to_s).java_text, self, "write")
             fileInputStreamFactory = ::Org::Allbinary::Logic::Io::FileStreamFactory.getInstance()
             fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, @FILE)
             dataOutputStream = ::Org::Allbinary::Logic::Io::AbDataOutputStream.new(fileOutputStream)

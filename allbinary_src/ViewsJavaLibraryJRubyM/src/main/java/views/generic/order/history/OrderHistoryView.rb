@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.order.history
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
@@ -55,11 +57,13 @@ class OrderHistoryView < ::Views::Business::Context::Modules::Storefront::HttpSt
             orderHistoryEntity = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntity.new()
             orderReviewVector = orderHistoryEntity.getOrders(self.getWeblisketSession().getUserName())
             size = orderReviewVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 orderHistory = orderReviewVector.get(index)
                 orderHistoryNode = orderHistory.toXmlNode(document)
                 orderNode = document.createElement(orderHistory.getPaymentMethod())
                 node.appendChild(orderHistory.toXmlNode(document))
+                index += 1
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("Attempt to View a users order history", self, "view")

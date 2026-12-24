@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/game/layer/SelectionHudPaintable"
 
@@ -49,11 +51,11 @@ class RTSLayerHudPaintable < SelectionHudPaintable
         RTSLayerHudPaintable.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
         font = graphics.getFont()
         @fontHeight = font.getHeight()
-        @costY1 = (@y + ((@weaponProperties.length + 1) * @fontHeight))
+        @costY1 = (((((@y + ((@weaponProperties.length + 1) * @fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if !(::Org::Allbinary::AndroidUtil.isAndroid())
             @costY = @costY1
         else
-            @costY = (@y + ((@weaponProperties.length + 2) * @fontHeight))
+            @costY = (((((@y + ((@weaponProperties.length + 2) * @fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
@@ -71,8 +73,10 @@ class RTSLayerHudPaintable < SelectionHudPaintable
     def paint(graphics)
         RTSLayerHudPaintable.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
         size = @weaponProperties.length
-        (0...size).each do |index|
-            graphics.drawString(@weaponProperties[index], @textX, @y + ((index + 1) * @fontHeight), 0)
+        index = 0
+        while index < size
+            graphics.drawString(@weaponProperties[index], @textX, ((((@y + ((index + 1) * @fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+            index += 1
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

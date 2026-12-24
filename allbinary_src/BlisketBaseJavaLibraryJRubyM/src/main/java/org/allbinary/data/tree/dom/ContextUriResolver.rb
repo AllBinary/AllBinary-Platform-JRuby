@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/xml/transform/Source"
 # require "javax/xml/transform/TransformerException"
 # require "javax/xml/transform/URIResolver"
@@ -76,7 +78,7 @@ class ContextUriResolver
 
     def toString()
         begin
-            return ::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().INSTALLPATH + @uriResolverStrings.IMPORT_URL
+            return (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().INSTALLPATH).java_text + (@uriResolverStrings.IMPORT_URL).java_text
         rescue StandardError => e
             return "ContextUriResolver - Does not work without webapp path should be changed"
         end

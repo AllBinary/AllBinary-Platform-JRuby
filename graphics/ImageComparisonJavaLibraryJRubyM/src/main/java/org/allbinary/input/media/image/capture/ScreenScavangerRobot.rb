@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.media.image.capture
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Dimension"
 # require "java/awt/Rectangle"
 # require "java/awt/Toolkit"

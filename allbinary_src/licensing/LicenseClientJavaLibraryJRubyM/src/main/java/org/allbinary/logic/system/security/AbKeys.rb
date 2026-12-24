@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.security
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Security
 
@@ -40,7 +41,7 @@ class AbKeys
     def getKey(abeClientInformation, keyName)
         java_monitor.synchronize do
         begin
-            @logUtil.putF("Getting Key: " + keyName, self, "getKey")
+            @logUtil.putF("Getting Key: " + (keyName).java_text, self, "getKey")
             if (keyName <=> "DirectX 8") == 0 || (keyName <=> "DirectX") == 0 || (keyName <=> "Low Level") == 0 || (keyName <=> "System Drivers") == 0
                 return "Temp For Input Library"
             end

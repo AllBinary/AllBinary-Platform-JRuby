@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic.notification
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 require "org/allbinary/game/layer/hud/event/GameNotificationListenerInterface"
 

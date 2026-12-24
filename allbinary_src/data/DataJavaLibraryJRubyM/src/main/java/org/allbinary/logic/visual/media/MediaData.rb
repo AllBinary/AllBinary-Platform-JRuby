@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.media
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Media
 
@@ -31,7 +33,7 @@ class MediaData
     def initialize(a_Name)
         jfields_org_allbinary_logic_visual_media_MediaData
         @name = a_Name
-        @extension = "." + @name
+        @extension = "." + (@name).java_text
         @type = MediaTypeData.getInstance().NOT_RESIZABLE_MEDIA
         @@hashMap.put(a_Name, self)
     end
@@ -53,7 +55,7 @@ class MediaData
     
 
     def isConvertableTo(mediaData)
-        if self == MediaDataFactory.getInstance().GIF && mediaData == MediaDataFactory.getInstance().JPG
+        if (self).equal?(MediaDataFactory.getInstance().GIF) && mediaData == MediaDataFactory.getInstance().JPG
             return true
         end
         return false

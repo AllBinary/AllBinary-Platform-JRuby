@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/Paintable"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
@@ -43,12 +45,12 @@ class TouchButtonsPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @basicSetColorUtil.setBasicColorP3(graphics, @foregroundBasicColor, @foregroundColor)
         touchButton = nil
         index = list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             touchButton = list.objectArray[index]
             touchButton.paint(graphics)
         end
         index = list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             touchButton = list.objectArray[index]
             touchButton.paintHint(graphics)
         end

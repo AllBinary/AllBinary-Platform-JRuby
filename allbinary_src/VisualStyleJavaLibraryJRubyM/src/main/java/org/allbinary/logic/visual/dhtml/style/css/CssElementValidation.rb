@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.css
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationInterface"
 require "org/allbinary/logic/visual/dhtml/style/css/CssElementView"
 

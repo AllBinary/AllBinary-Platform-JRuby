@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/KeyEvent"
 
 module ::Org; module Allbinary; module Input
@@ -31,9 +33,11 @@ class KeySingletonFactory
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         _STATIC_BLOCK = "Static Block"
         begin
-            (0...@@keyArray.length).each do |index|
+            index = 0
+            while index < @@keyArray.length
                 keyAsString = KeyEvent.getKeyText(@@keyArray[index])
                 @@keyStringHashtable.put(keyAsString, @@keyArray[index])
+                index += 1
             end
         rescue StandardError => e
             logUtil.put(commonStrings.EXCEPTION, "KeySingleFactory", _STATIC_BLOCK, e)

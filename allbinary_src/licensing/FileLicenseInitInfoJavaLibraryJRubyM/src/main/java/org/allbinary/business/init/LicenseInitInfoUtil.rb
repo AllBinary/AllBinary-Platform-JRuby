@@ -15,6 +15,7 @@
 # package org.allbinary.business.init
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Init
 
@@ -51,7 +52,7 @@ class LicenseInitInfoUtil
     def write(initData)
         java_monitor.synchronize do
         if @filePath == @stringUtil.EMPTY_STRING
-            @filePath = ::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH
+            @filePath = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH).java_text
         end
         begin
             tsUtil = ::Org::Allbinary::TsUtil.getInstance()
@@ -61,12 +62,14 @@ class LicenseInitInfoUtil
             numberOfLicenseServers = initData.getNumberOfServers()
             dataOutputStream.writeInt(numberOfLicenseServers)
             licenseServerCrypted = nil
-            (0...numberOfLicenseServers).each do |index|
+            index = 0
+            while index < numberOfLicenseServers
                 licenseServerCrypted = tsUtil.getByteArray(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(3).encrypt(initData.getServer(index)))
                 dataOutputStream.writeUTF(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.encode(licenseServerCrypted))
+                index += 1
             end
         rescue StandardError => e
-            @logUtil.put("Command Failed: " + @INITFILENAME, self, "write", e)
+            @logUtil.put("Command Failed: " + (@INITFILENAME).java_text, self, "write", e)
             ::Org::Allbinary::Logic::Io::FileStreamFactory.getInstance().delete(@filePath, @INITFILENAME)
             raise e
         end
@@ -87,10 +90,10 @@ class LicenseInitInfoUtil
         java_monitor.synchronize do
         _METHOD_NAME = "readAgain"
         if @filePath == @stringUtil.EMPTY_STRING
-            @filePath = ::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH
+            @filePath = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH).java_text
         end
         begin
-            @logUtil.putF("LicenseInitInfo File: " + @INITFILENAME, self, _METHOD_NAME)
+            @logUtil.putF("LicenseInitInfo File: " + (@INITFILENAME).java_text, self, _METHOD_NAME)
             fileStreamFactory = ::Org::Allbinary::Logic::Io::FileStreamFactory.getInstance()
             iFile = fileStreamFactory.getFileInputStreamInstance(@filePath, @INITFILENAME)
             if iFile != nil
@@ -102,23 +105,25 @@ class LicenseInitInfoUtil
                 numberOfLicenseServers = iData.readInt()
                 _NEXT_FILE = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).append(" License Server From File: ").to_s
                 licenseServerDecoded = nil
-                (0...numberOfLicenseServers).each do |index|
+                index = 0
+                while index < numberOfLicenseServers
                     decodedByteArray = ::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF())
                     licenseServerDecoded = decodedByteArray.pack("c*").force_encoding("UTF-8")
                     initInfo.setServer(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(3).decrypt(licenseServerDecoded), index)
-                    @logUtil.putF(_NEXT_FILE + (initInfo.getServer(index)).to_s, self, _METHOD_NAME)
+                    @logUtil.putF((_NEXT_FILE).java_text + (initInfo.getServer(index)).java_text, self, _METHOD_NAME)
+                    index += 1
                 end
                 return initInfo
             else
-                raise StandardError.new("Could Not Load License InitInfo: " + @INITFILENAME)
+                raise StandardError.new("Could Not Load License InitInfo: " + (@INITFILENAME).java_text)
             end
         rescue StandardError => e
             begin
-                @logUtil.put("Command Failed: " + @INITFILENAME, self, _METHOD_NAME, e)
+                @logUtil.put("Command Failed: " + (@INITFILENAME).java_text, self, _METHOD_NAME, e)
             rescue StandardError => e2
-                @logUtil.put("LicenseInitInfo Read Retry: " + @INITFILENAME, self, "readAgain()", e2)
+                @logUtil.put("LicenseInitInfo Read Retry: " + (@INITFILENAME).java_text, self, "readAgain()", e2)
             end
-            raise StandardError.new("LicenseInitInfo Read Error: " + @INITFILENAME)
+            raise StandardError.new("LicenseInitInfo Read Error: " + (@INITFILENAME).java_text)
         end
         end
     end

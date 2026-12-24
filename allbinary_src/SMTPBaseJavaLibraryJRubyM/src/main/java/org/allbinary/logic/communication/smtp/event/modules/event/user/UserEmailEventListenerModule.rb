@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.event.modules.event.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; module Modules; module Event; module User
@@ -47,7 +49,7 @@ class UserEmailEventListenerModule
     # throws Exception
     def onEmailSendRequest(emailEvent)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
-            @logUtil.putF("Add Email To Que For Sending: " + emailEvent.to_s, self, "onEmailSendRequest")
+            @logUtil.putF("Add Email To Que For Sending: " + (emailEvent.to_s).java_text, self, "onEmailSendRequest")
         end
         to = @userInterface.getMainEmail()
         email = ::Org::Allbinary::Logic::Communication::Smtp::BasicEmail.new(emailEvent.getEmailInfo(), to)

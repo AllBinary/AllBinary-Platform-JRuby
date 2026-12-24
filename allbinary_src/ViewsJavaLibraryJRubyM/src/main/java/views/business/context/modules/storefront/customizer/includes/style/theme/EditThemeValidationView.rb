@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.includes.style.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/business/context/modules/storefront/customizer/includes/style/theme/ThemeCustomizerView"
 
@@ -49,7 +51,7 @@ class EditThemeValidationView < ThemeCustomizerView
             document.appendChild(domNodeInterface.toXmlNode(document))
             documentString = ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
-                @logUtil.putF("Setting Data: " + documentString, self, @commonStrings.CONSTRUCTOR)
+                @logUtil.putF("Setting Data: " + (documentString).java_text, self, @commonStrings.CONSTRUCTOR)
             end
             self.getTransformInfoInterface().setData(documentString)
             return isValid

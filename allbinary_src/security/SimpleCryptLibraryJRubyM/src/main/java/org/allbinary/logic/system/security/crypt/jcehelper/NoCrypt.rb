@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/init/crypt/jcehelper/CryptInterface"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Crypt; module Jcehelper

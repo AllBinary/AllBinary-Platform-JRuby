@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/user/role/UserRole"
 
 module ::Org; module Allbinary; module Business; module User; module Role
@@ -36,14 +37,16 @@ class UserRoleB < UserRole
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(role))
             roleVector = UserRoleB.getAll()
             size = roleVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 userRole = roleVector.get(index)
                 if (role <=> userRole.to_s) == 0
                     return userRole
                 end
+                index += 1
             end
         end
-        raise StandardError.new("Unable to get role - Unknown Role = " + role)
+        raise StandardError.new("Unable to get role - Unknown Role = " + (role).java_text)
         end
     end
     

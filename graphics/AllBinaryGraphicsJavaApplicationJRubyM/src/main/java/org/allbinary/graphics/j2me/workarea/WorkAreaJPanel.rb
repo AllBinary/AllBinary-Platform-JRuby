@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Component"
 # require "java/awt/Dimension"
 # require "java/awt/GridBagLayout"
@@ -91,10 +92,12 @@ class WorkAreaJPanel < JPanel
             self.initMyComponents(dimension)
             canvasNodeList = workAreaDom.getCanvasNodes()
             numberOfFrames = canvasNodeList.size()
-            (0...numberOfFrames).each do |index|
+            index = 0
+            while index < numberOfFrames
                 node = canvasNodeList.get(index)
                 canvasJPanel = ::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasJPanel.new(@workAreaJTreeJPanel, self.getSize(), ::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasDom.new(node))
                 @canvasJPanelList.add(canvasJPanel)
+                index += 1
             end
             @selectedFrame = 0
             @canvasHolderJPanel.add(self.getCurrentFrame())
@@ -154,9 +157,11 @@ class WorkAreaJPanel < JPanel
     def getCanvasHashMap()
         canvasJPanelHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         size = @canvasJPanelList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             canvasJPanel = @canvasJPanelList.get(index)
             canvasJPanelHashMap.put(canvasJPanel.getTreeNode(), index)
+            index += 1
         end
         return canvasJPanelHashMap
     end
@@ -230,9 +235,11 @@ class WorkAreaJPanel < JPanel
 
     def changeZoom(factor)
         size = @canvasJPanelList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             canvasJPanel = @canvasJPanelList.get(index)
             canvasJPanel.getGrid().setZoom(canvasJPanel.getGrid().getZoom() + factor)
+            index += 1
         end
     end
     java_overload :changeZoom, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
@@ -247,7 +254,7 @@ class WorkAreaJPanel < JPanel
     def initDuplicate(newCanvasJPanel)
         if newCanvasJPanel != nil
             @canvasJPanelList.add(newCanvasJPanel)
-            self.select(@canvasJPanelList.size() - 1)
+            self.select(((((@canvasJPanelList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     java_overload :initDuplicate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasJPanel)) end
@@ -266,12 +273,14 @@ class WorkAreaJPanel < JPanel
 
     # throws Exception
     def autoRotate(increments, totalAngle)
-        incrementAngle = (totalAngle / increments)
-        (1...increments).each do |index|
+        incrementAngle = ((totalAngle).java_idiv(increments))
+        index = 1
+        while index < increments
             canvasJPanel = self.getCurrentFrame()
             newCanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.setAngle(incrementAngle * index)
+            newCanvasJPanel.setAngle(((((incrementAngle * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.initDuplicate(newCanvasJPanel)
+            index += 1
         end
     end
     java_overload :autoRotate, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
@@ -286,11 +295,13 @@ class WorkAreaJPanel < JPanel
 
     # throws Exception
     def autoExplode_j2(numberOfFrames, explodeType)
-        (1...numberOfFrames).each do |index|
+        index = 1
+        while index < numberOfFrames
             canvasJPanel = self.getCurrentFrame()
             newCanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.explode(index + 1, explodeType)
+            newCanvasJPanel.explode(((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), explodeType)
             self.initDuplicate(newCanvasJPanel)
+            index += 1
         end
     end
     
@@ -345,9 +356,11 @@ class WorkAreaJPanel < JPanel
         nameNode.appendChild(nameTextNode)
         framesNode = @@document.createElement(WorkAreaDom::FRAMES)
         size = @canvasJPanelList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             canvasJPanel = @canvasJPanelList.get(index)
             framesNode.appendChild(canvasJPanel.toDom())
+            index += 1
         end
         workAreaNode.appendChild(nameNode)
         workAreaNode.appendChild(framesNode)
@@ -530,12 +543,14 @@ class WorkAreaJPanel < JPanel
             while true
                 if self.isPlaying()
                     size = @canvasJPanelList.size()
-                    (0...size).each do |index|
+                    index = 0
+                    while index < size
                         if !(self.isPlaying())
                             break
                         end
                         self.select(index)
                         sleep((100) / 1000.0)
+                        index += 1
                     end
                 else
                     sleep((500) / 1000.0)

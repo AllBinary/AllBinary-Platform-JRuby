@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
@@ -63,7 +65,7 @@ class PressGameKeyEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     # throws Exception
     def fireEvent(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 playerGameInput = @list.objectArray[index]
                 playerGameInput.onPressGameKeyEvent(eventObject)

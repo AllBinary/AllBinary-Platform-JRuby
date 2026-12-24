@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -23,12 +25,12 @@ class FixedPoint
     
 
     def toFixed_j1_1(val)
-        return ((val * 65536.0)).to_i
+        return ((val * 65536.0)).java_d2i
     end
     
 
     def toFixed_j1_2(val)
-        return ((val * 65536.0)).to_i
+        return ((val * 65536.0)).java_d2i
     end
 
     def toFixed(*java_overload_args)
@@ -43,17 +45,17 @@ class FixedPoint
     
 
     def mul(a, b)
-        return ((a * b) >> 16)
+        return (((((((((jw = (a * b)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))) >> ((16) & 63))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def div(a, b)
-        return (((a) << 16) / b)
+        return (((((((((jw = (((a)) << ((16) & 63))) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))).java_div(b))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def toInt(fixed)
-        return fixed >> 16
+        return (fixed) >> ((16) & 31)
     end
 
     def self.instance()

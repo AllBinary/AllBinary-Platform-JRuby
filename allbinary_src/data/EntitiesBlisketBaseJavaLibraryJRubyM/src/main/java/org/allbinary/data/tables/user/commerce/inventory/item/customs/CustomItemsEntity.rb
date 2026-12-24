@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.inventory.item.customs
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/inventory/item/customs/CustomItemsEntityInterface"
 

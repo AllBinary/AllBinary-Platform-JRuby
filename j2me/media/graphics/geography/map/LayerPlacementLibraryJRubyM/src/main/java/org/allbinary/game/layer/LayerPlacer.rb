@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer
 
@@ -38,9 +40,11 @@ class LayerPlacer
     def processList(list)
         size = list.size()
         layerPlacementInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerPlacementInterface = list.objectArray[index]
             self.process(layerPlacementInterface)
+            index += 1
         end
     end
     
@@ -76,14 +80,14 @@ class LayerPlacer
         if layerPlacementType == LayerPlacementTypeFactory.getInstance().MAP
             width = layerPlacementInterface.getWidth()
             height = layerPlacementInterface.getHeight()
-            x = ((@dimension.getX() - width) / 2)
-            y = ((@dimension.getY() - height) / 2)
+            x = (((@dimension.getX() - width)).java_div(2))
+            y = (((@dimension.getY() - height)).java_div(2))
             return pointFactory.createXY(x, y)
         elsif layerPlacementType == LayerPlacementTypeFactory.getInstance().UP
             width = layerPlacementInterface.getWidth()
             height = layerPlacementInterface.getHeight()
-            x = ((@dimension.getX() - width) / 2)
-            y = -height
+            x = (((@dimension.getX() - width)).java_div(2))
+            y = ((((-height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return pointFactory.createXY(x, y)
         else
             raise StandardError.new("PlacementType Not Recognized")

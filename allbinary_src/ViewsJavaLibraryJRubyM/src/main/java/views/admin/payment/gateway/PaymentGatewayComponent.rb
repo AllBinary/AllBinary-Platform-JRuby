@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.payment.gateway
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
 module ::Views; module Admin; module Payment; module Gateway

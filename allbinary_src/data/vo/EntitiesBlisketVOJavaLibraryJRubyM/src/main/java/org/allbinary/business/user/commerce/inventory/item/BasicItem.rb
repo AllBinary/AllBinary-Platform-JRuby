@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.item
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/user/commerce/inventory/item/ItemInterface"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Inventory; module Item

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/CustomTagSupport"

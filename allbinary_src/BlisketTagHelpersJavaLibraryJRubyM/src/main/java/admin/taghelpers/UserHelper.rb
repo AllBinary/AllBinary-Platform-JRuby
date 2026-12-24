@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/Table"
@@ -40,7 +42,7 @@ class UserHelper < Table
         @hashMap = hashMap
         @pageContext = pageContext
         @request = pageContext.getRequest()
-        @path = ::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH
+        @path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text
         @portion = ::Org::Allbinary::Business::Installer::Portion.new(hashMap)
     end
     
@@ -62,7 +64,7 @@ class UserHelper < Table
             end
             return success
         rescue StandardError => e
-            error = "Failed to remove user with " + (::Org::Allbinary::Business::User::UserData::USERNAME).to_s + " from User table"
+            error = "Failed to remove user with " + (::Org::Allbinary::Business::User::UserData::USERNAME).java_text + " from User table"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "delete()", e)
             end

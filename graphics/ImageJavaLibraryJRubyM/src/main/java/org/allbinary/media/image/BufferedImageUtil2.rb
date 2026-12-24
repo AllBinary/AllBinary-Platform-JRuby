@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/image/BufferedImage"
 
@@ -31,21 +33,23 @@ class BufferedImageUtil2
         if bufferedImageArray.length < columns
             columns = bufferedImageArray.length
         end
-        rows = (bufferedImageArray.length / columns)
-        if bufferedImageArray.length % columns != 0
-            rows += 1
+        rows = ((bufferedImageArray.length).java_idiv(columns))
+        if (bufferedImageArray.length).java_rem(columns) != 0
+            rows = ((((rows + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         bufferedImage = @imageUtil.create(bufferedImageArray[0].getWidth(nil) * columns, bufferedImageArray[0].getHeight(nil) * rows)
         g = bufferedImage.createGraphics()
         columnIndex = 0
         rowIndex = 0
-        (0...bufferedImageArray.length).each do |index|
-            if index / max != 0 && index % max == 0
-                rowIndex += 1
+        index = 0
+        while index < bufferedImageArray.length
+            if (index).java_idiv(max) != 0 && (index).java_rem(max) == 0
+                rowIndex = ((((rowIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 columnIndex = 0
             end
             g.drawImage(bufferedImageArray[index], bufferedImageArray[index].getWidth(nil) * columnIndex, bufferedImageArray[index].getHeight(nil) * rowIndex, bufferedImageArray[index].getWidth(nil), bufferedImageArray[index].getHeight(nil), nil)
-            columnIndex += 1
+            columnIndex = ((((columnIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
         g.dispose()
         return bufferedImage

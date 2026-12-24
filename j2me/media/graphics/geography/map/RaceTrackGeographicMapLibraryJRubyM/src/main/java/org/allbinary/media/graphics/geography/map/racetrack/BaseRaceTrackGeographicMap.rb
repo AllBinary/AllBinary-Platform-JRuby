@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/BasicGeographicMap"
 require "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface"
 
@@ -41,7 +43,7 @@ class BaseRaceTrackGeographicMap < ::Org::Allbinary::Media::Graphics::Geography:
         @miniGeographicMap = miniGeographicMap
         miniTiledLayer = @miniGeographicMap.getAllBinaryTiledLayer()
         if miniTiledLayer.getColumns() != self.getGeographicMapCellPositionFactory().getColumns()
-            error = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(((miniTiledLayer.getColumns()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(" != ").appendint(((self.getGeographicMapCellPositionFactory().getColumns()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s
+            error = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(((miniTiledLayer.getColumns()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(" != ").appendint(((self.getGeographicMapCellPositionFactory().getColumns()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             @logUtil.putF(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR)
             raise StandardError.new(error)

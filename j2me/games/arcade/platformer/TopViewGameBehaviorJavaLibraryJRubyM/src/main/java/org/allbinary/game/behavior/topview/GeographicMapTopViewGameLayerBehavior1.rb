@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.behavior.topview
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior"
 
 module ::Org; module Allbinary; module Game; module Behavior; module Topview
@@ -58,8 +60,8 @@ class GeographicMapTopViewGameLayerBehavior1 < GeographicMapTopViewLayerBehavior
 
     # throws Exception
     def getPosition(geographicMapInterfaceArray, layer, x, y)
-        xCellPosition = layer.getXP() + -x + layer.getWidth()
-        yCellPosition = layer.getYP() + -y + layer.getHeight()
+        xCellPosition = layer.getXP() + ((((-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getWidth()
+        yCellPosition = layer.getYP() + ((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getHeight()
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
     end
     java_overload :getPosition, 4 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end

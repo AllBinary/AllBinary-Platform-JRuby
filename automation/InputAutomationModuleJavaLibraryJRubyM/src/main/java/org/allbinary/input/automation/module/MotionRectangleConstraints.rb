@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Dimension"
 # require "java/awt/Rectangle"
 # require "java/awt/image/BufferedImage"

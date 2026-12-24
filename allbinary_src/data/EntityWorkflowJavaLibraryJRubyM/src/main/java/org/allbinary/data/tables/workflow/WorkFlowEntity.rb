@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.workflow
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/workflow/WorkFlowEntityInterface"
 
@@ -102,11 +104,13 @@ class WorkFlowEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             keysAndValues.put(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, storeName)
             hashMapVector = WorkFlowEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
             size = hashMapVector.size()
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 workFlowHashMap = hashMapVector.get(i)
                 if workFlowHashMap != nil
                     workFlowsVector.add(::Org::Allbinary::Logic::ControlPackage::Workflow::DbWorkFlowFactory.getInstance().getInstance(@abeClientInformation, workFlowHashMap))
                 end
+                i += 1
             end
             return workFlowsVector
         rescue StandardError => e

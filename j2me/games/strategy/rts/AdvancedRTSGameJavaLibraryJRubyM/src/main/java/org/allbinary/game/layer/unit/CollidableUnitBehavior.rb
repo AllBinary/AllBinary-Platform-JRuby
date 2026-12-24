@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.unit
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/SteeringVisitor"
 require "org/allbinary/game/layer/CollidableRTSBehavior"
 
@@ -118,7 +120,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
         tiledLayer = basicGeographicMap.getAllBinaryTiledLayer()
         if ownerLayer.getXP() < unitLayer.getXP() && ownerLayer.getX2() > unitLayer.getXP()
             diff = ownerLayer.getWidth() + 1
-            @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
+            @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, ((((-diff) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, partialPositionList)
             if !(dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList))
                 x = unitLayer.getXP() - diff
                 y = ownerLayer.getYP()
@@ -137,7 +139,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
         end
         if ownerLayer.getYP() < unitLayer.getYP() && ownerLayer.getY2() > unitLayer.getYP()
             diff = ownerLayer.getHeight() + 1
-            @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
+            @layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, ((((-diff) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), partialPositionList)
             if !(dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList))
                 x = ownerLayer.getXP()
                 y = unitLayer.getYP() - diff

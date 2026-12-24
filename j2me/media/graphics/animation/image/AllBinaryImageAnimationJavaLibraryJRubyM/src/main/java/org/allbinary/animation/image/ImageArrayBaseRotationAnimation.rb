@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -33,7 +35,7 @@ class ImageArrayBaseRotationAnimation < ::Org::Allbinary::Animation::RotationAni
     
 
     def initialize(originalImageArray, angleInfo, animationBehavior)
-        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance(360 / angleInfo.getAngleIncrementInfo().getAngleIncrement()), animationBehavior)
+        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance((360).java_div(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
         jfields_org_allbinary_animation_image_ImageArrayBaseRotationAnimation
         @originalImageArray = originalImageArray
         self.setImageArray(@imageModifierUtil.getImageArray(originalImageArray))
@@ -115,12 +117,16 @@ class ImageArrayBaseRotationAnimation < ::Org::Allbinary::Animation::RotationAni
     def close()
         disposalUtil = ::Org::Allbinary::DisposalUtil.getInstance()
         size2 = @imageArray.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             disposalUtil.disposeImage(@imageArray[index])
+            index += 1
         end
         size = @originalImageArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             disposalUtil.disposeImage(@originalImageArray[index])
+            index += 1
         end
         disposalUtil.disposeImage(@currentImage)
     end
@@ -131,12 +137,16 @@ class ImageArrayBaseRotationAnimation < ::Org::Allbinary::Animation::RotationAni
     def finalize()
         disposalUtil = ::Org::Allbinary::DisposalUtil.getInstance()
         size2 = @imageArray.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             disposalUtil.disposeImage(@imageArray[index])
+            index += 1
         end
         size = @originalImageArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             disposalUtil.disposeImage(@originalImageArray[index])
+            index += 1
         end
         disposalUtil.disposeImage(@currentImage)
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.search
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
 module ::Org; module Allbinary; module Media; module Image; module Search
@@ -64,15 +66,15 @@ class ImageComparisonSearch
         if !(@isSameWidth) || !(@isSameHeight)
             imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
             @logUtil.putF("Images were not the same size? Most likely a resolution change.", self, @commonStrings.CONSTRUCTOR)
-            @logUtil.putF("1: " + imageUtil.toString(bufferedImage), self, @commonStrings.CONSTRUCTOR)
-            @logUtil.putF("2: " + imageUtil.toString(bufferedImage2), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("1: " + (imageUtil.toString(bufferedImage)).java_text, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("2: " + (imageUtil.toString(bufferedImage2)).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     
 
     def getMatchingPercent()
         if @matchingPercent == (-1).to_f
-            @matchingPercent = (@pixelsThatMatch).to_f / ((@imageWidth * @imageHeight)).to_f
+            @matchingPercent = (@pixelsThatMatch).to_f / ((((((@imageWidth * @imageHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).to_f
         end
         return @matchingPercent
     end
@@ -89,7 +91,7 @@ class ImageComparisonSearch
     
 
     def toString()
-        return "ImageComparisonInfo: " + " Number Of Matching Pixels: " + (@pixelsThatMatch).to_s + "\nNumber Of Non-Matching Pixels: " + (self.getNonMatchingPixelVector().size()).to_s + "\nNumber Of Pixels Ignored: " + (@pixelsIgnored).to_s + "\nMatching Percentage: " + (self.getMatchingPercent()).to_s
+        return "ImageComparisonInfo: " + " Number Of Matching Pixels: " + (@pixelsThatMatch).to_s + "\nNumber Of Non-Matching Pixels: " + (self.getNonMatchingPixelVector().size()).to_s + "\nNumber Of Pixels Ignored: " + (@pixelsIgnored).to_s + "\nMatching Percentage: " + (self.getMatchingPercent()).java_float_text
     end
     alias_method :to_s, :toString
     

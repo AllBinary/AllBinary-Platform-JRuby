@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Game; module Layer; module Hud; module Event

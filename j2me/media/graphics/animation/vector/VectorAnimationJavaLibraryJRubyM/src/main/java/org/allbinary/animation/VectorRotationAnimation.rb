@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/VectorBaseRotationAnimation"
 
 module ::Org; module Allbinary; module Animation
@@ -23,7 +25,7 @@ class VectorRotationAnimation < VectorBaseRotationAnimation
     
 
     def initialize(currentPoints, basicColor, animationBehavior)
-        super(::Org::Allbinary::MathPackage::AngleInfo.getInstance((((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE / currentPoints.length)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768)), currentPoints, basicColor, animationBehavior)
+        super(::Org::Allbinary::MathPackage::AngleInfo.getInstance((((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).java_div(currentPoints.length))).to_i + 32768) % 65536 - 32768)), currentPoints, basicColor, animationBehavior)
         @angleInfo.adjustAngle(self.getFrame())
     end
     
@@ -49,7 +51,7 @@ class VectorRotationAnimation < VectorBaseRotationAnimation
     
 
     def adjustFrame(newAngle)
-        self.setFrame(@frameUtil.getFrameForAngle(newAngle, ((@angleInfo.getAngleIncrementInfo().getAngleIncrement()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })))
+        self.setFrame(@frameUtil.getFrameForAngle(newAngle, ((@angleInfo.getAngleIncrementInfo().getAngleIncrement()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })))
     end
     java_overload :adjustFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     

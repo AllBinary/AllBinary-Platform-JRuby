@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic
 
@@ -28,13 +30,15 @@ class GenericProfileCaptureWorkerFactory
     def self.getInstance(genericProfile)
         vector = genericProfile.getGenericProfileDataWorkerTypeVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             genericProfileDataWorkerType = vector.get(index)
             if genericProfileDataWorkerType == ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfileDataWorkerType::SCREEN_CAPTURE
                 return ::Org::Allbinary::Input::Media::Image::Capture::ScreenCaptureImagesWorker.new()
             elsif genericProfileDataWorkerType == ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfileDataWorkerType::SAVED_CAPTURE
                 return SavedCaptureImagesWorker.new(genericProfileDataWorkerType)
             end
+            index += 1
         end
         raise StandardError.new("No CaptureWorkerInterface specified in GenericProfile")
     end

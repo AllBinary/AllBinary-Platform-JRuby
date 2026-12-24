@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tables/TableMappingInterface"
 
 module ::Org; module Allbinary; module Business; module Context; module Configuration

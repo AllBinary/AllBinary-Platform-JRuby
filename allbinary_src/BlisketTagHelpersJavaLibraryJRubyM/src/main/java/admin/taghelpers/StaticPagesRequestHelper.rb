@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/business/context/AbContext"
@@ -61,7 +63,7 @@ class StaticPagesRequestHelper < ::Org::Allbinary::Business::Context::AbContext
             end
             storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(@storeName)
             adminEmailSubject = "Generated Static Pages Email Notification"
-            adminEmailTextBody = "Generated static pages for store: " + @storeName
+            adminEmailTextBody = "Generated static pages for store: " + (@storeName).java_text
             adminBasicEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::AdminEmailInfo.new(adminEmailSubject, adminEmailTextBody)
             storeAdminBasicEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::StoreEmailInfo.new(storeFrontInterface, adminEmailSubject, adminEmailTextBody)
             storeAdminEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::EmailInfo.new(storeAdminBasicEmailInfo)
@@ -103,8 +105,8 @@ class StaticPagesRequestHelper < ::Org::Allbinary::Business::Context::AbContext
     def makePublic()
         begin
             storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(@storeName)
-            fromAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(storeFrontInterface.getTestHtmlPath() + storeFrontInterface.getStaticPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-            toAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + storeFrontInterface.getName() + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s + (storeFrontInterface.getStaticPath()).to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+            fromAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((storeFrontInterface.getTestHtmlPath()).java_text + (storeFrontInterface.getStaticPath()).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+            toAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (storeFrontInterface.getName()).java_text + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text + (storeFrontInterface.getStaticPath()).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copy(fromAbPath, toAbPath)
             success = "Made Public"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)

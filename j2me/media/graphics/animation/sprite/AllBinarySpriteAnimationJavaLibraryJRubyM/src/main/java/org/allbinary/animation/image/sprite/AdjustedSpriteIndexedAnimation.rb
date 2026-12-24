@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/sprite/SpriteIndexedAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image; module Sprite
@@ -38,14 +40,14 @@ class AdjustedSpriteIndexedAnimation < SpriteIndexedAnimation
 
     def paintFrame(graphics, frame, x, y)
         self.setFrame(frame)
-        @sprite.setPosition(x + @dx, y + @dy)
+        @sprite.setPosition(((((x + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         AdjustedSpriteIndexedAnimation.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
     java_overload :paintFrame, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def paintXY(g, x, y)
-        @sprite.setPosition(x + @dx, y + @dy)
+        @sprite.setPosition(((((x + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         AdjustedSpriteIndexedAnimation.superclass.java_super_method(:paint, 1).bind(self).call(g)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math.vector
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage; module Vector
 
@@ -35,17 +37,17 @@ class AxisMathVectorUtil
     
 
     def calculateX(magnitude, angle)
-        return magnitude * @noDecimalTrigTable.cos(angle) / 10
+        return (magnitude * @noDecimalTrigTable.cos(angle)).java_div(10)
     end
     
 
     def calculateY(magnitude, angle)
-        return magnitude * @noDecimalTrigTable.sin(angle) / 10
+        return (magnitude * @noDecimalTrigTable.sin(angle)).java_div(10)
     end
     
 
     def calculateZ(magnitude, otherAngle)
-        return magnitude * @noDecimalTrigTable.sin(otherAngle) / 10
+        return (magnitude * @noDecimalTrigTable.sin(otherAngle)).java_div(10)
     end
 
     def self.instance()

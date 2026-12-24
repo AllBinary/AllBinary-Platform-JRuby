@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.address
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"
 
@@ -135,7 +137,7 @@ class StreetAddress
 
     def log()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-            @logUtil.putF("Created Address: \n" + (self.toHashMap()).to_s, self, "log")
+            @logUtil.putF("Created Address: \n" + (self.toHashMap()).java_text, self, "log")
         end
     end
     
@@ -306,10 +308,12 @@ class StreetAddress
         keyArray = keySet.toArray()
         size = keyArray.length
         node = document.createElement(StreetAddressData::ADDRESS)
-        (0...size).each do |i|
+        i = 0
+        while i < size
             name = keyArray[i]
             value = stringUtil.getNonNull(hashMap.get(name))
             node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, name, value))
+            i += 1
         end
         return node
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsConstructor"
 require "org/allbinary/util/BasicArrayList"

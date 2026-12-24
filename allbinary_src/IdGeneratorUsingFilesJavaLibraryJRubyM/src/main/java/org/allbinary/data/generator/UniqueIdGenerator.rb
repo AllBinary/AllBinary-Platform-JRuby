@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 require "org/allbinary/data/generator/IdGeneratorInterface"
 
@@ -72,7 +73,7 @@ class UniqueIdGenerator
             @id = idData.readLong()
             idOutFile = ::Org::Allbinary::Logic::Io::AbFileOutputStream.createFromAbFile(@newFile)
             idOutData = ::Org::Allbinary::Logic::Io::AbDataOutputStream.new(idOutFile)
-            idOutData.writeLong(@id + 1)
+            idOutData.writeLong(((jw = (@id + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
             idLong = @id
             return idLong.to_s
         rescue StandardError => e

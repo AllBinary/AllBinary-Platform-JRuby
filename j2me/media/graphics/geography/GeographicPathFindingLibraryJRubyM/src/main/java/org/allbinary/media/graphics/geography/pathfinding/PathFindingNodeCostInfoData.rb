@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.pathfinding
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Pathfinding
 
@@ -22,7 +24,7 @@ class PathFindingNodeCostInfoData
 
     def jfields_org_allbinary_media_graphics_geography_pathfinding_PathFindingNodeCostInfoData
         @MAX_TOTAL_COST = 2147483647
-        @MAX_NODE_COST = 2147483647 / 10000
+        @MAX_NODE_COST = (2147483647).java_div(10000)
     end
     
 

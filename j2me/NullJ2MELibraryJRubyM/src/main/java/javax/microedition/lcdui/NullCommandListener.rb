@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package javax.microedition.lcdui
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/CommandListener"
 
 module ::Javax; module Microedition; module Lcdui

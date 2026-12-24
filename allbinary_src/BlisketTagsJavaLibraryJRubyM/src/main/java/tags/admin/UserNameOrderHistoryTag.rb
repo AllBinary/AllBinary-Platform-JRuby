@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.admin
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/StoreValidationTransformTag"
 
@@ -48,7 +50,7 @@ class UserNameOrderHistoryTag < ::Tags::StoreValidationTransformTag
             if self.getCommand() != nil
                 if self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::VIEW) == 0
                 else
-                    raise StandardError.new("No Such View Command: " + (self.getCommand()).to_s)
+                    raise StandardError.new("No Such View Command: " + (self.getCommand()).java_text)
                 end
                 return UserNameOrderHistoryTag.superclass.java_super_method(:doStartTag, 0).bind(self).call()
             end

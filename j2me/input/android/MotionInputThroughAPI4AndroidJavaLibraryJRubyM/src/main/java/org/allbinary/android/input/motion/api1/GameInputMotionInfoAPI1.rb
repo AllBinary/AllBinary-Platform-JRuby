@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.motion.api1
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/input/motion/GameInputMotionInfo"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion; module Api1

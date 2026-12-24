@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.address.billing
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
@@ -50,9 +52,11 @@ class BillingAddressesView < ::Views::Business::Context::Modules::Storefront::Ht
         begin
             billingAddressesNode = document.createElement(::Org::Allbinary::Business::User::Address::BillingAddressData::MULTIPLE)
             size = @streetAddresses.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 streetAddress = @streetAddresses.get(index)
                 billingAddressesNode.appendChild(streetAddress.toXmlNode(document))
+                index += 1
             end
             billingAddressesNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Business::User::Address::StreetAddressData::NUMBEROFADDRESSES, @streetAddresses.size().to_s))
             return billingAddressesNode

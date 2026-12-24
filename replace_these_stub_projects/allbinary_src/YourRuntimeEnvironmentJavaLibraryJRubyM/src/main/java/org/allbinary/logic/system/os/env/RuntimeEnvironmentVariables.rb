@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.os.env
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os; module Env
 
@@ -56,7 +58,7 @@ class RuntimeEnvironmentVariables
             while ((keyValuePair = bufferedReader.readLine())) != nil
                 index = (keyValuePair.index("=") || -1)
                 key = keyValuePair[0...index]
-                value = keyValuePair[index + 1..]
+                value = keyValuePair[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
                 environmentVariables.put(key, value)
             end
             return environmentVariables
@@ -108,7 +110,7 @@ class RuntimeEnvironmentVariables
     def updateLibraryPath(libPath)
         begin
             existingPath = self.getLibraryPath()
-            ::JavaRuntime::Lang::System.setProperty("java.library.path", libPath + ":" + existingPath)
+            ::JavaRuntime::Lang::System.setProperty("java.library.path", (libPath).java_text + ":" + (existingPath).java_text)
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().OSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "updateLibraryPath()", e)
@@ -157,7 +159,7 @@ class RuntimeEnvironmentVariables
             operatingSystemInterface = ::Org::Allbinary::Logic::System::Os::OperatingSystemFactory.getInstance().getOperatingSystemInstance()
             operatingSystems = ::Org::Allbinary::Logic::System::Os::OperatingSystems.getInstance()
             osName = operatingSystemInterface.getName()
-            windowsCommand = "cmd.exe /c set" + var + "=" + val
+            windowsCommand = "cmd.exe /c set" + (var).java_text + "=" + (val).java_text
             if (osName <=> operatingSystems.LINUX) == 0
                 raise StandardError.new()
             elsif (osName.index(operatingSystems.WINDOWS) || -1) >= 0

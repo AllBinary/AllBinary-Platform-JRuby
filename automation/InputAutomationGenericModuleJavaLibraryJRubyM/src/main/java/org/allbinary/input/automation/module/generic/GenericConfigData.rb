@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic
 
@@ -30,9 +32,9 @@ class GenericConfigData
         const_set(:CONFIG_PATH, "modules/configs/")
         const_set(:FREE_MMO_GAME_MODULE_RELATIVE_PATH, "free/")
         begin
-            const_set(:MODULE_RELATIVE_PATH, (GenericConfigData::RELATIVE_PATH + GenericConfigData::CONFIG_PATH).to_s + "allbinary/input/automation/module/")
-            const_set(:GAME_MODULE_RELATIVE_PATH, (GenericConfigData::MODULE_RELATIVE_PATH).to_s + "game/")
-            const_set(:MMO_GAME_MODULE_RELATIVE_PATH, (GenericConfigData::GAME_MODULE_RELATIVE_PATH).to_s + "mmog/")
+            const_set(:MODULE_RELATIVE_PATH, (GenericConfigData::RELATIVE_PATH).java_text + (GenericConfigData::CONFIG_PATH).java_text + "allbinary/input/automation/module/")
+            const_set(:GAME_MODULE_RELATIVE_PATH, (GenericConfigData::MODULE_RELATIVE_PATH).java_text + "game/")
+            const_set(:MMO_GAME_MODULE_RELATIVE_PATH, (GenericConfigData::GAME_MODULE_RELATIVE_PATH).java_text + "mmog/")
         rescue StandardError
             @java_static_fields_started = false
             raise

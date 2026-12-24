@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.payment.gateways
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -44,12 +46,14 @@ class PaymentGatewaysView < ::Views::Business::Context::Modules::Storefront::Htt
             storeName = self.getTransformInfoInterface().getStoreName()
             paymentGatewaysNode = document.createElement(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewaysData::NAME)
             size = @paymentGatewayVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 paymentType = @paymentGatewayVector.get(index)
                 hashMap = paymentType.toHashMap()
                 hashMap.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().DEFAULT, ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::PaymentTypeUtil.getInstance().getDefault(storeName).getBasicPaymentType().getName())
                 paymentGatewayNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, ::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayData::NAME.to_s, hashMap)
                 paymentGatewaysNode.appendChild(paymentGatewayNode)
+                index += 1
             end
             return paymentGatewaysNode
         rescue StandardError => e

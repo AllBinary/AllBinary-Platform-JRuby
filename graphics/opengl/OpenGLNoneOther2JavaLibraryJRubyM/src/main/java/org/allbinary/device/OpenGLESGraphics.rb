@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.device
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/Graphics"
 require "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface"
 require "org/allbinary/device/GraphicsInterface"

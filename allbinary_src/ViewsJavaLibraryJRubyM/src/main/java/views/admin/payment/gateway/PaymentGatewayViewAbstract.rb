@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.payment.gateway
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/logic/visual/transform/info/TransformInfoHttpComposite"
 

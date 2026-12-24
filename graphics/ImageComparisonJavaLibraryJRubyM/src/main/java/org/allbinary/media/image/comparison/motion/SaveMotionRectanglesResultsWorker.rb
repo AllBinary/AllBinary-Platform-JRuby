@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/image/comparison/motion/MotionRectanglesResultsListener"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison; module Motion
@@ -83,7 +84,7 @@ class SaveMotionRectanglesResultsWorker
             motionRectangles = motionRectanglesResultsEvent.getMotionRectangles()
             MotionRectanglesImageInputOutput.new().save(motionRectangles, motionRectanglesResultsEvent.getFrame())
             self.getMotionRectanglesVector().remove(motionRectangles)
-            @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)

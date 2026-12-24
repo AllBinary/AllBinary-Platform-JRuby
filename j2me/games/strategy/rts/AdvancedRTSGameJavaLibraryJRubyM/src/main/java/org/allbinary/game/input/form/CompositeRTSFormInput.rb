@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/form/RTSFormInput"
 
 module ::Org; module Allbinary; module Game; module Input; module Form
@@ -46,8 +48,10 @@ class CompositeRTSFormInput < RTSFormInput
         geographicMapCompositeInterface = allBinaryGameLayerManager
         geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         size = @rtsFormInputArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @rtsFormInputArray[index].setAllBinaryGameLayerManager(allBinaryGameLayerManager)
+            index += 1
         end
     end
     java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
@@ -71,7 +75,7 @@ class CompositeRTSFormInput < RTSFormInput
     # throws Exception
     def processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().INDEX_LABEL + index).to_s + " > " + (@itemIndex[0]).to_s, self, commonStrings.PROCESS)
+        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().INDEX_LABEL).java_text + (index).to_s + " > " + (@itemIndex[0]).to_s, self, commonStrings.PROCESS)
         if self.isStickyItemSelected() && associatedRtsLayer == ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance()
             if self.getSelectedStickyItemIndex() <= @itemIndex[0]
                 @rtsFormInputArray[0].processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)

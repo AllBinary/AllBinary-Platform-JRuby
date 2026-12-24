@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.tax.modules
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/user/commerce/money/tax/modules/TaxModuleInterface"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Tax; module Modules
@@ -45,17 +47,18 @@ class SimpleStateTaxModule
     def getTaxRate(streetAddress, storeFrontInterface)
         @streetAddress = streetAddress
         @storeFrontInterface = storeFrontInterface
-        fileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).to_s + @storeFrontInterface.getName() + @STATETAXPATH, @STATETAXFILE)
+        fileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text + (@storeFrontInterface.getName()).java_text + (@STATETAXPATH).java_text, @STATETAXFILE)
         data = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(fileAbPath)
         @document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAX)
-            @logUtil.putF("Tax Doc: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(@document), self, "getTaxRate")
+            @logUtil.putF("Tax Doc: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(@document)).java_text, self, "getTaxRate")
         end
         state = @streetAddress.getState()
         country = @streetAddress.getCountry()
         state = state.upcase
         nodeList = @document.getElementsByTagName(::Org::Allbinary::Business::User::Commerce::Money::Tax::Components::TaxData::NAME)
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             node = nodeList.item(index)
             taxNodeChildren = node.getChildNodes()
             streetAddressNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::User::Address::StreetAddressData::NAME, taxNodeChildren)
@@ -69,6 +72,7 @@ class SimpleStateTaxModule
                     return taxRateFloat
                 end
             end
+            index += 1
         end
         return 0
     end
@@ -79,16 +83,17 @@ class SimpleStateTaxModule
         begin
             @streetAddress = streetAddress
             @storeFrontInterface = storeFrontInterface
-            fileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).to_s + @storeFrontInterface.getName() + @STATETAXPATH, @STATETAXFILE)
+            fileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text + (@storeFrontInterface.getName()).java_text + (@STATETAXPATH).java_text, @STATETAXFILE)
             data = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(fileAbPath)
             @document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAX)
-                @logUtil.putF("Tax Doc: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(@document), self, @commonStrings.IS_VALID)
+                @logUtil.putF("Tax Doc: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(@document)).java_text, self, @commonStrings.IS_VALID)
             end
             country = @streetAddress.getCountry()
             rootNode = @document.getElementsByTagName(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().NAME).item(0)
             nodeList = @document.getElementsByTagName(::Org::Allbinary::Business::User::Commerce::Money::Tax::Components::TaxData::NAME)
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 node = nodeList.item(index)
                 taxNodeChildren = node.getChildNodes()
                 streetAddressNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Business::User::Address::StreetAddressData::NAME, taxNodeChildren)
@@ -99,7 +104,7 @@ class SimpleStateTaxModule
                     stringBuffer.append(" Value: ")
                     stringBuffer.append(streetAddressNode.getNodeValue())
                     stringBuffer.append(" Number Of Children: ")
-                    stringBuffer.appendint(((streetAddressNode.getChildNodes().getLength()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(((streetAddressNode.getChildNodes().getLength()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
                     @logUtil.putF(stringBuffer.to_s, self, @commonStrings.IS_VALID)
                 end
                 taxableStreetAddress = ::Org::Allbinary::Business::User::Address::StreetAddress.new(streetAddressNode)
@@ -113,6 +118,7 @@ class SimpleStateTaxModule
                         return true
                     end
                 end
+                index += 1
             end
             return false
         rescue StandardError => e

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.scroller
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Scroller
@@ -44,7 +46,8 @@ class FlockingAI < ::Org::Allbinary::Game::Ai::BasicAI
         size = list.size()
         allBinaryLayer = nil
         ownerLayerInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             allBinaryLayer = list.get(index)
             if allBinaryLayer.getType() != ::Org::Allbinary::Game::Layer::Weapon::WeaponLayer.getStaticType()
                 distance = self.getXYDistance(allBinaryLayer)
@@ -56,6 +59,7 @@ class FlockingAI < ::Org::Allbinary::Game::Ai::BasicAI
                     end
                 end
             end
+            index += 1
         end
         if maxDistance > @allowedDistance
             if farAllbinaryLayer != ::Org::Allbinary::Layer::AllBinaryLayer::NULL_ALLBINARY_LAYER

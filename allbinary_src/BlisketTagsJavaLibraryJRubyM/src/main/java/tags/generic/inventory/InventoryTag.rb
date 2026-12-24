@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.generic.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/StoreValidationTransformTag"
@@ -51,8 +53,8 @@ class InventoryTag < ::Tags::StoreValidationTransformTag
                 @logUtil.put(@commonStrings.EXCEPTION, self, "search()", e)
             end
             begin
-                @pageContext.getOut().print(error + "<br>")
-                @pageContext.getOut().print("Exception: " + (e).to_s + "<br>")
+                @pageContext.getOut().print((error).java_text + "<br>")
+                @pageContext.getOut().print("Exception: " + (e).java_text + "<br>")
             rescue StandardError => e2
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LICENSINGERROR)
                     @logUtil.put("Exception in Exception Handling", self, "search()", e)
@@ -79,8 +81,8 @@ class InventoryTag < ::Tags::StoreValidationTransformTag
                 @logUtil.put(@commonStrings.EXCEPTION, self, "viewSummary()", e)
             end
             begin
-                @pageContext.getOut().print(error + "<br>")
-                @pageContext.getOut().print("Exception: " + (e).to_s + "<br>")
+                @pageContext.getOut().print((error).java_text + "<br>")
+                @pageContext.getOut().print("Exception: " + (e).java_text + "<br>")
             rescue StandardError => e2
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LICENSINGERROR)
                     @logUtil.put("Exception in Exception Handling", self, "viewSummary())", e)
@@ -110,7 +112,7 @@ class InventoryTag < ::Tags::StoreValidationTransformTag
                     self.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     return InventoryTag.superclass.java_super_method(:doStartTag, 0).bind(self).call()
                 else
-                    raise StandardError.new("No Such View Command: " + (self.getCommand()).to_s)
+                    raise StandardError.new("No Such View Command: " + (self.getCommand()).java_text)
                 end
             end
             raise StandardError.new("Command Null")

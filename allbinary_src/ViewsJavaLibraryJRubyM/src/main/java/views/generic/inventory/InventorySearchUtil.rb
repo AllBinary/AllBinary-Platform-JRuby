@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package views.generic.inventory
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Generic; module Inventory
 
@@ -48,10 +50,12 @@ class InventorySearchUtil
         end
         subStoreVector = storeFrontInterface.getSubStores()
         size = subStoreVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             subStore = subStoreVector.get(index)
             substoreIdColumn = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, subStore, @basicItemData.ID)
             column.addAllList(substoreIdColumn)
+            index += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)
             @logUtil.putF("Number Of Items Found Including SubStores: " + (column.size()).to_s, self, "search")
@@ -66,7 +70,7 @@ class InventorySearchUtil
         inventoryNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_ITEMS, @commonPhoneStrings.ZERO))
         success = ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(viewDocumentInterface.getDoc())
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)
-            @logUtil.putF("No Results Xml: " + success, self, "search")
+            @logUtil.putF("No Results Xml: " + (success).java_text, self, "search")
         end
         return success
     end
@@ -107,29 +111,30 @@ class InventorySearchUtil
                 end
                 currentPage = -1
                 size = column.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     product = String.new(column.get(index))
                     itemInterface = inventoryEntityInterface.getItem(product)
                     keywords = itemInterface.getKeywords()
                     keywords = keywords.upcase
                     if (keywords.index(keyword) || -1) != -1
-                        if currentPage + 1 >= startPage && currentPage + 1 <= endPage
+                        if ((((currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= startPage && ((((currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) <= endPage
                             itemNode = ::Org::Allbinary::Business::User::Commerce::Inventory::Item::BasicItemView.new(itemInterface, ::Org::Allbinary::Util::BasicArrayListD.new()).toXmlNode(viewDocumentInterface.getDoc())
                             itemNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketData::ITEMTOTALINBASKET, @commonPhoneStrings.ONE))
                             inventoryNode.appendChild(itemNode.cloneNode(true))
                         end
-                        currentPage = ((numberOfResults + 1) / pageLength) - 1
-                        numberOfResultsOnCurrentPage += 1
+                        currentPage = (((((((((((numberOfResults + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_idiv(pageLength)) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        numberOfResultsOnCurrentPage = ((((numberOfResultsOnCurrentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         if lastPage < currentPage
                             if currentPage >= startPage && currentPage <= endPage
                                 inventoryNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, numberOfResultsOnCurrentPage.to_s))
                                 documents[currentPage] = viewDocumentInterface.getDoc()
                                 inventoryNodes[currentPage] = inventoryNode
-                                savedPagesInRange += 1
+                                savedPagesInRange = ((((savedPagesInRange + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                                 viewDocumentInterface = ::Org::Allbinary::Logic::Visual::Transform::DataPackage::TransformStoreDocumentFactory.getInstance(searchRequest)
                                 inventoryNode = viewDocumentInterface.getDoc().createElement(::Org::Allbinary::Business::User::Commerce::Inventory::InventoryData::INVENTORY)
                                 viewDocumentInterface.getBaseNode().appendChild(inventoryNode)
-                                inventoryNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::PAGE, currentPage + 1.to_s))
+                                inventoryNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::PAGE, ((((currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000).to_s))
                                 if searchRequest.getFileBaseName() != nil
                                     inventoryNode.appendChild(searchRequest.getFileBaseNameNode(viewDocumentInterface.getDoc()))
                                 end
@@ -137,30 +142,33 @@ class InventorySearchUtil
                             lastPage = currentPage
                             numberOfResultsOnCurrentPage = 0
                         end
-                        numberOfResults += 1
-                        if lastPage >= _MAXPAGES - 1
+                        numberOfResults = ((((numberOfResults + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        if lastPage >= ((((_MAXPAGES - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             break
                         end
                     end
+                    index += 1
                 end
-                if numberOfResultsOnCurrentPage > 0 && (currentPage + 1 >= startPage && currentPage + 1 <= endPage)
-                    inventoryNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, numberOfResultsOnCurrentPage - 1.to_s))
+                if numberOfResultsOnCurrentPage > 0 && (((((currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= startPage && ((((currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) <= endPage)
+                    inventoryNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, ((((numberOfResultsOnCurrentPage - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000).to_s))
                     documents[lastPage + 1] = viewDocumentInterface.getDoc()
                     inventoryNodes[lastPage + 1] = inventoryNode
-                    savedPagesInRange += 1
+                    savedPagesInRange = ((((savedPagesInRange + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if numberOfResultsOnCurrentPage > 0
-                    lastPage += 1
+                    lastPage = ((((lastPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
-                if endPage > _MAXPAGES - 1
-                    endPage = _MAXPAGES - 1
+                if endPage > ((((_MAXPAGES - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    endPage = ((((_MAXPAGES - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
-                (startPage..endPage).each do |index|
+                index = startPage
+                while index <= endPage
                     if index <= lastPage
                         tempDocument = documents[index]
-                        inventoryNodes[index].appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(tempDocument, ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_PAGES, lastPage + 1.to_s))
+                        inventoryNodes[index].appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(tempDocument, ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_PAGES, ((((lastPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000).to_s))
                         inventoryNodes[index].appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(tempDocument, ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_ITEMS, numberOfResults.to_s))
-                        (0..lastPage).each do |pageIndex|
+                        pageIndex = 0
+                        while pageIndex <= lastPage
                             stringBuffer.delete(0, stringBuffer.length())
                             stringBuffer.append(searchRequest.getFileBaseName())
                             if stringBuffer.length() > 0
@@ -171,10 +179,12 @@ class InventorySearchUtil
                             else
                                 inventoryNodes[index].appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(tempDocument, ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::PAGE_INFO, (pageIndex).to_s, ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::SEARCH))
                             end
+                            pageIndex = ((((pageIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         end
                         success = ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(tempDocument)
                         productListingPages[index] = ::Org::Allbinary::Logic::Visual::Transform::StoreTransformer.new(abeClientInformation, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttpSearch.new(searchRequest)).translate(success)
                     end
+                    index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if savedPagesInRange == 0
                     result = self.getNoResults(viewDocumentInterface, inventoryNode)

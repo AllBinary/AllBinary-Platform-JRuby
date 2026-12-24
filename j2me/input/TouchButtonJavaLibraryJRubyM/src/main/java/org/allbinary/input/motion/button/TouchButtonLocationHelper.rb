@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
@@ -34,12 +36,12 @@ class TouchButtonLocationHelper
         jfields_org_allbinary_input_motion_button_TouchButtonLocationHelper
         buttonSize = CommonButtons.getInstance().STANDARD_BUTTON_SIZE
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
-        @totalColumns = ((displayInfo.getLastWidth()).to_f / (buttonSize).to_f).round
-        @totalRows = ((displayInfo.getLastHeight()).to_f / (buttonSize).to_f).round
-        @columnsRemainder = displayInfo.getLastWidth() % buttonSize
-        @columnsRemainderHalf = (@columnsRemainder >> 1)
-        @rowsRemainder = displayInfo.getLastHeight() % buttonSize
-        @rowsRemainderHalf = (@rowsRemainder >> 1)
+        @totalColumns = ((displayInfo.getLastWidth()).to_f / (buttonSize).to_f).java_round_i
+        @totalRows = ((displayInfo.getLastHeight()).to_f / (buttonSize).to_f).java_round_i
+        @columnsRemainder = (displayInfo.getLastWidth()).java_rem(buttonSize)
+        @columnsRemainderHalf = ((@columnsRemainder) >> ((1) & 31))
+        @rowsRemainder = (displayInfo.getLastHeight()).java_rem(buttonSize)
+        @rowsRemainderHalf = ((@rowsRemainder) >> ((1) & 31))
     end
     
 

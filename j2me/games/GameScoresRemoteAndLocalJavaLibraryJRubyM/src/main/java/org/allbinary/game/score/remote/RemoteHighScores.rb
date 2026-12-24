@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/score/HighScores"
 
 module ::Org; module Allbinary; module Game; module Score; module Remote
@@ -82,13 +83,15 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
         vector = hashtable.get(RemoteHighScoresData.getInstance().HIGH_SCORES)
         if vector != nil
             size = vector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 highScoreVector = vector.get(index)
                 displayName = highScoreVector.get(0)
                 score = highScoreVector.get(1)
-                longScore = Integer(score)
+                longScore = Integer(score, 10)
                 highScore = ::Org::Allbinary::Game::Score::HighScore.new(-1, displayName, nil, longScore)
                 self.getList().add(highScore)
+                index += 1
             end
         else
             _NEXT_ELEMENT = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).append("Element: ").to_s
@@ -97,7 +100,7 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
             nextElement = nil
             while @enumerationUtil.hasMoreElements(enumeration)
                 nextElement = @enumerationUtil.nextElement(enumeration)
-                @logUtil.putF(_NEXT_ELEMENT + (nextElement).to_s, self, commonStrings.PROCESS)
+                @logUtil.putF((_NEXT_ELEMENT).java_text + (nextElement).java_text, self, commonStrings.PROCESS)
             end
         end
     end

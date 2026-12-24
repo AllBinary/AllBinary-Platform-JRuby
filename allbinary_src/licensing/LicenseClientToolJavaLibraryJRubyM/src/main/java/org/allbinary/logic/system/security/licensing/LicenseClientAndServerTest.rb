@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.security.licensing
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"
 
@@ -31,12 +32,14 @@ class LicenseClientAndServerTest
 
     def initialize(options)
         jfields_org_allbinary_logic_system_security_licensing_LicenseClientAndServerTest
-        ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo::PATH + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH)
-        (1...options.length).each do |index|
+        ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo::PATH).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH).java_text)
+        index = 1
+        while index < options.length
             @vector.add(options[index])
+            index += 1
         end
         if options.length < 2
-            file = ::JavaRuntime::Io::File.new((PrintLicenseInitInfo::PATH).to_s + "testlicenseservers.txt")
+            file = ::JavaRuntime::Io::File.new((PrintLicenseInitInfo::PATH).java_text + "testlicenseservers.txt")
             reader = FileReader.new(file)
             lineNumberReader = LineNumberReader.new(reader)
             while lineNumberReader.ready()
@@ -56,7 +59,8 @@ class LicenseClientAndServerTest
             _END_ = "<br/>End<br/>"
             _RESULT = "Test Result: "
             size = @vector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 stringBuffer.append(_TESTING)
                 serverName = @vector.get(index)
                 begin
@@ -71,16 +75,17 @@ class LicenseClientAndServerTest
                         stringBuffer.append(abeLicenseInterface.to_s)
                     end
                     stringBuffer.append(_END_)
-                    @logUtil.putF(_RESULT + stringBuffer.to_s, self, "test")
+                    @logUtil.putF((_RESULT).java_text + (stringBuffer.to_s).java_text, self, "test")
                     stringBuffer.delete(0, stringBuffer.length())
                 rescue StandardError => e
                     list.add(serverName)
-                    @logUtil.put("Test Error: " + stringBuffer.to_s, self, "test", e)
+                    @logUtil.put("Test Error: " + (stringBuffer.to_s).java_text, self, "test", e)
                 end
+                index += 1
             end
-            @logUtil.putF("Total Servers Failed: " + (list.size()).to_s + " Failed Servers: " + list.to_s, self, "test")
+            @logUtil.putF("Total Servers Failed: " + (list.size()).to_s + " Failed Servers: " + (list.to_s).java_text, self, "test")
         rescue StandardError => e
-            @logUtil.put("Test Error: " + stringBuffer.to_s, self, "test", e)
+            @logUtil.put("Test Error: " + (stringBuffer.to_s).java_text, self, "test", e)
         end
         end
     end

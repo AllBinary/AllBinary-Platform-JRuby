@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.osgi
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/visitor/VisitorInterface"
 
 module ::Org; module Allbinary; module Osgi

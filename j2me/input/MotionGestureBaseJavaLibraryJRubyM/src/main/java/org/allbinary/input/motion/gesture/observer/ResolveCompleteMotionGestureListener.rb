@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.gesture.observer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; module Observer
@@ -41,13 +43,15 @@ class ResolveCompleteMotionGestureListener
         configuration = ::Org::Allbinary::Input::Motion::Gesture::Configuration::MotionGestureConfigurationFactory.getInstance()
         commandActionsList = configuration.getAssociateCommandActionsList()
         size = commandActionsList.size()
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             association = commandActionsList.objectArray[index]
             if association.isMotionGestureArrayEquals(list) == true
                 completeMotionGestureInputEvent = association.getCommandAction()
                 ::Org::Allbinary::Game::Input::CompleteMotionGestureInputEventHandler.getInstance().fireEvent(completeMotionGestureInputEvent)
                 break
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :onMotionGestureCompleted, 1

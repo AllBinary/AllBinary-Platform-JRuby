@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thread/ARunnable"
 
 module ::Org; module Allbinary; module Game; module Displayable

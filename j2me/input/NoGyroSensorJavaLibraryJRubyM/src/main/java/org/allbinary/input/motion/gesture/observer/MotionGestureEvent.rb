@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/AllBinaryEventObject"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; module Observer
@@ -85,7 +86,7 @@ class MotionGestureEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventO
         stringBuffer.append(PREVIOUS)
         stringBuffer.append(stringUtil.toString(@previousPoint))
         stringBuffer.append(HASHCODE)
-        stringBuffer.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         return stringBuffer.to_s
     end
     java_overload :toString, 0

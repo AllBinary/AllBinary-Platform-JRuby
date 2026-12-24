@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/EOFException"
 # require "java/io/IOException"
 require "org/allbinary/game/score/HighScores"
@@ -72,7 +73,7 @@ class RecordStoreHighScores < HighScores
         java_monitor.synchronize do
         recordStore = ::Org::Allbinary::Game::Configuration::Persistance::NullRecordStore::NULL_RECORD_STORE
         begin
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Adding HighScore: ").appendlong(((newHighScore.getScore()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @commonStrings.ADD)
+            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Adding HighScore: ").appendlong(((newHighScore.getScore()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s, self, @commonStrings.ADD)
             if self.isTooManyHighScores()
                 @logUtil.putF("Removing Lowest Score", self, @commonStrings.ADD)
                 self.removeLowestHighScore()
@@ -115,7 +116,7 @@ class RecordStoreHighScores < HighScores
             while recordEnum.hasNextElement()
                 id = recordEnum.nextRecordId()
                 recordAsBytes = @tsUtil.getRecord(recordStore, id)
-                if recordAsBytes != nil
+                if !(recordAsBytes).equal?(nil)
                     byteArrayInputStream = ::JavaRuntime::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::JavaRuntime::Io::DataInputStream.new(byteArrayInputStream)
                     name = inputStream.readUTF()
@@ -127,7 +128,7 @@ class RecordStoreHighScores < HighScores
                 end
             end
             if bestHighScore.getId() != -1
-                @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Removing Lowest HighScore: ").appendlong(((bestHighScore.getScore()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @commonStrings.LOAD)
+                @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Removing Lowest HighScore: ").appendlong(((bestHighScore.getScore()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s, self, @commonStrings.LOAD)
                 recordStore.deleteRecord(bestHighScore.getId())
             end
         rescue ::Javax::Microedition::Rms::RecordStoreException => e
@@ -160,7 +161,7 @@ class RecordStoreHighScores < HighScores
             while recordEnum.hasNextElement()
                 id = recordEnum.nextRecordId()
                 recordAsBytes = @tsUtil.getRecord(recordStore, id)
-                if recordAsBytes != nil
+                if !(recordAsBytes).equal?(nil)
                     byteArrayInputStream = ::JavaRuntime::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::JavaRuntime::Io::DataInputStream.new(byteArrayInputStream)
                     begin
@@ -170,12 +171,14 @@ class RecordStoreHighScores < HighScores
                         list = self.getList()
                         size = list.size()
                         lastIndex = size
-                        (0...size).each do |index|
+                        index = 0
+                        while index < size
                             highScore = list.objectArray[index]
                             if @recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == ::Javax::Microedition::Rms::RecordComparator::PRECEDES
                                 lastIndex = index
                                 break
                             end
+                            index += 1
                         end
                         list.addAt(lastIndex, newHighScore)
                     rescue EOFException => e
@@ -227,12 +230,14 @@ class RecordStoreHighScores < HighScores
             else
                 list = self.getList()
                 size = list.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     highScore = list.objectArray[index]
                     if @recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == ::Javax::Microedition::Rms::RecordComparator::FOLLOWS
                         @logUtil.putF("Obtained a High Score", self, "isBestScore")
                         return true
                     end
+                    index += 1
                 end
             end
             @logUtil.putF("Not a High Score", self, "isBestScore")
@@ -251,10 +256,12 @@ class RecordStoreHighScores < HighScores
         stringBuffer.append(super.to_s)
         list = self.getList()
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             highScore = list.objectArray[index]
             stringBuffer.append(highScore.getScoreString())
             stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COMMA_SEP)
+            index += 1
         end
         return stringBuffer.to_s
     end

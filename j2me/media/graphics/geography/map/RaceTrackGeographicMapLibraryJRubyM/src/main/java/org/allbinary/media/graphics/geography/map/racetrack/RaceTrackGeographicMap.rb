@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack
@@ -46,7 +48,7 @@ class RaceTrackGeographicMap < BaseRaceTrackGeographicMap
         if geographicMapCellPosition.getColumn() >= customMapArray[0].length
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append("Column: ")
-            stringBuffer.appendint(((geographicMapCellPosition.getColumn()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint(((geographicMapCellPosition.getColumn()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
             stringBuffer.append(" not in: ")
             stringBuffer.appendint(customMapArray[0].length)
             @logUtil.putF(stringBuffer.to_s, self, @commonStrings.IS_VALID)
@@ -58,7 +60,7 @@ class RaceTrackGeographicMap < BaseRaceTrackGeographicMap
         elsif geographicMapCellPosition.getRow() > customMapArray.length
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append("Row: ")
-            stringBuffer.appendint(((geographicMapCellPosition.getRow()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint(((geographicMapCellPosition.getRow()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
             stringBuffer.append(" not in: ")
             stringBuffer.appendint(customMapArray.length)
             @logUtil.putF(stringBuffer.to_s, self, @commonStrings.IS_VALID)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package bundle.input.automation.robot
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/osgi/OSGIServiceInterface"
 
 module ::Bundle; module Input; module Automation; module Robot

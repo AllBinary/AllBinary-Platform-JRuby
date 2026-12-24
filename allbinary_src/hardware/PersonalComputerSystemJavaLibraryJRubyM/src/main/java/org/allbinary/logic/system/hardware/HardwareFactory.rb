@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Hardware
 
@@ -39,7 +41,7 @@ class HardwareFactory
             elsif os.getName().indexOf(operatingSystems.WINDOWS) >= 0
                 return ::Org::Allbinary::Logic::System::Hardware::Windows::WindowsHardware.new()
             end
-            raise StandardError.new("No Hardware Imp for: " + os.getName())
+            raise StandardError.new("No Hardware Imp for: " + (os.getName()).java_text)
         rescue StandardError => e
             raise e
         end

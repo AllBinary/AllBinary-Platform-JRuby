@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.rts.technology
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/RTSInterface"
 
 module ::Org; module Allbinary; module Game; module Rts; module Technology
@@ -83,7 +85,7 @@ class ReloadTechnology
     
 
     def getUpgradeCost()
-        return (self.getLevel() * self.getLevel()) * 1000
+        return (((((self.getLevel() * self.getLevel()) * 1000) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getUpgradeCost, 0
     
@@ -99,9 +101,9 @@ class ReloadTechnology
     
 
     def upgrade()
-        @level += 1
+        @level = ((((@level + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory.setReload(unitTechnologySingletonFactory.getReload() + (self.getLevel() * 10))
+        unitTechnologySingletonFactory.setReload(unitTechnologySingletonFactory.getReload() + (((((self.getLevel() * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     end
     java_overload :upgrade, 0
     

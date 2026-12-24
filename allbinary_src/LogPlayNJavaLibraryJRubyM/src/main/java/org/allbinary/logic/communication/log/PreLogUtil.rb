@@ -15,6 +15,8 @@
 # package org.allbinary.logic.communication.log
 
 module ::JavaRuntime; module Lang; autoload :JavaNative, "java/lang/JavaNative"; end; end
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
@@ -33,7 +35,7 @@ class PreLogUtil
         end
         className = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(className).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().FORWARD_SLASH).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(anyType)).to_s
         message = LogFormatUtil.getInstance().getS(className, functionName, specialMessage)
-        ::Playn::Core::PlayN.log().debug((LOG_SUCCESS).to_s + message)
+        ::Playn::Core::PlayN.log().debug((LOG_SUCCESS).java_text + (message).java_text)
     end
     
 
@@ -44,19 +46,19 @@ class PreLogUtil
         end
         className = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(className).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().FORWARD_SLASH).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(anyType)).to_s
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        ::Playn::Core::PlayN.log().error((LOG_SUCCESS).to_s + message, exception)
+        ::Playn::Core::PlayN.log().error((LOG_SUCCESS).java_text + (message).java_text, exception)
     end
     
 
     def self.putS(specialMessage, className, functionName)
         message = LogFormatUtil.getInstance().getS(className, functionName, specialMessage)
-        ::Playn::Core::PlayN.log().debug((LOG_SUCCESS).to_s + message)
+        ::Playn::Core::PlayN.log().debug((LOG_SUCCESS).java_text + (message).java_text)
     end
     
 
     def self.putSE(specialMessage, className, functionName, exception)
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        ::Playn::Core::PlayN.log().error((LOG_SUCCESS).to_s + message, exception)
+        ::Playn::Core::PlayN.log().error((LOG_SUCCESS).java_text + (message).java_text, exception)
     end
     
 

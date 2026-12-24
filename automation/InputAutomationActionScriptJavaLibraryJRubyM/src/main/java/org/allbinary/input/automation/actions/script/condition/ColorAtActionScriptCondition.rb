@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Point"
 # require "java/awt/image/BufferedImage"
@@ -50,7 +52,8 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
         actionNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(ColorAtActionScriptConditionData::NAME, node.getChildNodes())
         if actionNode != nil
             nodeList = actionNode.getChildNodes()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 childNode = nodeList.item(index)
                 if childNode.getNodeName().compareTo(ColorAtActionScriptConditionData::LOCATION_X) == 0
                     locationX = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
@@ -77,6 +80,7 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
                     string = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
                     self.getColorRangeInterface().setMaxBlue((string).to_s)
                 end
+                index += 1
             end
         else
             raise StandardError.new("Color At Action Script Condition Node Null")
@@ -127,7 +131,7 @@ class ColorAtActionScriptCondition < BasicProfileActionScriptCondition
         hashMap.put(ColorAtActionScriptConditionData::MAX_GREEN, (self.getColorRangeInterface().getMaxGreen()).to_s)
         hashMap.put(ColorAtActionScriptConditionData::MIN_BLUE, (self.getColorRangeInterface().getMinBlue()).to_s)
         hashMap.put(ColorAtActionScriptConditionData::MAX_BLUE, (self.getColorRangeInterface().getMaxBlue()).to_s)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.image.sprite
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image; module Sprite
 
@@ -53,11 +55,11 @@ class AnimationFactorySpriteScaleUtil
                 if @openGLESImageExclusionUtil.isCustomScaling(image)
                     width2 = @j2seMath.round(((scaleWidth)).to_f - 0.5)
                     height2 = @j2seMath.round(((scaleHeight)).to_f - 0.5)
-                    multiplesOf16Width = width2 / 16
-                    by16Width = multiplesOf16Width * 16
+                    multiplesOf16Width = (width2).java_div(16)
+                    by16Width = ((((multiplesOf16Width * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     scaleX = ((by16Width).to_f) / (width).to_f
-                    multiplesOf16Height = height2 / 16
-                    by16Height = multiplesOf16Height * 16
+                    multiplesOf16Height = (height2).java_div(16)
+                    by16Height = ((((multiplesOf16Height * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     scaleY = ((by16Height).to_f) / (height).to_f
                     if scaleWidth < width
                         scaleX = scaleX * 2.35
@@ -67,7 +69,7 @@ class AnimationFactorySpriteScaleUtil
                     end
                 end
                 scaledImage = @imageScaleUtil.createImage2(@imageCache, image, scaleX, 1.0, scaleY, 1.0, true)
-                sprite = spriteFactory.createSprite(scaledImage, (((width).to_f * scaleX)).to_i, (((height).to_f * scaleY)).to_i)
+                sprite = spriteFactory.createSprite(scaledImage, (((width).to_f * scaleX)).java_d2i, (((height).to_f * scaleY)).java_d2i)
             end
         else
             scaledImage = @openGLUtil.addImage(image)

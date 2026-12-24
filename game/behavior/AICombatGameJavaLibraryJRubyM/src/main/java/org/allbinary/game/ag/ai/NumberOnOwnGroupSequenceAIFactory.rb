@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
 
@@ -33,12 +35,14 @@ class NumberOnOwnGroupSequenceAIFactory
     def getInstance(hashtable, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
         integerArray = NumberInSameGroupSequence.getInstance().NUMBER_ON_SAME_TEAM_SEQUENCE
         list = ::Org::Allbinary::Util::BasicArrayListD.new()
-        (0...integerArray.length).each do |index|
+        index = 0
+        while index < integerArray.length
             integerCanBeNull = hashtable.get(integerArray[index])
             if integerCanBeNull == nil
                 break
             end
             list.add(integerCanBeNull)
+            index += 1
         end
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("Total AI Properties: ")
@@ -48,15 +52,17 @@ class NumberOnOwnGroupSequenceAIFactory
         stringBuffer.append(" + 1")
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @logUtil.putF(stringBuffer.to_s, self, commonStrings.GET_INSTANCE)
-        if artificialIntelligenceInterface.length - 1 > list.size()
+        if ((((artificialIntelligenceInterface.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > list.size()
             raise StandardError.new("Not enough AI properties.")
         end
-        if artificialIntelligenceInterface.length - 1 < list.size()
+        if ((((artificialIntelligenceInterface.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < list.size()
             raise StandardError.new("Too Many AI properties.")
         end
         numberOnSameTeam = Array.new(list.size(), nil)
-        (0...numberOnSameTeam.length).each do |index|
+        index = 0
+        while index < numberOnSameTeam.length
             numberOnSameTeam[index] = list.objectArray[index]
+            index += 1
         end
         return NumberOnOwnGroupSequenceAI.new(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
     end

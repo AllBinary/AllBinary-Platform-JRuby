@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.tactical
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Tactical
@@ -53,9 +55,9 @@ class LurchAI < ::Org::Allbinary::Game::Ai::BasicAI
             self.drop()
         end
         if @currentRelativeAngle == 0
-            x += @currentSpeed
+            x = ((((x + @currentSpeed) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         elsif @currentRelativeAngle == 180
-            x -= @currentSpeed
+            x = ((((x - @currentSpeed) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         ownerLayerInterface.setPosition(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP())
         if @currentRelativeAngle == 0
@@ -79,7 +81,7 @@ class LurchAI < ::Org::Allbinary::Game::Ai::BasicAI
 
     def accelerate()
         if @currentSpeed < 20
-            @currentSpeed += 1
+            @currentSpeed = ((((@currentSpeed + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :accelerate, 0
@@ -91,7 +93,7 @@ class LurchAI < ::Org::Allbinary::Game::Ai::BasicAI
         if ownerLayerInterface.getY2() + ownerLayerInterface.getHeight() > ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance().getLastHeight()
             y = 0
         else
-            y += ownerLayerInterface.getHeight() + 1
+            y = ((((y + ownerLayerInterface.getHeight() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
     end

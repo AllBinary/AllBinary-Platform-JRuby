@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/util/EventObject"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.event
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Util; module Event
 

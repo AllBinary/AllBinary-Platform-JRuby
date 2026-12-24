@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.mapping
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Mapping
 
@@ -104,15 +106,17 @@ class PersistentInputMapping
         enumeration = nil
         mappedToInput = nil
         gameActionInput = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             hashtable = list.objectArray[index]
             enumeration = hashtable.keys()
             while @enumerationUtil.hasMoreElements(enumeration)
                 mappedToInput = @enumerationUtil.nextElement(enumeration)
                 gameActionInput = hashtable.get(mappedToInput)
-                totalMappedTo += 1
+                totalMappedTo = ((((totalMappedTo + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self.getInputMapping().add(gameActionInput, mappedToInput)
             end
+            index += 1
         end
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("End - Total Loaded Keys Mapped: ")

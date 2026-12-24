@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/init/crypt/jcehelper/CryptInterface"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Crypt; module Jcehelper
@@ -66,9 +68,11 @@ class BasicCrypt
 
     def mutilate(array)
         value = 0
-        (0...@key.length).each do |index|
+        index = 0
+        while index < @key.length
             value = @key[index]
             array = @byteUtil.xor(array, value)
+            index += 1
         end
         return array
     end

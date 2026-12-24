@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.compound
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/xml/transform/URIResolver"
 require "org/allbinary/logic/visual/transform/AbTransformer"
 
@@ -35,7 +37,7 @@ class CompoundTransform < ::Org::Allbinary::Logic::Visual::Transform::AbTransfor
         self.setURIResolver(::Org::Allbinary::DataPackage::Tree::Dom::StoreUriResolver.new(self.getTransformInfoInterface(), self.getURIResolver()))
         objectConfig = ::Views::Compound::ObjectConfig::CompoundContextTransformInfoObjectConfig.new(@abeClientInformation, self.getTransformInfoInterface(), self.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("\nObjectConfig: \n" + objectConfig.to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("\nObjectConfig: \n" + (objectConfig.to_s).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         templateInputStream = objectConfig.createInputStream()
         self.setInputStream(templateInputStream)

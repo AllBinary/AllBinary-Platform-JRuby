@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.sequence
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Sequence
 

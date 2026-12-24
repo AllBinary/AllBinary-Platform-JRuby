@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Layer; module Event
@@ -66,7 +67,7 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     # throws Exception
     def fireEvent(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 layerManagerEventListener = @list.objectArray[index]
                 layerManagerEventListener.onCreateLayerManagerEvent(eventObject)
@@ -83,7 +84,7 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     def fireDeleteEvent(eventObject)
         java_monitor.synchronize do
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 layerManagerEventListener = @list.objectArray[index]
                 layerManagerEventListener.onDeleteLayerManagerEvent(eventObject)
@@ -103,7 +104,7 @@ class LayerManagerEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
             end
-            listenerIndex += 1
+            listenerIndex = ((((listenerIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         end
     end

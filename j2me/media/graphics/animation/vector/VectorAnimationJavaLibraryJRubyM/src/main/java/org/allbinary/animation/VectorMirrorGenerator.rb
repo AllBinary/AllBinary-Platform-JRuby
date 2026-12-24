@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -44,17 +46,23 @@ class VectorMirrorGenerator
             size2 = 0
             size = points.length
             pointsBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new(size)
-            (0...size).each do |frame|
+            frame = 0
+            while frame < size
                 nextPoints = points[frame]
                 size2 = nextPoints.length
                 pointBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new(size2)
-                (0...size2).each do |index|
+                index = 0
+                while index < size2
                     pointBasicArrayList.add(pointFactory.createXY(nextPoints[index][0], nextPoints[index][1]))
+                    index += 1
                 end
                 pointsBasicArrayList.add(pointBasicArrayList)
+                frame += 1
             end
-            (0...points.length).each do |index|
+            index = 0
+            while index < points.length
                 pointsBasicArrayList.add(self.getInstance(pointsBasicArrayList.objectArray[index], width))
+                index += 1
             end
             newPoints = @vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList)
             return newPoints

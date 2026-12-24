@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
@@ -47,13 +49,15 @@ class GeographicMapCellHistoryProgress < GeographicMapCellHistoryProgressBase
         size = @geographicMapCellHistoryArray.length
         currentTotalVisited = 0
         totalVisited = 0
-        (0...size).each do |index|
+        index = 0
+        while index < size
             totalVisited = @geographicMapCellHistoryArray[index].getTotalVisited()
             currentTotalVisited = @totalVisitedArray[index]
             if currentTotalVisited < totalVisited
                 isProgressing = true
                 @totalVisitedArray[index] = totalVisited
             end
+            index += 1
         end
         return isProgressing
     end

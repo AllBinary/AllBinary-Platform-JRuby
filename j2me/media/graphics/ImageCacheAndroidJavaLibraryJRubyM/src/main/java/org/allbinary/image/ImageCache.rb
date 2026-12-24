@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/image/ImageCacheBase"
 
 module ::Org; module Allbinary; module Image
@@ -45,10 +47,12 @@ class ImageCache < ImageCacheBase
         gdResources = ::Org::Allbinary::Game::Gd::Resource::GDResources.getInstance()
         resourceStringArray = gdResources.resourceStringArray
         size = resourceStringArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if resourceStringArray[index] == key
                 return index
             end
+            index += 1
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
@@ -61,7 +65,7 @@ class ImageCache < ImageCacheBase
         foundIndex = self.getIndexWH(width, height)
         image = self.getFromAvailable(foundIndex, width, height)
         if image == ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
-            @volume += width * height
+            @volume = ((((@volume + width * height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if @volume > 32000
                 @tsUtil.gc()
                 @volume = 0
@@ -71,7 +75,7 @@ class ImageCache < ImageCacheBase
                 foundIndex = @nextIndex
                 @widths[@nextIndex] = width
                 @heights[@nextIndex] = height
-                @nextIndex += 1
+                @nextIndex = ((((@nextIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             @listOfList[foundIndex].add(image)
         end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/jsp/JspTagException"
 require "admin/tags/TableTag"
@@ -65,7 +67,7 @@ class PaymentGatewayTag < TableTag
                 if self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR) == 0 || self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEORDERANDEVALBODY) == 0 || self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR) == 0
                     output = self.process()
                     begin
-                        @pageContext.getOut().print(output + "<br />")
+                        @pageContext.getOut().print((output).java_text + "<br />")
                     end
                     if self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR) == 0
                         return @SKIP_BODY

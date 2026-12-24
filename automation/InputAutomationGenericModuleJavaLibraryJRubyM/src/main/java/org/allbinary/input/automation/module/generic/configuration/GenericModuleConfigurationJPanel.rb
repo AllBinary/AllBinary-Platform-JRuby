@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Dimension"
 # require "java/awt/GridLayout"
 # require "java/awt/Insets"
@@ -340,9 +342,10 @@ class GenericModuleConfigurationJPanel < JPanel
         @captureComparisonJCheckBox.setSelected(false)
         @captureMotionAnalysisJCheckBox.setSelected(false)
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             genericProfileDataWorkerType = vector.get(index)
-            @logUtil.putF(genericProfile.getName() + " has GenericProfileDataWorkerType: " + genericProfileDataWorkerType.to_s, self, "updateProfileOptions")
+            @logUtil.putF((genericProfile.getName()).java_text + " has GenericProfileDataWorkerType: " + (genericProfileDataWorkerType.to_s).java_text, self, "updateProfileOptions")
             if genericProfileDataWorkerType == ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfileDataWorkerType::SCREEN_CAPTURE
                 @logUtil.putF("Screen Capture Selected", self, "updateProfileOptions")
                 @screenCaptureJRadioButton.setSelected(true)
@@ -356,6 +359,7 @@ class GenericModuleConfigurationJPanel < JPanel
                 @logUtil.putF("Checking Motion Box", self, "updateProfileOptions")
                 @captureMotionAnalysisJCheckBox.setSelected(true)
             end
+            index += 1
         end
         if !(@screenCaptureJRadioButton.isSelected()) && !(@savedCaptureJRadioButton.isSelected())
             @screenCaptureJRadioButton.setSelected(true)
@@ -416,9 +420,11 @@ class GenericModuleConfigurationJPanel < JPanel
     def deleteProfileJButtonActionPerformed(evt)
         begin
             anyType = @genericProfilesJList.getSelectedValues()
-            (0...anyType.length).each do |index|
+            index = 0
+            while index < anyType.length
                 nextSelectedValueString = anyType[index]
                 self.getGenericProfiles().remove(nextSelectedValueString)
+                index += 1
             end
             self.selectFirstElement()
         rescue StandardError => e

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.crypt
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Crypt
 
@@ -28,11 +30,13 @@ class DatabaseEncoder
         begin
             array = value
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            (0...array.length).each do |index|
+            index = 0
+            while index < array.length
                 stringBuffer.append(array[index].to_s)
-                if index < array.length - 1
+                if index < ((((array.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
                 end
+                index += 1
             end
             return stringBuffer.to_s
         rescue StandardError => e
@@ -50,9 +54,11 @@ class DatabaseEncoder
             size = vector.size()
             decode = (Array.new(size, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
             byteOfData = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 byteOfData = vector.objectArray[index]
                 decode[index] = Byte.parseByte(byteOfData)
+                index += 1
             end
             return decode
         rescue StandardError => e

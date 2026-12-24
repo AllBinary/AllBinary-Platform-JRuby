@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.paint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/Paintable"
 
 module ::Org; module Allbinary; module Graphics; module Paint
@@ -35,16 +37,20 @@ class PaintableComposite < Paintable
     
 
     def paint(graphics)
-        (@paintableArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@paintableArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @paintableArray[index].paint(graphics)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
-        (@paintableArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@paintableArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @paintableArray[index].paintThreed(graphics)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.context.module.storefronts
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tables/BasicDataTableInterface"
 
 module ::Org; module Allbinary; module DataPackage; module Tables; module Context; module ModulePackage; module Storefronts

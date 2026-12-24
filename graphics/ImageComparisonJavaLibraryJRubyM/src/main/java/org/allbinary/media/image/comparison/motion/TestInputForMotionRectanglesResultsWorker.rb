@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 # require "java/awt/event/InputEvent"
 # require "java/awt/event/KeyEvent"
@@ -91,7 +92,8 @@ class TestInputForMotionRectanglesResultsWorker
                 robotHashtable = ::Org::Allbinary::Input::Automation::Robot::InputRobotFactory.getInstance().get()
                 inputTypeNameArray = robotHashtable.keySet().toArray()
                 size = inputTypeNameArray.length
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     inputTypeNameString = inputTypeNameArray[index]
                     inputRobotInterface = robotHashtable.get(inputTypeNameString)
                     inputRobotInterface.mouseMoveToTarget(rectangle)
@@ -121,11 +123,12 @@ class TestInputForMotionRectanglesResultsWorker
                         sleep((300) / 1000.0)
                         inputRobotInterface.keyRelease(112)
                     end
+                    index += 1
                 end
             end
-            @index += 1
+            @index = ((jw = (@index + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
             self.getMotionRectanglesVector().remove(motionRectangles)
-            @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)

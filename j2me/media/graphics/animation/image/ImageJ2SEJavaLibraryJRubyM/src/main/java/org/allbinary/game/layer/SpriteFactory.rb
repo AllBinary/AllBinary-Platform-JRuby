@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/SpriteFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Layer

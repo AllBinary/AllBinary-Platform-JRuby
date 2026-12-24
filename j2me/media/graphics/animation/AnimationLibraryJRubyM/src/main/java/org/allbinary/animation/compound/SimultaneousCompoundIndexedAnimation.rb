@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.compound
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 
 module ::Org; module Allbinary; module Animation; module Compound
@@ -37,7 +39,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
     def setFrame(frameIndex)
         indexedAnimation = nil
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             indexedAnimation = @animationInterfaceArray[index]
             indexedAnimation.setFrame(frameIndex)
         end
@@ -62,7 +64,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
     def previousFrame()
         indexedAnimation = nil
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             indexedAnimation = @animationInterfaceArray[index]
             indexedAnimation.previousFrame()
         end
@@ -84,7 +86,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
     # throws Exception
     def nextFrame()
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].nextFrame()
         end
     end
@@ -93,8 +95,10 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
 
     def paintXY(graphics, x, y)
         size = @animationInterfaceArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @animationInterfaceArray[index].paintXY(graphics, x, y)
+            index += 1
         end
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
@@ -102,8 +106,10 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
 
     def paintThreedXYZ(graphics, x, y, z)
         size = @animationInterfaceArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z)
+            index += 1
         end
     end
     java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end

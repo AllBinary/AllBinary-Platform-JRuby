@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.health
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/health/HealthInterface"
 
 module ::Org; module Allbinary; module Game; module Health
@@ -38,7 +40,7 @@ class Health
     
 
     def heal(ahealth)
-        newHealth = self.getHealth() + ahealth
+        newHealth = ((((self.getHealth() + ahealth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if newHealth > self.getMaxHealth()
             self.setHealth(self.getMaxHealth())
         else
@@ -74,7 +76,7 @@ class Health
             ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(stringBuffer.to_s, self)
             return
         end
-        health = self.getHealth() - ahealth
+        health = ((((self.getHealth() - ahealth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.setHealth(health)
     end
     java_overload :damage, 1

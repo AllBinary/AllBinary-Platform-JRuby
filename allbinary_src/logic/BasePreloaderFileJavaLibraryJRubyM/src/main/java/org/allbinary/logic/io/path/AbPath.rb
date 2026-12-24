@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.path
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module Path
 
@@ -91,10 +93,10 @@ class AbPath
         else
             beginIndex = (tempPath.index(@commonSeps.COLON) || -1)
             if beginIndex >= 0
-                beginIndex += 1
+                beginIndex = ((((beginIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 while tempPath[beginIndex] == @abPathData.SEPARATORCHAR || tempPath[beginIndex] == filePathData.SEPARATORCHAR
-                    beginIndex += 1
-                    @numberOfSeps += 1
+                    beginIndex = ((((beginIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    @numberOfSeps = ((((@numberOfSeps + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if @numberOfSeps > 2
                         raise StandardError.new("Should Not Have More Than Two Seps")
                     end
@@ -140,7 +142,7 @@ class AbPath
             stringBuffer.append(@nameP)
             return stringBuffer.to_s
         else
-            return (::Org::Allbinary::Logic::Io::FilePackage::FilePathUtil.adjust(self.getPath())).to_s + @nameP
+            return (::Org::Allbinary::Logic::Io::FilePackage::FilePathUtil.adjust(self.getPath())).java_text + (@nameP).java_text
         end
     end
     

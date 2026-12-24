@@ -1,6 +1,8 @@
 # Generated Code Do Not Modify
 # frozen_string_literal: false
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 class AppTest
     

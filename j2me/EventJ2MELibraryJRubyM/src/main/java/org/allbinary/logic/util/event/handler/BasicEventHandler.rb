@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.event.handler
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -50,9 +52,11 @@ class BasicEventHandler
     def addListeners(vector)
         eventListenerInterface = nil
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             eventListenerInterface = vector.get(index)
             self.addListenerInterface(eventListenerInterface)
+            index += 1
         end
     end
     java_overload :addListeners, 1
@@ -61,9 +65,11 @@ class BasicEventHandler
     def removeListeners(vector)
         eventListenerInterface = nil
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             eventListenerInterface = vector.get(index)
             self.removeListener(eventListenerInterface)
+            index += 1
         end
     end
     java_overload :removeListeners, 1
@@ -108,7 +114,7 @@ class BasicEventHandler
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, @eventStrings.FIRE_EVENT, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fireEvent, 1
@@ -141,7 +147,7 @@ class BasicEventHandler
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.TOSTRING, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringBuffer.to_s
     end

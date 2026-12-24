@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsProperty"
 # require "jsinterop/annotations/JsMethod"

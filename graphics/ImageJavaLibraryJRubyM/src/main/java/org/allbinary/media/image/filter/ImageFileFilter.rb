@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/filechooser/FileFilter"
 
 module ::Org; module Allbinary; module Media; module Image; module Filter
@@ -31,8 +32,8 @@ class ImageFileFilter < FileFilter
         end
         s = f.getName()
         i = (s.rindex(".") || -1)
-        if i > 0 && i < s.length - 1
-            ext = s[i + 1..].downcase
+        if i > 0 && i < ((((s.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            ext = s[((((i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..].downcase
             if (ext == "jpg") || (ext == "jpeg")
                 return true
             end

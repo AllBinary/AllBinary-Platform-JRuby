@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.bundle.logic.system.loader
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Bundle; module Logic; module System; module Loader
 
@@ -31,7 +33,7 @@ class CryptService
     def initialize()
         jfields_org_allbinary_bundle_logic_system_loader_CryptService
         ::Org::Allbinary::Globals::Globals.getInstance().init(self.class.getClassLoader(), "./")
-        @logUtil.putF("Set Globals: " + (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF("Set Globals: " + (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text, self, @commonStrings.CONSTRUCTOR)
     end
     
 

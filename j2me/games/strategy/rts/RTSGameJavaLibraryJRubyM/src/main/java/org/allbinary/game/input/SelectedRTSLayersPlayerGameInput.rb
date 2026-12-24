@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/PlayerGameInput"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -77,7 +79,8 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
     # throws Exception
     def upgrade()
         anyChanged = false
-        (@selectedRTSLayersList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@selectedRTSLayersList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rtsLayer = @selectedRTSLayersList.get(index)
             if rtsLayer.isUpgradeable()
                 capital = @rtsPlayerLayerInterface.getCapital()
@@ -97,6 +100,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
                     end
                 end
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if anyChanged
             rtsPlayerGameInput = (@rtsPlayerLayerInterface.getPlayerGameInput())
@@ -110,7 +114,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
     def downgrade()
         anyChanged = false
         index = @selectedRTSLayersList.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             rtsLayer = @selectedRTSLayersList.get(index)
             if rtsLayer.isDowngradeable()
                 anyChanged = true
@@ -154,10 +158,12 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         begin
             size = @list.size()
             key = 0
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 gameKeyEvent = @list.get(index)
                 key = gameKeyEvent.getKey()
                 self.processInputKey(key)
+                index += 1
             end
             if @isSingleKeyProcessing
                 self.clear()
@@ -219,7 +225,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
 
     def getLastSelectedRtsLayer()
         if self.isAnyRTSLayerSelected()
-            return @selectedRTSLayersList.get(@selectedRTSLayersList.size() - 1)
+            return @selectedRTSLayersList.get(((((@selectedRTSLayersList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else
             return ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance()
         end
@@ -232,9 +238,11 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         stringBuffer.append("Select all Preselected: ")
         stringBuffer.append(@preSelectedRTSLayersList.to_s)
         @logUtil.putF(stringBuffer.to_s, self, "selectAllPreselected")
-        (@preSelectedRTSLayersList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@preSelectedRTSLayersList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rtsLayer = @preSelectedRTSLayersList.get(index)
             rtsLayer.select()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :selectAllPreselected, 0
@@ -245,9 +253,11 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         stringBuffer.append("Deselect all Preselected: ")
         stringBuffer.append(@preSelectedRTSLayersList.to_s)
         @logUtil.putF(stringBuffer.to_s, self, "deselectAllPreselected")
-        (@preSelectedRTSLayersList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@preSelectedRTSLayersList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rtsLayer = @preSelectedRTSLayersList.get(index)
             rtsLayer.deselect()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @preSelectedRTSLayersList.clear()
     end
@@ -255,9 +265,11 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
     
 
     def deselectAll()
-        (@selectedRTSLayersList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@selectedRTSLayersList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rtsLayer = @selectedRTSLayersList.get(index)
             rtsLayer.deselect()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :deselectAll, 0

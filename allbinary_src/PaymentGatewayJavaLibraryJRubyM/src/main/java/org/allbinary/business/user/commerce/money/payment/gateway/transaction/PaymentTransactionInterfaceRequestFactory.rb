@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 

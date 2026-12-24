@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.physics.velocity
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/physics/velocity/BasicVelocityProperties"
 require "org/allbinary/game/physics/velocity/VelocityInterface"
 
@@ -133,8 +135,8 @@ class VelocityProperties < BasicVelocityProperties
     
 
     def limitMaxNegativeYVelocity(maxVelocity)
-        if @velocityYBasicDecimal.getUnscaled() < -maxVelocity
-            @velocityYBasicDecimal.setint(-maxVelocity)
+        if @velocityYBasicDecimal.getUnscaled() < ((((-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            @velocityYBasicDecimal.setint(((((-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     java_overload :limitMaxNegativeYVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
@@ -151,8 +153,8 @@ class VelocityProperties < BasicVelocityProperties
         if @velocityXBasicDecimal.getUnscaled() > maxVelocity
             @velocityXBasicDecimal.setint(maxVelocity)
         end
-        if @velocityXBasicDecimal.getUnscaled() < -maxVelocity
-            @velocityXBasicDecimal.setint(-maxVelocity)
+        if @velocityXBasicDecimal.getUnscaled() < ((((-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            @velocityXBasicDecimal.setint(((((-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     java_overload :limitMaxXVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
@@ -162,13 +164,13 @@ class VelocityProperties < BasicVelocityProperties
         if @velocityXBasicDecimal.getUnscaled() > maxVelocity
             return true
         end
-        if @velocityXBasicDecimal.getUnscaled() < -maxVelocity
+        if @velocityXBasicDecimal.getUnscaled() < ((((-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return true
         end
         if @velocityYBasicDecimal.getUnscaled() > maxVelocity
             return true
         end
-        if @velocityYBasicDecimal.getUnscaled() < -maxVelocity
+        if @velocityYBasicDecimal.getUnscaled() < ((((-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return true
         end
         return false

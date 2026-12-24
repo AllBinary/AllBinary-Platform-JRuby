@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Score
 
@@ -33,10 +35,12 @@ class HighScoreCommandsBaseFactory
     
 
     def isHighScoreCommand(command)
-        (@HIGH_SCORE_COMMANDS.length - 1).step(0, -(1)) do |index|
+        index = ((((@HIGH_SCORE_COMMANDS.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if command == @HIGH_SCORE_COMMANDS[index]
                 return true
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return false
     end
@@ -44,10 +48,12 @@ class HighScoreCommandsBaseFactory
 
     # throws Exception
     def getIndex(command)
-        (@HIGH_SCORE_COMMANDS.length - 1).step(0, -(1)) do |index|
+        index = ((((@HIGH_SCORE_COMMANDS.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if command == @HIGH_SCORE_COMMANDS[index]
                 return index
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         raise StandardError.new("No Such Command")
     end

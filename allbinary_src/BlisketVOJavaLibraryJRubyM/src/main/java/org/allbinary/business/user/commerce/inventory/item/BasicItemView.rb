@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.item
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
@@ -53,19 +55,23 @@ class BasicItemView
         node = document.createElement(@basicItemData.ITEM)
         nameArray = keySet.toArray()
         size2 = nameArray.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             name = nameArray[index]
             value = hashMap.get(name)
             value = stringUtil.getNonNull(value)
             node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, name, value))
+            index += 1
         end
         totalNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, @basicItemData.TOTAL, @itemInterface.getTotal().to_s)
         node.appendChild(totalNode)
         size = @vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             domNodeInterface = @vector.get(index)
             customNode = domNodeInterface.toXmlNode(document)
             node.appendChild(customNode)
+            index += 1
         end
         return node
     end

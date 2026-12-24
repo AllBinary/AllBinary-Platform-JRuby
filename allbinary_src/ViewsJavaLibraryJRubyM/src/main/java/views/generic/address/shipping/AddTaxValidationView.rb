@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.generic.address.shipping
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/generic/address/shipping/ShippingAddressView"
 
@@ -54,11 +56,13 @@ class AddTaxValidationView < ShippingAddressView
                 return false
             end
             size = streetAddressList.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 aStreetAddress = streetAddressList.get(index)
                 if aStreetAddress.getName().compareTo(::Org::Allbinary::Business::User::Address::ShippingAddressData::TAX) == 0
                     return false
                 end
+                index += 1
             end
             return true
         rescue StandardError => e
@@ -87,11 +91,13 @@ class AddTaxValidationView < ShippingAddressView
             billingAddressesEntity = ::Org::Allbinary::DataPackage::Tables::User::Address::Shipping::ShippingAddressesEntity.new(self.getWeblisketSession().getUserName())
             streetAddressList = billingAddressesEntity.get()
             size = streetAddressList.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 aStreetAddress = streetAddressList.get(index)
                 if aStreetAddress.getName().compareTo(::Org::Allbinary::Business::User::Address::ShippingAddressData::TAX) == 0
                     stringBuffer.append("Not a valid tax location<br/>")
                 end
+                index += 1
             end
             return stringBuffer.to_s
         rescue StandardError => e

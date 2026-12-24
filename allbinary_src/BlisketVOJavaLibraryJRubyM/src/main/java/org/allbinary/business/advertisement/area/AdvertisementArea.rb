@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.advertisement.area
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/advertisement/area/AdvertisementAreaInterface"
 
 module ::Org; module Allbinary; module Business; module Advertisement; module Area

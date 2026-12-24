@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.anyType
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 
 module ::Org; module Allbinary; module Logic; module Java; module AnyType
@@ -31,7 +33,8 @@ class MethodUtil
         method = myClass.getMethods()
         stringBuffer.append("Methods: ")
         stringBuffer.append(lineBreak)
-        (0...method.length).each do |index|
+        index = 0
+        while index < method.length
             stringBuffer.append(method[index].getReturnType().getName())
             stringBuffer.append(" ")
             stringBuffer.append(method[index].getName())
@@ -39,6 +42,7 @@ class MethodUtil
             ParamsUtil.viewParams(method[index].getParameterTypes())
             stringBuffer.append(")")
             stringBuffer.append(lineBreak)
+            index += 1
         end
         return stringBuffer.to_s
     end

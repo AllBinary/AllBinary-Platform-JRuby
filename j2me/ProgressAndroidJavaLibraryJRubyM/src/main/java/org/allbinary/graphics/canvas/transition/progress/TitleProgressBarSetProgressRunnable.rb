@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.canvas.transition.progress
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/canvas/transition/progress/ProgressRunnable"
 
 module ::Org; module Allbinary; module Graphics; module Canvas; module Transition; module Progress
@@ -35,7 +37,7 @@ class TitleProgressBarSetProgressRunnable < ProgressRunnable
 
     def run()
         begin
-            @midletActivity.onSetProgress(((@progressCanvas.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), @progressCanvas.getText())
+            @midletActivity.onSetProgress(((@progressCanvas.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }), @progressCanvas.getText())
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)

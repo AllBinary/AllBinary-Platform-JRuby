@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer
 
@@ -23,7 +25,7 @@ class RTSLayerUtil
     def jfields_org_allbinary_game_layer_RTSLayerUtil
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @groupCommonFactory = ::Org::Allbinary::Game::Identification::GroupCommonFactory.getInstance()
-        @MAX_RELOAD_TIME = ((2147483647).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) / 100000
+        @MAX_RELOAD_TIME = (2147483647).java_div(100000)
     end
 
     def initialize
@@ -39,11 +41,11 @@ class RTSLayerUtil
     def createWeaponProperties(weaponProperties, currentLevel, lastLevel)
         reloadTime = weaponProperties.getReloadTime()
         if lastLevel > currentLevel
-            reloadTime = reloadTime + 50
+            reloadTime = ((jw = (reloadTime + 50)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         elsif lastLevel < currentLevel
-            reloadTime = reloadTime - 50
+            reloadTime = ((jw = (reloadTime - 50)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         end
-        newWeaponProperties = ::Org::Allbinary::Game::Combat::Weapon::WeaponProperties.new(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation())
+        newWeaponProperties = ::Org::Allbinary::Game::Combat::Weapon::WeaponProperties.new(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), (weaponProperties.getDamage()).java_div(lastLevel) * currentLevel, weaponProperties.getDissipation())
         return newWeaponProperties
     end
     
@@ -54,7 +56,7 @@ class RTSLayerUtil
         size = partInterfaceArray.length
         partInterface = nil
         index = size
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             partInterface = partInterfaceArray[index]
             partInterface.setWeaponProperties(self.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1))
         end
@@ -68,7 +70,7 @@ class RTSLayerUtil
         size = partInterfaceArray.length
         partInterface = nil
         index = size
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             partInterface = partInterfaceArray[index]
             partInterface.setWeaponProperties(self.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1))
         end
@@ -77,14 +79,14 @@ class RTSLayerUtil
     
 
     def getCostExponential(cost)
-        return ((cost * cost * cost) / (cost * 1000))
+        return (((((jw = (cost * cost * cost)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))).java_div((((jw = (cost * 1000)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))))
     end
     
 
     def getWeaponPropertiesCost(weaponProperties)
-        cost = (weaponProperties.getDamage() + weaponProperties.getRange() + ((@MAX_RELOAD_TIME / weaponProperties.getReloadTime()) >> 1))
+        cost = (weaponProperties.getDamage() + weaponProperties.getRange() + (((@MAX_RELOAD_TIME).java_div(weaponProperties.getReloadTime())) >> 1))
         cost = self.getCostExponential(cost)
-        return cost
+        return ((((cost) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
@@ -94,10 +96,12 @@ class RTSLayerUtil
         size = partInterfaceArray.length
         partInterface = nil
         weaponProperties = nil
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties()
-            total += self.getWeaponPropertiesCost(weaponProperties)
+            total = ((((total + self.getWeaponPropertiesCost(weaponProperties)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return total
     end
@@ -111,14 +115,16 @@ class RTSLayerUtil
         weaponProperties = nil
         downgradeWeaponCost = 0
         currentWeaponCost = 0
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties()
             downgradeWeaponCost = self.getWeaponPropertiesCost(self.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()))
             currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties)
-            downgradeCost += (currentWeaponCost - downgradeWeaponCost)
+            downgradeCost = ((((downgradeCost + (currentWeaponCost - downgradeWeaponCost)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        downgradeCost = downgradeCost * 9 / 10
+        downgradeCost = (((((downgradeCost * 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(10)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Total Cost: ").appendint(downgradeCost).to_s, self, "getDowngradeCost")
         return downgradeCost
     end
@@ -132,12 +138,14 @@ class RTSLayerUtil
         weaponProperties = nil
         upgradedWeaponCost = 0
         currentWeaponCost = 0
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties()
             upgradedWeaponCost = self.getWeaponPropertiesCost(self.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()))
             currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties)
-            upgradeCost += (upgradedWeaponCost - currentWeaponCost)
+            upgradeCost = ((((upgradeCost + (upgradedWeaponCost - currentWeaponCost)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Total Cost: ").appendint(upgradeCost).to_s, self, "getUpgradeCost")
         return upgradeCost
@@ -147,9 +155,11 @@ class RTSLayerUtil
     # throws Exception
     def destroyAndClear(list)
         rtsLayer = nil
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rtsLayer = list.get(index)
             rtsLayer.setDestroyed(true)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         list.clear()
     end

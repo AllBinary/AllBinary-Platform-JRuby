@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.motion
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion
 
@@ -38,7 +40,7 @@ class AnalogControllerHelper
 
     # throws Exception
     def right(collidableDestroyableDamageableLayer, xAnalogValue)
-        @rightTimeElapsedHelper.delay = ((@SCALE_VALUE - xAnalogValue) >> @reduceTimeFactor)
+        @rightTimeElapsedHelper.delay = (((((((@SCALE_VALUE - xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((@reduceTimeFactor) & 31))
         if @rightTimeElapsedHelper.isTimeTNT()
             collidableDestroyableDamageableLayer.right()
         end
@@ -47,7 +49,7 @@ class AnalogControllerHelper
 
     # throws Exception
     def left(collidableDestroyableDamageableLayer, xAnalogValue)
-        @leftTimeElapsedHelper.delay = ((@SCALE_VALUE + xAnalogValue) >> @reduceTimeFactor)
+        @leftTimeElapsedHelper.delay = (((((((@SCALE_VALUE + xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((@reduceTimeFactor) & 31))
         if @leftTimeElapsedHelper.isTimeTNT()
             collidableDestroyableDamageableLayer.left()
         end
@@ -56,7 +58,7 @@ class AnalogControllerHelper
 
     # throws Exception
     def up(collidableDestroyableDamageableLayer, xAnalogValue)
-        @upTimeElapsedHelper.delay = ((@SCALE_VALUE - xAnalogValue) >> @reduceTimeFactor)
+        @upTimeElapsedHelper.delay = (((((((@SCALE_VALUE - xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((@reduceTimeFactor) & 31))
         if @upTimeElapsedHelper.isTimeTNT()
             collidableDestroyableDamageableLayer.up()
         end
@@ -65,7 +67,7 @@ class AnalogControllerHelper
 
     # throws Exception
     def down(collidableDestroyableDamageableLayer, xAnalogValue)
-        @downTimeElapsedHelper.delay = ((@SCALE_VALUE + xAnalogValue) >> @reduceTimeFactor)
+        @downTimeElapsedHelper.delay = (((((((@SCALE_VALUE + xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((@reduceTimeFactor) & 31))
         if @downTimeElapsedHelper.isTimeTNT()
             collidableDestroyableDamageableLayer.down()
         end

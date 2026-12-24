@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
 
@@ -24,9 +26,11 @@ class IndexedAnimationToImageArrayUtil
     def self.getInstance(width, height, sequentialAnimationInterface)
         size = sequentialAnimationInterface.getAnimationSize()
         imageArray = Array.new(size, nil)
-        (0...size).each do |index|
+        index = 0
+        while index < size
             sequentialAnimationInterface.setFrame(index)
             imageArray[index] = AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, sequentialAnimationInterface)
+            index += 1
         end
         return imageArray
     end

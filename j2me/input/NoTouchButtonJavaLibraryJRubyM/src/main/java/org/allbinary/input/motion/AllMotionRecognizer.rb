@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion
 
@@ -27,7 +29,7 @@ class AllMotionRecognizer
 
     def initialize()
         jfields_org_allbinary_input_motion_AllMotionRecognizer
-        @id = ((@@index += 1) - 1)
+        @id = (jp = @@index; @@index = ((((@@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)
     end
     
 

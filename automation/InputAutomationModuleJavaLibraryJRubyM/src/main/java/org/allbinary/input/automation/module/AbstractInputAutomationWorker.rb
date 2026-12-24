@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thread/RunnableInterface"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage
@@ -80,7 +81,7 @@ class AbstractInputAutomationWorker
         java_monitor.synchronize do
         if !(isAnyDataWorkerRunning())
             @captureThread = ::JavaRuntime::Lang::JavaThread.new(self.getCaptureWorker())
-            @logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + @captureThread.getState().to_s, self, "startCaptureWorkers")
+            @logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + (@captureThread.getState().to_s).java_text, self, "startCaptureWorkers")
             @captureThread.start()
         end
         end
@@ -122,8 +123,8 @@ class AbstractInputAutomationWorker
             while self.isRunning()
                 timeHelper.setStartTimeTNT()
                 self.process()
-                @index += 1
-                @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT()).to_s + " Index: " + (@index).to_s, self, @commonStrings.RUN)
+                @index = ((jw = (@index + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text + " Index: " + (@index).to_s, self, @commonStrings.RUN)
             end
             self.stopDataWorkers()
             self.waitForDataWorkers()

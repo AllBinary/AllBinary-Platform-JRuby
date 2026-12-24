@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.workflow.request
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/servlet/jsp/PageContext"
 
@@ -117,10 +119,12 @@ class BasicWorkFlow
             node = document.createElement(::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().WORKFLOW)
             nameArray = keySet.toArray()
             size = nameArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 name = nameArray[index]
                 value = hashMap.get(name)
                 node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, name, value))
+                index += 1
             end
             return node
         rescue StandardError => e

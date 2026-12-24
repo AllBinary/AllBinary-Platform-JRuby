@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefront
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefront
@@ -34,7 +36,7 @@ class StoreFrontView
         jfields_org_allbinary_business_context_modules_storefront_StoreFrontView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-            @logUtil.putF("Constructing: StoreFrontView for: " + storeFrontInterface.getName(), self, commonStrings.GET_INSTANCE)
+            @logUtil.putF("Constructing: StoreFrontView for: " + (storeFrontInterface.getName()).java_text, self, commonStrings.GET_INSTANCE)
         end
         @storeFrontInterface = storeFrontInterface
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.capital
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Capital
 
@@ -36,12 +38,12 @@ class Capital
     
 
     def removeMoney(points)
-        @value -= points
+        @value = ((((@value - points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def addMoney(points)
-        @value += points
+        @value = ((((@value + points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
 end
 

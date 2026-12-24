@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.generator
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Generator
 
@@ -39,12 +41,12 @@ class TransformsGeneratorUtil
     # throws Exception
     def generateComponentsFromObjectConfig_j3(abeClientInformation, transformInfoInterface, group)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Started Group: " + group, self, "generateComponentsFromObjectConfig(2)")
+            @logUtil.putF("Started Group: " + (group).java_text, self, "generateComponentsFromObjectConfig(2)")
         end
         transformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         result = self.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("End Group: " + group, self, "generateComponentsFromObjectConfig(2)")
+            @logUtil.putF("End Group: " + (group).java_text, self, "generateComponentsFromObjectConfig(2)")
         end
         return result
     end
@@ -53,7 +55,7 @@ class TransformsGeneratorUtil
     # throws Exception
     def generateComponentsFromObjectConfig_j4(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Started Group: " + group, self, "generateComponentsFromObjectConfig()")
+            @logUtil.putF("Started Group: " + (group).java_text, self, "generateComponentsFromObjectConfig()")
         end
         transformInfoObjectConfigComponentVector = transformInfoObjectConfigInterface.getTransformsGroup(group)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -68,12 +70,14 @@ class TransformsGeneratorUtil
             raise StandardError.new("No Pages Generated For Template.")
         end
         size = transformInfoObjectConfigComponentVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             transformInfoObjectConfigComponent = transformInfoObjectConfigComponentVector.get(index)
             TransformGeneratorUtil.getInstance().generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface)
+            index += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Done Group: " + group, self, "generateComponentsFromObjectConfig()")
+            @logUtil.putF("Done Group: " + (group).java_text, self, "generateComponentsFromObjectConfig()")
         end
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("<!-- Generated all template views successfully for View: ")

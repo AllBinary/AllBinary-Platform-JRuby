@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/image/BufferedImage"
 
@@ -47,14 +49,14 @@ class ImageComparator
             colorCacheable2 = automaticCacheInterface.get(colorInteger)
             color2 = colorCacheable.getColor()
             if @imageComparatorConstraintsInterface.isColorAllowed(0, point, color) || @imageComparatorConstraintsInterface.isColorAllowed(1, point, color2)
-                if (rgb1 - rgb2).abs <= imageComparisonInfo.getTolerance()
-                    imageComparisonInfo.pixelsThatMatch += 1
+                if (((((rgb1 - rgb2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).abs <= imageComparisonInfo.getTolerance()
+                    imageComparisonInfo.pixelsThatMatch = ((((imageComparisonInfo.pixelsThatMatch + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 else
                     imageComparisonInfo.add(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDeltaFactory.getInstance(point.getX(), point.getY(), rgb1, rgb2))
                 end
             end
         else
-            imageComparisonInfo.pixelsIgnored += 1
+            imageComparisonInfo.pixelsIgnored = ((((imageComparisonInfo.pixelsIgnored + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -71,13 +73,17 @@ class ImageComparator
             raise StandardError.new("Input images must not be null.")
         end
         imageComparisonInfo = ImageComparisonResult.new(name, bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance)
-        (0...imageComparisonInfo.imageHeight).each do |indexY|
-            (0...imageComparisonInfo.imageWidth).each do |indexX|
+        indexY = 0
+        while indexY < imageComparisonInfo.imageHeight
+            indexX = 0
+            while indexX < imageComparisonInfo.imageWidth
                 self.process(imageComparisonInfo, ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(indexX, indexY))
                 if imageComparisonInfo.getNonMatchingPixelVector().size() > @imageComparatorConstraintsInterface.getMaxNonMatchingPixelDeltas()
                     break
                 end
+                indexX += 1
             end
+            indexY += 1
         end
         return imageComparisonInfo
     end

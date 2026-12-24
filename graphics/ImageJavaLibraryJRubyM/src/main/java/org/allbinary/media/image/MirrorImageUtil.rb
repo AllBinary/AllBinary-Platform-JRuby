@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/geom/AffineTransform"
 # require "java/awt/image/AffineTransformOp"
@@ -67,23 +69,27 @@ class MirrorImageUtil
         height = bufferedImage.getHeight()
         cellHeight = height
         cellWidth = height
-        numberOfFramesPerOrientation = width / cellWidth
+        numberOfFramesPerOrientation = (width).java_idiv(cellWidth)
         numberOfFrames = numberOfFramesPerOrientation
         if verticle
-            numberOfFrames *= 2
+            numberOfFrames = ((((numberOfFrames * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if horizontal
-            numberOfFrames *= 2
+            numberOfFrames = ((((numberOfFrames * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @logUtil.putF("numberOfFramesPerOrientation: " + (numberOfFramesPerOrientation).to_s + " numberOfFrames: " + (numberOfFrames).to_s, self, "getImages")
         bufferedImageArray = Array.new(numberOfFrames, nil)
         y = 0
-        (0...numberOfFramesPerOrientation).each do |index|
-            x = index * cellWidth
+        index = 0
+        while index < numberOfFramesPerOrientation
+            x = ((((index * cellWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             bufferedImageArray[index] = bufferedImage.getSubimage(x, y, cellWidth, cellHeight)
+            index += 1
         end
-        (0...numberOfFramesPerOrientation).each do |index|
+        index = 0
+        while index < numberOfFramesPerOrientation
             bufferedImageArray[index + numberOfFramesPerOrientation] = self.getImage(bufferedImageArray[index], verticle, horizontal)
+            index += 1
         end
         return bufferedImageArray
     end

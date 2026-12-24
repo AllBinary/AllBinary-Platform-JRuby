@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/resource/FeaturedResourceFactory"
 
 module ::Org; module Allbinary; module Animation
@@ -45,7 +47,8 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
         list = self.getList()
         scale = ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().SCALE.getValue().to_i
         size = self.getList().size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             featureInterface = list.objectArray[index]
             if featureInterface.isFeature()
                 rectangle = featureInterface.getRectangle(resource)
@@ -53,6 +56,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
                     return ::Org::Allbinary::Graphics::Rectangle.new(pointFactory.createXY(x, y), ((rectangle.getWidth() * scale) >> 1), ((rectangle.getHeight() * scale) >> 1))
                 end
             end
+            index += 1
         end
         raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("No rectangle available for current feature selection or Resource: ").append(resource).to_s)
     end
@@ -80,7 +84,8 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
         size = self.getList().size()
         featureInterface = nil
         animationInterfaceFactoryInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             featureInterface = list.objectArray[index]
             if featureInterface.isFeature()
                 resourceTypeAvailableList.add(featureInterface)
@@ -89,6 +94,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
                     return animationInterfaceFactoryInterface
                 end
             end
+            index += 1
         end
         if resourceTypeAvailableList.size() > 0
             _NO_ANIMATION_AVAILABLE_FROM = "No animation available from: "
@@ -103,13 +109,16 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
             stringBuffer.appendint(size)
             stringBuffer.append(_FOR_FACTORIES)
             size2 = resourceTypeAvailableList.size()
-            (0...size2).each do |index|
+            index = 0
+            while index < size2
                 stringBuffer.append(resourceTypeAvailableList.get(index).to_s)
                 stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COMMA_SEP)
+                index += 1
             end
             stringBuffer.append(_FOR_RESOURCE)
             stringBuffer.append(resource)
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
                 featureInterface = list.objectArray[index]
                 if featureInterface.isFeature()
@@ -118,14 +127,17 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
                     stringBuffer.appendint(featureInterface.getHashtable().size())
                     stringBuffer.append(_RESOURCES_LABEL)
                 end
+                index += 1
             end
             raise StandardError.new(stringBuffer.to_s)
         else
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 featureInterface = list.objectArray[index]
                 stringBuffer.append(featureInterface.to_s)
                 stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
+                index += 1
             end
             result = stringBuffer.to_s
             stringBuffer.delete(0, stringBuffer.length())

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Configuration
 
@@ -22,13 +24,13 @@ class GameSpeed
 
     def getSpeed()
         speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED
-        return (speedGameConfiguration.getMaxValue().to_i - speedGameConfiguration.getValue().to_i + 1)
+        return (((((speedGameConfiguration.getMaxValue().to_i - speedGameConfiguration.getValue().to_i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     
 
     def getDelay()
         speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED
-        return 19 * (speedGameConfiguration.getMaxValue().to_i - speedGameConfiguration.getValue().to_i)
+        return ((((19 * (speedGameConfiguration.getMaxValue().to_i - speedGameConfiguration.getValue().to_i)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info
@@ -32,7 +34,7 @@ class TransformInfoHttpComposite
     def initialize(transformInfoInterface)
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoHttpComposite
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         @transformInfoInterface = transformInfoInterface
     end

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.generic.shipping
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -50,7 +52,8 @@ class ShippingMethodsView < ::Views::Business::Context::Modules::Storefront::Htt
             streetAddress = shippingAddressesEntityInterface.getDefault()
             shippingVector = @shippingMethods.get()
             size = shippingVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 shippingMethodNode = document.createElement(::Org::Allbinary::Business::User::Commerce::Shipping::ShippingMethodsData::SHIPPINGMETHODORDERSUMMARY)
                 shipping = shippingVector.get(index)
                 shippingView = shipping
@@ -72,6 +75,7 @@ class ShippingMethodsView < ::Views::Business::Context::Modules::Storefront::Htt
                 shippingMethodNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Business::User::Commerce::Shipping::ShippingMethodsData::TOTAL, total.to_s))
                 shippingMethodNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Business::Entry::EntryData.getInstance().DEFAULT, @shippingMethods.getDefault().getName()))
                 shippingMethodsNode.appendChild(shippingMethodNode)
+                index += 1
             end
             return shippingMethodsNode
         rescue StandardError => e

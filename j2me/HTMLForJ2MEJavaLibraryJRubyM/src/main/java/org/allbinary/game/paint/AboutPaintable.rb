@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/Paintable"
 
@@ -60,12 +62,16 @@ class AboutPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @charHeight = font.getHeight()
         @aboutBeginWidth = (font.stringWidth(@ABOUT) >> 1)
         infoSize = @info.length
-        (0...infoSize).each do |index|
+        index = 0
+        while index < infoSize
             @infoBeginWidth[index] = (font.stringWidth(@info[index]) >> 1)
+            index += 1
         end
         size = @developers.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @developersBeginWidth[index] = (font.stringWidth(@developers[index]) >> 1)
+            index += 1
         end
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
@@ -81,14 +87,18 @@ class AboutPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
     def paint(graphics)
         @myFontProcessor.process(graphics)
         halfWidth = @displayInfoSingleton.getLastHalfWidth()
-        graphics.drawString(@ABOUT, halfWidth - @aboutBeginWidth, 2 * @charHeight, @anchor)
+        graphics.drawString(@ABOUT, ((((halfWidth - @aboutBeginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((2 * @charHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
         infoSize = @info.length
-        (0...infoSize).each do |index|
-            graphics.drawString(@info[index], halfWidth - @infoBeginWidth[index], (4 + index) * @charHeight, @anchor)
+        index = 0
+        while index < infoSize
+            graphics.drawString(@info[index], ((((halfWidth - @infoBeginWidth[index]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((((4 + index) * @charHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
+            index += 1
         end
         size = @developers.length
-        (0...size).each do |index|
-            graphics.drawString(@developers[index], halfWidth - @developersBeginWidth[index], (5 + infoSize + index) * @charHeight, @anchor)
+        index = 0
+        while index < size
+            graphics.drawString(@developers[index], ((((halfWidth - @developersBeginWidth[index]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((((5 + infoSize + index) * @charHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
+            index += 1
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

@@ -15,6 +15,7 @@
 # package org.allbinary.input.motion.gesture.observer
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; module Observer
 
@@ -23,7 +24,7 @@ class MotionEventCircularPool
 
     def jfields_org_allbinary_input_motion_gesture_observer_MotionEventCircularPool
         @MIN = ::Org::Allbinary::Input::Motion::Gesture::TouchMotionGestureFactory.getInstance().LAST_MOTION.getId()
-        @eventPool = ::Org::Allbinary::Logic::Util::Event::AllBinaryEventCircularPool.new((::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX - 1) - @MIN)
+        @eventPool = ::Org::Allbinary::Logic::Util::Event::AllBinaryEventCircularPool.new((((((::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX - 1) - @MIN) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     
 

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -72,9 +74,11 @@ class ImageSwtRotationUtil
         bufferedImageArray = Array.new(numberOfFrames, nil)
         angle = 0
         size = bufferedImageArray.length
-        (0...size).each do |index|
-            angle = (totalAngle / size) * index
+        index = 0
+        while index < size
+            angle = ((((((totalAngle).java_idiv(size)) * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             bufferedImageArray[index] = self.getRotatedImage(bufferedImage, angle)
+            index += 1
         end
         return bufferedImageArray
     end
@@ -87,28 +91,30 @@ class ImageSwtRotationUtil
         if size < columns
             columns = size
         end
-        rows = (size / columns)
-        if size % columns != 0
-            rows += 1
+        rows = ((size).java_idiv(columns))
+        if (size).java_rem(columns) != 0
+            rows = ((((rows + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         firstBufferedImage = bufferedImageArray[0]
         imageData = firstBufferedImage.getImageData()
-        bufferedImage = @imageUtil.create(imageData.width * columns, imageData.height * rows)
+        bufferedImage = @imageUtil.create(((((imageData.width * columns) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((imageData.height * rows) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         gc = ::Org::Eclipse::Swt::Graphics::JavaGC.new(bufferedImage)
         gc.setAntialias(::Org::Eclipse::Swt::SWT::ON)
         gc.setInterpolation(::Org::Eclipse::Swt::SWT::HIGH)
         columnIndex = 0
         rowIndex = 0
         nextBufferedImage = nil
-        (0...size).each do |index|
-            if index / 9 != 0 && index % 9 == 0
-                rowIndex += 1
+        index = 0
+        while index < size
+            if (index).java_div(9) != 0 && (index).remainder(9) == 0
+                rowIndex = ((((rowIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 columnIndex = 0
             end
             nextBufferedImage = bufferedImageArray[index]
             imageData = nextBufferedImage.getImageData()
-            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height)
-            columnIndex += 1
+            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, ((((imageData.width * columnIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((imageData.height * rowIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), imageData.width, imageData.height)
+            columnIndex = ((((columnIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
         gc.dispose()
         return bufferedImage

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.anyType.clazz
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module AnyType; module Clazz
 
@@ -48,10 +50,12 @@ class ClassUtil
             stringBuffer.append(lineBreak)
             stringBuffer.append("Classes: ")
             stringBuffer.append(lineBreak)
-            (0...classes.length).each do |index|
+            index = 0
+            while index < classes.length
                 stringBuffer.append("Class: ")
                 stringBuffer.append(classes[index].getName())
                 stringBuffer.append(lineBreak)
+                index += 1
             end
             stringBuffer.append(::Org::Allbinary::Logic::Java::AnyType::InterfaceUtil.viewAll(myClass, lineBreak))
             stringBuffer.append(lineBreak)

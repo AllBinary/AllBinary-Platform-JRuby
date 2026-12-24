@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface"
 
 module ::Org; module Allbinary; module Logic; module System; module Hardware; module Components; module Interfaces
@@ -29,7 +31,7 @@ class NoHardwareComponent
     
 
     def compareTo(componentInterface)
-        if self == componentInterface
+        if (self).equal?(componentInterface)
             return true
         end
         return false

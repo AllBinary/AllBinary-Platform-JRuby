@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.resource
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/configuration/feature/GameFeatureControlledInterface"
 require "org/allbinary/game/resource/RectangleResourceFactoryInterface"
 require "org/allbinary/animation/resource/ResourceAnimationInterfaceFactoryInterface"

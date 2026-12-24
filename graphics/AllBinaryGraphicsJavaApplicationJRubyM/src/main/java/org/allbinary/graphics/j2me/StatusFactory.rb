@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me
 
@@ -43,7 +45,7 @@ class StatusFactory
 
     def setStatus(status)
         self.setStatusNoLog(status)
-        @logUtil.putF(@STATUS_LABEL + status, self, @SETSTATUS)
+        @logUtil.putF((@STATUS_LABEL).java_text + (status).java_text, self, @SETSTATUS)
     end
 
     def self.instance()

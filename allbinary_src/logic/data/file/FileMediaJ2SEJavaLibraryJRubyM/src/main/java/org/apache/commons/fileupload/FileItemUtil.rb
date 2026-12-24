@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.apache.commons.fileupload
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Apache; module Commons; module Fileupload
 
@@ -55,7 +57,7 @@ class FileItemUtil
             inputStream = fileItem.openStream()
             outputStream = ::JavaRuntime::Io::ByteArrayOutputStream.new()
             if fileItem.isFormField()
-                @logUtil.putF("FileItemStream FieldName: " + (fileItem.getFieldName()).to_s, self, "write()")
+                @logUtil.putF("FileItemStream FieldName: " + (fileItem.getFieldName()).java_text, self, "write()")
             else
                 stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
                 stringBuffer.append("Uploaded File FieldName: ")

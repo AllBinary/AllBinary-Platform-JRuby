@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.os.windows
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os; module Windows
 
@@ -57,7 +59,7 @@ class WindowsOperatingSystemFactory
                 if operatingSystems.isUnknownSpecificOSAllowed()
                     operatingSystemInterface = WindowsOS.new()
                 else
-                    raise StandardError.new("Specific Windows OS Not Supported: " + osName)
+                    raise StandardError.new("Specific Windows OS Not Supported: " + (osName).java_text)
                 end
             end
             return operatingSystemInterface

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package bundle.input.automation.module
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "bundle/input/automation/module/InputAutomationModuleServiceInterface"
 
 module ::Bundle; module Input; module Automation; module ModulePackage

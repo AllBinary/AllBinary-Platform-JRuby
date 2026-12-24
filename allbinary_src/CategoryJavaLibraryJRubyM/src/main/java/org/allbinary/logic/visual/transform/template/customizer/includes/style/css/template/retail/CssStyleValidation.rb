@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/Validation"
 
@@ -71,11 +73,13 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
                 @logUtil.putF(@commonStrings.START, self, @commonStrings.IS_VALID)
             end
             size = @cssStyleElementVector.size()
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 styleValidationInterface = @cssStyleElementVector.get(i)
                 if !(styleValidationInterface.isValid())
                     isValid = false
                 end
+                i += 1
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("End: " + (isValid).to_s, self, @commonStrings.IS_VALID)
@@ -123,9 +127,11 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
         styleNode = document.createElement(::Org::Allbinary::Logic::Visual::Dhtml::Style::StyleData.getInstance().NAME)
         node.appendChild(styleNode)
         size = @cssStyleElementVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             styleDomNodeInterface = @cssStyleElementVector.get(i)
             styleNode.appendChild(styleDomNodeInterface.toXmlNode(document))
+            i += 1
         end
         return node
     end

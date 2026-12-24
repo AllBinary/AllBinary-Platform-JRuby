@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.part.weapon
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/part/weapon/BasicWeaponPart"
 
 module ::Org; module Allbinary; module Game; module Part; module Weapon
@@ -25,7 +27,7 @@ class ArcedMultiBeamWeaponPart < BasicWeaponPart
     def jfields_org_allbinary_game_part_weapon_ArcedMultiBeamWeaponPart
         @weaponLayerCircularStaticPool = nil unless instance_variable_defined?(:@weaponLayerCircularStaticPool)
         @total = 0 unless instance_variable_defined?(:@total)
-        @TOTAL_ANGLE = ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        @TOTAL_ANGLE = ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE
     end
     
 
@@ -39,14 +41,16 @@ class ArcedMultiBeamWeaponPart < BasicWeaponPart
 
     # throws Exception
     def processScore(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface)
-        increment = (((((@total - 1) / @TOTAL_ANGLE)).to_i + 32768) % 65536 - 32768)
-        minAngle = ((((angle - ((increment * @total) >> 1))).to_i + 32768) % 65536 - 32768)
+        increment = ((((((((((@total - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_idiv(@TOTAL_ANGLE))).to_i + 32768) % 65536 - 32768)
+        minAngle = ((((angle - (((((((increment * @total) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((1) & 31)))).to_i + 32768) % 65536 - 32768)
         next_ = 0
         weaponLayer = nil
-        (0...@total).each do |index|
+        index = 0
+        while index < @total
             weaponLayer = @weaponLayerCircularStaticPool.getInstanceWeaponLayer(self.getOwnerLayerInterface(), @relativeRelationship.getX(), @relativeRelationship.getY(), 0, (minAngle + increment), otherAngle, weaponProperties, scoreableInterface)
             allbinaryLayerManager.append(weaponLayer)
-            next_ += increment
+            next_ = ((((next_ + increment) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
     end
     java_overload :processScore, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Game::Combat::Weapon::WeaponProperties)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Game::Score::ScoreableInterface)) end

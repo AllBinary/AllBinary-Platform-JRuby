@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.workflow
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/admin/workflow/WorkFlowView"
 
@@ -35,7 +37,7 @@ class DeleteValidationView < WorkFlowView
         jfields_views_admin_workflow_DeleteValidationView
         @workFlowName = self.getPageContext().getRequest().getParameter(::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().NAME)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Name: " + @workFlowName, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Name: " + (@workFlowName).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     

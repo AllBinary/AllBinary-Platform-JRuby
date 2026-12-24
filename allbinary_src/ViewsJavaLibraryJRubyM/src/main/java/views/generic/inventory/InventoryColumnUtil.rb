@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package views.generic.inventory
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Generic; module Inventory
 
@@ -36,16 +38,18 @@ class InventoryColumnUtil
     
 
     def getColumnWhereLike(inventoryEntity, category, column)
-        @logUtil.putF("Start Category: " + category, self, "getKeywords")
+        @logUtil.putF("Start Category: " + (category).java_text, self, "getKeywords")
         keywords = ::Org::Allbinary::Util::BasicArrayListD.new()
         vectorOfHashMaps = inventoryEntity.getAllRows()
         size = vectorOfHashMaps.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             hashMap = vectorOfHashMaps.get(index)
             categoryName = hashMap.get(@basicItemData.CATEGORY)
             if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(categoryName)) && categoryName.start_with?(category)
                 keywords.add(hashMap.get(column))
             end
+            index += 1
         end
         return keywords
     end

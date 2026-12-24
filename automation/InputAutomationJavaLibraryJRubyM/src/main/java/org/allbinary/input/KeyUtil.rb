@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/KeyEvent"
 
 module ::Org; module Allbinary; module Input

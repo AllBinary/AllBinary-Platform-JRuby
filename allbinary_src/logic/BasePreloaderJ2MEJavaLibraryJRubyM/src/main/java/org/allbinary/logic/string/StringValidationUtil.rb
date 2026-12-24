@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.string
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage
 
@@ -46,17 +48,19 @@ class StringValidationUtil
 
     def isNumber(value)
         numberOfDecimalPoints = 0
-        (0...value.length).each do |index|
+        index = 0
+        while index < value.length
             digit = value[index]
             if !(self.isNumberFromChar(digit)) && digit != "."
                 return false
             end
             if digit == "."
-                numberOfDecimalPoints += 1
+                numberOfDecimalPoints = ((((numberOfDecimalPoints + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if numberOfDecimalPoints > 1
                     return false
                 end
             end
+            index += 1
         end
         return true
     end

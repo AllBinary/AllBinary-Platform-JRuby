@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Game; module Combat; module Destroy; module Event
@@ -70,7 +71,7 @@ class DestroyedEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     # throws Exception
     def fireEvent(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 collidableDestroyableDamageableLayer = @list.objectArray[index]
                 collidableDestroyableDamageableLayer.onDestroyed(eventObject)

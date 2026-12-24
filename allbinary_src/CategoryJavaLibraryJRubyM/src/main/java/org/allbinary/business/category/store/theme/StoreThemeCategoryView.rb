@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.store.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Arrays"
 require "org/allbinary/business/category/CategoryView"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
@@ -37,9 +39,11 @@ class StoreThemeCategoryView < ::Org::Allbinary::Business::Category::CategoryVie
         themeValidationArray = storeThemeCategoryInterface.getThemes().toArray()
         Arrays.sort(themeValidationArray, ThemeComparator.new())
         size = themeValidationArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             themeValidation = themeValidationArray[index]
             node.appendChild(themeValidation.toXmlNode(document))
+            index += 1
         end
         return node
     end

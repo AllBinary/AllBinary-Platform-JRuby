@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.template.objectConfig
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Customizer; module Template; module ObjectConfig
@@ -61,20 +63,20 @@ class NoTemplateTransformInfoObjectConfig < ::Org::Allbinary::Logic::Visual::Tra
     def generate(objectConfigDocument)
         docString = ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(objectConfigDocument)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Initial ObjectConfig: " + docString, self, "generate()")
+            @logUtil.putF("Initial ObjectConfig: " + (docString).java_text, self, "generate()")
         end
         storeName = self.getTransformInfoInterface().getStoreName()
         viewName = self.getTransformInfoInterface().getName()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         _VARKEY = ::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigData.getInstance().VARKEY
-        hashMap.put(_VARKEY + (::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME).to_s, storeName)
-        hashMap.put(_VARKEY + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().OWNER).to_s, viewName)
+        hashMap.put((_VARKEY).java_text + (::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME).java_text, storeName)
+        hashMap.put((_VARKEY).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().OWNER).java_text, viewName)
         pageName = ::Org::Allbinary::Logic::Visual::Transform::Template::Util::TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), self.getTransformInfoInterface().getStoreName())
-        hashMap.put(_VARKEY + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL).to_s, pageName)
+        hashMap.put((_VARKEY).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL).java_text, pageName)
         replace = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(hashMap)
         newObjectConfigDocument = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(replace.all(docString))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Final ObjectConfig: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
+            @logUtil.putF("Final ObjectConfig: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(newObjectConfigDocument)).java_text, self, "generate()")
         end
         return newObjectConfigDocument
     end

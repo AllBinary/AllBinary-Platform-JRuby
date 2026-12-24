@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.cache
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Util; module Cache
 
@@ -26,7 +28,7 @@ class CacheInterfaceFactory
 
     # throws Exception
     def self.getInstance(cacheType, cachePolicy)
-        raise StandardError.new("No such " + cacheType.to_s)
+        raise StandardError.new("No such " + (cacheType.to_s).java_text)
     end
 end
 

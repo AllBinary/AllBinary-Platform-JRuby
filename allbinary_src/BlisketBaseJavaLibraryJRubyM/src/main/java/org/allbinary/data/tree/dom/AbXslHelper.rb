@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/xml/transform/stream/StreamResult"
 # require "javax/xml/transform/stream/StreamSource"
 

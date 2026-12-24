@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -39,7 +41,7 @@ class ImageCreationUtil
 
     # throws Exception
     def createImage(width, height, maxScaleX, maxScaleY)
-        image = ::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance().get(self.class.java_name, (((width).to_f * maxScaleX)).to_i + 1, (((height).to_f * maxScaleY)).to_i + 1)
+        image = ::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance().get(self.class.java_name, (((((((width).to_f * maxScaleX)).java_d2i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((((((height).to_f * maxScaleY)).java_d2i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         return image
     end
 

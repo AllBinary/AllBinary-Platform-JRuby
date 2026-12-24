@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt"
 # require "javax/swing"
 require "org/allbinary/gui/dialog/FileJDialogListenerInterface"
@@ -614,12 +616,14 @@ class MyFrame < JFrame
 
     def onFiles(files)
         begin
-            @logUtil.putF("Reading: " + (files).to_s, self, "onFiles")
-            (0...files.length).each do |index|
+            @logUtil.putF("Reading: " + (files).java_text, self, "onFiles")
+            index = 0
+            while index < files.length
                 document = ::Org::Allbinary::Dom::DomHelper.getInstance().createDocument(files[index])
                 workAreaJPanel = ::Org::Allbinary::Graphics::J2me::Workarea::WorkAreaJPanel.new(::Org::Allbinary::Graphics::J2me::Workarea::WorkAreaDom.new(document), self.getSize())
                 workAreaJPanel.setLayout(GridLayout.new(1, 1))
                 self.add(workAreaJPanel)
+                index += 1
             end
             @fileJDialog.setVisible(false)
         rescue StandardError => e
@@ -659,10 +663,10 @@ class MyFrame < JFrame
     def export()
         begin
             workAreaJPanel = @jTabbedPane.getSelectedComponent()
-            file = ::JavaRuntime::Io::File.new(SAVE_PATH + "/" + workAreaJPanel.getName() + @JAVAEXTENSION)
+            file = ::JavaRuntime::Io::File.new((SAVE_PATH).java_text + "/" + (workAreaJPanel.getName()).java_text + (@JAVAEXTENSION).java_text)
             document = workAreaJPanel.toDocument()
-            @logUtil.putF("Export: " + ::Org::Allbinary::Dom::DomHelper.getInstance().toString(document), self, "exportJMenuItem1ActionPerformed")
-            @xslHelper.export(file, (TEMPLATE_EXPORT_PATH).to_s + "/" + @JAVA_TEMPLATE, document)
+            @logUtil.putF("Export: " + (::Org::Allbinary::Dom::DomHelper.getInstance().toString(document)).java_text, self, "exportJMenuItem1ActionPerformed")
+            @xslHelper.export(file, (TEMPLATE_EXPORT_PATH).java_text + "/" + (@JAVA_TEMPLATE).java_text, document)
         rescue StandardError => e
             if ::Org::Allbinary::Log::LOGGING.contains(::Org::Allbinary::Log::LOGGING::MENUEVENT)
                 @guiLog.put(@commonStrings.EXCEPTION, self, "export", e)
@@ -675,7 +679,7 @@ class MyFrame < JFrame
     def save()
         begin
             workAreaJPanel = @jTabbedPane.getSelectedComponent()
-            ::Org::Allbinary::Dom::DomHelper.getInstance().save(::JavaRuntime::Io::File.new(SAVE_PATH + "/" + workAreaJPanel.getName() + @SAVEEXTENSION), workAreaJPanel.toDocument())
+            ::Org::Allbinary::Dom::DomHelper.getInstance().save(::JavaRuntime::Io::File.new((SAVE_PATH).java_text + "/" + (workAreaJPanel.getName()).java_text + (@SAVEEXTENSION).java_text), workAreaJPanel.toDocument())
         rescue StandardError => e
             if ::Org::Allbinary::Log::LOGGING.contains(::Org::Allbinary::Log::LOGGING::MENUEVENT)
                 @guiLog.put(@commonStrings.EXCEPTION, self, @commonStrings.SAVE, e)
@@ -702,9 +706,11 @@ class MyFrame < JFrame
 
     def updateSelectedWorkArea()
         numberOfTabs = @jTabbedPane.getTabCount()
-        (0...numberOfTabs).each do |index|
+        index = 0
+        while index < numberOfTabs
             workAreaJPanel = @jTabbedPane.getComponentAt(index)
             workAreaJPanel.deselect()
+            index += 1
         end
         workAreaJPanel = @jTabbedPane.getSelectedComponent()
         if workAreaJPanel != nil
@@ -717,7 +723,7 @@ class MyFrame < JFrame
     # throws Exception
     def add(newCanvasInterface)
         begin
-            @@numberOfWorkAreas += 1
+            @@numberOfWorkAreas = ((((@@numberOfWorkAreas + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if @@numberOfWorkAreas == MAXWORKAREAS
                 raise StandardError.new()
             end
@@ -789,8 +795,8 @@ class MyFrame < JFrame
         @@numberOfWorkAreas = 0
         const_set(:PATH, "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication")
         begin
-            const_set(:SAVE_PATH, (PATH).to_s + "/save")
-            const_set(:TEMPLATE_EXPORT_PATH, (PATH).to_s + "/templates/export")
+            const_set(:SAVE_PATH, (PATH).java_text + "/save")
+            const_set(:TEMPLATE_EXPORT_PATH, (PATH).java_text + "/templates/export")
             @@statusJLabel = nil
         rescue StandardError
             @java_static_fields_started = false

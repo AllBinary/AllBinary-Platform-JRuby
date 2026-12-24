@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
@@ -35,12 +37,14 @@ class ReleaseHelper
     def release(touchButtonInput, deviceId)
         nextTouchButtonInput = nil
         gameKeyEvent = nil
-        (@touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1).step(0, -(1)) do |index|
+        index = ((((@touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             nextTouchButtonInput = @touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get(index)
             gameKeyEvent = nextTouchButtonInput.getGameKeyEvent()
             @touchButtonRecognizer.upGameKeyEventHandler.fireEvent(gameKeyEvent)
             @touchButtonRecognizer.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
             @touchButtonRecognizer.currentlyPressedTouchButtonSingleton.removeAt(index)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 end

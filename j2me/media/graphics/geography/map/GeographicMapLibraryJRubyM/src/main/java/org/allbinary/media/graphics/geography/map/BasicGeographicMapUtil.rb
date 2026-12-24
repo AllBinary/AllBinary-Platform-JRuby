@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
 
@@ -94,10 +96,10 @@ class BasicGeographicMapUtil
         geographicMapInterface = nil
         size = geographicMapInterfaceArray.length
         count = 0
-        index = size + startIndex
-        while (index -= 1) >= startIndex
+        index = ((((size + startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= startIndex
             geographicMapInterface = geographicMapInterfaceArray[index]
-            tiledLayerArray[((count += 1) - 1)] = geographicMapInterface.getAllBinaryTiledLayer()
+            tiledLayerArray[(jp = count; count = ((((count + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = geographicMapInterface.getAllBinaryTiledLayer()
         end
         return tiledLayerArray
     end
@@ -107,7 +109,7 @@ class BasicGeographicMapUtil
         geographicMapInterface = nil
         size = geographicMapInterfaceArray.length
         index = size
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             geographicMapInterface = geographicMapInterfaceArray[index]
             geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy)
         end
@@ -118,7 +120,7 @@ class BasicGeographicMapUtil
         geographicMapInterface = nil
         size = geographicMapInterfaceArray.length
         index = size
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             geographicMapInterface = geographicMapInterfaceArray[index]
             geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
         end

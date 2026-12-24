@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.physics.movement
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/physics/movement/BasicConstantVelocityMovement"
 
 module ::Org; module Allbinary; module Physics; module Movement
@@ -33,10 +35,10 @@ class PreciseConstantVelocityMovement < BasicConstantVelocityMovement
     def process(layer)
         mathUtil = ::Org::Allbinary::Logic::MathPackage::MathUtil.getInstance()
         velocityProperties = self.getVelocityProperties()
-        @accumulatedX = (((@accumulatedX + velocityProperties.getVelocityXBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        @accumulatedY = (((@accumulatedY + velocityProperties.getVelocityYBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        @accumulatedZ = (((@accumulatedZ + velocityProperties.getVelocityZBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        layer.moveDXYZ(@accumulatedX / @factorValue, @accumulatedY / @factorValue, @accumulatedZ / @factorValue)
+        @accumulatedX = (((@accumulatedX + velocityProperties.getVelocityXBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        @accumulatedY = (((@accumulatedY + velocityProperties.getVelocityYBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        @accumulatedZ = (((@accumulatedZ + velocityProperties.getVelocityZBasicDecimalP().getUnscaled())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        layer.moveDXYZ((@accumulatedX).java_idiv(@factorValue), (@accumulatedY).java_idiv(@factorValue), (@accumulatedZ).java_idiv(@factorValue))
         if mathUtil.abs(@accumulatedX) > @factorValue
             @accumulatedX = 0
         end

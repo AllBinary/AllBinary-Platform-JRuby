@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.resource
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Resource
 
@@ -83,7 +85,7 @@ class ResourceUtil
     def containsDuplicate(resource, value)
         objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(@hashMap)
         index = objectArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             integer = @hashMap.get(objectArray[index])
             if resource != objectArray[index]
                 if value != integer

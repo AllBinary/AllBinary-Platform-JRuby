@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.shipping
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Shipping
 
@@ -54,7 +56,8 @@ class ShippingMethodsFactory
         @document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data)
         @shippingVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         nodeList = @document.getElementsByTagName(ShippingMethodsData::NAME)
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             node = nodeList.item(index)
             shippingMethodNodeChildren = node.getChildNodes()
             shippingMethodNameNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(ShippingMethodData::NAME, shippingMethodNodeChildren)
@@ -67,6 +70,7 @@ class ShippingMethodsFactory
             if defaultShippingMethodNameNodeValue != nil && (defaultShippingMethodNameNodeValue <=> ShippingMethodData::DEFAULT) == 0
                 @defaultShippingMethodInterface = shippingMethodInterface
             end
+            index += 1
         end
         if @shippingVector.size() < 1
             @defaultShippingMethodInterface = ::Org::Allbinary::Business::User::Commerce::Shipping::Modules::BasicWeightShippingModuleView.new()

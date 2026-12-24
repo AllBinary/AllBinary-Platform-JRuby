@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
@@ -49,10 +51,12 @@ class UserEmailEventsConfigurationView
         childNodeList = node.getChildNodes()
         emailEventConfigurationNodeVector = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodesNoThrow(UserEmailEventConfigurationData::NAME, childNodeList)
         size = emailEventConfigurationNodeVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             userEmailConfigurationNode = emailEventConfigurationNodeVector.get(index)
             userEmailEventConfigurationView = UserEmailEventConfigurationView.new(userEmailConfigurationNode)
             @userEmailEventsConfigurationInterface.addUserEmailEventConfiguration(userEmailEventConfigurationView.getUserEmailEventConfigurationInterface())
+            index += 1
         end
     end
     
@@ -80,11 +84,13 @@ class UserEmailEventsConfigurationView
         end
         eventNameArray = set.toArray()
         size = eventNameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             eventName = eventNameArray[index]
             userEmailEventsConfigurationInterface = emailEventHashMap.get(eventName)
             userEmailEventConfigurationView = UserEmailEventConfigurationView.new(userEmailEventsConfigurationInterface)
             node.appendChild(userEmailEventConfigurationView.toXmlNode(document))
+            index += 1
         end
         return node
     end

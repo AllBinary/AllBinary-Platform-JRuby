@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 require "java/io/InputStream"
 # require "java/nio/channels/FileChannel"

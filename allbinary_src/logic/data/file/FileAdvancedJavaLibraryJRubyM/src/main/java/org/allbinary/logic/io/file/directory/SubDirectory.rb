@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.directory
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileFilter"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Directory
@@ -72,10 +74,12 @@ class SubDirectory
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         _NEW_LINE = ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE
         size = files.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             file = files.get(index)
             stringBuffer.append(file.getPath())
             stringBuffer.append(_NEW_LINE)
+            index += 1
         end
         return stringBuffer.to_s
     end

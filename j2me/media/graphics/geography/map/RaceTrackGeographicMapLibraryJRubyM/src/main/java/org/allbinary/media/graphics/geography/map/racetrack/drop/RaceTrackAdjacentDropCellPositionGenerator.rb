@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack; module Drop
@@ -46,16 +48,16 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
     def getFirstNonRoadAdjacentCellPosition(column, row)
         nonRoadGeographicMapCellPosition = ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
         geographicMapCellPositionFactory = @raceTrackGeographicMap.getGeographicMapCellPositionFactory()
-        @surroundingCellPositions[0] = geographicMapCellPositionFactory.getAt(column, row - 1)
-        @surroundingCellPositions[1] = geographicMapCellPositionFactory.getAt(column, row + 1)
-        @surroundingCellPositions[2] = geographicMapCellPositionFactory.getAt(column - 1, row)
-        @surroundingCellPositions[3] = geographicMapCellPositionFactory.getAt(column + 1, row)
+        @surroundingCellPositions[0] = geographicMapCellPositionFactory.getAt(column, ((((row - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @surroundingCellPositions[1] = geographicMapCellPositionFactory.getAt(column, ((((row + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @surroundingCellPositions[2] = geographicMapCellPositionFactory.getAt(((((column - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), row)
+        @surroundingCellPositions[3] = geographicMapCellPositionFactory.getAt(((((column + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), row)
         baseRaceTrackGeographicMap = @raceTrackGeographicMap
         raceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory()
         geographicMapCellPosition = nil
         raceTrackGeographicMapCellType = nil
         index = @surroundingCellPositions.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             geographicMapCellPosition = @surroundingCellPositions[index]
             raceTrackGeographicMapCellType = @raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition)
             if !(raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType))
@@ -104,7 +106,7 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
             end
             geographicMapCellType = nil
             index2 = list.size()
-            while (index2 -= 1) >= 0
+            while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 geographicMapCellType = @raceTrackGeographicMap.getCellTypeAt(list.get(index2))
                 if @raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)
                     return

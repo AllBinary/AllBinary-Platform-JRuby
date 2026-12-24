@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.generic.page
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/business/context/modules/storefront/customizer/generic/page/PageView"
 
@@ -34,7 +36,7 @@ class PageValidationView < PageView
         super(transformInfoInterface)
         jfields_views_business_context_modules_storefront_customizer_generic_page_PageValidationView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "PageViewValidation()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "PageViewValidation()")
         end
     end
     
@@ -52,7 +54,8 @@ class PageValidationView < PageView
                 @logUtil.putF("Views To Be Modified: " + (allViewsToBeModifiedVector.size()).to_s, self, "get(transformInfoInterface)")
             end
             size = allViewsToBeModifiedVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 transformInfoInterface = allViewsToBeModifiedVector.get(index)
                 viewNameOfViewToBeModified = transformInfoInterface.getName()
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -74,9 +77,9 @@ class PageValidationView < PageView
                 hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
                 title = specifiedTransformInfoInterface.getName().substring(self.getTransformInfoInterface().getStoreName().length())
                 if (title <=> "index") == 0
-                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).to_s + " - Home Page")
+                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).java_text + " - Home Page")
                 else
-                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).to_s + " -" + title)
+                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).java_text + " -" + (title).java_text)
                 end
                 pageValidation = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Page::PageValidation.new(hashMap)
                 if pageValidation.isValid() == false
@@ -97,6 +100,7 @@ class PageValidationView < PageView
                     end
                     ::Views::Business::Context::Modules::Storefront::Customizer::CustomizerUtil.getInstance().write(specifiedTransformInfoInterface, documentString)
                 end
+                index += 1
             end
             return isValid
         rescue StandardError => e
@@ -117,23 +121,25 @@ class PageValidationView < PageView
             httpTransformInfoInterface = self.getTransformInfoInterface()
             allViewsToBeModifiedVector = objectConfig.getGroupTransforms()
             size = allViewsToBeModifiedVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 transformInfoInterface = allViewsToBeModifiedVector.get(index)
                 viewNameOfViewToBeModified = transformInfoInterface.getName()
                 specifiedTransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
                 hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
                 title = specifiedTransformInfoInterface.getName().substring(self.getTransformInfoInterface().getStoreName().length())
                 if (title <=> "index") == 0
-                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).to_s + " - Home Page")
+                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).java_text + " - Home Page")
                 else
-                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).to_s + " -" + title)
+                    hashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().TEXT, (self.getTransformInfoInterface().getStoreName()).java_text + " -" + (title).java_text)
                 end
                 pageValidation = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Page::PageValidation.new(hashMap)
                 if pageValidation.isValid() == false
-                    stringBuffer.append("TransformInfo Name for PageValidation:" + specifiedTransformInfoInterface.getName())
-                    stringBuffer.append("PageValidation:" + (hashMap).to_s)
-                    stringBuffer.append("PageValidation Info:" + (pageValidation.validationInfo()).to_s)
+                    stringBuffer.append("TransformInfo Name for PageValidation:" + (specifiedTransformInfoInterface.getName()).java_text)
+                    stringBuffer.append("PageValidation:" + (hashMap).java_text)
+                    stringBuffer.append("PageValidation Info:" + (pageValidation.validationInfo()).java_text)
                 end
+                index += 1
             end
             return stringBuffer.to_s
         rescue StandardError => e

@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio.music
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/media/PlayerListener"
 
 module ::Org; module Allbinary; module Media; module Audio; module Music
@@ -44,7 +46,7 @@ class MusicManager
         @playerListener = MusicManagerPlayerListener.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self) }
         @PLAY = "Play "
         @SONG = " for: "
-        @NEXT_SONG = (::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).to_s + " Song: "
+        @NEXT_SONG = (::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).java_text + " Song: "
         @STOPPING = "Stopping Current Song: "
         @ENDING = "Ending Current Song: "
         @WAITING_FOR_MEDIA_TO_END = "Waiting for media to end"
@@ -107,8 +109,8 @@ class MusicManager
                     @currentSongSound = nextSongSound
                 end
                 startingCurrentSongSound = @currentSongSound
-                duration = ((@currentSongSound.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                @timeDelayHelper.delay = duration
+                duration = ((@currentSongSound.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
+                @timeDelayHelper.delay = ((((duration) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if duration <= 0
                     _NO_DURATION_FOR = "No Duration for: "
                     ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(_NO_DURATION_FOR).append(@currentSongSound.getResource()).to_s, self, @commonStrings.PROCESS)
@@ -145,7 +147,7 @@ class MusicManager
             if @currentSongSound != ::Org::Allbinary::Media::Audio::NoSound.getInstance()
                 resource = @currentSongSound.getResource()
             end
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@commonStrings.EXCEPTION_LABEL).to_s + resource, self, @commonStrings.PROCESS, e)
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@commonStrings.EXCEPTION_LABEL).java_text + (resource).java_text, self, @commonStrings.PROCESS, e)
         end
     end
     
@@ -177,7 +179,7 @@ class MusicManager
             if currentSongSound != ::Org::Allbinary::Media::Audio::NoSound.getInstance()
                 resource = currentSongSound.getResource()
             end
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@commonStrings.EXCEPTION_LABEL).to_s + resource, self, @commonStrings.END_, e)
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@commonStrings.EXCEPTION_LABEL).java_text + (resource).java_text, self, @commonStrings.END_, e)
         end
     end
 end

@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.platform.graphics
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/image/opengles/OpenGLImageUtilBase"
 
 module ::Org; module Platform; module Graphics

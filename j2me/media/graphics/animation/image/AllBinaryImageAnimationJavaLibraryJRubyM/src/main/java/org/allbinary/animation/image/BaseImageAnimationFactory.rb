@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/AnimationInterfaceFactoryInterface"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -74,8 +76,8 @@ class BaseImageAnimationFactory
     def setInitialScale(scaleProperties)
         @scaleProperties = scaleProperties
         if @scaleProperties.shouldScale
-            @scaleProperties.scaleWidth = (((@animationFactoryInitializationVisitor.width * @scaleProperties.scaleX)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            @scaleProperties.scaleHeight = (((@animationFactoryInitializationVisitor.height * @scaleProperties.scaleY)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            @scaleProperties.scaleWidth = (((@animationFactoryInitializationVisitor.width).to_f * @scaleProperties.scaleX)).java_d2i
+            @scaleProperties.scaleHeight = (((@animationFactoryInitializationVisitor.height).to_f * @scaleProperties.scaleY)).java_d2i
         else
         end
     end
@@ -100,7 +102,7 @@ class BaseImageAnimationFactory
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(super.to_s)
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(((@image.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((@image.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         stringBuffer.append(commonSeps.SPACE)
         stringBuffer.append(@animationFactoryInitializationVisitor.to_s)
         return stringBuffer.to_s

@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/Processor"
 require "org/allbinary/image/ImageCacheBase"
 
@@ -49,7 +50,7 @@ class ImageCache < ImageCacheBase
             if size == 0
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-            elsif @java_enclosing_instance.totalLoaded > size / 12
+            elsif @java_enclosing_instance.totalLoaded > (size).java_div(12)
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
                 @java_enclosing_instance.endProcessor = NotHTMLEndProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
@@ -181,7 +182,7 @@ class ImageCache < ImageCacheBase
             if @loadNowList.isEmpty() && (!(isHTML) || @firstTime)
                 progressCanvas.endFromInitialLazyLoadingComplete()
             else
-                if @totalLoaded % 10 == 0
+                if (@totalLoaded).remainder(10) == 0
                     progressCanvas.addNormalPortion(1, @LOAD_IMAGE_FOR_ANIMATION)
                 end
             end
@@ -263,7 +264,7 @@ class ImageCache < ImageCacheBase
             if image.getImage() != nil
                 if image.setReady()
                     if image.isReady()
-                        @totalLoaded += 1
+                        @totalLoaded = ((((@totalLoaded + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         return true
                     end
                 end
@@ -305,18 +306,18 @@ class ImageCache < ImageCacheBase
         foundIndex = self.getIndexWH(width, height)
         image = self.getFromAvailable(foundIndex, width, height)
         if image == ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
-            @volume += width * height
+            @volume = ((((@volume + width * height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if @volume > 32000
                 @tsUtil.gc()
                 @volume = 0
             end
             image = self.createImage(caller, width, height)
-            if @nextIndex > @widths.length - 1
+            if @nextIndex > ((((@widths.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if foundIndex == -1
                     foundIndex = @nextIndex
                     @widths[@nextIndex] = width
                     @heights[@nextIndex] = height
-                    @nextIndex += 1
+                    @nextIndex = ((((@nextIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 @listOfList[foundIndex].add(image)
             end
@@ -353,10 +354,12 @@ class ImageCache < ImageCacheBase
         gdResources = ::Org::Allbinary::Game::Gd::Resource::GDResources.getInstance()
         resourceStringArray = gdResources.resourceStringArray
         size = resourceStringArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if resourceStringArray[index] == key
                 return index
             end
+            index += 1
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
@@ -369,10 +372,12 @@ class ImageCache < ImageCacheBase
         gdLazyResources = ::Org::Allbinary::Game::Gd::Resource::GDLazyResources.getInstance()
         resourceStringArray = gdLazyResources.requiredResourcesBeforeLoadingArray
         size = resourceStringArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if key == resourceStringArray[index]
                 return self.creatImage(key)
             end
+            index += 1
         end
         self.runTask()
         index = self.getIndex(key)
@@ -399,15 +404,19 @@ class ImageCache < ImageCacheBase
         (@lock).java_monitor.synchronize do
             lazyImageRotationAnimation2 = nil
             size = @loadAfterList.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 lazyImageRotationAnimation2 = @loadAfterList.get(index)
                 if lazyImageRotationAnimation2.instanceId == lazyImageRotationAnimation.instanceId
                     list.add(lazyImageRotationAnimation2)
                 end
+                index += 1
             end
             size2 = list.size()
-            (0...size2).each do |index|
+            index = 0
+            while index < size2
                 @loadAfterList.remove(list.get(index))
+                index += 1
             end
         end
         return list

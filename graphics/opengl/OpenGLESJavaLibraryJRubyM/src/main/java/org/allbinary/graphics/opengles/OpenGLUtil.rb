@@ -3,6 +3,7 @@
 # package org.allbinary.graphics.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles
 
@@ -38,7 +39,7 @@ class OpenGLUtil
         begin
             if !(@created)
                 @created = true
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).to_s + OpenGLCapabilities.getInstance().to_s, self, @renderStrings.ON_SURFACE_CREATED)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).java_text + (OpenGLCapabilities.getInstance().to_s).java_text, self, @renderStrings.ON_SURFACE_CREATED)
             end
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @renderStrings.ON_SURFACE_CREATED, e)
@@ -110,9 +111,11 @@ class OpenGLUtil
         (@lockObject).java_monitor.synchronize do
             runnable = nil
             size = @runnableList.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 runnable = @runnableList.get(index)
                 runnable.run()
+                index += 1
             end
             @runnableList.clear()
         end
@@ -123,9 +126,11 @@ class OpenGLUtil
     def set(gl)
         size = @list.size()
         image = nil
-        (0...size).each do |index2|
+        index2 = 0
+        while index2 < size
             image = @list.get(index2)
             image.set(gl)
+            index2 += 1
         end
     end
 

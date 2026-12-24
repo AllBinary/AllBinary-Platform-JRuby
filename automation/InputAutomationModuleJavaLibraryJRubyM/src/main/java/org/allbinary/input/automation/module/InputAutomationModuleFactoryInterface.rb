@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/help/HelpSet"
 # require "javax/swing/JPanel"
 

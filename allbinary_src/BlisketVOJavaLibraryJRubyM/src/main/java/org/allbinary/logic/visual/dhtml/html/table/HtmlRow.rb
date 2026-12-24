@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.html.table
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/dhtml/html/HtmlTag"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html; module Table
@@ -46,7 +48,7 @@ class HtmlRow < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
 
     def addCell(htmlCell)
         @htmlCellsVector.add(htmlCell)
-        @numberOfColumns += 1
+        @numberOfColumns = ((((@numberOfColumns + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :addCell, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HtmlCell)) end
     
@@ -64,25 +66,29 @@ class HtmlRow < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         attributeSize = attributeKeys.length
         cellSize = @htmlCellsVector.size()
         result = @before
-        result += (@START).to_s
-        result += (" ").to_s
-        (0...attributeSize).each do |i|
+        result += (@START).java_text
+        result += (" ").java_text
+        i = 0
+        while i < attributeSize
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && (value <=> stringUtil.EMPTY_STRING) != 0
-                result += (key).to_s
-                result += ("=\"").to_s
-                result += (value).to_s
-                result += ("\" ").to_s
+                result += (key).java_text
+                result += ("=\"").java_text
+                result += (value).java_text
+                result += ("\" ").java_text
             end
+            i += 1
         end
-        result += (@END).to_s
-        (0...cellSize).each do |i|
-            result += (@htmlCellsVector.get(i).to_s).to_s
-            result += (" ").to_s
+        result += (@END).java_text
+        i = 0
+        while i < cellSize
+            result += (@htmlCellsVector.get(i).to_s).java_text
+            result += (" ").java_text
+            i += 1
         end
-        result += (@ENDTAG).to_s
-        result += (@after).to_s
+        result += (@ENDTAG).java_text
+        result += (@after).java_text
         return result
     end
     java_overload :toString, 0

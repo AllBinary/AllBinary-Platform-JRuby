@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.state
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module State
 
@@ -43,7 +45,7 @@ class GameStateFactory
     
 
     def createGameState(name)
-        return GameState.new(name, ((@index += 1) - 1))
+        return GameState.new(name, (jp = @index; @index = ((((@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
     end
 
     def self.instance()

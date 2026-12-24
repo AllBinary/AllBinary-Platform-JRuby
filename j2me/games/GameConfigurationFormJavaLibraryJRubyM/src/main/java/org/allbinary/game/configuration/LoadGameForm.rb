@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/displayable/screen/CommandForm"
 
 module ::Org; module Allbinary; module Game; module Configuration
@@ -79,10 +81,12 @@ class LoadGameForm < ::Org::Allbinary::Graphics::Displayable::Screen::CommandFor
         _ADDING_CHOICE = "Adding Choice: "
         choiceGroup = ::Javax::Microedition::Lcdui::ChoiceGroup.new(name, option, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getArrayInstance(), ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE_ARRAY)
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = list.objectArray[index]
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(_ADDING_CHOICE).append(anyType.to_s).to_s, self, _METHOD_NAME)
             choiceGroup.append(anyType.to_s, ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE)
+            index += 1
         end
         return choiceGroup
     end

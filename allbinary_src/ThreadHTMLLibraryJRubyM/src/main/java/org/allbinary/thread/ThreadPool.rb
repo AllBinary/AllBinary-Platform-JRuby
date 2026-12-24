@@ -15,6 +15,7 @@
 # package org.allbinary.thread
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module ThreadPackage
 
@@ -84,12 +85,14 @@ class ThreadPool
             size = @taskQueue.size()
             runnable = nil
             lowerPriorityRunnable = @threadObjectUtil.NULL_PRIORITY_RUNNABLE
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 runnable = @taskQueue.get(index)
                 if runnable.getPriority() > task.getPriority()
                     lowerPriorityRunnable = runnable
                     break
                 end
+                index += 1
             end
             if lowerPriorityRunnable == @threadObjectUtil.NULL_PRIORITY_RUNNABLE
                 @taskQueue.add(task)

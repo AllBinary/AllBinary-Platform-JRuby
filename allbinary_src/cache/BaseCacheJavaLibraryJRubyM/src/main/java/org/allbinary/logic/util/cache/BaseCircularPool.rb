@@ -15,6 +15,7 @@
 # package org.allbinary.logic.util.cache
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsProperty"
@@ -47,8 +48,10 @@ class BaseCircularPool
     def init(allBinaryObjectFactoryInterface)
         @circularIndexUtil.setIndex(0)
         size = @circularIndexUtil.getSize()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @OBJECT_ARRAY[index] = allBinaryObjectFactoryInterface.getInstance()
+            index += 1
         end
     end
     

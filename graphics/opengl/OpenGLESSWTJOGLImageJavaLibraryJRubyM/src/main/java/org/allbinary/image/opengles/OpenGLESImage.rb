@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.image.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/Image"
 require "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface"
 
@@ -48,13 +50,13 @@ class OpenGLESImage < ::Javax::Microedition::Lcdui::Image
     
 
     def getHeight()
-        return (((@openGLBitmap.getHeight() * @openGLESImageProperties.scaleY2)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return (((@openGLBitmap.getHeight() * @openGLESImageProperties.scaleY2)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
     java_overload :getHeight, 0
     
 
     def getWidth()
-        return (((@openGLBitmap.getWidth() * @openGLESImageProperties.scaleX2)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return (((@openGLBitmap.getWidth() * @openGLESImageProperties.scaleX2)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
     java_overload :getWidth, 0
     
@@ -106,7 +108,7 @@ class OpenGLESImage < ::Javax::Microedition::Lcdui::Image
 
     def toString()
         graphicsStrings = ::Org::Allbinary::Graphics::GraphicsStrings.getInstance()
-        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(self.getName()).append(super.to_s).append(graphicsStrings.OPACITY).appendfloat((@openGLESImageProperties.alphaf).to_f).to_s
+        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(self.getName()).append(super.to_s).append(graphicsStrings.OPACITY).appendfloat(@openGLESImageProperties.alphaf).to_s
     end
     java_overload :toString, 0
     alias_method :to_s, :toString

@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.terrain
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/terrain/TerrainEventListenerInterface"
 
 module ::Org; module Allbinary; module Game; module Terrain

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsProperty"
@@ -51,15 +53,17 @@ class BasicArrayListUtil
     
 
     def reverse(list)
-        lastMinusOneIndex = list.size() - 2
+        lastMinusOneIndex = ((((list.size() - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         temp = nil
-        size = lastMinusOneIndex / 2
+        size = (lastMinusOneIndex).java_div(2)
         secondSwapIndex = 0
-        (0..size).each do |index|
-            secondSwapIndex = lastMinusOneIndex - index
+        index = 0
+        while index <= size
+            secondSwapIndex = ((((lastMinusOneIndex - index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             temp = list.removeAt(index)
             list.addAt(index, list.removeAt(secondSwapIndex))
-            list.addAt(secondSwapIndex + 1, temp)
+            list.addAt(((((secondSwapIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), temp)
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -70,10 +74,12 @@ class BasicArrayListUtil
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().TOTAL_LABEL)
         stringBuffer.appendint(size)
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             usedList = list.objectArray[index]
             stringBuffer.append(_S_LABEL)
             stringBuffer.appendint(usedList.size())
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringBuffer.to_s
     end
@@ -97,7 +103,7 @@ class BasicArrayListUtil
         list.add(commonPhoneStrings.EIGHT)
         list.add(commonPhoneStrings.NINE)
         BasicArrayListUtil.getInstance().reverse(list)
-        puts(list.to_s)
+        puts((list.to_s).java_text)
     end
 
     def self.instance()

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.workflow
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/admin/workflow/WorkFlowView"
 

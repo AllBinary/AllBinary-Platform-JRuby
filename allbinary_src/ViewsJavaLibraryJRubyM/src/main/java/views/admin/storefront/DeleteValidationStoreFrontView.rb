@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.storefront
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/admin/storefront/StoreFrontComponent"
 
@@ -64,7 +66,7 @@ class DeleteValidationStoreFrontView < StoreFrontComponent
                 stringBuffer.append(@newStoreFrontInterface.nameValidationInfo())
             end
             if ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(@newStoreFrontInterface.getName()) == nil
-                stringBuffer.append((@newStoreFrontInterface).to_s + " does not exist.<br>")
+                stringBuffer.append((@newStoreFrontInterface).java_text + " does not exist.<br>")
             end
             return "Unkown Error"
         rescue StandardError => e

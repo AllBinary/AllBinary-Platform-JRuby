@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.drop
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/BasicLayerProcessor"
 
 module ::Org; module Allbinary; module Game; module Layer; module Drop
@@ -38,11 +40,13 @@ class DropLayerProcessor < ::Org::Allbinary::Layer::BasicLayerProcessor
         size = list.size()
         layerInterface = nil
         dropLayerInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerInterface = list.objectArray[index]
             dropLayerInterface = layerInterface
             layerInterface = dropLayerInterface.getDroppedLayer()
             allBinaryLayerManager.append(layerInterface)
+            index += 1
         end
         list.clear()
     end

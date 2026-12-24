@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface"
 require "org/allbinary/graphics/paint/ProcessPaintable"
 

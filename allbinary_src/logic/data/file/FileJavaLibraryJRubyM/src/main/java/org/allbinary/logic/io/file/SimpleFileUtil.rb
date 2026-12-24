@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -73,7 +75,7 @@ class SimpleFileUtil
             @streamUtil.close(inputStream)
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.ADD, e)
         end
-        if byteArray == nil
+        if (byteArray).equal?(nil)
             return stringList
         end
         size = byteArray.length
@@ -82,19 +84,19 @@ class SimpleFileUtil
         returnLine = 0
         while index < size
             startIndex = index
-            while index < size - 1 && byteArray[index] != ("\n").ord
-                index += 1
+            while index < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) && byteArray[index] != ((((("\n").ord) + 0x80) & 0xFF) - 0x80)
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if includeReturnLine == 0
-                if index > 0 && byteArray[index - 1] == ("\r").ord
+                if index > 0 && byteArray[index - 1] == ((((("\r").ord) + 0x80) & 0xFF) - 0x80)
                     returnLine = 1
                 else
                     returnLine = 0
                 end
             end
-            s = byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex).pack("c*").force_encoding("UTF-8")
+            s = byteArray, startIndex, (((((index + includeReturnLine - returnLine - startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).pack("c*").force_encoding("UTF-8")
             stringList.add(s)
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringList
     end
@@ -103,8 +105,10 @@ class SimpleFileUtil
     def createStringFromArrayOfStrings(stringArray)
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = stringArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             stringMaker.append(stringArray[index])
+            index += 1
         end
         return stringMaker.to_s
     end

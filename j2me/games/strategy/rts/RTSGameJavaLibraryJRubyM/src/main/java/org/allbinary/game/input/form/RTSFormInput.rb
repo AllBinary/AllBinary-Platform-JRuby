@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Form
 
@@ -36,12 +38,14 @@ class RTSFormInput
     def initialize(groupInterfaceArray)
         jfields_org_allbinary_game_input_form_RTSFormInput
         size = @newUnconstructedRTSLayerInterfaceArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @newUnconstructedRTSLayerInterfaceArray[index] = ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance()
+            index += 1
         end
         @groupInterfaceArray = groupInterfaceArray
         @hashtable.put(::Org::Allbinary::Direction::DirectionFactory.getInstance().NAME, ::Org::Allbinary::Direction::DirectionFactory.getInstance().DOWN)
-        if groupInterfaceArray != nil
+        if !(groupInterfaceArray).equal?(nil)
             @hashtable.put(@groupCommonFactory.ID, groupInterfaceArray)
         end
     end

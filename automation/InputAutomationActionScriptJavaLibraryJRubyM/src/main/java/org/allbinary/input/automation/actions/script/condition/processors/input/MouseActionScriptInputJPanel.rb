@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/InputEvent"
 # require "javax/swing/DefaultComboBoxModel"
 # require "javax/swing/ComboBoxModel"
@@ -66,7 +68,7 @@ class MouseActionScriptInputJPanel < JPanel
     def initialize(mouseActionScriptInputInterface)
         super()
         jfields_org_allbinary_input_automation_actions_script_condition_processors_input_MouseActionScriptInputJPanel
-        @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START + mouseActionScriptInputInterface, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (mouseActionScriptInputInterface).java_text, self, @commonStrings.CONSTRUCTOR)
         self.initComponents()
         @mouseActionScriptInputInterface = mouseActionScriptInputInterface
         defaultComboBoxModel = DefaultComboBoxModel.new()
@@ -114,36 +116,36 @@ class MouseActionScriptInputJPanel < JPanel
     def update()
         self.updateInputType()
         @mouseActionScriptInputInterface.setTime((@mouseDelayJTextField.getText()).to_s)
-        @logUtil.putF("Button State: " + (@mouseActionScriptInputInterface.getButtonClicks()).to_s, self, "update")
+        @logUtil.putF("Button State: " + (@mouseActionScriptInputInterface.getButtonClicks()).java_text, self, "update")
         if @button1JCheckBox.isSelected()
             if (@mouseActionScriptInputInterface.getButtonClicks() & InputEvent::BUTTON1_MASK) == 0
                 @mouseActionScriptInputInterface.setButtonClicks(@mouseActionScriptInputInterface.getButtonClicks() | InputEvent::BUTTON1_MASK)
-                @logUtil.putF("Button 1 Selected: " + (@mouseActionScriptInputInterface.getButtonClicks()).to_s, self, "update")
+                @logUtil.putF("Button 1 Selected: " + (@mouseActionScriptInputInterface.getButtonClicks()).java_text, self, "update")
             end
         else
             if (@mouseActionScriptInputInterface.getButtonClicks() & InputEvent::BUTTON1_MASK) != 0
                 @mouseActionScriptInputInterface.setButtonClicks(@mouseActionScriptInputInterface.getButtonClicks() ^ InputEvent::BUTTON1_MASK)
-                @logUtil.putF("Button 1 Deselected: " + (@mouseActionScriptInputInterface.getButtonClicks()).to_s, self, "update")
+                @logUtil.putF("Button 1 Deselected: " + (@mouseActionScriptInputInterface.getButtonClicks()).java_text, self, "update")
             end
         end
         if @button2JCheckBox.isSelected()
             if (@mouseActionScriptInputInterface.getButtonClicks() & InputEvent::BUTTON2_MASK) == 0
                 @mouseActionScriptInputInterface.setButtonClicks(@mouseActionScriptInputInterface.getButtonClicks() | InputEvent::BUTTON2_MASK)
-                @logUtil.putF("Button 2 Selected: " + (@mouseActionScriptInputInterface.getButtonClicks()).to_s, self, "update")
+                @logUtil.putF("Button 2 Selected: " + (@mouseActionScriptInputInterface.getButtonClicks()).java_text, self, "update")
             end
         else
             if (@mouseActionScriptInputInterface.getButtonClicks() & InputEvent::BUTTON2_MASK) != 0
                 @mouseActionScriptInputInterface.setButtonClicks(@mouseActionScriptInputInterface.getButtonClicks() ^ InputEvent::BUTTON2_MASK)
-                @logUtil.putF("Button 2 Deselected: " + (@mouseActionScriptInputInterface.getButtonClicks()).to_s, self, "update")
+                @logUtil.putF("Button 2 Deselected: " + (@mouseActionScriptInputInterface.getButtonClicks()).java_text, self, "update")
             end
         end
         mouseXString = @mouseXJTextField.getText()
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(mouseXString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(mouseXString)
-            @mouseActionScriptInputInterface.getPoint().x = Integer(mouseXString)
+            @mouseActionScriptInputInterface.getPoint().x = Integer(mouseXString, 10)
         end
         mouseYString = @mouseYJTextField.getText()
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(mouseYString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(mouseYString)
-            @mouseActionScriptInputInterface.getPoint().y = Integer(mouseYString)
+            @mouseActionScriptInputInterface.getPoint().y = Integer(mouseYString, 10)
         end
         @mouseActionScriptInputInterface.log()
     end

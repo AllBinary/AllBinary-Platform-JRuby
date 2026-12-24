@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/sql/ResultSet"
 # require "java/sql/ResultSetMetaData"
 # require "java/util/Set"
@@ -72,7 +73,8 @@ class AbSqlRow < AbSqlColumn
         begin
             keyArray = updatedKeyValuePairs.keySet().toArray()
             size = keyArray.length
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 columnName = keyArray[i].to_s
                 stringBuffer.append(@commonSeps.SPACE)
                 stringBuffer.append(columnName)
@@ -85,9 +87,10 @@ class AbSqlRow < AbSqlColumn
                 end
                 stringBuffer.append(self.getValue(columnValue))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < size - 1
+                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@commonSeps.COMMA)
                 end
+                i += 1
             end
             stringBuffer.append(@sqlStrings.WHERE)
             stringBuffer.append(key)
@@ -97,11 +100,11 @@ class AbSqlRow < AbSqlColumn
             sqlStatement = stringBuffer.to_s
             self.executeSQLStatement(sqlStatement)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).to_s + sqlStatement, self, @METHOD_UPDATE_WHERE)
+                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_UPDATE_WHERE)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + stringBuffer, self, @METHOD_UPDATE_WHERE, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_UPDATE_WHERE, e)
             end
         end
         end
@@ -118,13 +121,14 @@ class AbSqlRow < AbSqlColumn
         begin
             keyArray = updatedKeyValuePairs.keySet().toArray()
             size = keyArray.length
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 columnName = keyArray[i].to_s
                 stringBuffer.append(@commonSeps.SPACE)
                 stringBuffer.append(columnName)
                 stringBuffer.append(@EQUAL_QUOTE)
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@COLUMN_NAME_LABEL + columnName, self, @METHOD_UPDATE_WHERE)
+                    @logUtil.putF((@COLUMN_NAME_LABEL).java_text + (columnName).java_text, self, @METHOD_UPDATE_WHERE)
                 end
                 columnValue = updatedKeyValuePairs.get(columnName)
                 if columnValue == nil
@@ -134,15 +138,17 @@ class AbSqlRow < AbSqlColumn
                 end
                 stringBuffer.append(self.getValue(columnValue))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < size - 1
+                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@commonSeps.COMMA)
                 end
+                i += 1
             end
             stringBuffer.append(@sqlStrings.WHERE)
             set = whereKeyValuePairs.keySet()
             keyArray2 = set.toArray()
             size2 = keyArray2.length
-            (0...size2).each do |i|
+            i = 0
+            while i < size2
                 key = keyArray2[i]
                 value = whereKeyValuePairs.get(key)
                 begin
@@ -150,19 +156,20 @@ class AbSqlRow < AbSqlColumn
                     stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(self.getValue(value))
                     stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                    if i < size2 - 1
+                    if i < ((((size2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         stringBuffer.append(@sqlStrings.AND)
                     end
                 end
+                i += 1
             end
             sqlStatement = stringBuffer.to_s
             self.executeSQLStatement(sqlStatement)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).to_s + sqlStatement, self, @METHOD_UPDATE_WHERE)
+                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_UPDATE_WHERE)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + stringBuffer, self, @METHOD_UPDATE_WHERE, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_UPDATE_WHERE, e)
             end
             raise e
         end
@@ -193,11 +200,11 @@ class AbSqlRow < AbSqlColumn
             sqlStatement = stringBuffer.to_s
             self.executeSQLStatement(sqlStatement)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).to_s + sqlStatement, self, @METHOD_DELETE_WHERE)
+                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DELETE_WHERE)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).to_s + stringBuffer.to_s, self, @METHOD_DELETE_WHERE, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, self, @METHOD_DELETE_WHERE, e)
             end
         end
         end
@@ -215,25 +222,27 @@ class AbSqlRow < AbSqlColumn
             set = keysAndValues.keySet()
             keyArray = set.toArray()
             size = keyArray.length
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 key = keyArray[i]
                 value = String.new(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < size - 1
+                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@sqlStrings.AND)
                 end
+                i += 1
             end
             sqlStatement = stringBuffer.to_s
             self.executeSQLStatement(sqlStatement)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).to_s + sqlStatement, self, @METHOD_DELETE_WHERE)
+                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_DELETE_WHERE)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).to_s + stringBuffer.to_s, self, @METHOD_DELETE_WHERE, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, self, @METHOD_DELETE_WHERE, e)
             end
         end
         end
@@ -254,24 +263,26 @@ class AbSqlRow < AbSqlColumn
         stringBuffer.append(self.getTableName())
         stringBuffer.append(@sqlStrings.VALUES)
         begin
-            (0...values.size() - 1).each do |i|
+            i = 0
+            while i < ((((values.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 value = self.getValue(values.get(i))
                 value = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(@sqlStrings.ESCAPE, @sqlStrings.DOUBLE_ESCAPE).all(value)
                 stringBuffer.append(value)
                 stringBuffer.append(@sqlStrings.SINGLE_QUOTE_COMMA_SEP)
+                i += 1
             end
-            value = self.getValue(values.get(values.size() - 1))
+            value = self.getValue(values.get(((((values.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             value = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(@sqlStrings.ESCAPE, @sqlStrings.DOUBLE_ESCAPE).all(value)
             stringBuffer.append(value)
             stringBuffer.append(@INSERT_END)
             sqlStatement = stringBuffer.to_s
             self.executeSQLStatement(sqlStatement)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@SUCCESS_SQL_STATEMENT).to_s + sqlStatement, self, @INSERT)
+                @logUtil.putF((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @INSERT)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).to_s + stringBuffer.to_s, self, INSERT, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, self, INSERT, e)
             end
         end
     end
@@ -288,33 +299,37 @@ class AbSqlRow < AbSqlColumn
             set = keysAndValues.keySet()
             keyArray = set.toArray()
             size = keyArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 key = keyArray[index]
                 value = String.new(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if index < size - 1
+                if index < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@sqlStrings.AND)
                 end
+                index += 1
             end
             sqlStatement = stringBuffer.to_s
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).to_s + sqlStatement, self, @METHOD_GET_ROW)
+                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).java_text + (sqlStatement).java_text, self, @METHOD_GET_ROW)
             end
             rset = self.executeSQLStatement(sqlStatement)
             resultSetMetaData = rset.getMetaData()
             while rset.next_()
                 result = @stdUtil.createHashMap()
                 columnCount = resultSetMetaData.getColumnCount()
-                (1..columnCount).each do |index|
+                index = 1
+                while index <= columnCount
                     columnName = resultSetMetaData.getColumnName(index)
                     field = rset.getString(columnName)
                     result.put(columnName, field)
+                    index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@ROW_VALUE_LABEL + result.to_s, self, @METHOD_GET_ROW)
+                    @logUtil.putF((@ROW_VALUE_LABEL).java_text + (result.to_s).java_text, self, @METHOD_GET_ROW)
                 end
                 return result
             end
@@ -324,7 +339,7 @@ class AbSqlRow < AbSqlColumn
             return nil
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + stringBuffer, self, @METHOD_GET_ROW, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_GET_ROW, e)
             end
             return nil
         end
@@ -347,19 +362,21 @@ class AbSqlRow < AbSqlColumn
             set = keysAndValues.keySet()
             keyArray = set.toArray()
             size = keyArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 key = keyArray[index]
                 value = String.new(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if index < size - 1
+                if index < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@sqlStrings.AND)
                 end
+                index += 1
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF(@sqlStrings.SQL_STATEMENT_LABEL + stringBuffer, self, @METHOD_GET_ROWS)
+                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).java_text + (stringBuffer).java_text, self, @METHOD_GET_ROWS)
             end
             stringBuffer.append(more)
             sqlStatement = stringBuffer.to_s
@@ -368,21 +385,23 @@ class AbSqlRow < AbSqlColumn
             while rset.next_()
                 result = @stdUtil.createHashMap()
                 columnCount = resultSetMetaData.getColumnCount()
-                (1..columnCount).each do |index|
+                index = 1
+                while index <= columnCount
                     columnName = resultSetMetaData.getColumnName(index)
                     field = rset.getString(columnName)
                     result.put(columnName, field)
+                    index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 resultAsString = result.to_s
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@GET_ROW + resultAsString, self, @METHOD_GET_ROWS)
+                    @logUtil.putF((@GET_ROW).java_text + (resultAsString).java_text, self, @METHOD_GET_ROWS)
                 end
                 rows.add(result)
             end
             return rows
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + stringBuffer, self, @METHOD_GET_ROWS, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_GET_ROWS, e)
             end
             return nil
         end
@@ -403,7 +422,7 @@ class AbSqlRow < AbSqlColumn
         stringBuffer.append(self.getTableName())
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF(@sqlStrings.SQL_STATEMENT_LABEL + stringBuffer, self, @METHOD_GET_ALL_ROWS)
+                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).java_text + (stringBuffer).java_text, self, @METHOD_GET_ALL_ROWS)
             end
             rows = ::Org::Allbinary::Util::BasicArrayListD.new()
             sqlStatement = stringBuffer.to_s
@@ -412,20 +431,22 @@ class AbSqlRow < AbSqlColumn
             while rset.next_()
                 result = @stdUtil.createHashMap()
                 columnCount = resultSetMetaData.getColumnCount()
-                (1..columnCount).each do |index|
+                index = 1
+                while index <= columnCount
                     columnName = resultSetMetaData.getColumnName(index)
                     field = rset.getString(columnName)
                     result.put(columnName, field)
+                    index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@ROW_VALUES_LABEL + result.to_s, self, @METHOD_GET_ALL_ROWS)
+                    @logUtil.putF((@ROW_VALUES_LABEL).java_text + (result.to_s).java_text, self, @METHOD_GET_ALL_ROWS)
                 end
                 rows.add(result)
             end
             return rows
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + stringBuffer, self, @METHOD_GET_ALL_ROWS, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_GET_ALL_ROWS, e)
             end
             return nil
         end
@@ -445,7 +466,8 @@ class AbSqlRow < AbSqlColumn
             value = nil
             keyArray = set.toArray()
             size = keyArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 key = keyArray[index]
                 value = whereKeyValuePairs.get(key)
                 stringBuffer.append(key)
@@ -453,6 +475,7 @@ class AbSqlRow < AbSqlColumn
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
                 stringBuffer.append(@sqlStrings.AND)
+                index += 1
             end
             stringBuffer.append(betweenColumn)
             stringBuffer.append(@sqlStrings.MORE_THAN_QUOTE)
@@ -465,7 +488,7 @@ class AbSqlRow < AbSqlColumn
             stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
             sqlStatement = stringBuffer.to_s
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).to_s + sqlStatement, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
+                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).java_text + (sqlStatement).java_text, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
             end
             rset = self.executeSQLStatement(sqlStatement)
             resultSetMetaData = rset.getMetaData()
@@ -478,20 +501,22 @@ class AbSqlRow < AbSqlColumn
                 result = @stdUtil.createHashMap()
                 columnNames = ::Org::Allbinary::Util::BasicArrayListD.new()
                 columnCount = resultSetMetaData.getColumnCount()
-                (1..columnCount).each do |index|
+                index = 1
+                while index <= columnCount
                     columnName = resultSetMetaData.getColumnName(index)
                     field = rset.getString(columnName)
                     result.put(columnName, field)
+                    index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@ROW_VALUE_LABEL + result.to_s, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
+                    @logUtil.putF((@ROW_VALUE_LABEL).java_text + (result.to_s).java_text, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
                 end
                 rows.add(result)
             end
             return rows
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + stringBuffer, self, @METHOD_GET_ROWS_WHERE_BETWEEN, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_GET_ROWS_WHERE_BETWEEN, e)
             end
             return nil
         end
@@ -516,7 +541,7 @@ class AbSqlRow < AbSqlColumn
             stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
             sqlStatement = stringBuffer.to_s
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).to_s + sqlStatement, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
+                @logUtil.putF((@sqlStrings.SQL_STATEMENT_LABEL).java_text + (sqlStatement).java_text, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
             end
             rset = self.executeSQLStatement(sqlStatement)
             resultSetMetaData = rset.getMetaData()
@@ -529,20 +554,22 @@ class AbSqlRow < AbSqlColumn
                 result = @stdUtil.createHashMap()
                 columnNames = ::Org::Allbinary::Util::BasicArrayListD.new()
                 columnCount = resultSetMetaData.getColumnCount()
-                (1..columnCount).each do |index|
+                index = 1
+                while index <= columnCount
                     columnName = resultSetMetaData.getColumnName(index)
                     field = rset.getString(columnName)
                     result.put(columnName, field)
+                    index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@ROW_VALUE_LABEL + result.to_s, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
+                    @logUtil.putF((@ROW_VALUE_LABEL).java_text + (result.to_s).java_text, self, @METHOD_GET_ROWS_WHERE_BETWEEN)
                 end
                 rows.add(result)
             end
             return rows
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + stringBuffer, self, @METHOD_GET_ROWS_WHERE_BETWEEN, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, self, @METHOD_GET_ROWS_WHERE_BETWEEN, e)
             end
             return nil
         end

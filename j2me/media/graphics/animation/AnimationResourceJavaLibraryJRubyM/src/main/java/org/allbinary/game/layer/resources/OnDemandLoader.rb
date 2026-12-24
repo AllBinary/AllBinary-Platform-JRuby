@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.resources
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Resources
 
@@ -56,7 +58,7 @@ class OnDemandLoader
         portion = 120
         onDemandResources = nil
         onDemandIndex = @onDemandResourcesFactory.size()
-        while (onDemandIndex -= 1) >= 0
+        while (onDemandIndex = ((((onDemandIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             onDemandResources = @onDemandResourcesFactory.remove(onDemandIndex)
             if onDemandResources != OnDemandResources::NULL_ON_DEMAND_RESOURCES
                 index = onDemandResources.initAt(imageCache, @resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
@@ -74,7 +76,7 @@ class OnDemandLoader
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(commonStrings.START).appendint(onDemandArray.length).to_s, self, "initLevel")
         onDemandResources = nil
         onDemandIndex = onDemandArray.length
-        while (onDemandIndex -= 1) >= 0
+        while (onDemandIndex = ((((onDemandIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             onDemandResources = @onDemandResourcesFactory.remove(onDemandArray[onDemandIndex])
             if onDemandResources != OnDemandResources::NULL_ON_DEMAND_RESOURCES
                 index = onDemandResources.initAt(imageCache, @resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/motion/button/ReleaseHelper"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
@@ -32,7 +34,8 @@ class MultitouchReleaseHelper < ReleaseHelper
         cancelTouchButtonInput = CancelTouchButtonInputFactory.getInstance().getCancel(touchButtonInput)
         nextTouchButtonInput = nil
         gameKeyEvent = nil
-        (@touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1).step(0, -(1)) do |index|
+        index = ((((@touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             nextTouchButtonInput = @touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get(index)
             if cancelTouchButtonInput == nextTouchButtonInput
                 gameKeyEvent = nextTouchButtonInput.getGameKeyEvent()
@@ -40,6 +43,7 @@ class MultitouchReleaseHelper < ReleaseHelper
                 @touchButtonRecognizer.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent)
                 @touchButtonRecognizer.currentlyPressedTouchButtonSingleton.removeAt(index)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :release, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TouchButtonInput)) && java_overload_args[1].is_a?(::Integer) end

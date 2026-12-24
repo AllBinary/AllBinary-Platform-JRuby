@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.gesture.configuration
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; module Configuration
 

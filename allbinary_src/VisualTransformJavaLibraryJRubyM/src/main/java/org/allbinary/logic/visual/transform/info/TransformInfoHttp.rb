@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/logic/visual/transform/info/TransformInfo"
@@ -52,7 +54,7 @@ class TransformInfoHttp < TransformInfo
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoHttp
         @abContext = ::Org::Allbinary::Business::Context::AbContext.new(propertiesHashMap, pageContext)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + propertiesHashMap.to_s, self, "Constructor(HashMap, PageContext, boolean)")
+            @logUtil.putF("Properties HashMap: " + (propertiesHashMap.to_s).java_text, self, "Constructor(HashMap, PageContext, boolean)")
         end
         self.override(propertiesHashMap)
     end
@@ -63,7 +65,7 @@ class TransformInfoHttp < TransformInfo
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoHttp
         @abContext = ::Org::Allbinary::Business::Context::AbContext.new(propertiesHashMap, pageContext)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + propertiesHashMap.to_s, self, "Constructor(HttpServletRequest, HashMap, PageContext)")
+            @logUtil.putF("Properties HashMap: " + (propertiesHashMap.to_s).java_text, self, "Constructor(HttpServletRequest, HashMap, PageContext)")
         end
         self.set(::Org::Allbinary::Logic::Communication::Http::Request::RequestParams.new(request).toHashMap())
         self.override(propertiesHashMap)
@@ -75,7 +77,7 @@ class TransformInfoHttp < TransformInfo
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoHttp
         @abContext = ::Org::Allbinary::Business::Context::AbContext.new(propertiesHashMap, pageContext)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + propertiesHashMap.to_s, self, "Constructor(HashMap, HashMap, PageContext)")
+            @logUtil.putF("Properties HashMap: " + (propertiesHashMap.to_s).java_text, self, "Constructor(HashMap, HashMap, PageContext)")
         end
         self.set(databaseHashMap)
     end
@@ -86,7 +88,7 @@ class TransformInfoHttp < TransformInfo
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoHttp
         @abContext = ::Org::Allbinary::Business::Context::AbContext.new(propertiesHashMap, pageContext)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + propertiesHashMap.to_s, self, "Constructor(HashMap, PageContext)")
+            @logUtil.putF("Properties HashMap: " + (propertiesHashMap.to_s).java_text, self, "Constructor(HashMap, PageContext)")
         end
         self.set(propertiesHashMap)
     end
@@ -102,7 +104,7 @@ class TransformInfoHttp < TransformInfo
     # throws Exception
     def set(hashMap)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + hashMap.to_s, self, "set()")
+            @logUtil.putF("Properties HashMap: " + (hashMap.to_s).java_text, self, "set()")
         end
         transformInfoData = TransformInfoData.getInstance()
         self.setName(hashMap.get(transformInfoData.NAME))
@@ -150,21 +152,21 @@ class TransformInfoHttp < TransformInfo
 
     # throws Exception
     def getTemplateFilePath()
-        return ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getTemplateFile())
+        return ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text, self.getTemplateFile())
     end
     java_overload :getTemplateFilePath, 0
     
 
     # throws Exception
     def getObjectConfigFilePath()
-        return ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getObjectConfigFile())
+        return ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text, self.getObjectConfigFile())
     end
     java_overload :getObjectConfigFilePath, 0
     
 
     # throws Exception
     def getDataFilePath()
-        return ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH, self.getDataFile())
+        return ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text, self.getDataFile())
     end
     java_overload :getDataFilePath, 0
 end

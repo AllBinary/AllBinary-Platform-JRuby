@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.string
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage
 
@@ -26,11 +28,13 @@ class StringValidationJSEUtil
 
     def self.isBlank(string)
         len = string.length
-        (0...len).each do |i|
+        i = 0
+        while i < len
             c = string[i]
             if (c).match?(/\s/) == false
                 return false
             end
+            i += 1
         end
         return true
     end

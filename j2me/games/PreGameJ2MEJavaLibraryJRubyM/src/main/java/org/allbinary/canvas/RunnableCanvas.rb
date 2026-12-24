@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/displayable/MyCanvas"
 require "org/allbinary/thread/RunnableInterface"
 
@@ -53,7 +54,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def initialize(commandListener, childNameList, hasParam)
         super(::Org::Allbinary::StringPackage::CommonStrings.getInstance().UNKNOWN, childNameList)
         jfields_org_allbinary_canvas_RunnableCanvas
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("RunnableCanvas delay: ").appendint(((@loopTimeHelper.delay).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("RunnableCanvas delay: ").appendint(@loopTimeHelper.delay).to_s, self, @commonStrings.CONSTRUCTOR)
         @runnableCanvasRefreshHelper = RunnableCanvasRefreshHelper.new(self)
         if commandListener != nil
             self.initCommands(commandListener)
@@ -128,8 +129,8 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
 
     def setWait(wait)
         @loopTimeHelper.delay = wait
-        @pauseWait = wait * 3
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("setWait - delay: ").appendint(((@loopTimeHelper.delay).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @commonStrings.CONSTRUCTOR)
+        @pauseWait = ((jw = (wait * 3)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("setWait - delay: ").appendint(@loopTimeHelper.delay).to_s, self, @commonStrings.CONSTRUCTOR)
     end
     java_overload :setWait, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
@@ -228,11 +229,11 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
             end
         end
         elapsedTime = @loopTimeHelper.getElapsedTNT()
-        wait = ((@loopTimeHelper.delay).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        wait = @loopTimeHelper.delay
         if elapsedTime > wait
             elapsedTime = wait
         else
-            self.processGameSleep(wait - elapsedTime)
+            self.processGameSleep(((jw = (wait - elapsedTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
         end
     end
     java_overload :processLoopSleep, 0

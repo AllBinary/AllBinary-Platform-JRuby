@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game
 
@@ -82,7 +84,7 @@ class GameInfo
 
     def nextGameLevel()
         if self.getCurrentLevel() < self.getHighestLevel()
-            @currentLevel += 1
+            @currentLevel = ((((@currentLevel + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).append(@NEW_LEVEL).appendint(self.getCurrentLevel()).to_s, self, @NEXT_GAME_LEVEL)
     end
@@ -90,7 +92,7 @@ class GameInfo
 
     def previousGameLevel()
         if self.getCurrentLevel() > 1
-            @currentLevel -= 1
+            @currentLevel = ((((@currentLevel - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     

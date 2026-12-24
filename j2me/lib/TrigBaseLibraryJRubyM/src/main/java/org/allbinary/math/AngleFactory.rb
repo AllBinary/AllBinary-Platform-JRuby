@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -50,29 +52,37 @@ class AngleFactory
         total = (((@angleArray.length).to_i + 32768) % 65536 - 32768)
         @UP = NamedAngle.new((((0).to_i + 32768) % 65536 - 32768), commonPhoneStrings.UP)
         @angleArray[0] = @UP
-        (1...90).each do |index|
+        index = 1
+        while index < 90
             @angleArray[index] = Angle.new((((index).to_i + 32768) % 65536 - 32768))
+            index += 1
         end
         @RIGHT = NamedAngle.new((((90).to_i + 32768) % 65536 - 32768), commonPhoneStrings.RIGHT)
         @angleArray[90] = @RIGHT
-        (91...180).each do |index|
+        index = 91
+        while index < 180
             @angleArray[index] = Angle.new((((index).to_i + 32768) % 65536 - 32768))
+            index += 1
         end
         @DOWN = NamedAngle.new((((180).to_i + 32768) % 65536 - 32768), commonPhoneStrings.DOWN)
         @angleArray[180] = @DOWN
-        (181...270).each do |index|
+        index = 181
+        while index < 270
             @angleArray[index] = Angle.new((((index).to_i + 32768) % 65536 - 32768))
+            index += 1
         end
         @LEFT = NamedAngle.new((((270).to_i + 32768) % 65536 - 32768), commonPhoneStrings.LEFT)
         @angleArray[270] = @LEFT
-        (271...total).each do |index|
+        index = 271
+        while index < total
             @angleArray[index] = Angle.new((((index).to_i + 32768) % 65536 - 32768))
+            index += 1
         end
     end
     
 
     def getAt(index)
-        adjustedIndex = ((@frameUtil.adjustAngleToFrameAngle(index)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        adjustedIndex = ((@frameUtil.adjustAngleToFrameAngle(index)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         return @angleArray[adjustedIndex]
     end
     
@@ -99,8 +109,10 @@ class AngleFactory
     def self.main(args)
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         angleFactory = AngleFactory.getInstance()
-        (0...360).each do |index|
-            stringMaker.appendint(index).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().FORWARD_SLASH).appendshort(((((angleFactory.getClosestDirection(index).getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768)).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
+        index = 0
+        while index < 360
+            stringMaker.appendint(index).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().FORWARD_SLASH).appendshort(((((angleFactory.getClosestDirection(index).getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768)).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
+            index += 1
         end
         ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance().putF(stringMaker.to_s, "main", "main")
     end

@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/RunnableCanvas"
 require "org/allbinary/graphics/displayable/event/DisplayChangeEventListener"
 require "org/allbinary/game/displayable/canvas/DemoPaintableInterface"
@@ -160,8 +161,10 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         self.removeAllCommands()
         commandArray = self.getCustomCommands()
         size = commandArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             self.addCommand(commandArray[index])
+            index += 1
         end
         ::Org::Allbinary::Canvas::CustomGameMenuUtil.add(self)
         self.setCommandListener(cmdListener)
@@ -397,7 +400,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def demoStateChange()
-        newState = @state + 1
+        newState = ((((@state + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if newState > 2
             newState = 0
         elsif newState == 2
@@ -625,10 +628,7 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
                 currentDisplayableFactory.setRunnable(demoGameRunnable)
                 currentDisplayableFactory.setMyCanvas(self)
             else
-                while self.isRunning()
-                    self.run3()
-                end
-                self.end_()
+                self.runCanvasLoop()
             end
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)
@@ -636,6 +636,16 @@ class DemoCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         @logUtil.putF(@commonStrings.END_RUNNABLE, self, @commonStrings.RUN)
     end
     java_overload :run, 0
+    
+
+    # throws Exception
+    def runCanvasLoop()
+        while self.isRunning()
+            self.run3()
+        end
+        self.end_()
+    end
+    java_overload :runCanvasLoop, 0
     
 
     # throws Exception

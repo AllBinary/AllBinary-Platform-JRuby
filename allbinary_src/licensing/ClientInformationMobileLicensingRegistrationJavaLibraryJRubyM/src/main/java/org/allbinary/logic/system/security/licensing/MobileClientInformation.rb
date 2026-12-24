@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/security/licensing/AbeClientInformation"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
@@ -25,7 +27,7 @@ class MobileClientInformation < AbeClientInformation
     def initialize(name, version, specialName, shortName)
         super(name, version, ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(specialName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).append(PartnerIdentifierFileUtil.getInstance().get()).to_s, shortName)
         string = self.getSpecialName()
-        number = string[string.length - 1..]
+        number = string[((((string.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         if Integer.getInteger(number) == nil
             self.setHardSale(false)
         end
@@ -51,7 +53,7 @@ class MobileClientInformation < AbeClientInformation
         @java_static_fields_started = true
         const_set(:DESC, "Mobile")
         begin
-            const_set(:ANDROID_DESC, "Android" + (MobileClientInformation::DESC).to_s)
+            const_set(:ANDROID_DESC, "Android" + (MobileClientInformation::DESC).java_text)
         rescue StandardError
             @java_static_fields_started = false
             raise

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.directory
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileFilter"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Directory
@@ -45,14 +47,14 @@ class Directory
         begin
             directoryFile = ::Org::Allbinary::Logic::Io::FilePackage::FileFactory.getInstance().getInstance(directory)
             if !(directoryFile.isDirectory())
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Creating Directories: " + directory, self, "create")
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Creating Directories: " + (directory).java_text, self, "create")
                 if !(directoryFile.mkdirs())
                     return false
                 end
             end
             return true
         rescue StandardError => e
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("Error Creating Directories: " + directory, self, "create", e)
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("Error Creating Directories: " + (directory).java_text, self, "create", e)
             return false
         end
     end
@@ -73,12 +75,12 @@ class Directory
         existingDirectoryFile = ::Org::Allbinary::Logic::Io::FilePackage::FileFactory.getInstance().getInstance(existingDirectory)
         if existingDirectoryFile.isDirectory()
             if existingDirectoryFile.list().length > 0
-                raise StandardError.new("Did not remove category: " + existingDirectory + " because files exist")
+                raise StandardError.new("Did not remove category: " + (existingDirectory).java_text + " because files exist")
             elsif existingDirectoryFile.delete()
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Successfully Removed: " + existingDirectory, "Directory", "remove")
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Successfully Removed: " + (existingDirectory).java_text, "Directory", "remove")
             end
         else
-            raise StandardError.new("Category Directory Is Missing:" + existingDirectory)
+            raise StandardError.new("Category Directory Is Missing:" + (existingDirectory).java_text)
         end
     end
 
@@ -103,20 +105,22 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFilesFileFilter(fileFilter)
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
             size = files.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 fileList.add(files[index])
                 if isRecursiveSearch
                     recursiveFileList = self.search(fileFilter, files[index], isRecursiveSearch)
                     fileList.addAllList(recursiveFileList)
                 end
+                index += 1
             end
         end
         return fileList
@@ -133,19 +137,21 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFiles()
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
-            (0...files.length).each do |index|
+            index = 0
+            while index < files.length
                 fileList.add(files[index])
                 if isRecursiveSearch
                     recursiveFileList = self.search(files[index], isRecursiveSearch)
                     fileList.addAllList(recursiveFileList)
                 end
+                index += 1
             end
         end
         return fileList
@@ -162,14 +168,15 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFiles()
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
-            (0...files.length).each do |index|
+            index = 0
+            while index < files.length
                 if files[index].getPath().indexOf(searchValue) >= 0
                     fileList.add(files[index])
                 end
@@ -177,6 +184,7 @@ class Directory
                     recursiveFileList = self.search(searchValue, files[index], isRecursiveSearch)
                     fileList.addAllList(recursiveFileList)
                 end
+                index += 1
             end
         end
         return fileList
@@ -193,20 +201,22 @@ class Directory
         recursiveFileList = nil
         if file.isDirectory()
             fileArray = file.listFiles()
-            if fileArray == nil
+            if (fileArray).equal?(nil)
                 return fileList
             end
             files = ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil
+            if (files).equal?(nil)
                 return fileList
             end
-            (0...files.length).each do |index|
+            index = 0
+            while index < files.length
                 fileList.add(files[index])
                 if level <= 0
                     return fileList
                 end
-                recursiveFileList = self.search(level - 1, files[index], isRecursiveSearch)
+                recursiveFileList = self.search(((((level - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), files[index], isRecursiveSearch)
                 fileList.addAllList(recursiveFileList)
+                index += 1
             end
         end
         return fileList

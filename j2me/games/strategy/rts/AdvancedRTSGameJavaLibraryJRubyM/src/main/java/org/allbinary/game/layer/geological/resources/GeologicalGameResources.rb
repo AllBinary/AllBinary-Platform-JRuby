@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.geological.resources
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/resources/BasicGameResources"
 
 module ::Org; module Allbinary; module Game; module Layer; module Geological; module Resources

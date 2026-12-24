@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/mapping/InputMappingInterface"
 require "org/allbinary/game/displayable/canvas/GameCommandCanvas"
 
@@ -100,7 +102,7 @@ class GameInputMappingCanvas < GameCommandCanvas
 
     def addGameKey(keyCode, repeated)
         begin
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Raw Device Key Code: ").append((keyCode).to_s(16)).to_s, self, @gameInputStrings.ADD_KEY_EVENT)
+            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Raw Device Key Code: ").append(((keyCode) & 0xFFFFFFFF).to_s(16)).to_s, self, @gameInputStrings.ADD_KEY_EVENT)
             gameKey = @inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
             input = @inputFactory.getInstanceById(keyCode)
             self.processInputMapping(gameKey, input)

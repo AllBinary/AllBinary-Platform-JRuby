@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/BasicTable"
 
@@ -98,11 +100,13 @@ class QuoteHelper < BasicTable
             vector = quoteRequestEntity.getIds(userName)
             id = 0
             size = vector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 nextId = (vector.get(index)).to_i
                 if id < nextId
                     id = nextId
                 end
+                index += 1
             end
             quoteRequest = quoteRequestEntity.get(userName, id)
             if quoteRequest != nil

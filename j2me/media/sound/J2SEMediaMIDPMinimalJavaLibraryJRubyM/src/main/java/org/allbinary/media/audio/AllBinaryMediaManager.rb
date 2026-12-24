@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 
 module ::Org; module Allbinary; module Media; module Audio
@@ -62,7 +63,7 @@ class AllBinaryMediaManager
 
     # throws Exception
     def self.createPlayer(resource)
-        if resource.start_with?(::Javax::Microedition::Media::Manager::TONE_DEVICE_LOCATOR)
+        if resource != nil && ::Javax::Microedition::Media::Manager::TONE_DEVICE_LOCATOR != nil && resource.start_with?(::Javax::Microedition::Media::Manager::TONE_DEVICE_LOCATOR)
             return AllBinaryMediaManager.createPlayerFromInputStream(::JavaRuntime::Io::ByteArrayInputStream.new(::Org::Allbinary::Logic::NullUtil.getInstance().NULL_BYTE_ARRAY), ::Org::Allbinary::Audio::AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName())
         elsif ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance().isFeature(::Org::Allbinary::Game::Configuration::Feature::GameFeatureFactory.getInstance().SOUND)
             begin

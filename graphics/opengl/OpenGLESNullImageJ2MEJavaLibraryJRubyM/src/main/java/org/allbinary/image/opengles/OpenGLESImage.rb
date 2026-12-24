@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface"
 
 module ::Org; module Allbinary; module Image; module Opengles

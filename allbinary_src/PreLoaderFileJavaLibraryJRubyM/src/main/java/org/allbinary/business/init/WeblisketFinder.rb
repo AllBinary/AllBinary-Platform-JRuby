@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.init
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Init
 
@@ -72,7 +74,7 @@ class WeblisketFinder
     def self.main(args)
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         vector = WeblisketFinder.getInstance().findAll(stringUtil.EMPTY_STRING)
-        puts(vector.size())
+        puts((vector.size()).to_s)
     end
 
     def self.instance()

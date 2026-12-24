@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/form/LockablePaintable"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas
@@ -32,7 +34,7 @@ class PreGameLockablePaintable < ::Org::Allbinary::Graphics::Form::LockablePaint
         super(lockedIndex)
         jfields_org_allbinary_game_displayable_canvas_PreGameLockablePaintable
         @paintableForm = paintableForm
-        @halfWidth = ::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance().getWithKey(::Org::Allbinary::Logic::System::Security::Licensing::LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth() / 2
+        @halfWidth = (::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance().getWithKey(::Org::Allbinary::Logic::System::Security::Licensing::LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth()).java_div(2)
     end
     
 

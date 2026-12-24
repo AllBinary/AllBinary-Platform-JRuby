@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.hud.basic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Hud; module Basic
 
@@ -31,13 +33,19 @@ class ImageHealthGraphic < HealthGraphic
         jfields_org_allbinary_game_layer_hud_basic_ImageHealthGraphic
         @image = Array.new(@healthInterface.getMaxHealth(), nil)
         imageCacheFactory = ::Org::Allbinary::Image::ImageCacheFactory.getInstance()
-        (0..@max).each do |numOfHealth|
-            @image[numOfHealth] = imageCacheFactory.get(self, numOfHealth + 1 * 10, 10)
+        numOfHealth = 0
+        while numOfHealth <= @max
+            @image[numOfHealth] = imageCacheFactory.get(self, ((((numOfHealth + 1 * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
+            numOfHealth = ((((numOfHealth + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        (0..@max).each do |numOfHealth|
-            (0...numOfHealth).each do |index|
-                @animationInterface.paint(@image[numOfHealth].getGraphics(), numOfHealth * 10, 0)
+        numOfHealth = 0
+        while numOfHealth <= @max
+            index = 0
+            while index < numOfHealth
+                @animationInterface.paint(@image[numOfHealth].getGraphics(), ((((numOfHealth * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+                index += 1
             end
+            numOfHealth = ((((numOfHealth + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     

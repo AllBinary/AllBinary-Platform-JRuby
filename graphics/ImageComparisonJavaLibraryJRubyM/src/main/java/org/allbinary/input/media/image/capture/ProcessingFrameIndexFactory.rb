@@ -15,6 +15,7 @@
 # package org.allbinary.input.media.image.capture
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Media; module Image; module Capture
 
@@ -27,7 +28,7 @@ class ProcessingFrameIndexFactory
 
     def self.next_()
         java_monitor.synchronize do
-        return ((@@currentFrame += 1) - 1)
+        return (jp = @@currentFrame; @@currentFrame = ((jw = (@@currentFrame + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808); jp)
         end
     end
 

@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package java.lang
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::JavaRuntime; module Lang
 

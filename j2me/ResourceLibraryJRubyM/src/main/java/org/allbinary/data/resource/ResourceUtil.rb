@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.resource
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Resource
 
@@ -65,7 +67,7 @@ class ResourceUtil
     def getResourceAsStreamAtStart(resource, startIndex)
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
         index = (resource.index(commonSeps.COLON) || -1)
-        resourcePath = resource[index + startIndex..]
+        resourcePath = resource[((((index + startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         inputStream = resource.class.getResourceAsStream(resourcePath)
         if inputStream != nil
             return inputStream

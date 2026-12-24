@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/TransformInterface"
 require "org/allbinary/logic/visual/transform/info/TransformInfoHttpComposite"
 
@@ -38,7 +40,7 @@ class HttpComponentView < ::Org::Allbinary::Logic::Visual::Transform::Info::Tran
         super(transformInfoInterface)
         jfields_views_HttpComponentView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         @domNodeInterfaceVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         self.setTransformDocumentInterface(::Org::Allbinary::Logic::Visual::Transform::DataPackage::TransformHttpRequestDocumentFactory.getInstance(self.getPageContext(), self.getWeblisketSession()))
@@ -73,9 +75,11 @@ class HttpComponentView < ::Org::Allbinary::Logic::Visual::Transform::Info::Tran
     def toXmlDoc()
         begin
             size = @domNodeInterfaceVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 domNodeInterface = @domNodeInterfaceVector.get(index)
                 @transformDocumentInterface.getBaseNode().appendChild(domNodeInterface.toXmlNode(@transformDocumentInterface.getDoc()))
+                index += 1
             end
             return self.getTransformDocumentInterface().getDoc()
         rescue StandardError => e

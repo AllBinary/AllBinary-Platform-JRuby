@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graph/V"
 
 module ::Org; module Allbinary; module Graphics
@@ -34,7 +36,7 @@ class CellPosition < ::Org::Allbinary::Graph::V
         jfields_org_allbinary_graphics_CellPosition
         @column = column
         @row = row
-        @id = (row * columns) + column
+        @id = (((((row * columns) + column) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 

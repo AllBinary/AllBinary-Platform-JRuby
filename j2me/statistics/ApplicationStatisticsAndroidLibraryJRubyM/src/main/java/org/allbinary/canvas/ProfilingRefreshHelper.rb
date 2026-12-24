@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/AndroidGameStatistics"
 
 module ::Org; module Allbinary; module Canvas
@@ -54,10 +56,10 @@ class ProfilingRefreshHelper < AndroidGameStatistics
         @frameProcessingTimeElapsed = (::Time.now.to_f * 1000).to_i - @frameProcessingTimeElapsed
         if @firstTime != true
             if @frameProcessingTimeElapsed > @worstFrameProcessingTime
-                @worstFrameProcessingTime = @frameProcessingTimeElapsed
+                @worstFrameProcessingTime = ((((@frameProcessingTimeElapsed) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if @frameProcessingTimeElapsed < @bestFrameProcessingTime
-                @bestFrameProcessingTime = @frameProcessingTimeElapsed
+                @bestFrameProcessingTime = ((((@frameProcessingTimeElapsed) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         else
             @firstTime = false

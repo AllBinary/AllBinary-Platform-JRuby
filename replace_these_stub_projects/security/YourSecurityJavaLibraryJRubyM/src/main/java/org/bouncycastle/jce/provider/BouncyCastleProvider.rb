@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.bouncycastle.jce.provider
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/security/Provider"
 
 module ::Org; module Bouncycastle; module Jce; module Provider

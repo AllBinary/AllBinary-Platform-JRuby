@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.log.config
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config
 
@@ -97,12 +98,14 @@ class LoggingInitInfo
         LoggingInitInfo.updateIfNeeded()
         allLogTypeVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = @@logConfigInfoList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             logConfigInfo = @@logConfigInfoList.objectArray[index]
             logTypeVector = logConfigInfo.getTypeVector()
             if logConfigInfo.isEnabled()
                 allLogTypeVector.addAllList(logTypeVector)
             end
+            index += 1
         end
         return allLogTypeVector
     end

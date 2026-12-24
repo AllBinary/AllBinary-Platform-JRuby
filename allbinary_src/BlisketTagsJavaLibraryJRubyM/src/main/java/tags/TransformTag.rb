@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/transform/info/TransformInfoTag"
 
@@ -74,7 +76,7 @@ class TransformTag < ::Tags::Transform::Info::TransformInfoTag
     def doStartTag()
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
-                @logUtil.putF("Creating with: \n" + self.getPropertiesHashMap().to_s, self, @tagStrings.DO_START_TAG)
+                @logUtil.putF("Creating with: \n" + (self.getPropertiesHashMap().to_s).java_text, self, @tagStrings.DO_START_TAG)
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
                 stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()

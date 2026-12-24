@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/RTSLayerLogHelper"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -85,7 +87,7 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
         stringBuffer.append(" movementAngle: ")
         stringBuffer.append(movementAngle.name)
         stringBuffer.append(@commonSeps.FORWARD_SLASH)
-        stringBuffer.appendshort(((((movementAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768))
+        stringBuffer.appendshort(((((movementAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768))
         if angleInfo != nil
             angleIncrement = angleInfo.getAngleIncrementInfo().getAngleIncrement()
             stringBuffer.append(" angleIncrement: ")
@@ -159,7 +161,7 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
     
 
     def handle(associatedAdvancedRTSGameLayer, movementAngle)
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(@commonSeps.FORWARD_SLASH).appendshort(((((movementAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768)).to_s, self, @TRACKTO_TURNTO)
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(@commonSeps.FORWARD_SLASH).appendshort(((((movementAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768)).to_s, self, @TRACKTO_TURNTO)
     end
     java_overload :handle, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::MathPackage::NamedAngle)) end
     
@@ -172,7 +174,7 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
 
     def notOnPath(associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList)
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).appendint(((geographicMapCellHistory.getTotalVisited()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList)).to_s, self, "turnTo")
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).appendint(((geographicMapCellHistory.getTotalVisited()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList)).to_s, self, "turnTo")
     end
     java_overload :notOnPath, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 

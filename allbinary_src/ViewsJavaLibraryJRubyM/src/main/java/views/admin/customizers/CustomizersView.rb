@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.customizers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Arrays"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
@@ -44,18 +46,22 @@ class CustomizersView < ::Views::Business::Context::Modules::Storefront::HttpSto
             node = document.createElement(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::TransformTemplateCustomizersData::NAME)
             unsortedCustomizerViewVector = ::Org::Allbinary::Util::BasicArrayListD.new()
             size = @customizersVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 viewName = @customizersVector.get(index)
                 if (viewName.index(::Org::Allbinary::Logic::Visual::Transform::Info::CustomizerTransformInfoData::NAME) || -1) > 0 && (viewName.index(::Org::Allbinary::Globals::GLOBALS2::EDIT) || -1) > 0 && (viewName.index(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().VIEWNAMEKEY) || -1) > 0 && (viewName.index(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().VIEWNAMEKEY) || -1) > 0
                     unsortedCustomizerViewVector.add(viewName)
                 end
+                index += 1
             end
             objectArray = unsortedCustomizerViewVector.toArray()
             Arrays.sort(objectArray, ::Org::Allbinary::Logic::ControlPackage::Sort::StringComparator.new())
-            (0...objectArray.length).each do |index|
+            index = 0
+            while index < objectArray.length
                 viewName = objectArray[index]
                 viewNameNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::TransformTemplateCustomizerData::NAME, viewName, ::Org::Allbinary::Logic::Visual::Transform::Template::Util::TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, self.getWeblisketSession().getStoreName()))
                 node.appendChild(viewNameNode)
+                index += 1
             end
             return node
         rescue StandardError => e

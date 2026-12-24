@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 require "org/allbinary/graphics/color/ColorCompositeInterface"
 
@@ -51,11 +53,13 @@ class SpriteIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     
 
     def setBasicColorP(basicColor)
-        (0...@basicColorArray.length).each do |index|
+        index = 0
+        while index < @basicColorArray.length
             if basicColor == @basicColorArray[index]
                 self.setFrame(index)
                 break
             end
+            index += 1
         end
     end
     java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
@@ -123,7 +127,7 @@ class SpriteIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     
 
     def isLastFrame()
-        if @sprite.getFrame() == self.getSize() - 1
+        if @sprite.getFrame() == ((((self.getSize() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return true
         else
             return false

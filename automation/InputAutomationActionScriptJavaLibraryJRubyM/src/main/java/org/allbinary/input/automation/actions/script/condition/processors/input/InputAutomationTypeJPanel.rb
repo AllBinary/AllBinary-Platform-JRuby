@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/DefaultComboBoxModel"
 # require "javax/swing/GroupLayout"
 # require "javax/swing/JComboBox"

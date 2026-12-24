@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/LayerPositionFinderInterface"
 
 module ::Org; module Allbinary; module Game; module Input; module Form

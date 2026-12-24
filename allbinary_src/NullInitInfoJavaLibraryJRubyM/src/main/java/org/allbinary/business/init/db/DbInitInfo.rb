@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/init/db/DbConnectionInfo"
 
 module ::Org; module Allbinary; module Business; module Init; module Db
@@ -31,7 +32,7 @@ class DbInitInfo < DbConnectionInfo
 
     def getUrl()
         url = DbInitInfo.superclass.java_super_method(:getUrl, 0).bind(self).call()
-        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Url: " + url, self, "getUrl")
+        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Url: " + (url).java_text, self, "getUrl")
         return url
     end
     java_overload :getUrl, 0

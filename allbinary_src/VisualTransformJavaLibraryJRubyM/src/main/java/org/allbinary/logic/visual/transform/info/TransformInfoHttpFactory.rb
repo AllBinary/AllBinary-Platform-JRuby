@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info
@@ -35,7 +37,7 @@ class TransformInfoHttpFactory
                 if storeFrontInterface != nil
                     return TransformInfoHttpStore.new(storeFrontInterface, propertiesHashMap, pageContext)
                 else
-                    raise StandardError.new("No StoreFront with: " + (weblisketSession.getStoreName()).to_s)
+                    raise StandardError.new("No StoreFront with: " + (weblisketSession.getStoreName()).java_text)
                 end
             else
                 return TransformInfoHttpContext.new(propertiesHashMap, pageContext)

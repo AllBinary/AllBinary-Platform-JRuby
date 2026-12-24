@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.basket
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Inventory; module Basket
@@ -49,11 +51,13 @@ class BasketReview
     def removeItem(id)
         itemArray = @items.toArray()
         size = itemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = itemArray[index]
             if item.getId().compareTo(id) == 0
                 @items.remove(item)
             end
+            index += 1
         end
     end
     
@@ -61,11 +65,13 @@ class BasketReview
     def adjustItem(id, num)
         itemArray = @items.toArray()
         size = itemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = itemArray[index]
             if item.getId().compareTo(id) == 0
                 item.setNumber(num)
             end
+            index += 1
         end
     end
     
@@ -74,9 +80,11 @@ class BasketReview
         weightFloat = 0.0
         itemArray = @items.toArray()
         size = itemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = itemArray[index]
             weightFloat += item.getWeight().to_f
+            index += 1
         end
         return weightFloat.to_s
     end
@@ -91,9 +99,11 @@ class BasketReview
         idSet = ::JavaRuntime::Util::HashSet.new()
         itemArray = @items.toArray()
         size = itemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = itemArray[index]
             idSet.add(item.getId())
+            index += 1
         end
         return idSet
     end
@@ -102,11 +112,13 @@ class BasketReview
     def getNumberOf(id)
         itemArray = @items.toArray()
         size = itemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = itemArray[index]
             if item.getId().compareTo(id) == 0
                 return item.getNumber()
             end
+            index += 1
         end
         return 0
     end
@@ -117,9 +129,11 @@ class BasketReview
         node = document.createElement(BasketData::BASKET)
         itemArray = @items.toArray()
         size = itemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = itemArray[index]
             node.appendChild(::Org::Allbinary::Business::User::Commerce::Inventory::Item::ItemView.new(item, ::Org::Allbinary::Util::BasicArrayListD.new()).toXmlNode(document))
+            index += 1
         end
         return node
     end

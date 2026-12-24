@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.anyType.clazz.loader
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module AnyType; module Clazz; module Loader
 
@@ -29,7 +31,7 @@ class ClassLoaderUtil
     def self.getName(anyType)
         classLoader = anyType.class.getClassLoader()
         if classLoader != nil
-            return "ClassLoader: " + classLoader.class.java_name
+            return "ClassLoader: " + (classLoader.class.java_name).java_text
         end
         raise StandardError.new("Unable to get ClassLoader")
     end

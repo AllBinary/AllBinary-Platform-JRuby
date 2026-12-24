@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
@@ -48,7 +50,7 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory < ::Org::Allb
         loadingString = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(self.to_s).append(" Loading: ").to_s
         index = 0
         progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         touchButtonBlankResource = TouchButtonBlankResource.getInstance()
         touchButtonGenericActionResource = TouchButtonGenericActionResource.getInstance()
         touchButtonStartResource = TouchButtonStartResource.getInstance()
@@ -71,40 +73,40 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory < ::Org::Allb
         if ::Org::Allbinary::Logic::System::Os::OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan()
             imageCache.getWithKey(TouchButtonStartResource.getInstance().HINT)
         end
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil = ::Org::Allbinary::Media::Image::ImageCompleteUtil.getInstance()
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonBlankResourceImage, touchButtonBlankResource.RESOURCE)
         self.add(touchButtonBlankResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonBlankResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonBlankResource.HINT, nullAnimationFactory)
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonGenericActionResourceImage, touchButtonGenericActionResource.RESOURCE)
         self.add(touchButtonGenericActionResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonGenericActionResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonGenericActionResource.HINT, nullAnimationFactory)
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonStartResourceImage, touchButtonStartResource.RESOURCE)
         self.add(touchButtonStartResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStartResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonUpResourceImage, touchButtonUpResource.RESOURCE)
         self.add(touchButtonUpResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonUpResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonUpResource.HINT, nullAnimationFactory)
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonDownResourceImage, touchButtonDownResource.RESOURCE)
         self.add(touchButtonDownResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonDownResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonDownResource.HINT, nullAnimationFactory)
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonTurnLeftResourceImage, touchButtonTurnLeftResource.RESOURCE)
         self.add(touchButtonTurnLeftResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonTurnLeftResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonTurnLeftResource.HINT, nullAnimationFactory)
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonTurnRightResourceImage, touchButtonTurnRightResource.RESOURCE)
         self.add(touchButtonTurnRightResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonTurnRightResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonTurnRightResource.HINT, nullAnimationFactory)
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonStrafeLeftResourceImage, touchButtonStrafeLeftResource.RESOURCE)
         self.add(touchButtonStrafeLeftResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStrafeLeftResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonStrafeLeftResource.HINT, nullAnimationFactory)
-        progressCanvas.addPortion(portion, loadingString, ((index += 1) - 1))
+        progressCanvas.addPortion(portion, loadingString, (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         imageCompleteUtil.waitForImage(touchButtonStrafeRightResourceImage, touchButtonStrafeRightResource.RESOURCE)
         self.add(touchButtonStrafeRightResource.RESOURCE, ::Org::Allbinary::Animation::Image::Sprite::OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStrafeRightResourceImage, ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance()))
         self.add(touchButtonStrafeRightResource.HINT, nullAnimationFactory)

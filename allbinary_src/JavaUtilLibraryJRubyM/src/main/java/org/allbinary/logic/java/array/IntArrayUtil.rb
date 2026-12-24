@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.array
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module ArrayPackage
 
@@ -26,11 +28,13 @@ class IntArrayUtil
 
     def self.toString_j1_1(array)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (0...array.length).each do |index|
+        index = 0
+        while index < array.length
             stringBuffer.appendint(array[index])
             if index < array.length
                 stringBuffer.append(", ")
             end
+            index += 1
         end
         return stringBuffer.to_s
     end
@@ -38,18 +42,22 @@ class IntArrayUtil
 
     def self.toString_j1_2(array)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (0...array.length).each do |index|
+        index = 0
+        while index < array.length
             stringBuffer.append("{")
-            (0...array[index].length).each do |index2|
-                stringBuffer.appendint(((array[index][index2]).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-                if index2 < array[index].length - 1
+            index2 = 0
+            while index2 < array[index].length
+                stringBuffer.appendint(array[index][index2])
+                if index2 < ((((array[index].length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(", ")
                 end
+                index2 += 1
             end
             stringBuffer.append("}")
-            if index < array.length - 1
+            if index < ((((array.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 stringBuffer.append(", \n")
             end
+            index += 1
         end
         return stringBuffer.to_s
     end
@@ -57,25 +65,31 @@ class IntArrayUtil
 
     def self.toString_j1_3(array)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (0...array.length).each do |index|
+        index = 0
+        while index < array.length
             stringBuffer.append("{")
-            (0...array[index].length).each do |index2|
+            index2 = 0
+            while index2 < array[index].length
                 stringBuffer.append("{")
-                (0...array[index][index2].length).each do |index3|
-                    stringBuffer.appendint(((array[index][index2][index3]).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-                    if index3 < array[index][index2].length - 1
+                index3 = 0
+                while index3 < array[index][index2].length
+                    stringBuffer.appendint(array[index][index2][index3])
+                    if index3 < ((((array[index][index2].length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         stringBuffer.append(", ")
                     end
+                    index3 += 1
                 end
                 stringBuffer.append("}")
-                if index2 < array[index].length - 1
+                if index2 < ((((array[index].length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(", ")
                 end
+                index2 += 1
             end
             stringBuffer.append("}")
-            if index < array.length - 1
+            if index < ((((array.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 stringBuffer.append(", \n")
             end
+            index += 1
         end
         return stringBuffer.to_s
     end

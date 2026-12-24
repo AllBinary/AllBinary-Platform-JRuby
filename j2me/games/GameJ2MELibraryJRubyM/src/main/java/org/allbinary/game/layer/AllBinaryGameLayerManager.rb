@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/AllBinaryLayerManager"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -102,8 +104,10 @@ class AllBinaryGameLayerManager < ::Org::Allbinary::Layer::AllBinaryLayerManager
     def setLayerProcessorList(list)
         layerProcessorInterfaceArray = Array.new(list.size(), nil)
         size = layerProcessorInterfaceArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerProcessorInterfaceArray[index] = list.objectArray[index]
+            index += 1
         end
         self.setLayerProcessorArray(layerProcessorInterfaceArray)
     end

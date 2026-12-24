@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/crypto/Cipher"
 # require "javax/crypto/SecretKey"
 require "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite"
@@ -59,11 +61,13 @@ class SecretComposite < BaseSecretComposite
     
 
     def mutilate(array)
-        (0...@key.length).each do |index|
+        index = 0
+        while index < @key.length
             value = @key[index]
             if value < 8 && value > 0
                 array = @byteUtil.xorByte(array, value)
             end
+            index += 1
         end
         return array
     end

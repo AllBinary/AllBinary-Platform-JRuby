@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/event/InputEvent"
 require "org/allbinary/input/automation/actions/script/condition/processors/input/BasicProfileActionScriptInput"
@@ -51,7 +53,8 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
         actionNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(MouseActionScriptInputData::NAME, node.getChildNodes())
         if actionNode != nil
             nodeList = actionNode.getChildNodes()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 childNode = nodeList.item(index)
                 if childNode.getNodeName().compareTo(MouseActionScriptInputData::BUTTONS) == 0
                     buttons = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
@@ -68,6 +71,7 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
                 else
                     raise StandardError.new("Action Script Input Unknown Node")
                 end
+                index += 1
             end
         else
             raise StandardError.new("Action Script Input Node Null")
@@ -119,7 +123,7 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         hashMap.put(MouseActionScriptInputData::BUTTONS, (self.getButtonClicks()).to_s)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0
@@ -167,7 +171,7 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
         else
             buttonStringBuffer.append(booleanFactory.FALSE_STRING)
         end
-        @logUtil.putF("Input Type: " + self.getInputRobotInterface().getName() + " Point: " + (self.getPoint()).to_s + " Buttons Clicked: " + buttonStringBuffer.to_s, self, "log")
+        @logUtil.putF("Input Type: " + (self.getInputRobotInterface().getName()).java_text + " Point: " + (self.getPoint()).java_text + " Buttons Clicked: " + (buttonStringBuffer.to_s).java_text, self, "log")
     end
     java_overload :log, 0
 

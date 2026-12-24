@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.color
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/BorderLayout"
 # require "javax/swing/JColorChooser"
 # require "javax/swing/JPanel"

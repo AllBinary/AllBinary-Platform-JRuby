@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/logic/visual/transform/TransformInterface"
 
@@ -53,9 +55,9 @@ class ViewHelper
         rescue StandardError => e
             error = "Failed to View: "
             if @componentInterface != nil
-                error += (@componentInterface.class.java_name).to_s
+                error += (@componentInterface.class.java_name).java_text
             else
-                error += ("Unknown").to_s
+                error += ("Unknown").java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "view()", e)
@@ -69,13 +71,13 @@ class ViewHelper
     # throws Exception
     def toXmlDoc()
         begin
-            raise StandardError.new("Hmm: " + (@componentInterface.getTransformDocumentInterface().getDoc()).to_s)
+            raise StandardError.new("Hmm: " + (@componentInterface.getTransformDocumentInterface().getDoc()).java_text)
         rescue StandardError => e
             error = "Failed to View: "
             if @componentInterface != nil
-                error += (@componentInterface.class.java_name).to_s
+                error += (@componentInterface.class.java_name).java_text
             else
-                error += ("Unknown").to_s
+                error += ("Unknown").java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "view()", e)

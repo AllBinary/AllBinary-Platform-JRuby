@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom
 
@@ -26,11 +28,13 @@ class DomSearchHelper
 
     def self.getNodeNoThrow(nodeName, nodeList)
         numberOfNodes = nodeList.getLength()
-        (0...numberOfNodes).each do |index|
+        index = 0
+        while index < numberOfNodes
             node = nodeList.item(index)
             if node.getNodeName().compareTo(nodeName) == 0
                 return node
             end
+            index += 1
         end
         return nil
     end
@@ -42,7 +46,7 @@ class DomSearchHelper
         if node != nil
             return node
         else
-            raise StandardError.new(nodeName + " Node Not Found in search")
+            raise StandardError.new((nodeName).java_text + " Node Not Found in search")
         end
     end
     
@@ -58,7 +62,7 @@ class DomSearchHelper
     def self.getAllNodes(nodeName, nodeList)
         vector = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
         if vector == nil
-            raise StandardError.new(nodeName + " Node Not Found in search")
+            raise StandardError.new((nodeName).java_text + " Node Not Found in search")
         else
             return vector
         end
@@ -68,11 +72,13 @@ class DomSearchHelper
     def self.getAllNodesNoThrow(nodeName, nodeList)
         nodeVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         numberOfNodes = nodeList.getLength()
-        (0...numberOfNodes).each do |index|
+        index = 0
+        while index < numberOfNodes
             node = nodeList.item(index)
             if node.getNodeName().compareTo(nodeName) == 0
                 nodeVector.add(node)
             end
+            index += 1
         end
         return nodeVector
     end

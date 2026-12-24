@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.string
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -57,10 +59,12 @@ class StringUtil
     def count(string, aChar)
         count = 0
         size = string.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if string[index] == aChar
-                count += 1
+                count = ((((count + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index += 1
         end
         return count
     end

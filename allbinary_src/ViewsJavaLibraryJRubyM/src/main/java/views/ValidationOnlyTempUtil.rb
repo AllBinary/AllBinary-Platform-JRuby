@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Views
 
@@ -42,7 +44,7 @@ class ValidationOnlyTempUtil
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("View Name: " + validationComponentInterface.getTransformInfoInterface().getName(), self, "view()")
+                @logUtil.putF("View Name: " + (validationComponentInterface.getTransformInfoInterface().getName()).java_text, self, "view()")
             end
             return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
         rescue StandardError => e

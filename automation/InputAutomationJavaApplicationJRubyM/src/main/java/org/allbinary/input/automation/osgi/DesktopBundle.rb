@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.osgi
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/JDialog"
 
 module ::Org; module Allbinary; module Input; module Automation; module Osgi
@@ -31,12 +33,14 @@ class DesktopBundle
         bundleContext = ::Bundle::Input::Automation::InputAutomationBundleActivator.getBundleContext()
         if bundleContext != nil
             bundleArray = bundleContext.getBundles()
-            (0...bundleArray.length).each do |index|
+            index = 0
+            while index < bundleArray.length
                 bundle = bundleArray[index]
                 symbolicName = bundle.getSymbolicName()
                 if (symbolicName <=> DESKTOP_SYMBOLIC_NAME) == 0
                     @bundle = bundle
                 end
+                index += 1
             end
         else
             textJDialog = ::Org::Allbinary::Gui::Dialog::BasicTextJDialog.new("BundlContext is Null")

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Business; module Category
@@ -49,7 +51,8 @@ class CategoryView
             @logUtil.putF("Number Of Children: " + (childCategoryVector.size()).to_s, self, "toXmlNode")
         end
         size = childCategoryVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             anyType = childCategoryVector.get(i)
             categoryPropertiesInterface = nil
             if ::Org::Allbinary::Logic::Java::AnyType::InterfaceUtil.isImplemented("CategoryPropertiesInterface", anyType)
@@ -59,10 +62,11 @@ class CategoryView
                 categoryPropertiesInterface = categoryInterface.getProperties()
             else
                 isImpl = ::Org::Allbinary::Logic::Java::AnyType::InterfaceUtil.viewAll(anyType.class, ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
-                raise StandardError.new("CategoryView found unknown object.\n" + "Show Testing:" + isImpl)
+                raise StandardError.new("CategoryView found unknown object.\n" + "Show Testing:" + (isImpl).java_text)
             end
             childCategoryNode = ::Org::Allbinary::Business::Category::Properties::CategoryPropertiesView.new(categoryPropertiesInterface).toXmlNode(document)
             node.appendChild(childCategoryNode)
+            i += 1
         end
         return node
     end

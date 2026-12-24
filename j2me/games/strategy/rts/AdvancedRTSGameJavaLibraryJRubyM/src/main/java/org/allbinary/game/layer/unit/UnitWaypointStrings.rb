@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.unit
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Unit
 
@@ -34,7 +36,7 @@ class UnitWaypointStrings
         @ALL_VISITED = "All Visited"
         @ALREADY_THERE_SHORT = "Again?"
         @ALREADY_THERE = "Already There"
-        @NEXT_PATH_NODE = (::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).to_s + " Path Node"
+        @NEXT_PATH_NODE = (::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).java_text + " Path Node"
         @_ALL_VISITED_SHORT = " Arrived"
         @_ALREADY_THERE_SHORT = " Again?"
         @VISITED_MOST_OF_THE_PATH = " visited most of the path"

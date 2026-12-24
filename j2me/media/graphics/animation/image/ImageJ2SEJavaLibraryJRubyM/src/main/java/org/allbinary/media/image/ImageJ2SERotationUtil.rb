@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/Image"
 # require "java/awt/image/BufferedImage"
@@ -52,7 +54,7 @@ class ImageJ2SERotationUtil
     
 
     def drawRotatedImageRadians(bufferedImage, newBufferedImage, g, radians)
-        g.rotate(radians, newBufferedImage.getWidth(nil) / 2, newBufferedImage.getHeight(nil) / 2)
+        g.rotate(radians, (newBufferedImage.getWidth(nil)).java_div(2), (newBufferedImage.getHeight(nil)).java_div(2))
         g.drawImage(bufferedImage, 0, 0, bufferedImage.getWidth(nil), bufferedImage.getHeight(nil), nil)
         g.dispose()
         return newBufferedImage
@@ -77,9 +79,11 @@ class ImageJ2SERotationUtil
         bufferedImageArray = Array.new(numberOfFrames, nil)
         arc = (@TWO_PIE) * (totalAngle).to_f / 360.0
         size = bufferedImageArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             radians = (arc / (size).to_f) * (index).to_f
             bufferedImageArray[index] = self.getRotatedImageRadians(bufferedImage, radians)
+            index += 1
         end
         return bufferedImageArray
     end
@@ -92,9 +96,9 @@ class ImageJ2SERotationUtil
         if size < columns
             columns = size
         end
-        rows = (size / columns)
-        if size % columns != 0
-            rows += 1
+        rows = ((size).java_idiv(columns))
+        if (size).java_rem(columns) != 0
+            rows = ((((rows + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         firstBufferedImage = bufferedImageArray[0]
         bufferedImage = @imageUtil.create(firstBufferedImage.getWidth(nil) * columns, firstBufferedImage.getHeight(nil) * rows)
@@ -102,14 +106,16 @@ class ImageJ2SERotationUtil
         columnIndex = 0
         rowIndex = 0
         nextBufferedImage = nil
-        (0...size).each do |index|
-            if index / 9 != 0 && index % 9 == 0
-                rowIndex += 1
+        index = 0
+        while index < size
+            if (index).java_div(9) != 0 && (index).remainder(9) == 0
+                rowIndex = ((((rowIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 columnIndex = 0
             end
             nextBufferedImage = bufferedImageArray[index]
             g.drawImage(nextBufferedImage, nextBufferedImage.getWidth(nil) * columnIndex, nextBufferedImage.getHeight(nil) * rowIndex, nextBufferedImage.getWidth(nil), nextBufferedImage.getHeight(nil), nil)
-            columnIndex += 1
+            columnIndex = ((((columnIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
         g.dispose()
         return bufferedImage

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.transition
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/transition/AnimationListenerInterface"
 
 module ::Org; module Allbinary; module Animation; module Transition

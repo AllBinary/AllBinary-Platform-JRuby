@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/CacheableInterface"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison; module Pixel
@@ -46,7 +47,7 @@ class PixelDelta
     
 
     def self.getKey(point, colorDelta)
-        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(point)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).append(colorDelta.getKey().to_s).to_s
+        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(point)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).append(colorDelta.getKey().to_s).to_s
     end
     
 

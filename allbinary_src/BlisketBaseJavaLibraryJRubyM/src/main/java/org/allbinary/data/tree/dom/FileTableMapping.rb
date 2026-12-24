@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tables/TableMappingInterface"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom
@@ -63,10 +65,10 @@ class FileTableMapping
         rootFileName = pathData.getNameFromPath(pathUtil.getWithoutExtension(@file.getPath()))
         fileData = ::Org::Allbinary::Logic::Io::FilePackage::FileData.getInstance()
         filePropertyHashMap.put(fileData.ROOT_NAME, rootFileName)
-        filePropertyHashMap.put(fileData.ISFILE, (@file.isFile()).to_s.to_s)
-        filePropertyHashMap.put(fileData.ISDIRECTORY, (@file.isDirectory()).to_s.to_s)
-        filePropertyHashMap.put(fileData.ISHIDDEN, (@file.isHidden()).to_s.to_s)
-        filePropertyHashMap.put(fileData.ISABSOLUTE, (@file.isAbsolute()).to_s.to_s)
+        filePropertyHashMap.put(fileData.ISFILE, (@file.isFile()).java_text.to_s)
+        filePropertyHashMap.put(fileData.ISDIRECTORY, (@file.isDirectory()).java_text.to_s)
+        filePropertyHashMap.put(fileData.ISHIDDEN, (@file.isHidden()).java_text.to_s)
+        filePropertyHashMap.put(fileData.ISABSOLUTE, (@file.isAbsolute()).java_text.to_s)
         filePropertyHashMap.put(fileData.ABSOLUTE_PATH, @file.getAbsolutePath())
         filePropertyHashMap.put(fileData.CANONICAL_PATH, @file.getCanonicalPath())
         filePropertyHashMap.put(fileData.NAME, @file.getName())

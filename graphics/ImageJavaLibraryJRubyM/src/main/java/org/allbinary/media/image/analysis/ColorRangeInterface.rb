@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.analysis
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 
 module ::Org; module Allbinary; module Media; module Image; module Analysis

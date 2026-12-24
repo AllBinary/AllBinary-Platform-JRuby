@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.number
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module Number
 
@@ -28,9 +30,11 @@ class LongUtil
         frameStringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         if frameStringBuffer.length() < LongData::MAX_LONG_LENGTH
             commonPhoneStrings = ::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance()
-            size = LongData::MAX_LONG_LENGTH - frameStringBuffer.length()
-            (0...size).each do |index|
+            size = ((((LongData::MAX_LONG_LENGTH - frameStringBuffer.length()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index = 0
+            while index < size
                 frameStringBuffer.append(commonPhoneStrings.ZERO)
+                index += 1
             end
         end
         frameStringBuffer.append(end_)

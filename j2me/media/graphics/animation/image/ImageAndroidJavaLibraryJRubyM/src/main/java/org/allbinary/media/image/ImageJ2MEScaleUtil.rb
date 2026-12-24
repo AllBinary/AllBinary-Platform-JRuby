@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -31,9 +33,11 @@ class ImageJ2MEScaleUtil
 
     # throws Exception
     def scaleArray(images, width, height)
-        (0...images.length).each do |index|
+        index = 0
+        while index < images.length
             image = images[index]
             images[index] = ImageScaleUtil.getInstance().createImage2(::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance(), image, (width).to_f / 2.0, (image.getWidth()).to_f, (height).to_f, (image.getHeight()).to_f, false)
+            index += 1
         end
         return images
     end

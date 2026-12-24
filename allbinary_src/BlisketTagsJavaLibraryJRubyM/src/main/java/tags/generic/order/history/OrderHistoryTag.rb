@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.generic.order.history
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/StoreValidationTransformTag"
@@ -74,7 +76,7 @@ class OrderHistoryTag < ::Tags::StoreValidationTransformTag
                     @pageContext.getOut().print(self.setOrderStatus())
                 elsif self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::VIEW) == 0
                 else
-                    raise StandardError.new("No Such View Command: " + (self.getCommand()).to_s)
+                    raise StandardError.new("No Such View Command: " + (self.getCommand()).java_text)
                 end
                 return OrderHistoryTag.superclass.java_super_method(:doStartTag, 0).bind(self).call()
             end

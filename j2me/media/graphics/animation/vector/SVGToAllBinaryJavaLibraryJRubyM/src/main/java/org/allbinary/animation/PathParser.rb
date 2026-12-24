@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 require "java/lang/JavaString"
 
 module ::Org; module Allbinary; module Animation
@@ -12,7 +14,8 @@ class PathParser
     def self.tokenize(d)
         tokens = ::Org::Allbinary::Util::BasicArrayListD.new()
         sb = ::JavaRuntime::Lang::StringBuilder.new()
-        (0...d.length).each do |i|
+        i = 0
+        while i < d.length
             c = d[i]
             if c == " " || c == "," || c == "\t" || c == "\n" || c == "\r"
                 if sb.length() > 0
@@ -24,10 +27,11 @@ class PathParser
                     tokens.add(sb.to_s)
                     sb.setLength(0)
                 end
-                tokens.add((c).to_s)
+                tokens.add((c).java_text)
             else
                 sb.append(c)
             end
+            i += 1
         end
         if sb.length() > 0
             tokens.add(sb.to_s)
@@ -48,14 +52,14 @@ class PathParser
         startY = 0
         idx = 0
         while idx < tokens.length
-            tok = tokens[((idx += 1) - 1)]
+            tok = tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]
             cmd = tok[0]
             if cmd == "M" || cmd == "m"
-                x = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                y = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
+                x = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "m"
-                    x += curX
-                    y += curY
+                    x = ((((x + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 curX = x
                 curY = y
@@ -63,42 +67,42 @@ class PathParser
                 startY = y
                 outX[count[0]] = curX
                 outY[count[0]] = curY
-                count[0] += 1
+                count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif cmd == "L" || cmd == "l"
-                x = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                y = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
+                x = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "l"
-                    x += curX
-                    y += curY
+                    x = ((((x + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 curX = x
                 curY = y
                 outX[count[0]] = curX
                 outY[count[0]] = curY
-                count[0] += 1
+                count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif cmd == "V" || cmd == "v"
-                y = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
+                y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "v"
-                    y += curY
+                    y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 curY = y
                 outX[count[0]] = curX
                 outY[count[0]] = curY
-                count[0] += 1
+                count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif cmd == "C" || cmd == "c"
-                x1 = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                y1 = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                x2 = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                y2 = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                x3 = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                y3 = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
+                x1 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y1 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                x2 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y2 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                x3 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y3 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "c"
-                    x1 += curX
-                    y1 += curY
-                    x2 += curX
-                    y2 += curY
-                    x3 += curX
-                    y3 += curY
+                    x1 = ((((x1 + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y1 = ((((y1 + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    x2 = ((((x2 + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y2 = ((((y2 + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    x3 = ((((x3 + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y3 = ((((y3 + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 PGUtil.getInstance().flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
                 curX = x3
@@ -108,30 +112,30 @@ class PathParser
                 curY = startY
                 outX[count[0]] = curX
                 outY[count[0]] = curY
-                count[0] += 1
+                count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             while idx < tokens.length && !(PathParser.isCommand(tokens[idx]))
                 if cmd == "M" || cmd == "m" || cmd == "L" || cmd == "l"
-                    x = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
-                    y = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
+                    x = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                    y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                     if cmd == "m" || cmd == "l"
-                        x += curX
-                        y += curY
+                        x = ((((x + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     end
                     curX = x
                     curY = y
                     outX[count[0]] = curX
                     outY[count[0]] = curY
-                    count[0] += 1
+                    count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 elsif cmd == "V" || cmd == "v"
-                    y = fixedPoint.toFixed(Float(tokens[((idx += 1) - 1)]))
+                    y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                     if cmd == "v"
-                        y += curY
+                        y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     end
                     curY = y
                     outX[count[0]] = curX
                     outY[count[0]] = curY
-                    count[0] += 1
+                    count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             end
         end

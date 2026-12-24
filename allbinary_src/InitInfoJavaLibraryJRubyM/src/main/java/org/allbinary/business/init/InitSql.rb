@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/sql/Connection"
 # require "java/sql/DriverManager"
 # require "java/sql/ResultSet"
@@ -90,7 +91,7 @@ class InitSql
     
 
     def dropTable()
-        sqlStatement = (@sqlStrings.DROP_TABLE).to_s + @tableName
+        sqlStatement = (@sqlStrings.DROP_TABLE).java_text + (@tableName).java_text
         begin
             self.executeSQLStatement(sqlStatement)
             return true
@@ -113,33 +114,37 @@ class InitSql
             set = keysAndValues.keySet()
             keyArray = set.toArray()
             size = keyArray.length
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 key = keyArray[i]
                 value = String.new(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < size - 1
+                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@sqlStrings.AND)
                 end
+                i += 1
             end
             sqlStatement = stringBuffer.to_s
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@sqlStrings.SQL_STATEMENT_LABEL).to_s + sqlStatement, @INIT_SQL, @METHOD_GET_ROW)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@sqlStrings.SQL_STATEMENT_LABEL).java_text + (sqlStatement).java_text, @INIT_SQL, @METHOD_GET_ROW)
             end
             rset = self.executeSQLStatement(sqlStatement)
             resultSetMetaData = rset.getMetaData()
             while rset.next_()
                 result = @stdUtil.createHashMap()
                 columnCount = resultSetMetaData.getColumnCount()
-                (1..columnCount).each do |index|
+                index = 1
+                while index <= columnCount
                     columnName = resultSetMetaData.getColumnName(index)
                     field = rset.getString(columnName)
                     result.put(columnName, field)
+                    index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@ROW_VALUE_LABEL + result.to_s, @INIT_SQL, @METHOD_GET_ROW)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@ROW_VALUE_LABEL).java_text + (result.to_s).java_text, @INIT_SQL, @METHOD_GET_ROW)
                 end
                 return result
             end
@@ -149,7 +154,7 @@ class InitSql
             return nil
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@FAILED_SQL_STATEMENT + (stringBuffer).to_s, @INIT_SQL, @METHOD_GET_ROW, e)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, @INIT_SQL, @METHOD_GET_ROW, e)
             end
             return nil
         end
@@ -165,7 +170,8 @@ class InitSql
         begin
             columnArray = updatedKeyValuePairs.keySet().toArray()
             size = columnArray.length
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 columnName = columnArray[i].to_s
                 stringBuffer.append(@commonSeps.SPACE)
                 stringBuffer.append(columnName)
@@ -177,9 +183,10 @@ class InitSql
                 end
                 stringBuffer.append(self.getValue(columnValue))
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < size - 1
+                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@commonSeps.COMMA)
                 end
+                i += 1
             end
             stringBuffer.append(@sqlStrings.WHERE)
             stringBuffer.append(key)
@@ -189,11 +196,11 @@ class InitSql
             sqlStatement = stringBuffer.to_s
             self.executeSQLStatement(sqlStatement)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@SUCCESS_SQL_STATEMENT + sqlStatement, @INIT_SQL, @METHOD_UPDATE_WHERE)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, @INIT_SQL, @METHOD_UPDATE_WHERE)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@FAILED_SQL_STATEMENT + (stringBuffer).to_s, @INIT_SQL, @METHOD_UPDATE_WHERE, e)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@FAILED_SQL_STATEMENT).java_text + (stringBuffer).java_text, @INIT_SQL, @METHOD_UPDATE_WHERE, e)
             end
         end
         end
@@ -207,22 +214,24 @@ class InitSql
         stringBuffer.append(@sqlStrings.VALUES)
         begin
             size = values.size()
-            (0...size - 1).each do |i|
+            i = 0
+            while i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 value = self.getValue(values.get(i))
                 stringBuffer.append(value)
                 stringBuffer.append(@sqlStrings.SINGLE_QUOTE_COMMA_SEP)
+                i += 1
             end
-            value = self.getValue(values.get(values.size() - 1))
+            value = self.getValue(values.get(((((values.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             stringBuffer.append(value)
             stringBuffer.append(@INSERT_END)
             sqlStatement = stringBuffer.to_s
             self.executeSQLStatement(sqlStatement)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@SUCCESS_SQL_STATEMENT + sqlStatement, @INIT_SQL, @INSERT)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@SUCCESS_SQL_STATEMENT).java_text + (sqlStatement).java_text, @INIT_SQL, @INSERT)
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@FAILED_SQL_STATEMENT + stringBuffer.to_s, @INIT_SQL, @INSERT, e)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@FAILED_SQL_STATEMENT).java_text + (stringBuffer.to_s).java_text, @INIT_SQL, @INSERT, e)
             end
         end
     end
@@ -288,7 +297,7 @@ class InitSql
                 Class.forName(jdbcDriver).newInstance()
             rescue StandardError => e
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("LoadDriver Failed: " + (@databaseConnectionInfoInterface.getJdbcDriver()).to_s, @INIT_SQL, "initialize()", e)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("LoadDriver Failed: " + (@databaseConnectionInfoInterface.getJdbcDriver()).java_text, @INIT_SQL, "initialize()", e)
                 end
                 raise e
             end

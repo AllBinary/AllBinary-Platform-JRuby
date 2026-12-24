@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.gui.swing.workers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/SwingWorker"
 # require "javax/swing/JList"
 # require "javax/swing/ListModel"

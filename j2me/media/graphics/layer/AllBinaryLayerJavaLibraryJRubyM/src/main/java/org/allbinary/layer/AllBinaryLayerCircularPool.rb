@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/BaseCircularPool"
 
 module ::Org; module Allbinary; module Layer
@@ -31,8 +33,10 @@ class AllBinaryLayerCircularPool < ::Org::Allbinary::Logic::Util::Cache::BaseCir
     def initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total)
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstance(total)
         @OBJECT_ARRAY = Array.new(total, nil)
-        (0...total).each do |localIndex|
+        localIndex = 0
+        while localIndex < total
             @OBJECT_ARRAY[localIndex] = allbinaryLayerFactoryInterface.getInstance()
+            localIndex += 1
         end
     end
     java_overload :initAllBinaryLayerCircularPool, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayerFactoryInterface)) && java_overload_args[1].is_a?(::Integer) end

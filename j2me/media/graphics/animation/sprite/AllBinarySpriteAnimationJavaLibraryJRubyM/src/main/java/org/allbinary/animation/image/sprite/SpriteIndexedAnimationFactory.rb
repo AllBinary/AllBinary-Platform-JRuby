@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface"
 require "org/allbinary/animation/image/BaseImageAnimationFactory"
 
@@ -58,10 +60,10 @@ class SpriteIndexedAnimationFactory < ::Org::Allbinary::Animation::Image::BaseIm
     
 
     def initHWH()
-        @animationFactoryInitializationVisitor.dx = -@animationFactoryInitializationVisitor.width >> 2
-        @animationFactoryInitializationVisitor.dy = -@animationFactoryInitializationVisitor.height >> 2
+        @animationFactoryInitializationVisitor.dx = ((((-(@animationFactoryInitializationVisitor.width) >> ((2) & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @animationFactoryInitializationVisitor.dy = ((((-(@animationFactoryInitializationVisitor.height) >> ((2) & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if ::Org::Allbinary::AndroidUtil.isAndroid()
-            @animationFactoryInitializationVisitor.dx += 3
+            @animationFactoryInitializationVisitor.dx = ((((@animationFactoryInitializationVisitor.dx + 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :initHWH, 0

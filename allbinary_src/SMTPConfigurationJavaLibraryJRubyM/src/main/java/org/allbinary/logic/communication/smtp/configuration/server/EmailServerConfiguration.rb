@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.configuration.server
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationInterface"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Configuration; module Server
@@ -121,7 +123,7 @@ class EmailServerConfiguration
     
 
     def toString()
-        return "Email Server Configuration:\n" + "Smtp Server: \n" + (self.getSmtpServer()).to_s + "\nAccount Name: " + (self.getAccountName()).to_s + "\nPassword: " + (self.getPassword()).to_s
+        return "Email Server Configuration:\n" + "Smtp Server: \n" + (self.getSmtpServer()).java_text + "\nAccount Name: " + (self.getAccountName()).java_text + "\nPassword: " + (self.getPassword()).java_text
     end
     java_overload :toString, 0
     alias_method :to_s, :toString

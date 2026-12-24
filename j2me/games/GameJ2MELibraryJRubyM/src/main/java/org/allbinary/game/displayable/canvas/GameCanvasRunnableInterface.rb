@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/ItemStateListener"
 require "org/allbinary/game/state/GameStateCompositeInterface"
 require "org/allbinary/graphics/paint/PaintableInterface"

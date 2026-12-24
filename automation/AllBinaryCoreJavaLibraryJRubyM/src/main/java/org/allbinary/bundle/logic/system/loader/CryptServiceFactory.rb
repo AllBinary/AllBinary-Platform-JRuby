@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.bundle.logic.system.loader
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/osgi/framework/ServiceFactory"
 
 module ::Org; module Allbinary; module Bundle; module Logic; module System; module Loader

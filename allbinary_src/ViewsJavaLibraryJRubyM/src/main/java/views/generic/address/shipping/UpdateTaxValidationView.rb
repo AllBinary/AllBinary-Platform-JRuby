@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.generic.address.shipping
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/generic/address/shipping/ShippingAddressView"
 
@@ -44,11 +46,13 @@ class UpdateTaxValidationView < ShippingAddressView
         end
         count = 0
         size = streetAddressList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             aStreetAddress = streetAddressList.get(index)
             if aStreetAddress.getName().compareTo(::Org::Allbinary::Business::User::Address::ShippingAddressData::TAX) == 0
-                count += 1
+                count = ((((count + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index += 1
         end
         if count != 1
             return false

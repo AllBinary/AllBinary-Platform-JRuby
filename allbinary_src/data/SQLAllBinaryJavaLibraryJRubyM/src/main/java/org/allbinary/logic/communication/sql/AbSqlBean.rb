@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.sql
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/sql/ResultSet"
 # require "java/util/Set"
 require "org/allbinary/logic/communication/sql/AbSqlRow"
@@ -67,9 +69,9 @@ class AbSqlBean < AbSqlRow
             return nil
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).to_s + sqlStatement, self, @METHOD_GET_FIELD, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_GET_FIELD, e)
             end
-            return (@FAILED_SQL_STATEMENT).to_s + sqlStatement
+            return (@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text
         end
     end
     
@@ -88,16 +90,18 @@ class AbSqlBean < AbSqlRow
             size = keyArray.length
             key = nil
             value = nil
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 key = keyArray[i]
                 value = String.new(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(value)
                 stringBuffer.append(@sqlStrings.CLOSE_QUOTE)
-                if i < size - 1
+                if i < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     stringBuffer.append(@sqlStrings.AND)
                 end
+                i += 1
             end
             sqlStatement = stringBuffer.to_s
             rset = executeSQLStatement(sqlStatement)
@@ -117,9 +121,9 @@ class AbSqlBean < AbSqlRow
         rescue StandardError => e
             sqlStatement = stringBuffer.to_s
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).to_s + sqlStatement, self, @METHOD_GET_FIELD, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_GET_FIELD, e)
             end
-            return (@FAILED_SQL_STATEMENT).to_s + sqlStatement
+            return (@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text
         end
     end
 
@@ -140,9 +144,11 @@ class AbSqlBean < AbSqlRow
             size = keyArray.length
             stringBuffer.append(@commonSeps.SPACE)
             stringBuffer.append(key)
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 stringBuffer.append(@commonSeps.SPACE)
                 stringBuffer.append(keyArray[i].to_s)
+                i += 1
             end
             stringBuffer.append(@sqlStrings.FROM)
             stringBuffer.append(self.getTableName())
@@ -158,12 +164,14 @@ class AbSqlBean < AbSqlRow
             while rset.next_()
                 keyArray2 = columnsAndValues.keySet().toArray()
                 size2 = keyArray2.length
-                (0...size2).each do |i|
+                i = 0
+                while i < size2
                     columnName = keyArray2[i].to_s
                     field = rset.getObject(columnName).to_s
                     if (field <=> columnsAndValues.get(columnName)) != 0
                         return ::Org::Allbinary::Globals::GLOBALS2::NOTASUBSET
                     end
+                    i += 1
                 end
             end
             if rset.getRow() != 1
@@ -174,9 +182,9 @@ class AbSqlBean < AbSqlRow
         rescue StandardError => e
             sqlStatement = stringBuffer.to_s
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put((@FAILED_SQL_STATEMENT).to_s + sqlStatement, self, @METHOD_IS_SUBSET_OF_ENTRY, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text, self, @METHOD_IS_SUBSET_OF_ENTRY, e)
             end
-            return (@FAILED_SQL_STATEMENT).to_s + sqlStatement
+            return (@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text
         end
     end
     java_overload :isSubsetOfEntry, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap)) end

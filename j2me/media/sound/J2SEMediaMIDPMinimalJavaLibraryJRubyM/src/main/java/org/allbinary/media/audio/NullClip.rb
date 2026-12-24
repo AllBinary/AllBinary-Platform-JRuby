@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 require "javax/sound/sampled/Clip"
 # require "javax/sound/sampled/Control/Type"

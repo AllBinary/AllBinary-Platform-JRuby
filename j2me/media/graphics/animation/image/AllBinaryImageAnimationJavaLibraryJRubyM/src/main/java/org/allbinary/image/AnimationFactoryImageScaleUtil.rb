@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
 
@@ -43,8 +45,8 @@ class AnimationFactoryImageScaleUtil
             if (scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0)
                 scaledImage = image
             else
-                scaledWidth = ((scaleX * (width).to_f)).to_i
-                scaledHeight = ((scaleY * (height).to_f)).to_i
+                scaledWidth = ((scaleX * (width).to_f)).java_d2i
+                scaledHeight = ((scaleY * (height).to_f)).java_d2i
                 scaledImage = @imageScaleUtil.scale(image, scaledWidth, scaledHeight)
             end
         else
@@ -63,8 +65,8 @@ class AnimationFactoryImageScaleUtil
             scaleY = ((scaleProperties.scaleHeight).to_f) / ((animationFactoryInitializationVisitor.height).to_f)
             if (scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0)
             else
-                animationFactoryInitializationVisitor.dx = (((animationFactoryInitializationVisitor.originalDx * scaleX)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                animationFactoryInitializationVisitor.dy = (((animationFactoryInitializationVisitor.originalDy * scaleY)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                animationFactoryInitializationVisitor.dx = (((animationFactoryInitializationVisitor.originalDx).to_f * scaleX)).java_d2i
+                animationFactoryInitializationVisitor.dy = (((animationFactoryInitializationVisitor.originalDy).to_f * scaleY)).java_d2i
             end
         else
         end

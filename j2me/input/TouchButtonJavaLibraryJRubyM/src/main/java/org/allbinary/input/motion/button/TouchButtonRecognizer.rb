@@ -15,6 +15,7 @@
 # package org.allbinary.input.motion.button
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
@@ -65,7 +66,8 @@ class TouchButtonRecognizer
             rectangle = nil
             point = nil
             touchButton = nil
-            (list.size() - 1).step(0, -(1)) do |index|
+            index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 touchButton = list.objectArray[index]
                 rectangle = touchButton.getRectangle()
                 point = rectangle.getPoint()
@@ -74,6 +76,7 @@ class TouchButtonRecognizer
                     self.processRelease(touchButtonInput, deviceId)
                     return true
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         return false
@@ -90,7 +93,8 @@ class TouchButtonRecognizer
         touchButton = nil
         touchButtonInput = nil
         gameKeyEvent = nil
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             touchButton = list.objectArray[index]
             rectangle = touchButton.getRectangle()
             point = rectangle.getPoint()
@@ -106,6 +110,7 @@ class TouchButtonRecognizer
                 end
                 return true
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return false
         end

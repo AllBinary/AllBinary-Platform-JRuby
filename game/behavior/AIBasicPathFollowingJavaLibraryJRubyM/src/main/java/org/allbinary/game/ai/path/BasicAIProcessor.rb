@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ai.path
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ai; module Path
 
@@ -52,8 +54,8 @@ class BasicAIProcessor
 
     def init()
         @geographicMapCellPathHistoryInfo = ::Org::Allbinary::Media::Graphics::Geography::Pathfinding::GeographicMapCellPathHistoryInfo.new()
-        @geographicMapCellPathHistoryInfo.setPreviousOnPathGeographicMapCellPosition(@geographicMapCellPositionBasicArrayList.get(@geographicMapCellPositionBasicArrayList.size() - 1))
-        @geographicMapCellPathHistoryInfo.setNextOnPathGeographicMapCellPosition(@geographicMapCellPositionBasicArrayList.get(@geographicMapCellPositionBasicArrayList.size() - 1))
+        @geographicMapCellPathHistoryInfo.setPreviousOnPathGeographicMapCellPosition(@geographicMapCellPositionBasicArrayList.get(((((@geographicMapCellPositionBasicArrayList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        @geographicMapCellPathHistoryInfo.setNextOnPathGeographicMapCellPosition(@geographicMapCellPositionBasicArrayList.get(((((@geographicMapCellPositionBasicArrayList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         self.update()
     end
     

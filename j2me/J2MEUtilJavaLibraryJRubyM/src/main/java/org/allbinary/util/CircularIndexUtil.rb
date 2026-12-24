@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -42,7 +44,7 @@ class CircularIndexUtil
         if @index >= @lastIndex
             @index = 0
         else
-            @index += 1
+            @index = ((((@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return @index
     end
@@ -52,7 +54,7 @@ class CircularIndexUtil
         if @index < 1
             @index = @lastIndex
         else
-            @index -= 1
+            @index = ((((@index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return @index
     end
@@ -83,7 +85,7 @@ class CircularIndexUtil
 
     def setSize(size)
         @size = size
-        @lastIndex = size - 1
+        @lastIndex = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @index = 0
     end
     

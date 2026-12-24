@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.bool
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module Bool
 
@@ -67,8 +69,10 @@ class BooleanUtil
     def toStringFromBooleanArray(booleanArray)
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = booleanArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             stringMaker.appendboolean(booleanArray[index])
+            index += 1
         end
         return stringMaker.to_s
     end

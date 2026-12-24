@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.bodies
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/Validation"
 
@@ -54,10 +56,12 @@ class GenericBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate:
         GenericBodyValidation.superclass.instance_method(:initialize).bind(self).call()
         jfields_org_allbinary_logic_visual_transform_template_customizer_bodies_GenericBodyValidation
         nodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             aBodyNode = nodeList.item(index)
             aBodyValueNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::DataPackage::Tree::Dom::DomData::VALUE, aBodyNode.getChildNodes())
             @body = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(aBodyValueNode)
+            index += 1
         end
     end
     
@@ -104,9 +108,9 @@ class GenericBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate:
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             begin
                 stringBuffer.append("Error: Data submitted is < ")
-                stringBuffer.appendint(((BodyData.getInstance().MIN).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(BodyData.getInstance().MIN)
                 stringBuffer.append(" or > ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB)
             end
             return stringBuffer.to_s
         rescue StandardError => e

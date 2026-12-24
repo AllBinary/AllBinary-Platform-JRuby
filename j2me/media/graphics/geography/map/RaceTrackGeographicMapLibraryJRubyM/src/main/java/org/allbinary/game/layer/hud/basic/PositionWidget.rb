@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.hud.basic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 
 module ::Org; module Allbinary; module Game; module Layer; module Hud; module Basic

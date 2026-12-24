@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Dimension"
 # require "java/awt/Graphics"
@@ -93,9 +95,11 @@ class CanvasJPanel < JPanel
             @graphicItemHashMap = canvasDom.getGraphicItemHashMap()
             graphicItemArray = @graphicItemHashMap.keySet().toArray()
             size = graphicItemArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 graphicItemTreeNode = graphicItemArray[index]
                 @canvasTreeNode.add(graphicItemTreeNode)
+                index += 1
             end
             self.repaint()
             self.setAngle(canvasDom.getAngle())
@@ -112,9 +116,9 @@ class CanvasJPanel < JPanel
 
     # throws Exception
     def initMyComponents()
-        @frameLabel = CanvasTreeLabel.new("FrameLabel" + @@frame.to_s)
+        @frameLabel = CanvasTreeLabel.new("FrameLabel" + (@@frame.to_s).java_text)
         @canvasTreeNode = DefaultMutableTreeNode.new(@frameLabel)
-        @@frame += 1
+        @@frame = ((((@@frame + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @workAreaJTreeJPanel.add(self.getTreeNode())
         @graphicItemHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         @grid.grid = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(0, 0)
@@ -170,11 +174,11 @@ class CanvasJPanel < JPanel
 
     def setGrid_j2(xSize, ySize)
         begin
-            if xSize >= getCanvasDimension().getWidth() / 2 || xSize < 1
-                raise ::Org::Allbinary::Graphics::J2me::GraphicsException.new("X Size Error: " + (xSize).to_s + " WorkArea X: " + (getCanvasDimension().getWidth()).to_s, self, "setGrid")
+            if xSize >= (getCanvasDimension().getWidth()).java_div(2) || xSize < 1
+                raise ::Org::Allbinary::Graphics::J2me::GraphicsException.new("X Size Error: " + (xSize).to_s + " WorkArea X: " + (getCanvasDimension().getWidth()).java_text, self, "setGrid")
             end
-            if ySize >= getCanvasDimension().getHeight() / 2 || ySize < 1
-                raise ::Org::Allbinary::Graphics::J2me::GraphicsException.new("Y Size Error" + (ySize).to_s + " WorkArea Y: " + (getCanvasDimension().getHeight()).to_s, self, "setGrid")
+            if ySize >= (getCanvasDimension().getHeight()).java_div(2) || ySize < 1
+                raise ::Org::Allbinary::Graphics::J2me::GraphicsException.new("Y Size Error" + (ySize).to_s + " WorkArea Y: " + (getCanvasDimension().getHeight()).java_text, self, "setGrid")
             end
             @grid.grid = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(xSize, ySize)
             @grid.isChanged = true
@@ -193,8 +197,8 @@ class CanvasJPanel < JPanel
 
     # throws Exception
     def setDefaultGrid()
-        xPixelsPerWorkAreaPixel = self.getWidth() / self.getCanvasDimension().getWidth()
-        yPixelsPerWorkAreaPixel = self.getHeight() / self.getCanvasDimension().getHeight()
+        xPixelsPerWorkAreaPixel = (self.getWidth()).java_div(self.getCanvasDimension().getWidth())
+        yPixelsPerWorkAreaPixel = (self.getHeight()).java_div(self.getCanvasDimension().getHeight())
         self.setGrid(1, 1)
         @grid.isChanged = true
     end
@@ -223,7 +227,8 @@ class CanvasJPanel < JPanel
         newPoints = ::Org::Allbinary::Util::BasicArrayListD.new()
         graphicItemArray = self.getGraphicItemHashMap().keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             graphicItemNode = graphicItemArray[index]
             graphicItem = self.getGraphicItemHashMap().get(graphicItemNode)
             if graphicItem.getName() == ::Org::Allbinary::Graphics::J2me::Workarea::Tools::LinesGraphicItem.getStaticName()
@@ -238,12 +243,15 @@ class CanvasJPanel < JPanel
                     newPoints.add(newGraphicItem)
                 end
             end
+            index += 1
         end
         size2 = newPoints.size()
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             newGraphicItem = newPoints.get(index)
             @canvasTreeNode.add(newGraphicItem.getTreeNode())
             self.getGraphicItemHashMap().put(newGraphicItem.getTreeNode(), newGraphicItem)
+            index += 1
         end
         @workAreaJTreeJPanel.updateTree()
         @workAreaJTreeJPanel.expand()
@@ -256,7 +264,8 @@ class CanvasJPanel < JPanel
     def explode(howMuch, explosionType)
         graphicItemArray = self.getGraphicItemHashMap().keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = self.getGraphicItemHashMap().get(graphicItemArray[index])
             basicArrayList = ::Org::Allbinary::Animation::VectorExplosionGenerator.getInstance().createList(item.getPointsInterface().getPoints(), howMuch, ::Org::Allbinary::Animation::VectorExplosionGenerator.getInstance().RANDOM)
             newPoints = ::Org::Allbinary::Graphics::J2me::Workarea::Tools::Points.new()
@@ -264,6 +273,7 @@ class CanvasJPanel < JPanel
             item.setPointsInterface(newPoints)
             angleDelta = ::Org::Allbinary::Graphics::Pipeline::RandomRotationFactory.getInstance().getNextRandomAngle(howMuch)
             item.setAngle(angleDelta)
+            index += 1
         end
         self.repaint()
     end
@@ -275,12 +285,14 @@ class CanvasJPanel < JPanel
         width = self.getCanvasDimension().getWidth()
         graphicItemArray = self.getGraphicItemHashMap().keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = self.getGraphicItemHashMap().get(graphicItemArray[index])
             basicArrayList = ::Org::Allbinary::Animation::VectorMirrorGenerator.getInstance().getInstance(item.getPointsInterface().getPoints(), width)
             newPoints = ::Org::Allbinary::Graphics::J2me::Workarea::Tools::Points.new()
             newPoints.addPoints(basicArrayList)
             item.setPointsInterface(newPoints)
+            index += 1
         end
         self.repaint()
     end
@@ -324,10 +336,12 @@ class CanvasJPanel < JPanel
     def duplicateGraphicItemHashMap(hashMap)
         mutableTreeNodeArray = hashMap.keySet().toArray()
         size = mutableTreeNodeArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             treeNode = mutableTreeNodeArray[index]
             graphicItem = hashMap.get(treeNode)
             self.duplicateGraphicItem(graphicItem)
+            index += 1
         end
     end
     java_overload :duplicateGraphicItemHashMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
@@ -340,7 +354,7 @@ class CanvasJPanel < JPanel
     
 
     def getXPixelsPerWorkAreaPixel()
-        x = self.getGrid().grid.getX() * (self.getWidth() - 10) / self.getCanvasDimension().getWidth()
+        x = (self.getGrid().grid.getX() * (self.getWidth() - 10)).java_div(self.getCanvasDimension().getWidth())
         if self.getGrid().getZoom() == 1
             return 1
         else
@@ -351,7 +365,7 @@ class CanvasJPanel < JPanel
     
 
     def getYPixelsPerWorkAreaPixel()
-        y = self.getGrid().grid.getY() * (self.getHeight() - 10) / self.getCanvasDimension().getHeight()
+        y = (self.getGrid().grid.getY() * (self.getHeight() - 10)).java_div(self.getCanvasDimension().getHeight())
         if self.getGrid().getZoom() == 1
             return 1
         else
@@ -371,27 +385,33 @@ class CanvasJPanel < JPanel
         angleDouble = @angle
         graphicItemArray = self.getGraphicItemHashMap().keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = self.getGraphicItemHashMap().get(graphicItemArray[index])
             item.paint(graphics, angleDouble, self.getCanvasDimension(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
+            index += 1
         end
     end
     java_overload :drawItems, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def drawGrid(graphics)
-        xAdjust = (self.getWidth() % self.getXPixelsPerWorkAreaPixel()) / 2
-        yAdjust = (self.getHeight() % self.getYPixelsPerWorkAreaPixel()) / 2
+        xAdjust = (((self.getWidth()).java_rem(self.getXPixelsPerWorkAreaPixel()))).java_div(2)
+        yAdjust = (((self.getHeight()).java_rem(self.getYPixelsPerWorkAreaPixel()))).java_div(2)
         xLeft = xAdjust
         yUpper = yAdjust
         xRight = self.getWidth() - xAdjust
         yLower = self.getHeight() - yAdjust
         graphics.setColor(@@jfields_org_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_gridColor)
-        (yAdjust..self.getHeight() - yAdjust).step(self.getYPixelsPerWorkAreaPixel()) do |value|
+        value = yAdjust
+        while value <= self.getHeight() - yAdjust
             graphics.drawLine(xLeft, value, xRight, value)
+            value = ((((value + self.getYPixelsPerWorkAreaPixel()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        (xAdjust..self.getWidth() - xAdjust).step(self.getYPixelsPerWorkAreaPixel()) do |value|
+        value = xAdjust
+        while value <= self.getWidth() - xAdjust
             graphics.drawLine(value, yUpper, value, yLower)
+            value = ((((value + self.getYPixelsPerWorkAreaPixel()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :drawGrid, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
@@ -439,7 +459,7 @@ class CanvasJPanel < JPanel
     
 
     def mouseClicked(mouseEvent)
-        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog(::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_CLICKED_LABEL + self.logMouseEvent(mouseEvent))
+        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog((::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_CLICKED_LABEL).java_text + (self.logMouseEvent(mouseEvent)).java_text)
         if self.getSelectedTool() != nil && self.getSelectedTool().isActive()
             graphicItem = self.getSelectedTool()
             graphicItem.mouseClicked(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -472,7 +492,7 @@ class CanvasJPanel < JPanel
     
 
     def mousePressed(mouseEvent)
-        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog(::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_PRESSED_LABEL + self.logMouseEvent(mouseEvent))
+        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog((::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_PRESSED_LABEL).java_text + (self.logMouseEvent(mouseEvent)).java_text)
         if self.getSelectedTool() != nil
             graphicItem = self.getSelectedTool()
             graphicItem.mousePressed(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -485,7 +505,7 @@ class CanvasJPanel < JPanel
     
 
     def mouseReleased(mouseEvent)
-        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog(::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_RELEASED_LABEL + self.logMouseEvent(mouseEvent))
+        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog((::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_RELEASED_LABEL).java_text + (self.logMouseEvent(mouseEvent)).java_text)
         graphicItem = self.getSelectedTool()
         if graphicItem != nil
             graphicItem.mouseReleased(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -498,7 +518,7 @@ class CanvasJPanel < JPanel
     
 
     def mouseDragged(mouseEvent)
-        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog(::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_DRAGGED_LABEL + self.logMouseEvent(mouseEvent))
+        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog((::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_DRAGGED_LABEL).java_text + (self.logMouseEvent(mouseEvent)).java_text)
         graphicItem = self.getSelectedTool()
         if graphicItem != nil
             graphicItem.mouseDragged(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -511,7 +531,7 @@ class CanvasJPanel < JPanel
     
 
     def mouseMoved(mouseEvent)
-        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog(::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_MOVED_LABEL + self.logMouseEvent(mouseEvent))
+        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatusNoLog((::Org::Allbinary::Graphics::J2me::Workarea::Tools::MouseStrings.getInstance().MOUSE_MOVED_LABEL).java_text + (self.logMouseEvent(mouseEvent)).java_text)
         if self.getSelectedTool() != nil && self.getSelectedTool().isActive()
             graphicItem = self.getSelectedTool()
             graphicItem.mouseMoved(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -526,10 +546,10 @@ class CanvasJPanel < JPanel
     def logMouseEvent(mouseEvent)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(::Org::Allbinary::MathPackage::PositionStrings.getInstance().X_LABEL)
-        stringBuffer.appendint(((mouseEvent.getX() / self.getXPixelsPerWorkAreaPixel()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint((((mouseEvent.getX()).java_div(self.getXPixelsPerWorkAreaPixel())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
         stringBuffer.append(::Org::Allbinary::MathPackage::PositionStrings.getInstance().Y_LABEL)
-        stringBuffer.appendint(((mouseEvent.getY() / self.getYPixelsPerWorkAreaPixel()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint((((mouseEvent.getY()).java_div(self.getYPixelsPerWorkAreaPixel())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         return stringBuffer.to_s
     end
     java_overload :logMouseEvent, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
@@ -540,7 +560,8 @@ class CanvasJPanel < JPanel
         begin
             graphicItemArray = @graphicItemHashMap.keySet().toArray()
             size = graphicItemArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 graphicItemInterface = @graphicItemHashMap.get(graphicItemArray[index])
                 keyCode = keyEvent.getKeyCode()
                 if graphicItemInterface.isActive()
@@ -554,6 +575,7 @@ class CanvasJPanel < JPanel
                         graphicItemInterface.translate(1, 0)
                     end
                 end
+                index += 1
             end
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()

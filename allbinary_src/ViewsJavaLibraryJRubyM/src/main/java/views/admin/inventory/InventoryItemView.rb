@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/logic/communication/http/request/RequestMapInterface"
@@ -99,9 +101,11 @@ class InventoryItemView < ::Views::Business::Context::Modules::Storefront::HttpS
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         downloadableItem = nil
         size = @downloadableItemVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             downloadableItem = @downloadableItemVector.get(index)
             vector.add(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Download::DownloadableItemView.new(downloadableItem))
+            index += 1
         end
         self.addDomNodeInterface(::Org::Allbinary::Business::User::Commerce::Inventory::Item::BasicItemView.new(@itemInterface, vector))
     end
@@ -134,7 +138,8 @@ class InventoryItemView < ::Views::Business::Context::Modules::Storefront::HttpS
         set = self.getRequestHashMap().keySet()
         fieldNameArray = set.toArray()
         size = fieldNameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             fieldName = fieldNameArray[index]
             if (fieldName <=> @basicItemData.IMAGE) == 0
                 storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
@@ -142,6 +147,7 @@ class InventoryItemView < ::Views::Business::Context::Modules::Storefront::HttpS
                 fileItem = self.getRequestHashMap().get(@basicItemData.IMAGE)
                 @itemInterface = inventoryUploadMediaUtil.saveFiles(fileItem.get(), @imageFileName, @mediaData)
             end
+            index += 1
         end
     end
     java_overload :processImageFiles, 0

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.basket
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
@@ -50,7 +52,8 @@ class BasketView < ::Views::Business::Context::Modules::Storefront::HttpStoreCom
             items = itemsAndNumberInBasket.keySet()
             productArray = items.toArray()
             size = productArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 product = String.new(productArray[index])
                 itemInterface = inventoryEntity.getItem(product)
                 if itemInterface != nil
@@ -64,9 +67,10 @@ class BasketView < ::Views::Business::Context::Modules::Storefront::HttpStoreCom
                     node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketData::ITEMTOTAL, itemTotal.to_s))
                     basketNode.appendChild(node)
                 else
-                    @logUtil.putF("Product Failed: " + product, self, "toXmlNode")
+                    @logUtil.putF("Product Failed: " + (product).java_text, self, "toXmlNode")
                 end
-                numberOfResults += 1
+                numberOfResults = ((((numberOfResults + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                index += 1
             end
             totalNumberNode = document.createElement(::Org::Allbinary::Logic::ControlPackage::Search::SearchData::TOTAL_NUMBER_ITEMS)
             totalNumberTextNode = document.createTextNode(basketInterface.getNumberOfItems().to_s)

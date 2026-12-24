@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.search
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Search
 
@@ -76,7 +78,7 @@ class TableSearchRequest
 
     # throws Exception
     def getXslFile()
-        path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).to_s + @xslFile
+        path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text + (@xslFile).java_text
         return path
     end
     

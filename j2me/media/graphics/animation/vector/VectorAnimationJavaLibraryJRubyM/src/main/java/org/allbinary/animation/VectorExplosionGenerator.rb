@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -43,10 +45,12 @@ class VectorExplosionGenerator
         point = nil
         size = list.size()
         points = Array.new(size) { Array.new(2, 0) }
-        (0...size).each do |index|
+        index = 0
+        while index < size
             point = list.objectArray[index]
             points[index][0] = point.getX()
             points[index][1] = point.getY()
+            index += 1
         end
         return self.createListFromPoints(list, points, howMuch, type)
     end
@@ -73,7 +77,7 @@ class VectorExplosionGenerator
                 tempBasicArrayList = pointsBasicArrayList.objectArray[frameIndex]
                 pointBasicArrayList = self.createListFromPoints(tempBasicArrayList, points, howMuch, type)
                 pointsBasicArrayList.add(pointBasicArrayList)
-                frameIndex += 1
+                frameIndex = ((((frameIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if !(startFrame)
                 pointsBasicArrayList.removeAt(0)
@@ -94,7 +98,7 @@ class VectorExplosionGenerator
             sectionBasicArrayList = ::Org::Allbinary::Util::BasicArrayListD.new()
             while points[index][0] != 1000
                 sectionBasicArrayList.add(tempBasicArrayList.objectArray[index])
-                index += 1
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if index >= points.length
                     break
                 end
@@ -104,14 +108,16 @@ class VectorExplosionGenerator
                 sectionBasicArrayList = @randomRotationFactory.getInstanceList(sectionBasicArrayList, howMuch)
             end
             size = sectionBasicArrayList.size()
-            (0...size).each do |index2|
+            index2 = 0
+            while index2 < size
                 pointBasicArrayList.add(sectionBasicArrayList.objectArray[index2])
+                index2 += 1
             end
             if index >= points.length
                 break
             elsif points[index][0] == 1000
                 pointBasicArrayList.add(tempBasicArrayList.objectArray[index])
-                index += 1
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         return pointBasicArrayList
@@ -125,8 +131,10 @@ class VectorExplosionGenerator
         end
         firstPointBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new(points.length)
         pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
-        (0...points.length).each do |index|
+        index = 0
+        while index < points.length
             firstPointBasicArrayList.add(pointFactory.createXY(points[index][0], points[index][1]))
+            index += 1
         end
         return firstPointBasicArrayList
     end

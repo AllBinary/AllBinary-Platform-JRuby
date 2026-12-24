@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"
 
@@ -29,9 +31,11 @@ class SetLicenseInitInfo
 
     def initialize(options)
         jfields_org_allbinary_logic_system_security_licensing_SetLicenseInitInfo
-        ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo::PATH + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH)
-        (1...options.length).each do |index|
+        ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo::PATH).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH).java_text)
+        index = 1
+        while index < options.length
             @vector.add(options[index])
+            index += 1
         end
     end
     
@@ -55,7 +59,7 @@ class SetLicenseInitInfo
             licenseInitInfo = self.getLicenseInitInfo()
             puts("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
             licenseInitInfo.clearServers()
-            file = ::JavaRuntime::Io::File.new((PrintLicenseInitInfo::PATH).to_s + "licenseservers.txt")
+            file = ::JavaRuntime::Io::File.new((PrintLicenseInitInfo::PATH).java_text + "licenseservers.txt")
             reader = FileReader.new(file)
             lineNumberReader = LineNumberReader.new(reader)
             while lineNumberReader.ready()
@@ -64,7 +68,7 @@ class SetLicenseInitInfo
             ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().write(licenseInitInfo)
             ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().read()
         rescue StandardError => e
-            print("Error: " + (e).to_s)
+            print("Error: " + (e).java_text)
             puts(e.full_message)
         end
     end

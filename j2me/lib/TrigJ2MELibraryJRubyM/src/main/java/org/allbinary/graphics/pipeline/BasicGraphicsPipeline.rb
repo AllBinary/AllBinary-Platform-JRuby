@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.pipeline
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Pipeline
 
@@ -47,13 +49,15 @@ class BasicGraphicsPipeline
         size = @pointBasicArrayList.size()
         pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
         secondPoint = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             secondPoint = @pointBasicArrayList.objectArray[index]
             if secondPoint.getX() != 1000
                 newBasicArrayList.add(pointFactory.createXY(secondPoint.getX() + x, secondPoint.getY() + y))
             else
                 newBasicArrayList.add(secondPoint)
             end
+            index += 1
         end
         @pointBasicArrayList = newBasicArrayList
     end
@@ -61,7 +65,7 @@ class BasicGraphicsPipeline
 
     # throws Exception
     def rotateToAngle(angle)
-        self.rotate(((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        self.rotate(((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
     end
     
 
@@ -77,7 +81,8 @@ class BasicGraphicsPipeline
         size = @pointBasicArrayList.size()
         sin = 0
         cos = 0
-        (0...size).each do |index|
+        index = 0
+        while index < size
             secondPoint = @pointBasicArrayList.objectArray[index]
             if secondPoint.getX() != 1000
                 sin = @noDecimalTrigTable.sin(angle)
@@ -85,11 +90,12 @@ class BasicGraphicsPipeline
                 y = secondPoint.getY() * sin
                 secondX = (secondPoint.getX() * cos) - y
                 secondY = (secondPoint.getX() * sin) + (secondPoint.getY() * cos)
-                point = pointFactory.createXY(secondX / 10000, secondY / 10000)
+                point = pointFactory.createXY((((((secondX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(10000), (((((secondY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(10000))
                 newBasicArrayList.add(point)
             else
                 newBasicArrayList.add(secondPoint)
             end
+            index += 1
         end
         @pointBasicArrayList = newBasicArrayList
     end
@@ -98,13 +104,14 @@ class BasicGraphicsPipeline
     # throws Exception
     def mirror(width)
         pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
-        halfWidth = (width >> 1)
+        halfWidth = ((width) >> ((1) & 31))
         newBasicArrayList = ::Org::Allbinary::Util::BasicArrayListD.new()
         secondPoint = nil
         newX = 0
         point = nil
         size = @pointBasicArrayList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             secondPoint = @pointBasicArrayList.objectArray[index]
             if secondPoint.getX() != 1000
                 newX = 0
@@ -118,6 +125,7 @@ class BasicGraphicsPipeline
             else
                 newBasicArrayList.add(secondPoint)
             end
+            index += 1
         end
         @pointBasicArrayList = newBasicArrayList
     end

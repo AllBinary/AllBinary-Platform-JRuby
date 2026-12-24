@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.combat.damage
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/damage/DamageFloaters"
 
 module ::Org; module Allbinary; module Game; module Combat; module Damage
@@ -36,8 +38,10 @@ class AnimationDamageFloaters < DamageFloaters
         super()
         jfields_org_allbinary_game_combat_damage_AnimationDamageFloaters
         @animationInterfaceArray = animationInterfaceArray
-        (@animationInterfaceArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@animationInterfaceArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @animationInterfaceArray[index].setFrame(@animationInterfaceArray[index].getSize() - 1)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @layerInterface = layerInterface
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstance(@animationInterfaceArray.length)
@@ -59,13 +63,15 @@ class AnimationDamageFloaters < DamageFloaters
             viewPosition = @layerInterface.getViewPosition()
             x = viewPosition.getX()
             y = viewPosition.getY()
-            (0...@animationInterfaceArray.length).each do |index|
+            index = 0
+            while index < @animationInterfaceArray.length
                 animationInterface = @animationInterfaceArray[index]
                 if animationInterface.getFrame() < animationInterface.getAnimationSize() - 1
                     delta = animationInterface.getFrame() * 20
-                    animationInterface.paintXY(graphics, x + @dx, y - delta + @dy)
+                    animationInterface.paintXY(graphics, ((((x + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y - delta + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     animationInterface.nextFrame()
                 end
+                index += 1
             end
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()

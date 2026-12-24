@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.role
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Role
 
@@ -38,11 +40,13 @@ class BasicUserRoles
     def getRole(role)
         roleVector = self.getAll()
         size = roleVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             userRole = roleVector.get(index)
             if (role <=> userRole.to_s) == 0
                 return userRole
             end
+            index += 1
         end
         raise StandardError.new("Unable to get role - Unknown Role")
     end

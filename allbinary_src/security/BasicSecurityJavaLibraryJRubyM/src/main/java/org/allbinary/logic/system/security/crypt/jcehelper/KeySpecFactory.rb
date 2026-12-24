@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/security/spec/KeySpec"
 # require "javax/crypto/spec/DESKeySpec"
 # require "javax/crypto/spec/DESedeKeySpec"

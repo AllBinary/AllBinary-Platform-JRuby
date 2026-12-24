@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
@@ -62,7 +64,7 @@ class GeographicMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler:
 
     def fireEvent()
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 gameLayer = @list.get(index)
                 gameLayer.move()

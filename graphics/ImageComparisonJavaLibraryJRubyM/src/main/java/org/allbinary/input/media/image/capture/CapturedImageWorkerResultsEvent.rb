@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.media.image.capture
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 require "org/allbinary/logic/util/event/AllBinaryEventObject"
 

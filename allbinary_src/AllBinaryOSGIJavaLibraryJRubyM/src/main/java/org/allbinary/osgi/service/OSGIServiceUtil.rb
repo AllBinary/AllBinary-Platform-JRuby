@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.osgi.service
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Osgi; module Service
 
@@ -38,10 +40,11 @@ class OSGIServiceUtil
     # throws Exception
     def getServicesObjectVector(bundleContext, serviceReferences)
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
-        if serviceReferences != nil
+        if !(serviceReferences).equal?(nil)
             size = serviceReferences.length
             @logUtil.putF("Service References: " + (size).to_s, self, "getServicesObjectVector")
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 serviceReference = serviceReferences[index]
                 if serviceReference != nil
                     osgiServiceInterface = bundleContext.getService(serviceReference)
@@ -50,6 +53,7 @@ class OSGIServiceUtil
                     end
                     vector.add(osgiServiceInterface)
                 end
+                index += 1
             end
         end
         return vector

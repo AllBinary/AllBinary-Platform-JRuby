@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.displayable.screen
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Displayable; module Screen
 

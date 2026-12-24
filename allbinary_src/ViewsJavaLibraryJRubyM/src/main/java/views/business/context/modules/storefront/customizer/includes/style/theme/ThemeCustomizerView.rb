@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.includes.style.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Customizer; module Includes; module Style; module Theme

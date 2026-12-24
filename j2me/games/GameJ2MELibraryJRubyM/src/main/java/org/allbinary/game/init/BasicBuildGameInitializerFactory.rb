@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.init
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Init

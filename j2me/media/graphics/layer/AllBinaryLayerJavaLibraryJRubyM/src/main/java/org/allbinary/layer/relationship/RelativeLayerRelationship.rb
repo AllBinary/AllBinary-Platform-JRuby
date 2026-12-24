@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.layer.relationship
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/RelativeRelationship"
 
 module ::Org; module Allbinary; module Layer; module Relationship

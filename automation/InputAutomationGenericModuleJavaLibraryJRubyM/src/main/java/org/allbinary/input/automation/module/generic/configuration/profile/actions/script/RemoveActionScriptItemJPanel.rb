@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/GridLayout"
 # require "java/awt/Panel"
 # require "java/awt/event/ActionEvent"

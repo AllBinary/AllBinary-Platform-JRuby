@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.color
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Color
 
@@ -52,17 +54,17 @@ class BasicColorUtil
     
 
     def getARGB(alphaValue, r, g, b)
-        return ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & @ALPHA) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF)
+        return ((((((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & @ALPHA) + ((((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x00FF0000) + ((((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & 0x0000FF00) + (b & 0x000000FF)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def get(alphaValue, color)
-        return ((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & @ALPHA) + color
+        return ((((((((((alphaValue) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) & @ALPHA) + color) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def invert(color)
-        return (0xFFFFFF - color) | @ALPHA
+        return (((((0xFFFFFF - color) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) | @ALPHA
     end
 
     def self.instance()

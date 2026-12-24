@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 require "org/allbinary/media/image/io/ImageIOInterface"
 
@@ -69,8 +71,8 @@ class ComparisonImageInputOutput
         filePathStringBuffer2.append(::Org::Allbinary::Logic::Visual::Media::MediaDataFactory.getInstance().JPG.getExtension())
         filePath2 = filePathStringBuffer2.to_s
         bufferedImageCacheables = ChangedPixelsUtil.generateBufferedImageChacheables(imageComparisonResult)
-        @logUtil.putF("Comparison Image File Path 1: " + filePath1, self, commonStrings.SAVE)
-        @logUtil.putF("Comparison Image File Path 2: " + filePath2, self, commonStrings.SAVE)
+        @logUtil.putF("Comparison Image File Path 1: " + (filePath1).java_text, self, commonStrings.SAVE)
+        @logUtil.putF("Comparison Image File Path 2: " + (filePath2).java_text, self, commonStrings.SAVE)
         bufferedImageArray = Array.new(2, nil)
         bufferedImageArray[0] = bufferedImageCacheables[0].getBufferedImage()
         bufferedImageArray[1] = bufferedImageCacheables[1].getBufferedImage()

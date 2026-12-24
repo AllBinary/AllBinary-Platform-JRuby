@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.item.download
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/Validation"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Inventory; module Item; module Download
@@ -98,7 +100,7 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             if @downloadableItem.getId() == nil || @downloadableItem.getId().length() < 1 || @downloadableItem.getId().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                 stringBuffer.append("Id is invalid. Must be number < ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM)
                 stringBuffer.append(" and > 0 digits.<br/>")
             end
             if @downloadableItem.getId() != nil && !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(@downloadableItem.getId()))
@@ -106,27 +108,27 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
             end
             if @downloadableItem.getSystem() == nil || @downloadableItem.getSystem().length() < 1 || @downloadableItem.getSystem().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
                 stringBuffer.append("System value is invalid. Must be < ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
             end
             if @downloadableItem.getPlatform() == nil || @downloadableItem.getPlatform().length() < 1 || @downloadableItem.getPlatform().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
                 stringBuffer.append("Platform value is invalid. Must be < ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
             end
             if @downloadableItem.getSpecialName() == nil || @downloadableItem.getSpecialName().length() < 0 || @downloadableItem.getSpecialName().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
                 stringBuffer.append("Special Name value is invalid. Must be < ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
             end
             if @downloadableItem.getVersion() == nil || @downloadableItem.getVersion().length() < 1 || @downloadableItem.getVersion().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING
                 stringBuffer.append("Version value is invalid. Must be < ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXSTRING)
                 stringBuffer.append(" and > 0 characters long.<br/>")
             end
             if @downloadableItem.getChanges() == nil || @downloadableItem.getChanges().length() < 0 || @downloadableItem.getChanges().length() > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB
                 stringBuffer.append("Changes value is invalid. Must be < ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB)
                 stringBuffer.append(" and >= 0 characters long.<br/>")
             end
             if @downloadableItem.getSize() == nil
@@ -135,7 +137,7 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
                 size = @downloadableItem.getSize().to_s
                 if size.length < 1 || size.length > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                     stringBuffer.append("File Size is invalid. Must be number < ")
-                    stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
                 end
             end
@@ -145,7 +147,7 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
                 size = @downloadableItem.getValidTime().to_s
                 if size.length < 1 || size.length > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                     stringBuffer.append("Valid Time is invalid. Must be number < ")
-                    stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
                 end
             end
@@ -155,7 +157,7 @@ class DownloadableItemValidation < ::Org::Allbinary::Logic::ControlPackage::Vali
                 size = @downloadableItem.getRetries().to_s
                 if size.length < 1 || size.length > ::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM
                     stringBuffer.append("Retries is invalid. Must be number < ")
-                    stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXNUM)
                     stringBuffer.append(" and > 0 digits.<br/>")
                 end
             end

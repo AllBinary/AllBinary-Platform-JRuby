@@ -15,6 +15,7 @@
 # package org.allbinary.media.audio
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Audio
 
@@ -64,7 +65,7 @@ class AllBinaryMediaManager
             if ::Org::Allbinary::TsUtil.getInstance().compareTo(resource, ::Javax::Microedition::Media::Manager::TONE_DEVICE_LOCATOR) == 0
                 return ::Javax::Microedition::Media::Manager.createPlayer(resource)
             else
-                return ::Javax::Microedition::Media::Manager.createPlayer(resource[0...resource.length - 4])
+                return ::Javax::Microedition::Media::Manager.createPlayer(resource[0...((((resource.length - 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
             end
         else
             return NoPlayer::NO_PLAYER

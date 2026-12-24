@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.includes.meta
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/Validation"
 
@@ -49,7 +51,7 @@ class MetasValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valid
         jfields_org_allbinary_logic_visual_transform_template_customizer_includes_meta_MetasValidation
         @storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(storeName)
         @metaValidationVector = ::Org::Allbinary::Util::BasicArrayListD.new()
-        contentValue = @storeFrontInterface.getName() + " E-Commerce Site"
+        contentValue = (@storeFrontInterface.getName()).java_text + " E-Commerce Site"
         keywordsMetaValidation = MetaValidation.new(::Org::Allbinary::Logic::Visual::Dhtml::Html::Head::Meta::HtmlMetaAttributeDataFactory.getInstance().NAME, "Keywords", ::Org::Allbinary::Logic::Visual::Dhtml::Html::Head::Meta::HtmlMetaAttributeValuesData.getInstance().KEYWORDS, contentValue)
         abstractMetaValidation = MetaValidation.new(::Org::Allbinary::Logic::Visual::Dhtml::Html::Head::Meta::HtmlMetaAttributeDataFactory.getInstance().NAME, "Abstract", ::Org::Allbinary::Logic::Visual::Dhtml::Html::Head::Meta::HtmlMetaAttributeValuesData.getInstance().ABSTRACT, contentValue)
         descriptionMetaValidation = MetaValidation.new(::Org::Allbinary::Logic::Visual::Dhtml::Html::Head::Meta::HtmlMetaAttributeDataFactory.getInstance().NAME, "Description", ::Org::Allbinary::Logic::Visual::Dhtml::Html::Head::Meta::HtmlMetaAttributeValuesData.getInstance().DESCRIPTION, contentValue)
@@ -111,9 +113,11 @@ class MetasValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valid
         node = document.createElement(::Org::Allbinary::Logic::Visual::Dhtml::Html::Head::Meta::HtmlMetasData.getInstance().NAME)
         metaArray = @metaValidationVector.toArrayType(Array.new(@metaValidationVector.size(), nil))
         size = metaArray.length
-        (0...size).each do |i|
+        i = 0
+        while i < size
             metaValidation = metaArray[i]
             node.appendChild(metaValidation.toXmlNode(document))
+            i += 1
         end
         return node
     end

@@ -13,7 +13,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.capital.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/AllBinaryEventObject"
 
 module ::Org; module Allbinary; module Game; module Layer; module Capital; module Event

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface"
 require "org/allbinary/animation/image/BaseImageAnimationFactory"
 
@@ -89,8 +91,8 @@ class AllBinarySpriteRotationAnimationFactory < ::Org::Allbinary::Animation::Ima
 
     def initWH(dx, dy)
         self.init(dx, dy)
-        @animationFactoryInitializationVisitor.dx += -@animationFactoryInitializationVisitor.width / 5
-        @animationFactoryInitializationVisitor.dy += -@animationFactoryInitializationVisitor.height / 5
+        @animationFactoryInitializationVisitor.dx = ((((@animationFactoryInitializationVisitor.dx + (((((-@animationFactoryInitializationVisitor.width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @animationFactoryInitializationVisitor.dy = ((((@animationFactoryInitializationVisitor.dy + (((((-@animationFactoryInitializationVisitor.height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :initWH, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Android; module Input
 

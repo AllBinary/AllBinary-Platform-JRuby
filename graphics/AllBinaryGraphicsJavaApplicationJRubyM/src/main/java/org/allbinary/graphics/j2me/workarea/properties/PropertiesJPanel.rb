@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.properties
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/swing"
 # require "java/awt/Font"
 # require "java/awt/GridLayout"

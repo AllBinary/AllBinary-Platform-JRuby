@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/AllBinaryTiledLayer"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -62,26 +64,24 @@ class AllBinaryJ2METiledLayer < AllBinaryTiledLayer
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         rowIndex = firstRow
         while rowIndex < totalRows
-            # next skips the update below
             x = x0
             columnIndex = firstColumn
             while columnIndex < totalColumns
-                # next skips the update below
                 tile = @tiledLayerP.getCell(columnIndex, rowIndex)
                 if tile < 0
                     tile = @tiledLayerP.getAnimatedTile(tile)
                 end
                 if tile == 0
-                    next
+                    columnIndex += 1; x = ((((x + tileWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); next
                 end
-                tile -= 1
+                tile = ((((tile - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 stringMaker.delete(0, stringMaker.length())
-                graphics.drawString(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile).to_s, x + 5, y + 10, 0)
+                graphics.drawString(stringMaker.appendint(columnIndex).append(commonSeps.COMMA).appendint(rowIndex).append(commonSeps.COLON).appendint(tile).to_s, ((((x + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
                 columnIndex += 1
-                x += tileWidth
+                x = ((((x + tileWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             rowIndex += 1
-            y += tileHeight
+            y = ((((y + tileHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         graphics.setFont(font)
     end
@@ -90,14 +90,14 @@ class AllBinaryJ2METiledLayer < AllBinaryTiledLayer
 
     def moveDXY(dx, dy)
         @tiledLayerP.move(dx, dy)
-        AllBinaryJ2METiledLayer.superclass.java_super_method(:moveDXY, 2).bind(self).call(-dx, -dy)
+        AllBinaryJ2METiledLayer.superclass.java_super_method(:moveDXY, 2).bind(self).call(((((-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :moveDXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def setPosition(x, y, z)
         @tiledLayerP.setPosition(x, y)
-        AllBinaryJ2METiledLayer.superclass.java_super_method(:setPosition, 3).bind(self).call(-x, -y, z)
+        AllBinaryJ2METiledLayer.superclass.java_super_method(:setPosition, 3).bind(self).call(((((-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
     end
     java_overload :setPosition, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     

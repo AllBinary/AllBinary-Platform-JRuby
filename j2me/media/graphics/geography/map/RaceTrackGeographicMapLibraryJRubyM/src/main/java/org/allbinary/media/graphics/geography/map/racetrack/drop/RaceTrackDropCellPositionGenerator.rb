@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack; module Drop
@@ -66,28 +68,32 @@ class RaceTrackDropCellPositionGenerator < ::Org::Allbinary::Media::Graphics::Ge
         roadGeographicMapCellHistory = ::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
         trackedList = roadGeographicMapCellHistory.getTracked()
         geographicMapCellPosition = nil
-        lastIndex = trackedList.size() - 1
+        lastIndex = ((((trackedList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         total = 0
         ahead = 0
-        (lastIndex).step(0 + 1, -(1)) do |index|
+        index = lastIndex
+        while index > 0
             geographicMapCellPosition = trackedList.get(index)
             total = 0
             ahead = index
             while self.isDropAllowedAt(trackedList.get(ahead))
-                total += 1
+                total = ((((total + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if total > @STRAIGHTAWAY
                     @list.add(geographicMapCellPosition)
                     break
                 end
-                ahead += 1
+                ahead = ((((ahead + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if ahead > lastIndex
                     break
                 end
             end
+            index -= 1
         end
         size = @list.size()
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             self.drop(allBinaryGameLayerManager, index)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.contraints.price
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/contraints/MinMaxDoubleConstraintInterface"
 
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Contraints; module Price

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 
 module ::Org; module Allbinary; module Input; module Automation

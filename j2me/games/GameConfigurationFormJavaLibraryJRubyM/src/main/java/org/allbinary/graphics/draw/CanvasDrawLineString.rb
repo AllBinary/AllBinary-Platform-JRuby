@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.draw
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
 module ::Org; module Allbinary; module Graphics; module Draw
@@ -49,7 +51,7 @@ class CanvasDrawLineString
 
     def paint(graphics, string, line)
         @myFontProcessor.process(graphics)
-        @drawStringUtil.drawCenterString(graphics, string, 0, string.length, @x, @y + (line * @fontHeight))
+        @drawStringUtil.drawCenterString(graphics, string, 0, string.length, @x, ((((@y + (line * @fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :paint, 3
 

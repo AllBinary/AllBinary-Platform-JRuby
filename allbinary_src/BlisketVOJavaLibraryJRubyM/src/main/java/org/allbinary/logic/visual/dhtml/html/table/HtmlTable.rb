@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.html.table
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/dhtml/html/HtmlTag"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html; module Table
@@ -83,26 +85,30 @@ class HtmlTable < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         result = stringUtil.EMPTY_STRING
         attributeKeys = @otherAttributes.keySet().toArray()
         result = @before
-        result += (@START).to_s
-        result += (" ").to_s
-        (0...attributeKeys.length).each do |i|
+        result += (@START).java_text
+        result += (" ").java_text
+        i = 0
+        while i < attributeKeys.length
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && (value <=> stringUtil.EMPTY_STRING) != 0
-                result += (key).to_s
-                result += ("=\"").to_s
-                result += (value).to_s
-                result += ("\" ").to_s
+                result += (key).java_text
+                result += ("=\"").java_text
+                result += (value).java_text
+                result += ("\" ").java_text
             end
+            i += 1
         end
-        result += (@END).to_s
+        result += (@END).java_text
         size = @htmlRowsVector.size()
-        (0...size).each do |i|
-            result += (@htmlRowsVector.get(i).to_s).to_s
-            result += (" ").to_s
+        i = 0
+        while i < size
+            result += (@htmlRowsVector.get(i).to_s).java_text
+            result += (" ").java_text
+            i += 1
         end
-        result += (@ENDTAG).to_s
-        result += (@after).to_s
+        result += (@ENDTAG).java_text
+        result += (@after).java_text
         return result
     end
     java_overload :toString, 0

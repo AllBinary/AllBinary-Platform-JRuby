@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package javax.microedition.khronos.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/nio/Buffer"
 # require "java/nio/FloatBuffer"
 # require "java/nio/IntBuffer"

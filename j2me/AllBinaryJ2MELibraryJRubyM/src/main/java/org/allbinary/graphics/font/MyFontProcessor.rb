@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.font
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Font
 
@@ -26,7 +28,7 @@ class MyFontProcessor
     
 
     def self.defaultStringWidth(font, size)
-        return MyFontProcessor.defaultCharWidth(font) * size
+        return ((((MyFontProcessor.defaultCharWidth(font) * size) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 

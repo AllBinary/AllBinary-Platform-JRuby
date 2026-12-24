@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/template/TransformTemplateInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -34,7 +36,7 @@ class RootContextView < ::Views::Business::Context::Modules::Storefront::HttpSto
         super(transformInfoInterface)
         jfields_views_business_context_RootContextView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "RootContextView()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "RootContextView()")
         end
     end
     
@@ -43,7 +45,7 @@ class RootContextView < ::Views::Business::Context::Modules::Storefront::HttpSto
     def view()
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, "view()")
+                @logUtil.putF("View Name: " + (self.getTransformInfoInterface().getName()).java_text, self, "view()")
             end
             viewName = self.getName()
             componentInterface = ::Org::Allbinary::Logic::Visual::Transform::TransformFactory.getInstance().getInstance(@abeClientInformation, viewName, self.getTransformInfoInterface())
@@ -72,7 +74,7 @@ class RootContextView < ::Views::Business::Context::Modules::Storefront::HttpSto
             transformInfoInterface = componentsVector.get(0)
             viewName = transformInfoInterface.getName()
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Root Template With View Name: " + viewName, self, "getName()")
+                @logUtil.putF("Root Template With View Name: " + (viewName).java_text, self, "getName()")
             end
             if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(viewName)
                 raise StandardError.new("Template View Not Set - No View Name")

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -43,7 +45,7 @@ class ImageRotationUtil
             bitmap = (image).getBitmap()
             width = bitmap.getWidth()
             height = bitmap.getHeight()
-            @matrix.setRotate((rotationInDegrees).to_f, ((width >> 1)).to_f, ((height >> 1)).to_f)
+            @matrix.setRotate((rotationInDegrees).to_f, (((width) >> ((1) & 31))).to_f, (((height) >> ((1) & 31))).to_f)
             canvas = (image).getCanvas()
             canvas.concat(@matrix)
             image.getGraphics().drawImage(originalImage, 0, 0, @anchor)

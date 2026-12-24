@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/List"
 # require "javax/xml/bind/JAXBContext"
 # require "javax/xml/bind/Marshaller"
@@ -67,7 +69,7 @@ class InputAutomationConfiguration
     def save()
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create()
         file = ::JavaRuntime::Io::File.new(FILENAME)
-        ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copy(::Org::Allbinary::Logic::Io::Path::AbPath.new(file.getAbsolutePath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING), ::Org::Allbinary::Logic::Io::Path::AbPath.new((file.getAbsolutePath()).to_s + ".bak.xml", ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
+        ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copy(::Org::Allbinary::Logic::Io::Path::AbPath.new(file.getAbsolutePath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING), ::Org::Allbinary::Logic::Io::Path::AbPath.new((file.getAbsolutePath()).java_text + ".bak.xml", ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
         jaxbContext = JAXBContext.newInstance(InputAutomationConfiguration)
         marshaller = jaxbContext.createMarshaller()
         marshaller.setProperty(Marshaller::JAXB_FORMATTED_OUTPUT, true)

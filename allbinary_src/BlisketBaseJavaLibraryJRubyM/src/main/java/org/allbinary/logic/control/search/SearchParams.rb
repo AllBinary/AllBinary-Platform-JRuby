@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.search
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"
 
@@ -42,13 +44,13 @@ class SearchParams
         self.setEndPage(page)
         self.setSortBy(request.getParameter(SearchData::SORTBY))
         index = 0
-        columnName = request.getParameter((SearchData::COLUMNNAME).to_s + "[0]")
-        columnValue = request.getParameter((SearchData::COLUMNVALUE).to_s + "[0]")
+        columnName = request.getParameter((SearchData::COLUMNNAME).java_text + "[0]")
+        columnValue = request.getParameter((SearchData::COLUMNVALUE).java_text + "[0]")
         while columnName != nil
             self.add(columnName, columnValue)
-            index += 1
-            columnName = request.getParameter((SearchData::COLUMNNAME).to_s + "[" + (index).to_s + "]")
-            columnValue = request.getParameter((SearchData::COLUMNVALUE).to_s + "[" + (index).to_s + "]")
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            columnName = request.getParameter((SearchData::COLUMNNAME).java_text + "[" + (index).to_s + "]")
+            columnValue = request.getParameter((SearchData::COLUMNVALUE).java_text + "[" + (index).to_s + "]")
         end
     end
     
@@ -157,10 +159,12 @@ class SearchParams
         set = @columnsAndSearchValues.keySet()
         searchValueArray = set.toArray()
         size = searchValueArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             key = searchValueArray[index]
             searchValue = @columnsAndSearchValues.get(key)
             fieldsNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, SearchData::FIELD, key, ::Org::Allbinary::DataPackage::Tree::Dom::ToDomHelper.convertNull(searchValue)))
+            index += 1
         end
         return fieldsNode
     end

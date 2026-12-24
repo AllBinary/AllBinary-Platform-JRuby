@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.properties.root
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/category/properties/root/RootCategoryPropertiesInterface"
 
 module ::Org; module Allbinary; module Business; module Category; module Properties; module Root
@@ -25,7 +27,7 @@ class RootCategoryPropertiesAbstract
 
     def jfields_org_allbinary_business_category_properties_root_RootCategoryPropertiesAbstract
         @category = ::Org::Allbinary::Business::Category::CategoryData.getInstance().ROOTCATEGORY
-        @fileName = @category + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + (::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION).to_s
+        @fileName = (@category).java_text + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + (::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION).java_text
     end
     
 

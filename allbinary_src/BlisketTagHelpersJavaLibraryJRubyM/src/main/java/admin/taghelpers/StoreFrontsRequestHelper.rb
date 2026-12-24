@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/ModifyTable"
@@ -79,8 +80,8 @@ class StoreFrontsRequestHelper < ModifyTable
 
     # throws Exception
     def sendStoreCreatedEmails()
-        storeManagerEmailSubject = "Store Manager Nofification For Store: " + @modifyingStoreFrontInterface.getName()
-        adminEmailSubject = "Admin Notification For Store: " + @modifyingStoreFrontInterface.getName()
+        storeManagerEmailSubject = "Store Manager Nofification For Store: " + (@modifyingStoreFrontInterface.getName()).java_text
+        adminEmailSubject = "Admin Notification For Store: " + (@modifyingStoreFrontInterface.getName()).java_text
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("Store Created: ")
         stringBuffer.append(@modifyingStoreFrontInterface.getName())
@@ -113,9 +114,9 @@ class StoreFrontsRequestHelper < ModifyTable
         begin
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append("Intall StoreFront Successfully: ")
-            stringBuffer.appendint(((@portion.getCurrent().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint(@portion.getCurrent().to_i)
             stringBuffer.append(" of ")
-            stringBuffer.appendint(((@portion.getTotal().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint(@portion.getTotal().to_i)
             success = stringBuffer.to_s
             @modifyingStoreFrontInterface.install(@portion.getCurrent().to_i, @portion.getTotal().to_i)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.store.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/util/Comparator"
 
 module ::Org; module Allbinary; module Business; module Category; module Store; module Theme

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/init/Init"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion; module Button
@@ -51,8 +53,10 @@ class TouchButtonAndroidResources < ::Org::Allbinary::Init::Init
             _RESOURCE_ARRAY[7] = androidResources.raw.touch_button_strafe_left_arrow_64_by_64
             _RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_right_arrow_64_by_64
         end
-        (0..._RESOURCE_ARRAY.length).each do |index|
+        index = 0
+        while index < _RESOURCE_ARRAY.length
             resourceUtil.addResource(_RESOURCE_STRING_ARRAY[index].RESOURCE, (_RESOURCE_ARRAY[index]).to_s)
+            index += 1
         end
     end
     java_overload :init, 0

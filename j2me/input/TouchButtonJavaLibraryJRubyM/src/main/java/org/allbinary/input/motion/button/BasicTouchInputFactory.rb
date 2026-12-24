@@ -15,6 +15,7 @@
 # package org.allbinary.input.motion.button
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
@@ -52,19 +53,19 @@ class BasicTouchInputFactory
     def initialize()
         jfields_org_allbinary_input_motion_button_BasicTouchInputFactory
         _MAX = ::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX
-        @SPECIAL_BUTTON_SEVEN_TESTING_ONLY = TouchButtonInput.new(_MAX - 41, "Button 7 - Testing Only May Cross Over Key Values")
-        @SPECIAL_BUTTON_EIGHT_TESTING_ONLY = TouchButtonInput.new(_MAX - 42, "Button 8 - Testing Only May Cross Over Key Values")
-        @SPECIAL_BUTTON_SIX = TouchButtonInput.new(_MAX - 30, "Button 6")
-        @SPECIAL_BUTTON_FIVE = TouchButtonInput.new(_MAX - 31, "Button 5")
-        @SPECIAL_BUTTON_FOUR = TouchButtonInput.new(_MAX - 32, "Button 4")
-        @SPECIAL_BUTTON_THREE = TouchButtonInput.new(_MAX - 33, "Button 3")
-        @SPECIAL_BUTTON_TWO = TouchButtonInput.new(_MAX - 34, "Button 2")
-        @SPECIAL_BUTTON_ONE = TouchButtonInput.new(_MAX - 35, "Button 1")
-        @UP = TouchButtonInput.new(_MAX - 36, "Up Button")
-        @LEFT = TouchButtonInput.new(_MAX - 37, "Left Button")
-        @RIGHT = TouchButtonInput.new(_MAX - 38, "Right Button")
-        @DOWN = TouchButtonInput.new(_MAX - 39, "Down Button")
-        @NONE = TouchButtonInput.new(_MAX - 40, "No Button")
+        @SPECIAL_BUTTON_SEVEN_TESTING_ONLY = TouchButtonInput.new(((((_MAX - 41) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 7 - Testing Only May Cross Over Key Values")
+        @SPECIAL_BUTTON_EIGHT_TESTING_ONLY = TouchButtonInput.new(((((_MAX - 42) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 8 - Testing Only May Cross Over Key Values")
+        @SPECIAL_BUTTON_SIX = TouchButtonInput.new(((((_MAX - 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 6")
+        @SPECIAL_BUTTON_FIVE = TouchButtonInput.new(((((_MAX - 31) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 5")
+        @SPECIAL_BUTTON_FOUR = TouchButtonInput.new(((((_MAX - 32) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 4")
+        @SPECIAL_BUTTON_THREE = TouchButtonInput.new(((((_MAX - 33) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 3")
+        @SPECIAL_BUTTON_TWO = TouchButtonInput.new(((((_MAX - 34) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 2")
+        @SPECIAL_BUTTON_ONE = TouchButtonInput.new(((((_MAX - 35) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 1")
+        @UP = TouchButtonInput.new(((((_MAX - 36) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Button")
+        @LEFT = TouchButtonInput.new(((((_MAX - 37) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Button")
+        @RIGHT = TouchButtonInput.new(((((_MAX - 38) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Button")
+        @DOWN = TouchButtonInput.new(((((_MAX - 39) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Button")
+        @NONE = TouchButtonInput.new(((((_MAX - 40) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "No Button")
     end
     
 
@@ -99,9 +100,11 @@ class BasicTouchInputFactory
     def updateAllFromList(list, inputToGameKeyMapping)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).appendint(list.size()).to_s, self, "updateAll")
         touchButtonInput = nil
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             touchButtonInput = list.objectArray[index]
             touchButtonInput.update(inputToGameKeyMapping)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/List"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
@@ -74,7 +76,8 @@ class MultipartRequestParams < RequestParams
                 end
                 fileItemArray = multipartRequestList.toArray()
                 size = fileItemArray.length
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     fileItem = fileItemArray[index]
                     name = fileItem.getName()
                     if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(name)
@@ -82,9 +85,10 @@ class MultipartRequestParams < RequestParams
                     else
                         specialRequest.put(fileItem.getFieldName(), fileItem)
                     end
+                    index += 1
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                    @logUtil.putF("Special Request Data: " + specialRequest.to_s, self, "processMultipartRequest()")
+                    @logUtil.putF("Special Request Data: " + (specialRequest.to_s).java_text, self, "processMultipartRequest()")
                 end
                 self.setSpecial()
                 self.setMap(specialRequest)

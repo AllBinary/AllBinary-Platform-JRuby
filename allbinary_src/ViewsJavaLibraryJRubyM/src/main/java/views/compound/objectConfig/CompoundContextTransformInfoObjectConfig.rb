@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.compound.objectConfig
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/objectConfig/GenericStoreTransformInfoObjectConfig"
 
 module ::Views; module Compound; module ObjectConfig
@@ -76,7 +78,8 @@ class CompoundContextTransformInfoObjectConfig < ::Org::Allbinary::Logic::Visual
         startXMLHeader = "<xsl:text disable-output-escaping=\"yes\" ><![CDATA["
         endXMLHeader = "]]></xsl:text>"
         size = viewVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             objectConfigTransformInfoDomNode = viewVector.get(index)
             templateKey = objectConfigTransformInfoDomNode.getReplaceKey()
             componentInterface = ::Org::Allbinary::Logic::Visual::Transform::TransformFactory.getInstance().getInstance(@abeClientInformation, objectConfigTransformInfoDomNode.getTransformInfoInterface().getName(), self.getTransformInfoInterface())
@@ -97,9 +100,10 @@ class CompoundContextTransformInfoObjectConfig < ::Org::Allbinary::Logic::Visual
             end
             replace = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(templateKey, templateValue)
             rootView = replace.all(rootView)
+            index += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("End: Result of a compound view: " + rootView, self, "get()")
+            @logUtil.putF("End: Result of a compound view: " + (rootView).java_text, self, "get()")
         end
         return rootView
     end
@@ -111,7 +115,7 @@ class CompoundContextTransformInfoObjectConfig < ::Org::Allbinary::Logic::Visual
         completeTemplateViewBytes = self.get().getBytes()
         bais = ::JavaRuntime::Io::ByteArrayInputStream.new(completeTemplateViewBytes)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Template: " + completeTemplateViewBytes.pack("c*").force_encoding("UTF-8"), self, "createInputStream()")
+            @logUtil.putF("Template: " + (completeTemplateViewBytes.pack("c*").force_encoding("UTF-8")).java_text, self, "createInputStream()")
         end
         return bais
     end

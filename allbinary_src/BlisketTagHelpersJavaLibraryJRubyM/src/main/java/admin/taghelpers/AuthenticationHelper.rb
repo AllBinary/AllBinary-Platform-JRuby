@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 # require "javax/servlet/jsp/tagext/TagSupport"
@@ -200,7 +201,8 @@ class AuthenticationHelper < TagHelper
                         basicUserRole = @role.getBasicUserRole()
                         basicUserRoleArray = roles.toArray()
                         size = basicUserRoleArray.length
-                        (0...size).each do |index|
+                        index = 0
+                        while index < size
                             mustBeOfRole = basicUserRoleArray[index]
                             if basicUserRole.equals(mustBeOfRole)
                                 if basicUserRole.equals(::Org::Allbinary::Business::User::Role::UserRoleFactory.getInstance().CUSTOMER)
@@ -212,6 +214,7 @@ class AuthenticationHelper < TagHelper
                                 end
                                 return true
                             end
+                            index += 1
                         end
                     end
                     return false
@@ -234,7 +237,7 @@ class AuthenticationHelper < TagHelper
 
     def nextAttempt()
         if @attemptsInteger != nil && @attemptsInteger.to_i > 0
-            @weblisketSession.setAttempts(@attemptsInteger.to_i + 1)
+            @weblisketSession.setAttempts(((((@attemptsInteger.to_i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else
             @weblisketSession.setAttempts(1)
         end
@@ -245,7 +248,7 @@ class AuthenticationHelper < TagHelper
     def processIfNewLogin(userName, password)
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)
-                @logUtil.putF("Starting: " + userName, self, "processIfNewLogin()")
+                @logUtil.putF("Starting: " + (userName).java_text, self, "processIfNewLogin()")
             end
             if userName != nil && (userName <=> ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING) != 0 && password != nil && (password <=> ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING) != 0
                 login = nil
@@ -299,7 +302,7 @@ class AuthenticationHelper < TagHelper
             timeCreated = @weblisketSession.getCreationTime()
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             lastAccess = @weblisketSession.getLastAccessedTime()
-            stringBuffer.append("Time Since Last Access: " + ((calendar.getTimeInMillis() - lastAccess)).to_s + "<br/>\n")
+            stringBuffer.append("Time Since Last Access: " + ((calendar.getTimeInMillis() - lastAccess)).java_text + "<br/>\n")
             if @role != nil
                 stringBuffer.append("Auth: ")
                 stringBuffer.append(@authenticated)
@@ -309,13 +312,13 @@ class AuthenticationHelper < TagHelper
                 stringBuffer.append(@role.to_s)
                 stringBuffer.append("<br/>\n")
                 stringBuffer.append("Time Left: ")
-                stringBuffer.appendlong((((@role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendlong((((@role.getSessionTimeout() - (calendar.getTimeInMillis() - timeCreated))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
                 stringBuffer.append("<br/>\n")
                 stringBuffer.append("Inactivity Time Allowed: ")
-                stringBuffer.appendlong(((@role.getSessionTimeout()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendlong(((@role.getSessionTimeout()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
                 stringBuffer.append("<br/>\n")
                 stringBuffer.append("Inactivity Time Allowed: ")
-                stringBuffer.appendlong(((@role.getSessionInactivityTimeout()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendlong(((@role.getSessionInactivityTimeout()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
                 stringBuffer.append("<br/>\n")
             else
                 stringBuffer.append("Role Is Not Set<br/>\n")

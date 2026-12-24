@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.html
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html
 
@@ -70,18 +72,20 @@ class HtmlForm
         inputArray = @inputs.toArray()
         inputSize = inputArray.length
         result = @FORMBEGIN
-        result += (@METHOD).to_s
-        result += (@method).to_s
-        result += ("\" ").to_s
-        result += (@ACTION).to_s
-        result += (@action).to_s
-        result += ("\" ").to_s
-        result += (@END).to_s
-        (0...inputSize).each do |i|
-            result += (inputArray[i].to_s).to_s
-            result += (" ").to_s
+        result += (@METHOD).java_text
+        result += (@method).java_text
+        result += ("\" ").java_text
+        result += (@ACTION).java_text
+        result += (@action).java_text
+        result += ("\" ").java_text
+        result += (@END).java_text
+        i = 0
+        while i < inputSize
+            result += (inputArray[i].to_s).java_text
+            result += (" ").java_text
+            i += 1
         end
-        result += (@FORMEND).to_s
+        result += (@FORMEND).java_text
         return result
     end
     alias_method :to_s, :toString

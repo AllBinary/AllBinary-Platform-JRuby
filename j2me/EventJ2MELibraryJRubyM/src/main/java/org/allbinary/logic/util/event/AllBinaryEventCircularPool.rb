@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/BaseCircularPool"
 
 module ::Org; module Allbinary; module Logic; module Util; module Event
@@ -32,8 +34,10 @@ class AllBinaryEventCircularPool < ::Org::Allbinary::Logic::Util::Cache::BaseCir
     def initAllBinaryEventCircularPool(allBinaryEventObjectFactoryInterface)
         @circularIndexUtil.setIndex(0)
         size = @circularIndexUtil.getSize()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @OBJECT_ARRAY[index] = allBinaryEventObjectFactoryInterface.getInstance()
+            index += 1
         end
     end
     java_overload :initAllBinaryEventCircularPool, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryEventObjectFactoryInterface)) end

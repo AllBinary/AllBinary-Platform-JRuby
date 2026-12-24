@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
@@ -41,10 +43,10 @@ class ScrollOverAtEndAI < ::Org::Allbinary::Game::Ai::BasicAI
         if y > displayInfo.getLastHeight()
             ownerLayerInterface.setPosition(x, 0, ownerLayerInterface.getZP())
         end
-        if x < -width
+        if x < ((((-width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             ownerLayerInterface.setPosition(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP())
         end
-        if y < -height
+        if y < ((((-height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP())
         end
     end

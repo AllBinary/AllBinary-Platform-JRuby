@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/jsp/JspTagException"
 require "admin/tags/TableTag"
@@ -76,7 +78,7 @@ class PaymentTag < TableTag
                     if self.getCommand().compareTo(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentData::SELECT) == 0
                         output = self.select()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                         return @EVAL_BODY_INCLUDE
                     else

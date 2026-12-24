@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/score/ScoreableInterface"
 
 module ::Org; module Allbinary; module Game; module Score
@@ -35,13 +37,13 @@ class Scoreable
     
 
     def addPoints(points)
-        @points += points
+        @points = ((((@points + points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :addPoints, 1
     
 
     def removePoints(points)
-        @points -= points
+        @points = ((((@points - points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :removePoints, 1
     

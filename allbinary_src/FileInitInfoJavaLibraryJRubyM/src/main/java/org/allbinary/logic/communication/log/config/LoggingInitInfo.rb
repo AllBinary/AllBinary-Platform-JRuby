@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.log.config
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config
 
@@ -28,7 +29,7 @@ class LoggingInitInfo
     # throws Exception
     def self.getDoc()
         java_monitor.synchronize do
-        path = ::Org::Allbinary::Globals::URLGLOBALS.getWebappPath() + PACKAGE
+        path = (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (PACKAGE).java_text
         _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new(path, INITFILENAME)
         file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(::Org::Allbinary::Logic::Io::AbFileLocalInputStream.new(file))
@@ -59,10 +60,12 @@ class LoggingInitInfo
             logConfigNodeVector = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodes(LogConfigData.getInstance().NAME, logConfigsNode.getChildNodes())
             @@logConfigInfoList = ::Org::Allbinary::Util::BasicArrayListD.new()
             size = logConfigNodeVector.size()
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 node = logConfigNodeVector.get(i)
                 logConfigInfo = LogConfig.new(node)
                 @@logConfigInfoList.add(logConfigInfo)
+                i += 1
             end
         rescue StandardError => e
             raise e
@@ -120,12 +123,14 @@ class LoggingInitInfo
         LoggingInitInfo.updateIfNeeded()
         allLogTypeVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = @@logConfigInfoList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             logConfigInfo = @@logConfigInfoList.objectArray[index]
             logTypeVector = logConfigInfo.getTypeVector()
             if logConfigInfo.isEnabled()
                 allLogTypeVector.addAllList(logTypeVector)
             end
+            index += 1
         end
         return allLogTypeVector
     end
@@ -136,12 +141,14 @@ class LoggingInitInfo
         LoggingInitInfo.updateIfNeeded()
         allLogTypeVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = @@logConfigInfoList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             logConfigInfo = @@logConfigInfoList.objectArray[index]
             logTypeVector = logConfigInfo.getTypeVector()
             if logConfigInfo.isEnabled()
                 allLogTypeVector.addAllList(logTypeVector)
             end
+            index += 1
         end
         return allLogTypeVector
     end

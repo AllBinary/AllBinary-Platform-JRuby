@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.generator
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Generator
 
@@ -40,7 +42,7 @@ class TransformGeneratorUtil
     def generate_j3_1(abeClientInformation, transformInfoInterface, ownerTransformInfoInterface)
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Generating View: " + transformInfoInterface.getName(), self, "generate()")
+                @logUtil.putF("Generating View: " + (transformInfoInterface.getName()).java_text, self, "generate()")
             end
             componentInterface = ::Org::Allbinary::Logic::Visual::Transform::TransformFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getName(), ownerTransformInfoInterface)
             result = componentInterface.view()

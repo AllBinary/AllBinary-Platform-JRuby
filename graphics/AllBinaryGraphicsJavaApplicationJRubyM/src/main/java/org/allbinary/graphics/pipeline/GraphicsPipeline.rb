@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.pipeline
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/pipeline/BasicGraphicsPipeline"
 
 module ::Org; module Allbinary; module Graphics; module Pipeline
@@ -31,12 +33,14 @@ class GraphicsPipeline < BasicGraphicsPipeline
     def rotateTheta(aTheta)
         newVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = @pointBasicArrayList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             secondPoint = @pointBasicArrayList.get(index)
             secondX = (secondPoint.getX() * Math.cos(aTheta)) - (secondPoint.getY() * Math.sin(aTheta))
             secondY = (secondPoint.getX() * Math.sin(aTheta)) + (secondPoint.getY() * Math.cos(aTheta))
-            point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(((secondX).to_i), ((secondY).to_i))
+            point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(((secondX).java_d2i), ((secondY).java_d2i))
             newVector.add(point)
+            index += 1
         end
         @pointBasicArrayList = newVector
     end

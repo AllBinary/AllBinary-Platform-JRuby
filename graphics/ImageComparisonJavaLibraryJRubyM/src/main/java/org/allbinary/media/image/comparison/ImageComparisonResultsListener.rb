@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/BasicEventListenerInterface"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison

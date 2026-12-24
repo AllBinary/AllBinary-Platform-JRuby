@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.anyType
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Constructor"
 
 module ::Org; module Allbinary; module Logic; module Java; module AnyType
@@ -31,8 +33,10 @@ class ConstructorUtil
         constructor = myClass.getConstructors()
         stringBuffer.append("Constructors: ")
         stringBuffer.append(lineBreak)
-        (0...constructor.length).each do |index|
+        index = 0
+        while index < constructor.length
             stringBuffer.append(ConstructorUtil.view(constructor[index], lineBreak))
+            index += 1
         end
         return stringBuffer.to_s
     end
@@ -44,11 +48,13 @@ class ConstructorUtil
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append(constructor.getName())
             classes = constructor.getParameterTypes()
-            (0...classes.length).each do |index|
+            index = 0
+            while index < classes.length
                 stringBuffer.append(commonSeps.SPACE)
                 stringBuffer.append(classes[index].getName())
                 stringBuffer.append(commonSeps.COLON)
                 stringBuffer.appendint(index)
+                index += 1
             end
             stringBuffer.append(lineBreak)
             return stringBuffer.to_s

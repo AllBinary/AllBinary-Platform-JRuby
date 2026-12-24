@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.file.upload
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module FilePackage; module Upload
 

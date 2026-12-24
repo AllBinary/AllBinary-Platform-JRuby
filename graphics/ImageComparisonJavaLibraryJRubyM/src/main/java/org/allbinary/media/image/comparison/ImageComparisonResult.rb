@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison
@@ -72,15 +74,15 @@ class ImageComparisonResult
         if !(@isSameWidth) || !(@isSameHeight)
             imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
             @logUtil.putF("Images were not the same size? Most likely a resolution change.", self, @commonStrings.CONSTRUCTOR)
-            @logUtil.putF("1: " + imageUtil.toString(bufferedImage), self, @commonStrings.CONSTRUCTOR)
-            @logUtil.putF("2: " + imageUtil.toString(bufferedImage2), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("1: " + (imageUtil.toString(bufferedImage)).java_text, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("2: " + (imageUtil.toString(bufferedImage2)).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     
 
     def getMatchingPercent()
         if @matchingPercent == (-1).to_f
-            @matchingPercent = (@pixelsThatMatch).to_f / ((@imageWidth * @imageHeight)).to_f
+            @matchingPercent = (@pixelsThatMatch).to_f / ((((((@imageWidth * @imageHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).to_f
         end
         return @matchingPercent
     end

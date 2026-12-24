@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.sequence
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ag/ai/ArrayAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Sequence
@@ -41,7 +43,7 @@ class SequenceAI < ::Org::Allbinary::Game::Ag::Ai::ArrayAI
     
 
     def next_()
-        @index += 1
+        @index = ((((@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         artificialIntelligenceInterface = self.getSelectedArtificialIntelligenceInterface()
         if artificialIntelligenceInterface.getId() == ::Org::Allbinary::Ai::ArtificialIntelligence::AI_ID
             artificialIntelligenceTransitionInterface = artificialIntelligenceInterface

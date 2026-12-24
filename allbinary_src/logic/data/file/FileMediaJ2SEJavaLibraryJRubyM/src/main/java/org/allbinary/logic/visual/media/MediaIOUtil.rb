@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.media
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/imageio/ImageIO"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Media

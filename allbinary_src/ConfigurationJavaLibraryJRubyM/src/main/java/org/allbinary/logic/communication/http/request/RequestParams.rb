@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/Map"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"
@@ -84,7 +86,8 @@ class RequestParams
             keys = @map.keySet()
             keyArray = keys.toArray()
             size = keyArray.length
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 key = keyArray[i]
                 values = @map.get(key)
                 stringBuffer.delete(0, stringBuffer.length())
@@ -94,6 +97,7 @@ class RequestParams
                 stringBuffer.append(values[0])
                 @logUtil.putF(stringBuffer.to_s, self, "toXmlNode(document)")
                 node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, RequestData::PARAMETER, String.new(key), String.new(values[0])))
+                i += 1
             end
             return node
         rescue StandardError => e
@@ -110,10 +114,12 @@ class RequestParams
         keyArray = keys.toArray()
         size = keyArray.length
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             key = keyArray[i]
             values = @map.get(key)
             hashMap.put(String.new(key), String.new(values[0]))
+            i += 1
         end
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append("RequestParams: ")

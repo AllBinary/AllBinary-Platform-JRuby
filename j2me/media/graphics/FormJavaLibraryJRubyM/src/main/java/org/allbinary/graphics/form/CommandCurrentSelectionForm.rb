@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/form/ScrollCurrentSelectionForm"
 
@@ -28,6 +30,25 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         @selectedAnimationArray = Array.new(16, nil)
         @unSelectedAnimationArray = Array.new(16, nil)
     end
+    
+
+    def centeredLeft(width)
+        return ((@rectangle.getMaxX() - width)).java_div(2)
+    end
+    java_overload :centeredLeft, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    
+
+    def getXVerticalForm(index, item, dx, dy)
+        buttonWidth = item.getMinimumWidth() + @border - BUTTON_GAP
+        return ((((self.centeredLeft(buttonWidth) - dx + @halfBorder + BUTTON_GAP) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    end
+    java_overload :getXVerticalForm, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    
+
+    def getSelectedIndexForPointVerticalDx(index, item, dx, dy)
+        return self.centeredLeft(item.getMinimumWidth() + @border)
+    end
+    java_overload :getSelectedIndexForPointVerticalDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def initialize(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
@@ -48,11 +69,11 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
     def initAnimations()
         nullAnimation = ::Org::Allbinary::Animation::NullAnimationFactory.getFactoryInstance().getInstance(0)
         index = @selectedAnimationArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @selectedAnimationArray[index] = nullAnimation
         end
         index = @unSelectedAnimationArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @unSelectedAnimationArray[index] = nullAnimation
         end
     end
@@ -61,7 +82,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
 
     def addAll(items)
         index = items.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             self.addAt(index, items[index])
         end
     end
@@ -74,10 +95,10 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         selectedButtonColor = basicColorFactory.TRANSPARENT_RED
         width = item.getMinimumWidth()
         height = item.getMinimumHeight()
-        adjustedBorder = 3
-        offset = -@halfBorder + adjustedBorder
-        rectWidth = width + @border - adjustedBorder
-        rectHeight = height + @border - adjustedBorder
+        adjustedBorder = BUTTON_GAP
+        offset = ((((-((((@halfBorder + adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectWidth = ((((width + @border - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectHeight = ((((height + @border - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if ::Org::Allbinary::J2MEUtil.isJ2ME() || ::Org::Allbinary::J2MEUtil.isHTML()
             @selectedAnimationArray[index] = ::Org::Allbinary::Animation::Vector::RectangleAdjustedAnimation.new(rectWidth, rectHeight, offset, offset, selectedButtonColor)
         else
@@ -95,7 +116,7 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
 
     def updateAll(graphics, items)
         index = items.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             items[index].preMeasurement(graphics)
             self.updateAt(index, items[index])
         end
@@ -109,10 +130,10 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         selectedButtonColor = basicColorFactory.TRANSPARENT_RED
         width = item.getMinimumWidth()
         height = item.getMinimumHeight()
-        adjustedBorder = 3
-        offset = -@halfBorder + adjustedBorder
-        rectWidth = width + @border - adjustedBorder
-        rectHeight = height + @border - adjustedBorder
+        adjustedBorder = BUTTON_GAP
+        offset = ((((-((((@halfBorder + adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectWidth = ((((width + @border - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        rectHeight = ((((height + @border - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if ::Org::Allbinary::J2MEUtil.isJ2ME() || ::Org::Allbinary::J2MEUtil.isHTML()
             rectangleAdjustedAnimation = @selectedAnimationArray[index]
             rectangleAdjustedAnimation.setWidth(rectWidth)
@@ -210,6 +231,26 @@ class CommandCurrentSelectionForm < ScrollCurrentSelectionForm
         return CommandCurrentSelectionForm.superclass.java_super_method(:paintUnselectedItem, 5).bind(self).call(graphics, index, item, x, y)
     end
     java_overload :paintUnselectedItem, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+
+    def self.java_static_fields
+        return if @java_static_fields_started
+        @java_static_fields_started = true
+        const_set(:BUTTON_GAP, 3)
+        begin
+        rescue StandardError
+            @java_static_fields_started = false
+            raise
+        end
+    end
+
+    def self.const_missing(name)
+        if [:BUTTON_GAP].include?(name)
+            CommandCurrentSelectionForm.java_static_fields
+            return CommandCurrentSelectionForm.const_get(name, false) if CommandCurrentSelectionForm.const_defined?(name, false)
+            return nil
+        end
+        super
+    end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Command, "javax/microedition/lcdui/Command" unless const_defined?(:Command, false); end; end; end
@@ -224,6 +265,12 @@ module ::Org; module Allbinary; module Graphics; module Color; autoload :BasicCo
 module ::Org; module Allbinary; module Graphics; module Form; module Item; autoload :CommandTextItem, "org/allbinary/graphics/form/item/CommandTextItem" unless const_defined?(:CommandTextItem, false); end; end; end; end; end
 module ::Org; module Allbinary; module Graphics; module Form; module Item; autoload :ABCustomItem, "org/allbinary/graphics/form/item/ABCustomItem" unless const_defined?(:ABCustomItem, false); end; end; end; end; end
 autoload :ItemPaintableFactory, "org/allbinary/graphics/form/ItemPaintableFactory" unless const_defined?(:ItemPaintableFactory, false)
+
+begin
+    CommandCurrentSelectionForm.java_static_fields
+rescue StandardError
+    # Like Java the class is initialized again when it is used
+end
 
 end; end; end; end
 

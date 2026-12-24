@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/collision/CollidableInterfaceCompositeInterface"
 require "org/allbinary/game/layer/AllBinaryGameLayer"
 

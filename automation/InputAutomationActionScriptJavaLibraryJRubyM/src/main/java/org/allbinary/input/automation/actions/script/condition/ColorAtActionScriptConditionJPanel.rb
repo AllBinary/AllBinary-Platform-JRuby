@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Dimension"
 # require "java/awt/event/ActionEvent"
 # require "java/awt/event/ActionListener"
@@ -95,11 +97,11 @@ class ColorAtActionScriptConditionJPanel < JPanel
         colorRangeInterface.setMaxBlue((self.getMaxBlueJTextField().getText()).to_s.to_i)
         xString = self.getColorAtXJTextField().getText()
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(xString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(xString)
-            @colorAtActionScriptConditionInterface.getPoint().x = Integer(xString)
+            @colorAtActionScriptConditionInterface.getPoint().x = Integer(xString, 10)
         end
         yString = self.getColorAtYJTextField().getText()
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(yString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(yString)
-            @colorAtActionScriptConditionInterface.getPoint().y = Integer(xString)
+            @colorAtActionScriptConditionInterface.getPoint().y = Integer(xString, 10)
         end
         @colorAtActionScriptConditionInterface.log()
     end

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/InitUpdatePaintable"
 
@@ -26,7 +28,7 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
     attr_accessor :y, :primitiveLongUtil, :updateMyFontProcessor, :myFontProcessor, :x, :textX, :imageX, :basicColor, :color, :width, :height, :name, :animationInterface, :backgroundColor
 
     def jfields_org_allbinary_game_layer_SelectionHudPaintable
-        @y = ::Org::Allbinary::Input::Motion::Button::CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17
+        @y = ((((::Org::Allbinary::Input::Motion::Button::CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @primitiveLongUtil = nil unless instance_variable_defined?(:@primitiveLongUtil)
         @updateMyFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @myFontProcessor = @updateMyFontProcessor
@@ -65,8 +67,8 @@ class SelectionHudPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdatePaint
         touchButtonLocationHelper = ::Org::Allbinary::Input::Motion::Button::TouchButtonLocationHelper.new()
         displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         @x = commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()
-        @textX = self.getX() + 4
-        @width = displayInfoSingleton.getLastWidth() - self.getX() * 2
+        @textX = ((((self.getX() + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @width = displayInfoSingleton.getLastWidth() - ((((self.getX() * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @imageX = self.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf() - 10
         @myFontProcessor = @updateMyFontProcessor
     end

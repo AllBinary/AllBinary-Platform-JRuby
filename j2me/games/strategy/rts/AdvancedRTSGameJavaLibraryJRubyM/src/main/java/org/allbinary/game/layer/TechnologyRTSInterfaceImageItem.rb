@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/form/item/ABCustomImageItem"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
@@ -59,11 +61,11 @@ class TechnologyRTSInterfaceImageItem < ::Org::Allbinary::Graphics::Form::Item::
         if image != ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
             imageHeight = image.getHeight()
         end
-        @adjustedCostLabelY = -@yOffset + imageHeight - (3 * fontHeight)
-        @adjustedCostY = -@yOffset + imageHeight - (2 * fontHeight)
-        @adjustedCostX = 2 + (@DOLLAR.length * (fontHeight - 1))
-        @adjustedLevelY = -@yOffset + imageHeight - fontHeight
-        @adjustedLevelX = 2 + (@LEVEL.length * (fontHeight - 1))
+        @adjustedCostLabelY = ((((((((-@yOffset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - (3 * fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @adjustedCostY = ((((((((-@yOffset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - (2 * fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @adjustedCostX = ((((2 + (@DOLLAR.length * (fontHeight - 1))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @adjustedLevelY = ((((((((-@yOffset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + imageHeight - fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @adjustedLevelX = ((((2 + (@LEVEL.length * (fontHeight - 1))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
     java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
@@ -85,12 +87,12 @@ class TechnologyRTSInterfaceImageItem < ::Org::Allbinary::Graphics::Form::Item::
     def paintXY(graphics, x, y)
         @myFontProcessor.process(graphics)
         TechnologyRTSInterfaceImageItem.superclass.java_super_method(:paintXY, 3).bind(self).call(graphics, x, y)
-        xa = x + 2
-        graphics.drawString(@COST, xa, y + @adjustedCostLabelY, 0)
-        graphics.drawString(@DOLLAR, xa, y + @adjustedCostY, 0)
-        graphics.drawChars(@costString, 0, @costLength, x + @adjustedCostX, y + @adjustedCostY, 0)
-        graphics.drawString(@LEVEL, xa, y + @adjustedLevelY, 0)
-        graphics.drawChars(@levelString, 0, @levelLength, x + @adjustedLevelX, y + @adjustedLevelY, 0)
+        xa = ((((x + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        graphics.drawString(@COST, xa, ((((y + @adjustedCostLabelY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawString(@DOLLAR, xa, ((((y + @adjustedCostY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawChars(@costString, 0, @costLength, ((((x + @adjustedCostX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @adjustedCostY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawString(@LEVEL, xa, ((((y + @adjustedLevelY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        graphics.drawChars(@levelString, 0, @levelLength, ((((x + @adjustedLevelX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @adjustedLevelY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end

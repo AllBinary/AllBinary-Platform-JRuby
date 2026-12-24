@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerTypeInterface"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic; module Configuration; module Profile
@@ -57,7 +59,7 @@ class GenericProfileDataWorkerType
     
 
     def toString()
-        return "GenericProfileDataWorkerType: " + self.getName()
+        return "GenericProfileDataWorkerType: " + (self.getName()).java_text
     end
     java_overload :toString, 0
     alias_method :to_s, :toString
@@ -84,7 +86,7 @@ class GenericProfileDataWorkerType
         begin
             @@hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             const_set(:SAVED_CAPTURE, SavedCaptureGenericProfileDataWorkerType::SAVED_CAPTURE)
-            const_set(:SCREEN_CAPTURE, GenericProfileDataWorkerType.new("Screen " + ::Org::Allbinary::Input::Media::Image::InputImageType::CAPTURE.getName()))
+            const_set(:SCREEN_CAPTURE, GenericProfileDataWorkerType.new("Screen " + (::Org::Allbinary::Input::Media::Image::InputImageType::CAPTURE.getName()).java_text))
             const_set(:COMPARISON, GenericProfileDataWorkerType.new(::Org::Allbinary::Input::Media::Image::InputImageType::COMPARISON.getName()))
             const_set(:MOTION, GenericProfileDataWorkerType.new(::Org::Allbinary::Input::Media::Image::InputImageType::MOTION.getName()))
         rescue StandardError

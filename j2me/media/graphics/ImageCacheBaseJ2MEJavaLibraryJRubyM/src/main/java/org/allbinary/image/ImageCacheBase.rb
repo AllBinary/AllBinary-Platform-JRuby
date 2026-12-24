@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
 
@@ -36,11 +38,15 @@ class ImageCacheBase
 
     def initialize()
         jfields_org_allbinary_image_ImageCacheBase
-        (@listOfList.length - 1).step(0, -(1)) do |index|
+        index = ((((@listOfList.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @listOfList[index] = ::Org::Allbinary::Util::BasicArrayListD.new()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        (@availableListOfList.length - 1).step(0, -(1)) do |index|
+        index = ((((@availableListOfList.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @availableListOfList[index] = ::Org::Allbinary::Util::BasicArrayListD.new()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -55,9 +61,11 @@ class ImageCacheBase
     
 
     def releaseAll()
-        (@listOfList.length - 1).step(0, -(1)) do |index|
+        index = ((((@listOfList.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @availableListOfList[index].clear()
             @availableListOfList[index].addAllList(@listOfList[index])
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("ImageCache: ").append(self.to_s).to_s, self, "releaseAll")
     end
@@ -66,11 +74,13 @@ class ImageCacheBase
     def getIndexWH(width, height)
         foundIndex = -1
         size = @widths.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if @widths[index] == width && @heights[index] == height
                 foundIndex = index
                 return foundIndex
             end
+            index += 1
         end
         return foundIndex
     end
@@ -80,7 +90,7 @@ class ImageCacheBase
         if foundIndex != -1
             if @availableListOfList[foundIndex].size() > 0
                 list = @availableListOfList[foundIndex]
-                return list.removeAt(list.size() - 1)
+                return list.removeAt(((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             end
         end
         return ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
@@ -113,7 +123,8 @@ class ImageCacheBase
 
     def toString()
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (@nextIndex - 1).step(0, -(1)) do |index|
+        index = ((((@nextIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             width = @widths[index]
             height = @heights[index]
             total = @listOfList[index].size()
@@ -127,6 +138,7 @@ class ImageCacheBase
             stringBuffer.appendint(total)
             stringBuffer.append(" available: ")
             stringBuffer.appendint(totalAvailable)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringBuffer.to_s
     end

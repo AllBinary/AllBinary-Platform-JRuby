@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.waypoint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/waypoint/Waypoint2LogHelper"
 
 module ::Org; module Allbinary; module Game; module Layer; module Waypoint

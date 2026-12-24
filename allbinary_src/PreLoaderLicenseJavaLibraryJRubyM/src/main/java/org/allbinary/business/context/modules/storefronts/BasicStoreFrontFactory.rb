@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefronts
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefronts
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.os.linux
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os; module Linux
 
@@ -47,7 +49,7 @@ class LinuxOperatingSystemFactory
                 if operatingSystems.isUnknownSpecificOSAllowed()
                     operatingSystemInterface = LinuxOS.new()
                 else
-                    raise StandardError.new("Specific Linux OS Not Supported: " + osName)
+                    raise StandardError.new("Specific Linux OS Not Supported: " + (osName).java_text)
                 end
             end
             return operatingSystemInterface

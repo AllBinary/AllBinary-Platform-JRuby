@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/xml/bind/annotation/XmlAccessType"
 # require "javax/xml/bind/annotation/XmlAccessorType"
 # require "javax/xml/bind/annotation/XmlElement"
@@ -83,15 +85,15 @@ class InputAutomationModuleConfiguration
                 @logUtil.putF("Class Node Null", self, @commonStrings.INIT)
             end
         else
-            @logUtil.putF((::Org::Allbinary::Input::Automation::InputAutomationData::NAME).to_s + " Node Has No Children", self, "Contructor")
+            @logUtil.putF((::Org::Allbinary::Input::Automation::InputAutomationData::NAME).java_text + " Node Has No Children", self, "Contructor")
         end
     end
     
 
     def init_j1(abeClientInformation)
         begin
-            @logUtil.putF("Name: " + getName(), self, @commonStrings.INIT)
-            @logUtil.putF("ClassName: " + @className, self, @commonStrings.INIT)
+            @logUtil.putF("Name: " + (getName()).java_text, self, @commonStrings.INIT)
+            @logUtil.putF("ClassName: " + (@className).java_text, self, @commonStrings.INIT)
             self.setInputAutomationModuleInterface(::Org::Allbinary::Logic::System::Loader::AbeFactory.getInstance().getInstance().getInstance(abeClientInformation, getClassName()))
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.INIT, e)
@@ -121,7 +123,7 @@ class InputAutomationModuleConfiguration
     
 
     def setName(name)
-        @logUtil.putF("Name: " + name, self, "setName")
+        @logUtil.putF("Name: " + (name).java_text, self, "setName")
         @name = name
     end
     
@@ -132,7 +134,7 @@ class InputAutomationModuleConfiguration
     
 
     def setClassName(className)
-        @logUtil.putF("ClassName : " + className, self, "setClassName")
+        @logUtil.putF("ClassName : " + (className).java_text, self, "setClassName")
         @className = className
     end
     
@@ -143,7 +145,7 @@ class InputAutomationModuleConfiguration
     
 
     def setInputAutomationModuleInterface(inputAutomationModuleInterface)
-        @logUtil.putF("InputAutomationModuleFactoryInterface : " + (inputAutomationModuleInterface).to_s, self, "setInputAutomationModuleInterface")
+        @logUtil.putF("InputAutomationModuleFactoryInterface : " + (inputAutomationModuleInterface).java_text, self, "setInputAutomationModuleInterface")
         @inputAutomationModuleInterface = inputAutomationModuleInterface
         self.setName(@inputAutomationModuleInterface.getName())
     end

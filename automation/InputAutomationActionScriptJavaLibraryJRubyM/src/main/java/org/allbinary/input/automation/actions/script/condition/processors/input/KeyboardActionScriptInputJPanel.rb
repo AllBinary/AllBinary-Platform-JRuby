@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/DefaultComboBoxModel"
 # require "javax/swing/ComboBoxModel"
 # require "java/awt/Dimension"
@@ -311,8 +313,8 @@ class KeyboardActionScriptInputJPanel < JPanel
 
     def prependText(integer)
         if integer != nil
-            newKey = "&#" + integer.to_s + ";"
-            @textJTextField.setText(newKey + (@textJTextField.getText()).to_s)
+            newKey = "&#" + (integer.to_s).java_text + ";"
+            @textJTextField.setText((newKey).java_text + (@textJTextField.getText()).java_text)
         end
     end
     java_overload :prependText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end

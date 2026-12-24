@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface"
@@ -46,17 +48,17 @@ class GenericProfiles
             length = idFile.read(bytes)
             data = bytes.pack("c*").force_encoding("UTF-8")
             endIndex = (data.rindex(">") || -1)
-            document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...endIndex + 1])
+            document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
             nodeList = document.getElementsByTagName(GenericProfilesData::NAME)
-            @logUtil.putF("Number Of Profiles Specified: " + (nodeList.getLength()).to_s, self, "Contructor")
+            @logUtil.putF("Number Of Profiles Specified: " + (nodeList.getLength()).java_text, self, "Contructor")
             if nodeList != nil
                 self.initProfiles(nodeList.item(0))
             else
-                raise StandardError.new((::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::GenericProfileActionData::NAME).to_s + " Name Node Node Children")
+                raise StandardError.new((::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::GenericProfileActionData::NAME).java_text + " Name Node Node Children")
             end
             @logUtil.putF("Loaded: " + (@hashMap.size()).to_s + " Configuration Profile Actions", self, "Contructor")
         else
-            @logUtil.putF("No Generic Profile: " + fileName, self, "Contructor")
+            @logUtil.putF("No Generic Profile: " + (fileName).java_text, self, "Contructor")
         end
         self.getDefaultListModelHelper().initDefaultModelList()
     end
@@ -65,13 +67,15 @@ class GenericProfiles
     # throws Exception
     def initProfiles(node)
         nodeList = node.getChildNodes()
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             profileNameNode = nodeList.item(index)
             if profileNameNode.getNodeName().compareTo(GenericProfileData::NAME) == 0
                 genericProfile = GenericProfile.new(profileNameNode)
                 @hashMap.put(genericProfile.getName(), genericProfile)
                 self.getDefaultListModelHelper().add(genericProfile.getName())
             end
+            index += 1
         end
     end
     java_overload :initProfiles, 1
@@ -88,7 +92,7 @@ class GenericProfiles
         genericProfile = @hashMap.get(name)
         if genericProfile == nil
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-            @logUtil.putF("No Generic Profile Named: " + name + " availability was: " + (@hashMap).to_s, self, commonStrings.GET)
+            @logUtil.putF("No Generic Profile Named: " + (name).java_text + " availability was: " + (@hashMap).java_text, self, commonStrings.GET)
         end
         return genericProfile
     end
@@ -121,9 +125,11 @@ class GenericProfiles
         set = @hashMap.keySet()
         nameArray = set.toArray()
         size = nameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             genericProfile = @hashMap.get(nameArray[index])
             node.appendChild(genericProfile.toXmlNode(document))
+            index += 1
         end
         return node
     end
@@ -154,8 +160,8 @@ class GenericProfiles
         @java_static_fields_started = true
         const_set(:DEFAULT_PROFILES_PATH, "./modules/configs/profiles/")
         begin
-            const_set(:DEFAULT_PROFILE_ACTIONS_PATH, (GenericProfiles::DEFAULT_PROFILES_PATH).to_s + "actions/")
-            const_set(:DEFAULT_FILE, (GenericProfiles::DEFAULT_PROFILES_PATH).to_s + "profiles.xml")
+            const_set(:DEFAULT_PROFILE_ACTIONS_PATH, (GenericProfiles::DEFAULT_PROFILES_PATH).java_text + "actions/")
+            const_set(:DEFAULT_FILE, (GenericProfiles::DEFAULT_PROFILES_PATH).java_text + "profiles.xml")
         rescue StandardError
             @java_static_fields_started = false
             raise

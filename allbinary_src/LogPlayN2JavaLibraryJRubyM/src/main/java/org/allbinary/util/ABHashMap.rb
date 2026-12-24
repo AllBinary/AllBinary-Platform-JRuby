@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/util/HashMap"
 # require "java/util/Map"
 # require "java/util/Set"

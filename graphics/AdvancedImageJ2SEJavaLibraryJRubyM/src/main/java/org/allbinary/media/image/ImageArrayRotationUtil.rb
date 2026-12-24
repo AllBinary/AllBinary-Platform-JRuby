@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/io/IOException"
 
@@ -50,10 +52,12 @@ class ImageArrayRotationUtil
         end
         generatedBufferedImage = nil
         bufferedImageArray = imageProcessorInput.getBufferedImageArray()
-        (0...bufferedImageArray.length).each do |index|
-            @logUtil.putF(@TOTAL_ANGLE + (totalAngle).to_s, self, @commonStrings.RUN)
+        index = 0
+        while index < bufferedImageArray.length
+            @logUtil.putF((@TOTAL_ANGLE).java_text + (totalAngle).to_s, self, @commonStrings.RUN)
             generatedBufferedImage = ImageJ2SERotationUtil.getInstance().getRotatedImage(bufferedImageArray[index], totalAngle.to_i)
             visitor.visit(generatedBufferedImage, input, index)
+            index += 1
         end
     end
 

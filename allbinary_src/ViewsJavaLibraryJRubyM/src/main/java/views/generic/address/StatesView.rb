@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.address
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Views; module Generic; module Address
@@ -37,7 +39,7 @@ class StatesView
     def toXmlNode(document)
         begin
             node = document.createElement(::Org::Allbinary::Business::User::Address::StreetAddressData::STATES)
-            statesFile = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().LINEDATAPATH).to_s + "states.txt"
+            statesFile = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().LINEDATAPATH).java_text + "states.txt"
             lineReader = ::Org::Allbinary::Logic::Io::LineReader.new(statesFile)
             while lineReader.hasNext()
                 option = lineReader.next_()

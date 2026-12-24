@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form.item
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/visitor/Visitor"
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item

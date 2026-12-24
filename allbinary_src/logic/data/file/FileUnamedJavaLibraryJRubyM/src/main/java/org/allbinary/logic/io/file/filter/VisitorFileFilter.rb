@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.filter
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileFilter"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Filter

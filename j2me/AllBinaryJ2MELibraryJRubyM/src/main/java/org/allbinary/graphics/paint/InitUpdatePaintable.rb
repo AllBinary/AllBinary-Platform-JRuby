@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.paint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/InitUpdatePaintableInterface"
 require "org/allbinary/graphics/paint/Paintable"
 

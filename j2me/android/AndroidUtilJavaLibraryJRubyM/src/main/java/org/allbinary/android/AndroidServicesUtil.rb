@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.android
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/List"
 
 module ::Org; module Allbinary; module Android
@@ -46,15 +48,17 @@ class AndroidServicesUtil
         serviceComponent = nil
         serviceName = nil
         size = runningServicesList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             runningServiceInfo = runningServicesList.get(index)
             serviceComponent = runningServiceInfo.service
             serviceName = serviceComponent.to_s
             if (serviceName.index(name) || -1) >= 0
                 return true
             end
+            index += 1
         end
-        @logUtil.putF(@SERVICE_NOT_FOUND_RUNNING + name, self, @IS_SERVICE_RUNNING)
+        @logUtil.putF((@SERVICE_NOT_FOUND_RUNNING).java_text + (name).java_text, self, @IS_SERVICE_RUNNING)
         return false
     end
 

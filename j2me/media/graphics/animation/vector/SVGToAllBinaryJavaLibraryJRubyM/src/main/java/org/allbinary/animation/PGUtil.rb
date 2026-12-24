@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -16,9 +18,10 @@ class PGUtil
     def flattenCubicBezier(x0, y0, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
         fixedPoint = FixedPoint.getInstance()
         steps = 10
-        (1..steps).each do |i|
+        i = 1
+        while i <= steps
             t = fixedPoint.div(fixedPoint.toFixed((i).to_f), fixedPoint.toFixed(steps))
-            mt = fixedPoint.ONE - t
+            mt = ((((fixedPoint.ONE - t) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             mt3 = fixedPoint.mul(fixedPoint.mul(mt, mt), mt)
             mt2t3 = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t)
             mtt23 = 3 * fixedPoint.mul(fixedPoint.mul(mt, t), t)
@@ -28,8 +31,9 @@ class PGUtil
             if count[0] < maxPoints
                 outX[count[0]] = x
                 outY[count[0]] = y
-                count[0] += 1
+                count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            i = ((((i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 

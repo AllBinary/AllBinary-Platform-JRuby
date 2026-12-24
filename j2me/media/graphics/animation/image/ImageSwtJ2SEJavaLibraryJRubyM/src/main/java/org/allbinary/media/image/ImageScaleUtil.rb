@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -56,7 +58,7 @@ class ImageScaleUtil
         height = originalImage.getHeight()
         scaleX = scaleNominatorX / scaleDenominatorX
         scaleY = scaleNominatorY / scaleDenominatorY
-        scaledImage = @imageCopyUtil.createImageWH(originalImage, ((scaleX * (width).to_f)).to_i, ((scaleY * (height).to_f)).to_i, mutable)
+        scaledImage = @imageCopyUtil.createImageWH(originalImage, ((scaleX * (width).to_f)).java_d2i, ((scaleY * (height).to_f)).java_d2i, mutable)
         return scaledImage
     end
     
@@ -71,7 +73,7 @@ class ImageScaleUtil
     def scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, mutable)
         width = originalImage.getWidth()
         height = originalImage.getHeight()
-        scaledImage = @imageCopyUtil.createImageWH(originalImage, ((scaleX * (width).to_f)).to_i, ((scaleY * (height).to_f)).to_i, mutable)
+        scaledImage = @imageCopyUtil.createImageWH(originalImage, ((scaleX * (width).to_f)).java_d2i, ((scaleY * (height).to_f)).java_d2i, mutable)
         originalImageArray[0] = scaledImage
     end
 

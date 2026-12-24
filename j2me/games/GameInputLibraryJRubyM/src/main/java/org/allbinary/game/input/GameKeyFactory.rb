@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input
 
@@ -21,7 +23,7 @@ class GameKeyFactory
     attr_accessor :NONE, :UP, :DOWN, :LEFT, :RIGHT, :KEY_POUND, :KEY_STAR, :KEY_NUM0, :KEY_NUM1, :KEY_NUM2, :KEY_NUM3, :KEY_NUM4, :KEY_NUM5, :KEY_NUM6, :KEY_NUM7, :KEY_NUM8, :KEY_NUM9, :GAME_A, :GAME_B, :GAME_C, :GAME_D, :FIRE, :LEVEL_DOWN, :LEVEL_UP
 
     def jfields_org_allbinary_game_input_GameKeyFactory
-        @NONE = GameKey.new(InputFactory.getInstance().MAX - 1, "None")
+        @NONE = GameKey.new(((((InputFactory.getInstance().MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "None")
         @UP = GameKey.new(::Javax::Microedition::Lcdui::Canvas::UP, ::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().UP)
         @DOWN = GameKey.new(::Javax::Microedition::Lcdui::Canvas::DOWN, ::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().DOWN)
         @LEFT = GameKey.new(::Javax::Microedition::Lcdui::Canvas::LEFT, ::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().LEFT)
@@ -43,8 +45,8 @@ class GameKeyFactory
         @GAME_C = GameKey.new(::Javax::Microedition::Lcdui::Canvas::GAME_C, "Game C")
         @GAME_D = GameKey.new(::Javax::Microedition::Lcdui::Canvas::GAME_D, "Game D")
         @FIRE = GameKey.new(::Javax::Microedition::Lcdui::Canvas::FIRE, ::Org::Allbinary::StringPackage::CommonPhoneStrings.getInstance().FIRE)
-        @LEVEL_DOWN = GameKey.new(::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 1, "Cheat Level Up")
-        @LEVEL_UP = GameKey.new(::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 2, "Cheat Level Down")
+        @LEVEL_DOWN = GameKey.new(((((::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Cheat Level Up")
+        @LEVEL_UP = GameKey.new(((((::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Cheat Level Down")
     end
 
     def initialize

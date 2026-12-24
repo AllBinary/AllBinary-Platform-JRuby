@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventConfigurationInterface"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Configuration; module User; module Event
@@ -54,7 +56,7 @@ class UserEmailEventConfiguration
         self.setName(hashMap.get(UserEmailEventConfigurationData::NAME))
         self.setEventListenerClassPath(hashMap.get(UserEmailEventConfigurationData::LISTENER_CLASSPATH))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
-            @logUtil.putF("Log: " + (self.log()).to_s, self, " Constructor")
+            @logUtil.putF("Log: " + (self.log()).java_text, self, " Constructor")
         end
     end
     
@@ -84,7 +86,7 @@ class UserEmailEventConfiguration
     
 
     def log()
-        return "\nUser Email Event Log Info:" + "\nName: " + self.getName() + "\nEventListenerClassPath: " + (self.getEventListenerClassPath()).to_s
+        return "\nUser Email Event Log Info:" + "\nName: " + (self.getName()).java_text + "\nEventListenerClassPath: " + (self.getEventListenerClassPath()).java_text
     end
     java_overload :log, 0
 end

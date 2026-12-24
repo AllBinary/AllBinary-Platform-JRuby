@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "admin/tags/TableTag"
 
 module ::Admin; module Tags

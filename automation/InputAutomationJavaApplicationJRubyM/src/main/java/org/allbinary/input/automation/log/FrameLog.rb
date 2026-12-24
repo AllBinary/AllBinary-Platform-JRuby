@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.log
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module Log
 
@@ -40,8 +42,10 @@ class FrameLog
 
     def addActions(vectorOfStrings)
         size = vectorOfStrings.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             self.addAction(vectorOfStrings.get(index))
+            index += 1
         end
     end
     

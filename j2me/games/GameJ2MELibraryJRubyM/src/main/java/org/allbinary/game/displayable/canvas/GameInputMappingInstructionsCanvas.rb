@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/displayable/canvas/GameCommandCanvas"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas
@@ -53,8 +55,8 @@ class GameInputMappingInstructionsCanvas < GameCommandCanvas
         halfWidth = @displayInfo.getLastHalfWidth()
         beginWidth = (graphics.getFont().stringWidth(@TITLE) >> 1)
         graphics.setColor(@foregroundColor)
-        graphics.drawString(@TITLE, halfWidth - beginWidth, @fontHeight, @anchor)
-        @drawStringUtil.drawCenterStrings(graphics, @instructions, @displayInfo.getLastWidth(), @fontHeight, halfWidth, 3 * @fontHeight)
+        graphics.drawString(@TITLE, ((((halfWidth - beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @fontHeight, @anchor)
+        @drawStringUtil.drawCenterStrings(graphics, @instructions, @displayInfo.getLastWidth(), @fontHeight, halfWidth, ((((3 * @fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         GameInputMappingInstructionsCanvas.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

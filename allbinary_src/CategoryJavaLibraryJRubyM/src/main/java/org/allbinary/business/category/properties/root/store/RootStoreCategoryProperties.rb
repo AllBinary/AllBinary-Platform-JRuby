@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.properties.root.store
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/business/category/properties/CategoryPropertiesInterface"
 require "org/allbinary/business/category/properties/root/RootCategoryPropertiesInterface"
@@ -111,10 +113,10 @@ class RootStoreCategoryProperties
     def initPath()
         transformInfoHttpStoreInterface = @transformInfoInterface
         storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
-        postPath = storeFrontInterface.getCurrentHostNamePath() + storeFrontInterface.getCategoryPath()
+        postPath = (storeFrontInterface.getCurrentHostNamePath()).java_text + (storeFrontInterface.getCategoryPath()).java_text
         httpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest()
-        @webAppAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((httpServletRequest.getContextPath()).to_s + postPath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-        self.setRootFilePath(::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).to_s + postPath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
+        @webAppAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((httpServletRequest.getContextPath()).java_text + (postPath).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        self.setRootFilePath(::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (postPath).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
     end
     java_overload :initPath, 0
     
@@ -175,7 +177,7 @@ class RootStoreCategoryProperties
     
 
     def getFileName()
-        return self.getValue() + ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP + ::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION
+        return (self.getValue()).java_text + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + (::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION).java_text
     end
     java_overload :getFileName, 0
     

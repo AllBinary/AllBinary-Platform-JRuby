@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.weapon.mine
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/weapon/SimpleWeaponLayer"
 
 module ::Org; module Allbinary; module Game; module Ag; module Layer; module Weapon; module Mine
@@ -34,7 +36,7 @@ class MineLayer < ::Org::Allbinary::Game::Layer::Weapon::SimpleWeaponLayer
     
 
     def initXYZ(x, y, z)
-        self.setPosition(x + 5, y + 5, z)
+        self.setPosition(((((x + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
         @viewPositionEventHandler.addListener(self)
         ::Org::Allbinary::Media::Audio::SecondaryPlayerQueueFactory.getInstance().add(::Org::Allbinary::Ag::Weapon::Media::Audio::DropWeaponSound.getInstance())
     end

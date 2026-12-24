@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.physics.movement
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/physics/movement/BasicConstantVelocityMovement"
 
 module ::Org; module Allbinary; module Physics; module Movement
@@ -31,7 +33,7 @@ class OscillateVelocityMovement < BasicConstantVelocityMovement
     
 
     def initialize(speedBasicDecimal, oscillateMin, oscillateMax)
-        super(speedBasicDecimal, ::Org::Allbinary::Game::Physics::Velocity::VelocityProperties.new(((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), ((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })))
+        super(speedBasicDecimal, ::Org::Allbinary::Game::Physics::Velocity::VelocityProperties.new(((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }), ((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })))
         jfields_org_allbinary_physics_movement_OscillateVelocityMovement
         @oscillateMin = oscillateMin
         @oscillateMax = oscillateMax
@@ -47,10 +49,10 @@ class OscillateVelocityMovement < BasicConstantVelocityMovement
             @oscillatePositive = false
         end
         if @oscillatePositive
-            @oscillate += 1
+            @oscillate = ((((@oscillate + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.getVelocityProperties().getVelocityXBasicDecimalP().addint(2000)
         else
-            @oscillate -= 1
+            @oscillate = ((((@oscillate - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.getVelocityProperties().getVelocityXBasicDecimalP().subtractint(2000)
         end
     end

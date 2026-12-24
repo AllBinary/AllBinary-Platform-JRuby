@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.directory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/io/file/visitor/IncludeFileExtensionsBooleanFileVisitor"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Directory
@@ -95,7 +97,7 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor < ::Org::Allbi
         list.add(commonFileStrings.JAVA)
         filePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java"
         result = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.new(list).visit(::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromRawPath(filePath))
-        puts(filePath + " is Tracked: " + (result).to_s)
+        puts((filePath).java_text + " is Tracked: " + (result).to_s)
     end
 end
 

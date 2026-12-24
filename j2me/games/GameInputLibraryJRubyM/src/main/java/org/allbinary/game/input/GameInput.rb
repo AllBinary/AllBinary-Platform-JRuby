@@ -15,6 +15,7 @@
 # package org.allbinary.game.input
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input
 
@@ -78,7 +79,7 @@ class GameInput
         list = @gameKeyEventList
         gameKeyEvent = nil
         index = list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             gameKeyEvent = list.objectArray[index]
             if gameKeyEvent.getSourceId() != 1
                 list.removeAt(index)
@@ -93,14 +94,16 @@ class GameInput
         removeList = @removalGameKeyEventList
         list = @gameKeyEventList
         size = removeList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = removeList.objectArray[index]
             index2 = list.size()
-            while (index2 -= 1) >= 0
+            while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 if list.objectArray[index2] == anyType
                     list.removeAt(index2)
                 end
             end
+            index += 1
         end
         removeList.clear()
         end

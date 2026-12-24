@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.hud.basic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 
 module ::Org; module Allbinary; module Game; module Layer; module Hud; module Basic
@@ -41,9 +43,9 @@ class LapWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.delete(0, stringBuffer.length())
         stringBuffer.append(@LAP_STR)
-        stringBuffer.appendint(((lapInfo.getCurrentLap()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((lapInfo.getCurrentLap()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         stringBuffer.append(@OF_STR)
-        stringBuffer.appendint(((lapInfo.getTotalLaps()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((lapInfo.getTotalLaps()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         @string = stringBuffer.to_s
     end
     java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Hud::LapInfo)) end

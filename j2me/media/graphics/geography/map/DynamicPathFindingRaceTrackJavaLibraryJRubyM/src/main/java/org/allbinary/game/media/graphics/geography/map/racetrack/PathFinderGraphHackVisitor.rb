@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor"
 
 module ::Org; module Allbinary; module Game; module Media; module Graphics; module Geography; module Map; module Racetrack
@@ -46,16 +48,18 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
     def fixStart(graph, startPathFindingNodeList)
         geographicMapCellPositionFactory = @geographicMapInterface.getGeographicMapCellPositionFactory()
         tiledLayer = @geographicMapInterface.getAllBinaryTiledLayer()
-        (startPathFindingNodeList.size() - 1).step(0, -(1)) do |index|
+        index = ((((startPathFindingNodeList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             startPathFindingNode = startPathFindingNodeList.get(index)
             geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
             column = geographicMapCellPosition.getColumn()
             row = geographicMapCellPosition.getRow()
-            nextRow = row + 1
+            nextRow = ((((row + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if tiledLayer.isOnTileLayer(column, nextRow)
                 geographicMapCellPositionNeighbor = geographicMapCellPositionFactory.getAt(column, nextRow)
                 graph.removeEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fixStart, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::Graph::SimpleWeightedGraph)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
@@ -65,17 +69,19 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
     def fixEnd(graph, endPathFindingNodeList)
         geographicMapCellPositionFactory = @geographicMapInterface.getGeographicMapCellPositionFactory()
         tiledLayer = @geographicMapInterface.getAllBinaryTiledLayer()
-        (endPathFindingNodeList.size() - 1).step(0, -(1)) do |index|
+        index = ((((endPathFindingNodeList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             endPathFindingNode = endPathFindingNodeList.get(index)
             geographicMapCellPosition = endPathFindingNode.geographicMapCellPosition
             graph.addVertex(geographicMapCellPosition)
             column = geographicMapCellPosition.getColumn()
             row = geographicMapCellPosition.getRow()
-            nextRow = row + 1
+            nextRow = ((((row + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if tiledLayer.isOnTileLayer(column, nextRow)
                 geographicMapCellPositionNeighbor = geographicMapCellPositionFactory.getAt(column, nextRow)
                 graph.addEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fixEnd, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::Graph::SimpleWeightedGraph)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
@@ -86,9 +92,10 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
         geographicMapCellPositionFactory = @geographicMapInterface.getGeographicMapCellPositionFactory()
         raceTrackGeographicMap = @geographicMapInterface
         _CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
-        (_CellPositionArray.length - 1).step(0, -(1)) do |index|
+        index = ((((_CellPositionArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             overPassGeographicMapCellPosition = _CellPositionArray[index]
-            @logUtil.putF("Fixing Over Pass: " + (overPassGeographicMapCellPosition.getColumn()).to_s + ", " + (overPassGeographicMapCellPosition.getRow()).to_s, self, "fixOverPassEdges")
+            @logUtil.putF("Fixing Over Pass: " + (overPassGeographicMapCellPosition.getColumn()).java_text + ", " + (overPassGeographicMapCellPosition.getRow()).java_text, self, "fixOverPassEdges")
             underPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow())
             rightUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() + 1, overPassGeographicMapCellPosition.getRow())
             leftUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() - 1, overPassGeographicMapCellPosition.getRow())
@@ -97,6 +104,7 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
             graph.addVertex(overPassGeographicMapCellPosition)
             graph.addEdge(overPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
             graph.addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fixOverPassEdges, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::Graph::SimpleWeightedGraph)) end
@@ -104,7 +112,8 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
 
     # throws Exception
     def fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
-        (startPathFindingNodeList.size() - 1).step(0, -(1)) do |index|
+        index = ((((startPathFindingNodeList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             endPathFindingNode = endPathFindingNodeList.get(index)
             startPathFindingNode = startPathFindingNodeList.get(index)
             if ::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMapUtil.getInstance().isSameCellPosition(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)
@@ -113,6 +122,7 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
                     pathList.addAt(0, startPathFindingNode.geographicMapCellPosition)
                 end
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         self.removeOverPassEdges(pathList)
     end
@@ -124,13 +134,15 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
         geographicMapCellPositionFactory = @geographicMapInterface.getGeographicMapCellPositionFactory()
         raceTrackGeographicMap = @geographicMapInterface
         _CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
-        (_CellPositionArray.length - 1).step(0, -(1)) do |index|
+        index = ((((_CellPositionArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             overPassGeographicMapCellPosition = _CellPositionArray[index]
             underPassGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow())
             indexOf = pathList.indexOf(overPassGeographicMapCellPosition)
             if indexOf != -1
                 pathList.set(indexOf, underPassGeographicMapCellPosition)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :removeOverPassEdges, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end

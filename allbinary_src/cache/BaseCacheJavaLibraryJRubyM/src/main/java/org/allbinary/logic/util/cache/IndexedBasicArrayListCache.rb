@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.cache
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -53,8 +55,10 @@ class IndexedBasicArrayListCache < BaseBasicArrayListCache
     def init(size)
         if @size < size
             @list.ensureCapacity(size)
-            (size - 1).step(@size, -(1)) do |index|
+            index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= @size
                 self.addDefault()
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             @size = size
         end

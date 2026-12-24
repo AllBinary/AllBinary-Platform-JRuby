@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Form
 
@@ -39,10 +41,12 @@ class AssignWaypointsUtil
         begin
             list = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList()
             unitWaypointBehavior = unitLayer.getWaypointBehavior()
-            (list.size() - 1).step(0, -(1)) do |index|
+            index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 ownedWaypointLayer = list.get(index)
                 @WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer)
                 unitWaypointBehavior.onWaypointEvent(@WAYPOINT_EVENT)
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             waypointLayer = PrimaryWaypointHelper.getInstance().getWaypointLayer()
             if waypointLayer != ::Org::Allbinary::Game::Layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER

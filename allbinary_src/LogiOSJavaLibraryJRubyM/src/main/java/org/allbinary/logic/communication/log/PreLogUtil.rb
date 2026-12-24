@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
@@ -37,15 +39,15 @@ class PreLogUtil
             className = String.new(anyType.class.java_name)
         end
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        print(LOG_SUCCESS)
-        puts(message)
+        print((LOG_SUCCESS).java_text)
+        puts((message).java_text)
     end
     
 
     def self.putSE(specialMessage, className, functionName, exception)
         message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
-        print(LOG_SUCCESS)
-        puts(message)
+        print((LOG_SUCCESS).java_text)
+        puts((message).java_text)
     end
 
     def self.java_static_fields

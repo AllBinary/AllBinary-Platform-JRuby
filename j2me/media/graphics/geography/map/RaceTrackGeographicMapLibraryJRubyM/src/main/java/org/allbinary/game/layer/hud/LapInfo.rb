@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.hud
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Hud
 
@@ -34,7 +36,7 @@ class LapInfo
     
 
     def add()
-        @numberOfLaps += 1
+        @numberOfLaps = ((((@numberOfLaps + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 

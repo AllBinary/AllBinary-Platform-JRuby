@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 # require "java/net/URI"
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.visitor
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/visitor/VisitorInterface"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Visitor
@@ -32,7 +34,7 @@ class BooleanFileVisitor
     def initialize(filterStringBasicArrayList)
         jfields_org_allbinary_logic_io_file_visitor_BooleanFileVisitor
         self.setFilterStringBasicArrayList(filterStringBasicArrayList)
-        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Filter BasicArrayList: " + self.getFilterStringBasicArrayList().to_s, self, @commonStrings.CONSTRUCTOR)
+        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Filter BasicArrayList: " + (self.getFilterStringBasicArrayList().to_s).java_text, self, @commonStrings.CONSTRUCTOR)
     end
     
 
@@ -45,11 +47,13 @@ class BooleanFileVisitor
         list = self.getFilterStringBasicArrayList()
         size = list.size()
         nextFileFilterString = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextFileFilterString = list.get(index)
             if self.visit(file, nextFileFilterString)
                 return true
             end
+            index += 1
         end
         return false
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form.item.validation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidatorBase"
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item; module Validation
@@ -58,7 +60,7 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
         textLength = string.length
         if textLength > 0 && textLength < @maxChars
             begin
-                Integer(@textFieldItem.getString())
+                Integer(@textFieldItem.getString(), 10)
             rescue ArgumentError => e
                 result = ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().FALSE
             end
@@ -79,12 +81,12 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
         string = @textFieldItem.getString()
         textLength = string.length
         label = @textFieldItem.getLabel()
-        name = label[0...label.length - 2]
+        name = label[0...((((label.length - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         smallIntegerSingletonFactory = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance()
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         if textLength > 0 && textLength < @maxChars
             begin
-                number = smallIntegerSingletonFactory.createInstance(Integer(@textFieldItem.getString()))
+                number = smallIntegerSingletonFactory.createInstance(Integer(@textFieldItem.getString(), 10))
                 if number.to_i > @min
                     stringMaker.delete(0, stringMaker.length())
                     list.add(stringMaker.append(name).append(" is to small").to_s)

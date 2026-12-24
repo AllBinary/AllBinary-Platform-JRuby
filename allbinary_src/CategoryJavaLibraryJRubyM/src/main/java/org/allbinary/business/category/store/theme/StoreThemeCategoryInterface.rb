@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.store.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/category/CategoryInterface"
 require "org/allbinary/data/tables/TableMappingInterface"
 require "org/allbinary/logic/control/validate/ValidationInterface"

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.weapon
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Weapon
 
@@ -23,7 +25,7 @@ class WeaponLayerArrayLayerCircularStaticPool
     def jfields_org_allbinary_game_layer_weapon_WeaponLayerArrayLayerCircularStaticPool
         @MAX = 5
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstance(@MAX)
-        @WEAPONLAYER_ARRAY = Array.new(@MAX * 2, nil)
+        @WEAPONLAYER_ARRAY = Array.new(((((@MAX * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
         @TWO_WEAPONLAYER_ARRAY = Array.new(@MAX, nil)
         @THREE_WEAPONLAYER_ARRAY = Array.new(@MAX, nil)
     end
@@ -39,10 +41,12 @@ class WeaponLayerArrayLayerCircularStaticPool
     
 
     def init()
-        (0...@MAX).each do |index|
+        index = 0
+        while index < @MAX
             @WEAPONLAYER_ARRAY[index] = Array.new(1, nil)
             @TWO_WEAPONLAYER_ARRAY[index] = Array.new(2, nil)
             @THREE_WEAPONLAYER_ARRAY[index] = Array.new(3, nil)
+            index += 1
         end
         @WEAPONLAYER_ARRAY = @WEAPONLAYER_ARRAY
         @TWO_WEAPONLAYER_ARRAY = @TWO_WEAPONLAYER_ARRAY

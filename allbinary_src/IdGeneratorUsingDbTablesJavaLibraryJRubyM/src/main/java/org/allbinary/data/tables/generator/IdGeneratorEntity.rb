@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.generator
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/generator/IdGeneratorEntityInterface"
 
@@ -50,7 +52,7 @@ class IdGeneratorEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             raise StandardError.new("results do not match")
         end
         value = hashMap.get(@VALUE)
-        return Integer(value)
+        return Integer(value, 10)
     end
     java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     

@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/score/HighScoresBase"
 
 module ::Org; module Allbinary; module Game; module Score

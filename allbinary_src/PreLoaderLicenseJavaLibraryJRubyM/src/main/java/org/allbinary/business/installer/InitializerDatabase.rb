@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.installer
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Map"
 # require "java/util/Set"
 
@@ -54,7 +56,8 @@ class InitializerDatabase
         keys = map.keySet()
         keyArray = keys.toArray()
         size = keyArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             key = keyArray[index]
             values = map.get(key)
             hashMap.put(String.new(key), String.new(values[0]))
@@ -64,6 +67,7 @@ class InitializerDatabase
             stringBuffer.append(" Value: ")
             stringBuffer.append(values[0])
             @logUtil.putF(stringBuffer.to_s, self, "getFormData()")
+            index += 1
         end
         self.getFormData(abeClientInformation, hashMap)
     end

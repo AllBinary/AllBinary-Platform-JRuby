@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/ActionEvent"
 require "org/allbinary/input/automation/actions/script/ProfileActionScriptItem"
 require "org/allbinary/input/automation/actions/script/condition/processors/ProfileActionScriptProcessorInterface"

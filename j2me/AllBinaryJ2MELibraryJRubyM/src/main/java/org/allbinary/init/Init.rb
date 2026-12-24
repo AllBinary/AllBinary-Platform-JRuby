@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.init
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/init/InitInterface"
 
 module ::Org; module Allbinary; module Init

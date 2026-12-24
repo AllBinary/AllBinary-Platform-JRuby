@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.combat.destroy
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/destroy/DestroyableInterface"
 
 module ::Org; module Allbinary; module Game; module Combat; module Destroy

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/generic/user/UserView"
@@ -38,7 +40,7 @@ class DeleteValidationUserView < UserView
         hashMap = ::Org::Allbinary::Logic::Communication::Http::Request::RequestParams.new(httpServletRequest).toHashMap()
         @userName = ::Org::Allbinary::Business::User::Username::UserName.new(hashMap).get()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("User Name: " + @userName, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("User Name: " + (@userName).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     

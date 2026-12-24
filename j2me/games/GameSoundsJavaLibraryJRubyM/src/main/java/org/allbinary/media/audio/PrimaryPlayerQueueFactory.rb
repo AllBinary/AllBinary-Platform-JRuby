@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Audio
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/building/event/BuildingEventListenerInterface"
 require "org/allbinary/layer/event/ScrollMapEventListenerInterface"
 
@@ -82,18 +84,22 @@ class VisibleCellPositionsSingleton
     
 
     def addStationaryCellPositions(list)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             cellPosition = list.get(index)
             @stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :addStationaryCellPositions, 1
     
 
     def removeStationaryCellPositions(list)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             cellPosition = list.get(index)
             @stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] -= 1
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :removeStationaryCellPositions, 1
@@ -104,13 +110,17 @@ class VisibleCellPositionsSingleton
             temp = @currentlyVisibleCellPositions
             @currentlyVisibleCellPositions = @visibleCellPositions
             @visibleCellPositions = temp
-            (@visibleCellPositions.length - 1).step(0, -(1)) do |index|
-                (@visibleCellPositions[0].length - 1).step(0, -(1)) do |index2|
+            index = ((((@visibleCellPositions.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
+                index2 = ((((@visibleCellPositions[0].length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                while index2 >= 0
                     @visibleCellPositions[index][index2] = @stationaryVisibleCellPositions[index][index2]
+                    index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
-        @currentIndex += 1
+        @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if @currentIndex > 10
             @currentIndex = 0
         end
@@ -129,9 +139,11 @@ class VisibleCellPositionsSingleton
     
 
     def addCellPositions(list)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             cellPosition = list.get(index)
             @visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :addCellPositions, 1

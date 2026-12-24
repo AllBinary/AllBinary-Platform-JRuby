@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.advertisement.search.category
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/advertisement/search/category/AdvertisementCategoryInterface"
 
 module ::Org; module Allbinary; module Business; module Advertisement; module Search; module Category

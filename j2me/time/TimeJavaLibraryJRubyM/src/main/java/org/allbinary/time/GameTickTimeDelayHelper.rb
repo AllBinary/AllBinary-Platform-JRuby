@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.time
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module TimePackage
 
@@ -50,7 +52,7 @@ class GameTickTimeDelayHelper
     
 
     def getTimeFromStart()
-        return @startTime - @lastStartTime
+        return ((jw = (@startTime - @lastStartTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
 end
 

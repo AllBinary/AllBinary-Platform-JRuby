@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/LayerProcessorInterface"
 
 module ::Org; module Allbinary; module Layer
@@ -59,8 +61,10 @@ class LayerProcessor
     def process(allBinaryLayerManager)
         layerManager = self.getLayerManager()
         size = layerManager.getSize()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             self.processAt(allBinaryLayerManager, layerManager.getLayerAt(index), index)
+            index += 1
         end
     end
     java_overload :process, 1

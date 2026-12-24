@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.font
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/MyFontProcessor"
 
 module ::Org; module Allbinary; module Graphics; module Font

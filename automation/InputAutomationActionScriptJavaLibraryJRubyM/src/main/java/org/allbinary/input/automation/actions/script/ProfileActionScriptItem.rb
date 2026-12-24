@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/ActionEvent"
 # require "java/awt/event/ActionListener"
 # require "javax/swing/JPopupMenu"
@@ -48,7 +50,7 @@ class ProfileActionScriptItem < DefaultMutableTreeNode
         ProfileActionScriptItem.superclass.instance_method(:initialize).bind(self).call(label)
         jfields_org_allbinary_input_automation_actions_script_ProfileActionScriptItem
         self.init()
-        @logUtil.putF("Label: " + label, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF("Label: " + (label).java_text, self, @commonStrings.CONSTRUCTOR)
     end
     
 
@@ -56,7 +58,7 @@ class ProfileActionScriptItem < DefaultMutableTreeNode
         ProfileActionScriptItem.superclass.instance_method(:initialize).bind(self).call(label)
         jfields_org_allbinary_input_automation_actions_script_ProfileActionScriptItem
         self.init()
-        @logUtil.putF("Label: " + label, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF("Label: " + (label).java_text, self, @commonStrings.CONSTRUCTOR)
     end
     
 

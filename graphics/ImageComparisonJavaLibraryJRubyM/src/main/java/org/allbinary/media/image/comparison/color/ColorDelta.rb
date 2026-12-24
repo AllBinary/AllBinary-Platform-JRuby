@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison.color
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/CacheableInterface"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison; module Color

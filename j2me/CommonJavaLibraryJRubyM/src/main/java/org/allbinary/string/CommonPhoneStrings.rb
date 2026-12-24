@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.string
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 
 module ::Org; module Allbinary; module StringPackage

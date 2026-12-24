@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.event.handler
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; module Handler
 
@@ -47,10 +49,12 @@ class EmailEventHandlerUtil
         userEmailEventHandler = UserEmailEventHandler.new()
         userEmailEventHandler.addListener(::Org::Allbinary::Logic::Communication::Smtp::Event::Modules::Log::LogUserEmailEventListenerModule.new())
         size = userVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             userInterface = userVector.get(index)
             vector = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)
             userEmailEventHandler.addListener(vector)
+            index += 1
         end
         return userEmailEventHandler
     end

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.generic.page
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Customizer; module Generic; module Page
@@ -33,7 +35,7 @@ class PageView < ::Views::Business::Context::Modules::Storefront::HttpStoreCompo
         super(transformInfoInterface)
         jfields_views_business_context_modules_storefront_customizer_generic_page_PageView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     

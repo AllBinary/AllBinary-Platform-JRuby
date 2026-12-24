@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.tools
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools
 
@@ -30,7 +32,7 @@ class GraphicItemBuilder
         if (graphicItemName <=> PointsDomUtil.getInstance().LINES) == 0
             return LinesGraphicItem.new(node)
         else
-            raise StandardError.new("Graphic Item Does Not Exist: " + graphicItemName)
+            raise StandardError.new("Graphic Item Does Not Exist: " + (graphicItemName).java_text)
         end
     end
 end

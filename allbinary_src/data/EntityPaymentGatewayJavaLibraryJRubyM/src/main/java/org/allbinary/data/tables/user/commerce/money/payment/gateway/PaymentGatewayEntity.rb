@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/money/payment/gateway/PaymentGatewayEntityInterface"
 
@@ -132,7 +134,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.put("Command Failed for paymentType: " + paymentType.getName(), self, "getPaymentGatewayInterface", e)
+                @logUtil.put("Command Failed for paymentType: " + (paymentType.getName()).java_text, self, "getPaymentGatewayInterface", e)
             end
             return nil
         end
@@ -147,10 +149,12 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             if paymentGatewayNameVector != nil
                 paymentGatewayVector = ::Org::Allbinary::Util::BasicArrayListD.new()
                 size = paymentGatewayNameVector.size()
-                (0...size).each do |i|
+                i = 0
+                while i < size
                     paymentTypeString = paymentGatewayNameVector.get(i)
                     paymentType = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentTypeUtil.getInstance().get(paymentTypeString)
                     paymentGatewayVector.add(paymentType)
+                    i += 1
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
                     @logUtil.putF(@commonStrings.SUCCESS, self, "findPaymentTypeVectorByStore()")

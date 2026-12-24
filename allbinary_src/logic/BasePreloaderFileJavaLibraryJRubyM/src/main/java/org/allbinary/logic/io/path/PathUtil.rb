@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.path
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module Path
 
@@ -94,7 +96,7 @@ class PathUtil
         if stringValidationUtil.isEmpty(path)
             return false
         end
-        if path[path.length - 1] == @abPathData.SEPARATORCHAR
+        if path[((((path.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == @abPathData.SEPARATORCHAR
             return true
         else
             return false
@@ -104,7 +106,7 @@ class PathUtil
 
     def adjustStart(path)
         if !(self.isValidStart(path))
-            path = (@abPathData.SEPARATOR).to_s + path
+            path = (@abPathData.SEPARATOR).java_text + (path).java_text
         end
         return path
     end
@@ -112,7 +114,7 @@ class PathUtil
 
     def adjustEnd(path)
         if !(self.isValidEnd(path))
-            path = path + (@abPathData.SEPARATOR).to_s
+            path = (path).java_text + (@abPathData.SEPARATOR).java_text
         end
         return path
     end
@@ -139,8 +141,8 @@ class PathUtil
         if endIndex < 0
             return AbPath.createAbPath()
         end
-        if path.length == endIndex + 1
-            return self.removeNameFromPath(path[0...endIndex - 1])
+        if path.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            return self.removeNameFromPath(path[0...((((endIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
         else
             pathWithoutName = path[0...endIndex]
             return AbPath.new(pathWithoutName, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)

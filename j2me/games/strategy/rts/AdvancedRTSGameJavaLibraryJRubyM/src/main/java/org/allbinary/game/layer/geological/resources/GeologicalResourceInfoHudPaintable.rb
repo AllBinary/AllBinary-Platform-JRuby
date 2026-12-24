@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.geological.resources
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable"
 
 module ::Org; module Allbinary; module Game; module Layer; module Geological; module Resources
@@ -49,9 +51,9 @@ class GeologicalResourceInfoHudPaintable < ::Org::Allbinary::Game::Layer::Waypoi
         list = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
         total = 0
         index = list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             geographicMapCellPosition = list.get(index)
-            total += geographicMapCellPosition.getGeologicalResource().getTotal()
+            total = ((((total + geographicMapCellPosition.getGeologicalResource().getTotal()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @keyvalueDrawString.update(self.getPrimitiveLongUtil().getCharArray(total), self.getPrimitiveLongUtil().getCurrentTotalDigits())
     end
@@ -60,7 +62,7 @@ class GeologicalResourceInfoHudPaintable < ::Org::Allbinary::Game::Layer::Waypoi
 
     def paint(graphics)
         GeologicalResourceInfoHudPaintable.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
-        @keyvalueDrawString.paint(graphics, (@y + @fontHeight))
+        @keyvalueDrawString.paint(graphics, (((((@y + @fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 

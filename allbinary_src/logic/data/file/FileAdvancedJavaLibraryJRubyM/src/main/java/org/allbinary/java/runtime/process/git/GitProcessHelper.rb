@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.java.runtime.process.git
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 # require "java/nio/charset/StandardCharsets"
 # require "java/util/List"
@@ -61,14 +63,16 @@ class GitProcessHelper
         files = ::JavaRuntime::Util::ArrayList.new()
         start = 0
         relativePath = nil
-        (0...output.length).each do |index|
+        index = 0
+        while index < output.length
             if output[index] == 0
-                relativePath = output, start, index - start, StandardCharsets::UTF_8.pack("c*").force_encoding("UTF-8")
+                relativePath = output, start, ((((index - start) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StandardCharsets::UTF_8.pack("c*").force_encoding("UTF-8")
                 if relativePath.end_with?(suffix)
                     files.add(relativePath)
                 end
-                start = index + 1
+                start = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index += 1
         end
         return files
     end

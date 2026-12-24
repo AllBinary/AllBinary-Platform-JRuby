@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.unit
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/SteeringVisitor"
 require "org/allbinary/game/layer/unit/UnitWaypointBehavior"
 
@@ -99,7 +101,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
     def initRange(weaponRange)
         UnitWaypointBehavior2.superclass.java_super_method(:initRange, 1).bind(self).call(weaponRange)
         @closeRange = weaponRange
-        @sensorRange = weaponRange * 4
+        @sensorRange = ((((weaponRange * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange(@associatedAdvancedRTSGameLayer, @closeRange, @sensorRange)
     end
     java_overload :initRange, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
@@ -346,13 +348,15 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
     # throws Exception
     def processTargetList()
         @targetWithoutCachedPathLayerInterface = ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance()
-        (self.getPossibleTargetList().size() - 1).step(0, -(1)) do |index|
+        index = ((((self.getPossibleTargetList().size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             layerInterface = self.getPossibleTargetList().get(index)
             if layerInterface.isDestroyed()
                 self.getPossibleTargetList().remove(layerInterface)
             else
                 self.onEnemyMovement(layerInterface)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if @targetWithoutCachedPathLayerInterface != ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance()
             @waitingOnTargetPath = true
@@ -473,11 +477,13 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
         if list.size() == 0
             return true
         end
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             layerInterface = list.get(index)
             if layerInterface.isWaypointListEmptyOrOnlyTargets()
                 return false
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return true
     end
@@ -505,7 +511,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             stringBuffer.append(" with ")
             stringBuffer.append(TARGET_DISTANCE)
             stringBuffer.append(@commonSeps.SPACE)
-            stringBuffer.appendint(((self.getCurrentTargetDistance()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint(((self.getCurrentTargetDistance()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         end
         return stringBuffer.to_s
     end
@@ -515,7 +521,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
     # throws Exception
     def addWaypointFromUser(advancedRTSGameLayer)
         if advancedRTSGameLayer.isDestroyed()
-            raise StandardError.new("Trying to add a dead: " + (advancedRTSGameLayer).to_s)
+            raise StandardError.new("Trying to add a dead: " + (advancedRTSGameLayer).java_text)
         end
         @associatedAdvancedRTSGameLayer.waypoint2LogHelperP.addWaypointFromUser(@associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
         @targetList.clear()

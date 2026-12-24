@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.advertisement
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/advertisement/GameAdStateFactoryInterface"
 
 module ::Org; module Allbinary; module Business; module Advertisement

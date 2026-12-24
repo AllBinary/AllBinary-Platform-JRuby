@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 
 module ::Org; module Allbinary; module Util
@@ -55,7 +57,7 @@ class HashtableUtil
         index = 0
         enumeration = hashtable.keys()
         while @enumerationUtil.hasMoreElements(enumeration)
-            objectArray[((index += 1) - 1)] = @enumerationUtil.nextElement(enumeration)
+            objectArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = @enumerationUtil.nextElement(enumeration)
         end
         return objectArray
     end

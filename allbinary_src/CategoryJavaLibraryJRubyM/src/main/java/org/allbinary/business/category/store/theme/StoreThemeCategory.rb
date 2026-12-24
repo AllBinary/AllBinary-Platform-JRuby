@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.store.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/category/Category"
 require "org/allbinary/business/category/store/theme/StoreThemeCategoryInterface"
 
@@ -88,11 +90,13 @@ class StoreThemeCategory < ::Org::Allbinary::Business::Category::Category
     def addThemes(node)
         themesNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::Logic::Visual::Theme::ThemesData.getInstance().NAME, node.getChildNodes())
         nodeList = themesNode.getChildNodes()
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             themeNode = nodeList.item(index)
             if themeNode.getNodeName().compareTo(::Org::Allbinary::Logic::Visual::Theme::ThemeData.getInstance().NAME) == 0
                 @themeVector.add(::Org::Allbinary::Logic::Visual::Theme::ThemeValidation.new(self, themeNode))
             end
+            index += 1
         end
     end
     java_overload :addThemes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end

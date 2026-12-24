@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/form/RTSFormInput"
 
 module ::Org; module Allbinary; module Game; module Input; module Form
@@ -112,7 +114,7 @@ class WaypointRTSFormInput < RTSFormInput
 
     # throws Exception
     def processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-        @logUtil.putF("Set Sticking Item: " + (item).to_s, self, "processSticky")
+        @logUtil.putF("Set Sticking Item: " + (item).java_text, self, "processSticky")
         self.setSelectedStickyItem(item)
         self.setSelectedStickyItemIndex(index)
         self.setStickyItemSelected(true)
@@ -124,7 +126,7 @@ class WaypointRTSFormInput < RTSFormInput
 
     # throws Exception
     def attemptBuild(rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex)
-        @logUtil.putF("Layer: " + (layerInterface).to_s, self, "attemptBuild")
+        @logUtil.putF("Layer: " + (layerInterface).java_text, self, "attemptBuild")
         if layerInterface == nil
             @logUtil.put("Layer was null", self, "attemptBuild", StandardError.new())
             return false
@@ -143,7 +145,7 @@ class WaypointRTSFormInput < RTSFormInput
         raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
         geographicMapCellType = nil
         index = list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             geographicMapCellType = geographicMapInterface.getCellTypeAt(list.get(index))
             if raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)
                 rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::ErrorSound.getInstance())
@@ -161,7 +163,7 @@ class WaypointRTSFormInput < RTSFormInput
         stringBuffer.append(" for: $")
         stringBuffer.appendint(cost)
         stringBuffer.append(" with ")
-        stringBuffer.appendint(((capital.getTotalMoney()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((capital.getTotalMoney()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         @logUtil.putF(stringBuffer.to_s, self, "attemptBuild")
         if cost <= capital.getTotalMoney()
             layerInterface.construct(rtsPlayerLayerInterface)

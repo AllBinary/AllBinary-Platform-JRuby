@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module Request
 
@@ -44,7 +46,7 @@ class HttpRequestUtil
         if beginIndex < 0
             return requestPath
         else
-            return requestPath[beginIndex + 1..]
+            return requestPath[((((beginIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         end
     end
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.dom
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/xml/parsers/DocumentBuilder"
 # require "javax/xml/parsers/DocumentBuilderFactory"
 # require "javax/xml/transform/Transformer"
@@ -107,13 +109,15 @@ class DomHelper
     # throws Exception
     def getChildNodeList(nodeName, nodeList)
         numberOfNodes = nodeList.getLength()
-        (0...numberOfNodes).each do |index|
+        index = 0
+        while index < numberOfNodes
             node = nodeList.item(index)
             if node.getNodeName().compareTo(nodeName) == 0
                 return node.getChildNodes()
             end
+            index += 1
         end
-        raise StandardError.new(nodeName + " Node Not Found")
+        raise StandardError.new((nodeName).java_text + " Node Not Found")
     end
     
 
@@ -122,11 +126,13 @@ class DomHelper
         list = ::Org::Allbinary::Util::BasicArrayListD.new()
         childNodeList = self.getChildNodeList(nodeName, nodeList)
         numberOfChildren = childNodeList.getLength()
-        (0...numberOfChildren).each do |index|
+        index = 0
+        while index < numberOfChildren
             node = childNodeList.item(index)
             if node.getNodeType() != ::Org::W3c::Dom::Node::TEXT_NODE
                 list.add(node)
             end
+            index += 1
         end
         return list
     end
@@ -136,11 +142,13 @@ class DomHelper
     def getWithoutTextNodes(nodeList)
         list = ::Org::Allbinary::Util::BasicArrayListD.new()
         numberOfChildren = nodeList.getLength()
-        (0...numberOfChildren).each do |index|
+        index = 0
+        while index < numberOfChildren
             node = nodeList.item(index)
             if node.getNodeType() != ::Org::W3c::Dom::Node::TEXT_NODE
                 list.add(node)
             end
+            index += 1
         end
         return list
     end
@@ -149,28 +157,32 @@ class DomHelper
     # throws Exception
     def searchNodeList_j2_1(nodeName, nodeList)
         numberOfNodes = nodeList.getLength()
-        (0...numberOfNodes).each do |index|
+        index = 0
+        while index < numberOfNodes
             node = nodeList.item(index)
-            @logUtil.putF("NodeName: " + (node.getNodeName()).to_s, self, "searchNodeList")
+            @logUtil.putF("NodeName: " + (node.getNodeName()).java_text, self, "searchNodeList")
             if node.getNodeName().compareTo(nodeName) == 0
                 return node
             end
+            index += 1
         end
-        raise StandardError.new(nodeName + " Node Not Found in search")
+        raise StandardError.new((nodeName).java_text + " Node Not Found in search")
     end
     
 
     # throws Exception
     def searchNodeList_j2_2(nodeName, nodeList)
         numberOfNodes = nodeList.size()
-        (0...numberOfNodes).each do |index|
+        index = 0
+        while index < numberOfNodes
             node = nodeList.get(index)
-            @logUtil.putF("NodeName: " + (node.getNodeName()).to_s, self, "searchNodeList")
+            @logUtil.putF("NodeName: " + (node.getNodeName()).java_text, self, "searchNodeList")
             if node.getNodeName().compareTo(nodeName) == 0
                 return node
             end
+            index += 1
         end
-        raise StandardError.new(nodeName + " Node Not Found in search")
+        raise StandardError.new((nodeName).java_text + " Node Not Found in search")
     end
 
     def searchNodeList(*java_overload_args)

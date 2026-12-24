@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.health
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/Animation"
 
 module ::Org; module Allbinary; module Game; module Health
@@ -53,10 +55,10 @@ class HealthBarAnimation < ::Org::Allbinary::Animation::Animation
     def onHealthChange(newX2)
         @x2 = newX2
         quarter = (@allbinaryLayer.getWidth() >> 2)
-        if @x2 > quarter * 3
+        if @x2 > ((((quarter * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @basicColor = @basicColorFactory.GREEN
             @colorP = @basicColor.to_i
-        elsif @x2 > quarter * 2
+        elsif @x2 > ((((quarter * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @basicColor = @basicColorFactory.YELLOW
             @colorP = @basicColor.to_i
         elsif @x2 > quarter

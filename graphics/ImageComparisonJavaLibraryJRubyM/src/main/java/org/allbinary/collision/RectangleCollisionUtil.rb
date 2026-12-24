@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.collision
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 
 module ::Org; module Allbinary; module Collision
@@ -26,7 +28,7 @@ class RectangleCollisionUtil
     
 
     def self.isCollision_j2_1(rectangle, point)
-        if point.getX() > (((rectangle.x).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + rectangle.getWidth()) || point.getY() > (((rectangle.y).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + rectangle.getHeight()) || point.getX() < rectangle.x || point.getY() < rectangle.y
+        if point.getX() > (((rectangle.x).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + rectangle.getWidth()) || point.getY() > (((rectangle.y).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + rectangle.getHeight()) || point.getX() < rectangle.x || point.getY() < rectangle.y
             return false
         else
             return true

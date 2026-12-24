@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
@@ -78,11 +80,13 @@ class NameSpaceRequestParams < RequestParams
         propertyKeySet = packagePropertiesHashMap.keySet()
         propertyKeySetArray = propertyKeySet.toArray()
         size = propertyKeySetArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             propertyName = propertyKeySetArray[index]
             propertyValue = packagePropertiesHashMap.get(propertyName)
             propertyNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createTextNode(document, propertyName, propertyValue)
             node.appendChild(propertyNode)
+            index += 1
         end
         return node
     end
@@ -92,7 +96,7 @@ class NameSpaceRequestParams < RequestParams
     # throws Exception
     def createPackageMultiNode(document, nameSpaceRequestParam, packageName, packagePropertiesHashMap)
         beginIndex = (packageName.index("[") || -1)
-        indexValue = packageName[beginIndex + 1...packageName.length - 1]
+        indexValue = packageName[((((beginIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...((((packageName.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         multiElementPackage = packageName[0...beginIndex]
         selectedValue = nameSpaceRequestParam.getValue()
         propertyValue = packagePropertiesHashMap.get(::Org::Allbinary::DataPackage::Tree::Dom::DomData::VALUE)
@@ -100,7 +104,7 @@ class NameSpaceRequestParams < RequestParams
             selectedValue = propertyValue
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("\nAppending Multinode Element: " + multiElementPackage + "[" + indexValue + "] " + selectedValue, self, "createPackageMultiNode")
+            @logUtil.putF("\nAppending Multinode Element: " + (multiElementPackage).java_text + "[" + (indexValue).java_text + "] " + (selectedValue).java_text, self, "createPackageMultiNode")
         end
         nextNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue)
         indexNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createTextNode(document, ::Org::Allbinary::DataPackage::Tree::Dom::DomData::INDEX, indexValue)
@@ -115,12 +119,12 @@ class NameSpaceRequestParams < RequestParams
         rootNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNodeNoThrow(rootElementPackage, document.getChildNodes())
         if rootNode == nil
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                @logUtil.putF("\nAppending Document Root: " + "\nElementName: " + rootElementPackage + "\nProperties: " + packagePropertiesHashMap.to_s, self, "getRootNode")
+                @logUtil.putF("\nAppending Document Root: " + "\nElementName: " + (rootElementPackage).java_text + "\nProperties: " + (packagePropertiesHashMap.to_s).java_text, self, "getRootNode")
             end
             node = self.createPackageNode(document, rootElementPackage, packagePropertiesHashMap)
             document.appendChild(node)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                @logUtil.putF("\nAppended Document Created: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document), self, "getRootNode")
+                @logUtil.putF("\nAppended Document Created: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document)).java_text, self, "getRootNode")
             end
             return node
         else
@@ -141,14 +145,15 @@ class NameSpaceRequestParams < RequestParams
         propertyNameSet = nextPackagePropertiesHashMap.keySet()
         propertyNameSetArray = propertyNameSet.toArray()
         size = propertyNameSetArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextPropertyName = propertyNameSetArray[index]
             propertyValue = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getNonNull(nextPackagePropertiesHashMap.get(nextPropertyName))
             valueNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNodeNoThrow(nextPropertyName, node.getChildNodes())
             if valueNode != nil
                 existingElementNodeTextNodeValue = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(valueNode)
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                    @logUtil.putF("\nIf property: \"" + nextPropertyName + " is the same as:\n" + "Node: " + (node.getNodeName()).to_s + " then: " + propertyValue + "==" + existingElementNodeTextNodeValue, self, "addNewProperties")
+                    @logUtil.putF("\nIf property: \"" + (nextPropertyName).java_text + " is the same as:\n" + "Node: " + (node.getNodeName()).java_text + " then: " + (propertyValue).java_text + "==" + (existingElementNodeTextNodeValue).java_text, self, "addNewProperties")
                 end
                 if (propertyValue <=> existingElementNodeTextNodeValue) != 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
@@ -158,11 +163,12 @@ class NameSpaceRequestParams < RequestParams
                 end
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                    @logUtil.putF("Adding a new Property: " + nextPropertyName + "=" + propertyValue, self, "addNewProperties")
+                    @logUtil.putF("Adding a new Property: " + (nextPropertyName).java_text + "=" + (propertyValue).java_text, self, "addNewProperties")
                 end
                 newPropertyNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createTextNode(document, nextPropertyName, propertyValue)
                 node.appendChild(newPropertyNode)
             end
+            index += 1
         end
         return node
     end
@@ -172,7 +178,7 @@ class NameSpaceRequestParams < RequestParams
     # throws Exception
     def isElementValueTextNodeEqual(nextPackagePropertiesHashMap, node)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("\nComparing the value property in: " + nextPackagePropertiesHashMap.to_s + "\nto node child leaves of node: " + (node.getNodeName()).to_s, self, "isElementValueTextNodeEqual")
+            @logUtil.putF("\nComparing the value property in: " + (nextPackagePropertiesHashMap.to_s).java_text + "\nto node child leaves of node: " + (node.getNodeName()).java_text, self, "isElementValueTextNodeEqual")
         end
         propertyValue = nextPackagePropertiesHashMap.get(::Org::Allbinary::DataPackage::Tree::Dom::DomData::VALUE)
         valueNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNodeNoThrow(::Org::Allbinary::DataPackage::Tree::Dom::DomData::VALUE, node.getChildNodes())
@@ -198,11 +204,13 @@ class NameSpaceRequestParams < RequestParams
             @logUtil.putF("\nComparing Properties of: " + (elementNodeVector.size()).to_s + " Nodes", self, "isElementValueTextNodeUnique")
         end
         size = elementNodeVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             existingElementNode = elementNodeVector.get(index)
             if self.isElementValueTextNodeEqual(nextPackagePropertiesHashMap, existingElementNode)
                 return index
             end
+            index += 1
         end
         return -1
     end
@@ -214,7 +222,8 @@ class NameSpaceRequestParams < RequestParams
         node = rootNode
         packageVector = nameSpaceRequestParam.getPackages()
         size = packageVector.size()
-        (1...size).each do |index|
+        index = 1
+        while index < size
             nextPackageName = packageVector.get(index)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
                 @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("\nTrying to Add Child to Node: ").append(node.getNodeName()).append("\nwith new PackageName: ").append(nextPackageName).to_s, self, "addChildren")
@@ -230,8 +239,8 @@ class NameSpaceRequestParams < RequestParams
                 node.appendChild(nextNode)
                 node = nextNode
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                    @logUtil.putF("\nAppended Package: " + (node.getNodeName()).to_s, self, "addChildren")
-                    @logUtil.putF("\nAppended Document Created: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document), self, "addChildren")
+                    @logUtil.putF("\nAppended Package: " + (node.getNodeName()).java_text, self, "addChildren")
+                    @logUtil.putF("\nAppended Document Created: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document)).java_text, self, "addChildren")
                 end
             elsif nextPackageName.end_with?(::Org::Allbinary::StringPackage::CommonSeps.getInstance().BRACKET_CLOSE)
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
@@ -241,7 +250,7 @@ class NameSpaceRequestParams < RequestParams
                 node.appendChild(nextNode)
                 node = nextNode
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                    @logUtil.putF("\nAppended Multinode Element: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document), self, "addChildren")
+                    @logUtil.putF("\nAppended Multinode Element: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document)).java_text, self, "addChildren")
                 end
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
@@ -253,6 +262,7 @@ class NameSpaceRequestParams < RequestParams
                     @logUtil.putF("\nDuplicate Node Found: Moving to next child ^", self, "addChildre")
                 end
             end
+            index += 1
         end
         return document
     end
@@ -267,13 +277,15 @@ class NameSpaceRequestParams < RequestParams
         nameSpaceRequestParam = NameSpaceRequestParam.new(key, value)
         packageVector = nameSpaceRequestParam.getPackages()
         size = packageVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             packageName = packageVector.get(index)
             packagePropertiesHashMap = nameSpaceRequestParam.getPackageProperties(packageVector.indexOf(packageName))
             rootNode = self.getRootNode(packageName, packagePropertiesHashMap, document)
-            if index < size - 1
+            if index < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 return self.addChildren(document, rootNode, nameSpaceRequestParam)
             end
+            index += 1
         end
         return document
     end
@@ -290,18 +302,19 @@ class NameSpaceRequestParams < RequestParams
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
             @logUtil.putF("NameSpace Request Size: " + (keys.size()).to_s, self, "toHashMap")
         end
-        (0...keySize).each do |i|
+        i = 0
+        while i < keySize
             key = keyArray[i]
             anyType = self.getMap().get(key)
             className = anyType.class.java_name
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                @logUtil.putF("Request Param Class: " + className, self, "toHashMap")
+                @logUtil.putF("Request Param Class: " + (className).java_text, self, "toHashMap")
             end
             if self.getMap().get(key).is_a?(String)
                 value = self.getMap().get(key)
                 if (key.index(NameSpaceRequestParamData::NAME) || -1) < 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                        @logUtil.putF("Not NameSpace key: " + key + " Value: " + value, self, "toHashMap()")
+                        @logUtil.putF("Not NameSpace key: " + (key).java_text + " Value: " + (value).java_text, self, "toHashMap()")
                     end
                     hashMap.put(String.new(key), String.new(value))
                 else
@@ -311,16 +324,17 @@ class NameSpaceRequestParams < RequestParams
                 values = self.getMap().get(key)
                 if (key.index(NameSpaceRequestParamData::NAME) || -1) < 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                        @logUtil.putF("Not NameSpace key: " + key + " Value: " + (values[0]).to_s, self, "toHashMap()")
+                        @logUtil.putF("Not NameSpace key: " + (key).java_text + " Value: " + (values[0]).java_text, self, "toHashMap()")
                     end
                     hashMap.put(String.new(key), String.new(values[0]))
                 else
                     document = self.addNameSpace(String.new(key), String.new(values[0]), document)
                 end
             end
+            i += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("NameSpaceRequestParams: " + self.getMap().to_s + "\ntoHashMap(): " + hashMap.to_s + "\nDocument Created: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document), self, "toHashMap()")
+            @logUtil.putF("NameSpaceRequestParams: " + (self.getMap().to_s).java_text + "\ntoHashMap(): " + (hashMap.to_s).java_text + "\nDocument Created: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document)).java_text, self, "toHashMap()")
         end
         hashMap.put(NameSpaceRequestParamData::DOCUMENT, document)
         return hashMap

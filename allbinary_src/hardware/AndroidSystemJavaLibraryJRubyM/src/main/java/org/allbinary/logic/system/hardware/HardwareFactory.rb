@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Hardware
 
@@ -46,7 +48,7 @@ class HardwareFactory
             elsif @tsUtil.compareTo(os.getName(), operatingSystems.HARMONY) == 0
                 return ::Org::Allbinary::Logic::System::Hardware::Android::AndroidHardware.new()
             end
-            raise StandardError.new("No Hardware Imp for: " + os.getName())
+            raise StandardError.new("No Hardware Imp for: " + (os.getName()).java_text)
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             @logUtil.put("Ignoring Exception Returning NoHardware", self, commonStrings.GET_INSTANCE, e)

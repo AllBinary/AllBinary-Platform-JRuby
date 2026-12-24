@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.part
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Part
 
@@ -38,15 +40,19 @@ class MakeCountedPartsSingletonArrayFactory
     # throws Exception
     def getUpdated(partInterfaceArray)
         @list = ::Org::Allbinary::Util::BasicArrayListD.new()
-        (0...partInterfaceArray.length).each do |index|
+        index = 0
+        while index < partInterfaceArray.length
             @list.add(partInterfaceArray[index])
+            index += 1
         end
         countedBasicArrayList = ::Org::Allbinary::Game::Layer::Pickup::CountedPickedUpLayerInterfaceFactoryPool.getInstance().getList()
         layerInterfaceFactoryInterface = nil
         size = countedBasicArrayList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerInterfaceFactoryInterface = countedBasicArrayList.objectArray[index]
             @list.add(CountedLayerInterfaceFactoryPart.new(0, layerInterfaceFactoryInterface))
+            index += 1
         end
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("Total Parts: ")
@@ -57,8 +63,10 @@ class MakeCountedPartsSingletonArrayFactory
         @logUtil.putF(stringBuffer.to_s, self, commonStrings.GET_INSTANCE)
         newPartInterfaceArray = Array.new(@list.size(), nil)
         newSize = newPartInterfaceArray.length
-        (0...newSize).each do |index|
+        index = 0
+        while index < newSize
             newPartInterfaceArray[index] = @list.get(index)
+            index += 1
         end
         return newPartInterfaceArray
     end

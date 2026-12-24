@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style
 
@@ -40,25 +42,29 @@ class StylesValidationFactory
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         nodeList = document.getElementsByTagName(StylesData.getInstance().NAME)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Style Present: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document), self, commonStrings.GET_INSTANCE)
+            @logUtil.putF("Style Present: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(document)).java_text, self, commonStrings.GET_INSTANCE)
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Styles Present: " + (nodeList.getLength()).to_s, self, commonStrings.GET_INSTANCE)
+            @logUtil.putF("Styles Present: " + (nodeList.getLength()).java_text, self, commonStrings.GET_INSTANCE)
         end
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             stylesNode = nodeList.item(index)
             styleNodeList = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodes(StyleData.getInstance().NAME, stylesNode.getChildNodes())
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                 @logUtil.putF("Number Of Style Nodes Present: " + (styleNodeList.size()).to_s, self, commonStrings.GET_INSTANCE)
             end
-            (0...styleNodeList.size()).each do |styleNodesIndex|
+            styleNodesIndex = 0
+            while styleNodesIndex < styleNodeList.size()
                 styleNode = styleNodeList.get(styleNodesIndex)
                 cssElementStyleNodeList = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodes(::Org::Allbinary::Logic::Visual::Dhtml::Style::Css::CssElementData.getInstance().NAME, styleNode.getChildNodes())
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                     @logUtil.putF("Number Of Element Nodes Present: " + (cssElementStyleNodeList.size()).to_s, self, commonStrings.GET_INSTANCE)
                 end
                 return ::Org::Allbinary::Logic::Visual::Dhtml::Style::Css::CssElementsValidationFactory.getInstance(cssElementStyleNodeList)
+                styleNodesIndex += 1
             end
+            index += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
             @logUtil.putF("No Style Present", self, commonStrings.GET_INSTANCE)

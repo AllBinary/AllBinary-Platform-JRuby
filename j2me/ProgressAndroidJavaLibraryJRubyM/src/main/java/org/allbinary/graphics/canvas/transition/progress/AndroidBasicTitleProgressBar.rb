@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.canvas.transition.progress
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/displayable/event/DisplayChangeEventListener"
 require "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas"
 
@@ -43,8 +45,10 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
         self.init()
         ::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEventHandler.getInstance().addListenerInterface(self)
         size = @IMAGE.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @IMAGE[index] = ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
+            index += 1
         end
     end
     
@@ -117,7 +121,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             self.loadProgressImages()
             self.updateCurrent()
         rescue StandardError => e
-            @logUtil.putF(@commonStrings.EXCEPTION_LABEL + ::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e), self, @canvasStrings.ON_DISPLAY_CHANGE_EVENT)
+            @logUtil.putF((@commonStrings.EXCEPTION_LABEL).java_text + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).java_text, self, @canvasStrings.ON_DISPLAY_CHANGE_EVENT)
             @animation = ::Org::Allbinary::Animation::NullAnimationFactory.getFactoryInstance().getInstance(0)
         end
     end
@@ -135,10 +139,10 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
                 self.setImages(2, lastWidth, lastHeight)
             end
         rescue ArgumentError => e
-            @logUtil.putF("IllegalArgumentException " + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).to_s, self, "loadProgressImages")
+            @logUtil.putF("IllegalArgumentException " + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).java_text, self, "loadProgressImages")
             @animation = ::Org::Allbinary::Animation::NullAnimationFactory.getFactoryInstance().getInstance(0)
         rescue StandardError => e
-            @logUtil.putF(@commonStrings.EXCEPTION_LABEL + ::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e), self, "loadProgressImages")
+            @logUtil.putF((@commonStrings.EXCEPTION_LABEL).java_text + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).java_text, self, "loadProgressImages")
             @animation = ::Org::Allbinary::Animation::NullAnimationFactory.getFactoryInstance().getInstance(0)
         end
     end
@@ -242,7 +246,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
                     @IMAGE[index] = ::Org::Allbinary::Media::Image::ImageScaleUtil.getInstance().createImage2(::Org::Allbinary::Image::ImageCacheFactory.getInstance(), image, (lastWidth).to_f, (image.getWidth()).to_f, (lastHeight).to_f - 20.0, (image.getHeight()).to_f, false)
                 end
             else
-                nextIndex = index + 1
+                nextIndex = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if @IMAGE[nextIndex] == ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
                     @IMAGE[nextIndex] = ::Org::Allbinary::Media::Image::ImageScaleUtil.getInstance().createImage2(::Org::Allbinary::Image::ImageCacheFactory.getInstance(), image, (lastWidth).to_f, (image.getWidth()).to_f, (lastHeight).to_f - 28.0, (image.getHeight()).to_f, false)
                 end
@@ -258,10 +262,12 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
         @image = ::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar::RESOURCE)
         preResourceImageUtil = ::Org::Allbinary::Image::PreResourceImageUtil.getInstance()
         size = @IMAGE.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if @IMAGE[index] != ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
                 @IMAGE[index] = preResourceImageUtil.encapsulate(@IMAGE[index])
             end
+            index += 1
         end
         self.updateCurrent()
     end
@@ -275,10 +281,12 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
         @image = ::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance().getWithKey(AndroidBasicTitleProgressBar::RESOURCE)
         preResourceImageUtil = ::Org::Allbinary::Image::PreResourceImageUtil.getInstance()
         size = @IMAGE.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if @IMAGE[index] != ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
                 preResourceImageUtil.update(graphics, @IMAGE[index])
             end
+            index += 1
         end
     end
     java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

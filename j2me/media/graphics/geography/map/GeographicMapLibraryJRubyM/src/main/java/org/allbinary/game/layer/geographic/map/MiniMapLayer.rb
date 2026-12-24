@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/AllBinaryLayer"
 require "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface"
 
@@ -84,12 +85,14 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
         layerIndex = -1
         size = @list.size()
         nextColorCompositeInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextColorCompositeInterface = @list.get(index)
             if nextColorCompositeInterface == colorCompositeInterface
                 layerIndex = index
                 break
             end
+            index += 1
         end
         geographicMapCellPosition = @geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
         point = geographicMapCellPosition.getPoint()
@@ -98,7 +101,7 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
             basicColor = colorCompositeInterface.getBasicColorP()
             @basicColorList.add(basicColor)
             @positionList.add(point)
-            layerIndex = @basicColorList.size() - 1
+            layerIndex = ((((@basicColorList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         else
             @positionList.set(layerIndex, point)
         end
@@ -114,7 +117,7 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
         point = nil
         basicColor = nil
         index = length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             point = localPositionList.get(index)
             basicColor = localBasicColorList.get(index)
             graphics.setColor(basicColor.to_i)

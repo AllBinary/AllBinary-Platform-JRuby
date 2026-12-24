@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack; module Drop
@@ -25,7 +27,7 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
     def jfields_org_allbinary_media_graphics_geography_map_racetrack_drop_RaceTrackRandomDropCellPositionGenerator
         @myRandomFactory = ::Org::Allbinary::Game::Rand::MyRandomFactory.getInstance()
         @cellsPerRowOrColumn = 3
-        @totalCells = @cellsPerRowOrColumn * @cellsPerRowOrColumn
+        @totalCells = ((((@cellsPerRowOrColumn * @cellsPerRowOrColumn) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @rowArray = [0, 1, 2, 0, 1, 2, 0, 1, 2]
         @columnArray = [0, 0, 0, 1, 1, 1, 2, 2, 2]
         @cellWidth = 0 unless instance_variable_defined?(:@cellWidth)
@@ -48,8 +50,8 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
     def update(allBinaryGameLayerManager, geographicMapInterface)
         RaceTrackRandomDropCellPositionGenerator.superclass.java_super_method(:update, 2).bind(self).call(allBinaryGameLayerManager, geographicMapInterface)
         tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        @cellWidth = tiledLayer.getCellWidth() / @cellsPerRowOrColumn
-        @cellHeight = tiledLayer.getCellHeight() / @cellsPerRowOrColumn
+        @cellWidth = (tiledLayer.getCellWidth()).java_div(@cellsPerRowOrColumn)
+        @cellHeight = (tiledLayer.getCellHeight()).java_div(@cellsPerRowOrColumn)
     end
     java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
@@ -61,8 +63,8 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
         randomCell = @myRandomFactory.getAbsoluteNextInt(@totalCells)
         row = @rowArray[randomCell]
         column = @columnArray[randomCell]
-        x = point.getX() + (row * @cellWidth)
-        y = point.getY() + (column * @cellHeight)
+        x = point.getX() + (((((row * @cellWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        y = point.getY() + (((((column * @cellHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         pickedUpLayerInterfaceFactory = ::Org::Allbinary::Game::Layer::Drop::DropLayerFactory.getInstance().getRandomInstance()
         tiledLayer = @raceTrackGeographicMap.getAllBinaryTiledLayer()
         pickupLayer = ::Org::Allbinary::Game::Layer::Pickup::PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -57,12 +59,14 @@ class ImageUtil
         scaledBufferedImageArray = Array.new(size, nil)
         bufferedImage = nil
         imageData = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.getImageData()
-            newWidth = (((imageData.width * percent / 100)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            newHeight = (((imageData.height * percent / 100)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            newWidth = ((((((imageData.width * percent) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(100))
+            newHeight = ((((((imageData.height * percent) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(100))
             scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+            index += 1
         end
         return scaledBufferedImageArray
     end
@@ -74,12 +78,14 @@ class ImageUtil
         scaledBufferedImageArray = Array.new(size, nil)
         bufferedImage = nil
         imageData = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             bufferedImage = bufferedImageArray[index]
             imageData = bufferedImage.getImageData()
-            newWidth = (((imageData.width * percent)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            newHeight = (((imageData.height * percent)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            newWidth = (((imageData.width).to_f * percent)).java_d2i
+            newHeight = (((imageData.height).to_f * percent)).java_d2i
             scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+            index += 1
         end
         return scaledBufferedImageArray
     end
@@ -89,8 +95,10 @@ class ImageUtil
     def createBufferedImage3(bufferedImageArray, width, height, scale)
         size = bufferedImageArray.length
         scaledBufferedImageArray = Array.new(size, nil)
-        (0...size).each do |index|
+        index = 0
+        while index < size
             scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImageArray[index], width, height, scale)
+            index += 1
         end
         return scaledBufferedImageArray
     end
@@ -111,8 +119,8 @@ class ImageUtil
     # throws Exception
     def createBufferedImage6(bufferedImage, newWidth, newHeight, scale, allowTranslate)
         imageData = bufferedImage.getImageData()
-        width = imageData.width
-        height = imageData.height
+        width = (imageData.width).to_f
+        height = (imageData.height).to_f
         d_newWidth = (newWidth).to_f
         d_newHeight = (newHeight).to_f
         widthRatio = d_newWidth / width
@@ -171,11 +179,11 @@ class ImageUtil
         imageData = bufferedImage.getImageData()
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
         stringBuffer.append(commonLabels.WIDTH_LABEL)
-        stringBuffer.appendint(((imageData.width).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(imageData.width)
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(((imageData.height).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(imageData.height)
         stringBuffer.append(" Type: ")
-        stringBuffer.appendint(((imageData.type).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(imageData.type)
         return stringBuffer.to_s
     end
 

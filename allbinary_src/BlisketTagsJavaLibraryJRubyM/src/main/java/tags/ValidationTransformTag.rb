@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/JspTagException"

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/audio/BaseSoundsFactory"
 
 module ::Org; module Allbinary; module Media; module Audio
@@ -26,8 +28,8 @@ class EarlySoundsFactory < BaseSoundsFactory
     def getSoundInterfaceArray()
         soundInterfaceArray = Array.new(2, nil)
         index = 0
-        soundInterfaceArray[((index += 1) - 1)] = SelectSound.getInstance()
-        soundInterfaceArray[((index += 1) - 1)] = ErrorSound.getInstance()
+        soundInterfaceArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = SelectSound.getInstance()
+        soundInterfaceArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = ErrorSound.getInstance()
         return soundInterfaceArray
     end
     java_overload :getSoundInterfaceArray, 0

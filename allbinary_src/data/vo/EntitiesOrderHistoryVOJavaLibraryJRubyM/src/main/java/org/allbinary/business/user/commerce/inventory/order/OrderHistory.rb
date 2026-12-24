@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.order
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/business/user/commerce/inventory/order/Order"
 require "org/allbinary/business/user/commerce/inventory/order/OrderHistoryInterface"
@@ -299,11 +301,13 @@ class OrderHistory < Order
         node.appendChild(billingAddressNode)
         node.appendChild(shippingAddressNode)
         node.appendChild(@payment.toXmlNode(document))
-        (0...size).each do |i|
+        i = 0
+        while i < size
             name = keyArray[i]
             value = hashMap.get(name)
             value = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getNonNull(value)
             node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, name, value))
+            i += 1
         end
         return node
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.identification
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Identification
 
@@ -39,7 +41,7 @@ class GroupFactory
 
     def getNextGroup()
         group = @list.objectArray[@index]
-        @index += 1
+        @index = ((((@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return group
     end
     
@@ -68,7 +70,7 @@ class GroupFactory
                 name = stringMaker.append(_TEAM).appendint(size).to_s
             end
             @list.add(Group.new(name, ((((size + 3)).to_i + 32768) % 65536 - 32768)))
-            size += 1
+            size = ((((size + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 

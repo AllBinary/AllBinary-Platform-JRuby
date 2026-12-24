@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info
 
@@ -35,8 +37,8 @@ class TransformInfoData
         @DATAFILENAME = "TRANSFORM_INFO_DATAFILENAME"
         @DATA = "TRANSFORM_INFO_DATA"
         @LABEL = "TRANSFORM_INFO_LABEL"
-        @OWNER = "OWNER_" + @NAME
-        @PARTIAL = "PARTIAL_" + @NAME
+        @OWNER = "OWNER_" + (@NAME).java_text
+        @PARTIAL = "PARTIAL_" + (@NAME).java_text
     end
     
 

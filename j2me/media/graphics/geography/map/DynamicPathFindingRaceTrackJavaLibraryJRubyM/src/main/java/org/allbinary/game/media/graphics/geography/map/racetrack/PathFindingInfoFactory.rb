@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/BasePathFindingInfoFactory"
 
 module ::Org; module Allbinary; module Game; module Media; module Graphics; module Geography; module Map; module Racetrack
@@ -87,7 +89,8 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
         goingToGeographicMapCellPosition = nil
         costFromStart = 0
         costToEnd = 0
-        (0...@MAX_DIRECTIONS).each do |index|
+        index = 0
+        while index < @MAX_DIRECTIONS
             row = basicGeographicMapUtil.getBorderingRow(index, cellPosition)
             column = basicGeographicMapUtil.getBorderingColumn(index, cellPosition)
             if row < allBinaryTiledLayer.getRows() && column < allBinaryTiledLayer.getColumns() && row >= 0 && column >= 0
@@ -96,6 +99,7 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
                 costToEnd = costFromStart
                 pathFindingNodeCostInfoFactoryInterface.create(geographicMapInterface, goingToGeographicMapCellPosition, cellPosition, costFromStart, costToEnd)
             end
+            index += 1
         end
     end
     java_overload :buildPathFindingNodesForCellPosition, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo)) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].empty? || (java_overload_args[2][0].nil? || java_overload_args[2][0].is_a?(::Array))))) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
@@ -107,10 +111,14 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         totalColumns = allBinaryTiledLayer.getColumns()
         totalRows = allBinaryTiledLayer.getRows()
-        (0...totalColumns).each do |column|
-            (0...totalRows).each do |row|
+        column = 0
+        while column < totalColumns
+            row = 0
+            while row < totalRows
                 self.buildPathFindingNodesForCellPosition(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory.getAt(column, row))
+                row += 1
             end
+            column += 1
         end
     end
     java_overload :buildPathFindingNodes, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo)) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].empty? || (java_overload_args[2][0].nil? || java_overload_args[2][0].is_a?(::Array))))) end

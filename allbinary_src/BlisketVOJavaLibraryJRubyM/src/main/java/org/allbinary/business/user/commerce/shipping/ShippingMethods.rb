@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.shipping
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/user/commerce/shipping/ShippingMethodsInterface"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Shipping
@@ -49,13 +51,15 @@ class ShippingMethods
     def getShippingInterface(name)
         shipping = nil
         size = @shippingVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             shipping = @shippingVector.get(index)
             if (name <=> shipping.getName()) == 0
                 return shipping
             end
+            index += 1
         end
-        error = "Error Finding Shipping: " + name
+        error = "Error Finding Shipping: " + (name).java_text
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SHIPPINGERROR)
             @logUtil.putF(@commonStrings.EXCEPTION, self, "getShippingInterface(String name)")
         end

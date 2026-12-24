@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 
@@ -93,30 +95,36 @@ class ArrayUtil
     
 
     def reverse(intArray)
-        length = intArray.length - 1
+        length = ((((intArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         temp = 0
-        size = length / 2
-        (0..size).each do |index|
+        size = (length).java_div(2)
+        index = 0
+        while index <= size
             temp = intArray[index]
             intArray[index] = intArray[length - index]
             intArray[length - index] = temp
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
 
     def flip(intArray, width, height)
-        length = height - 1
+        length = ((((height - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         temp = 0
         index = 0
         rowIndex = 0
-        (0..length / 2).each do |y|
-            (0...width).each do |x|
-                rowIndex = ((length - y) * width)
-                index = x + (y * width)
+        y = 0
+        while y <= (length).java_div(2)
+            x = 0
+            while x < width
+                rowIndex = ((((((length - y) * width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                index = ((((x + (y * width)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 temp = intArray[index]
                 intArray[index] = intArray[rowIndex + x]
                 intArray[rowIndex + x] = temp
+                x += 1
             end
+            y = ((((y + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -126,14 +134,18 @@ class ArrayUtil
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
         endIndex = twoDimensionalIntArray.length
         endIndex2 = twoDimensionalIntArray[0].length
-        (0...endIndex).each do |index|
+        index = 0
+        while index < endIndex
             stringBuffer.append(commonSeps.BRACE_OPEN)
-            (0...endIndex2).each do |index2|
-                stringBuffer.appendint(((twoDimensionalIntArray[index][index2]).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            index2 = 0
+            while index2 < endIndex2
+                stringBuffer.appendint(twoDimensionalIntArray[index][index2])
                 stringBuffer.append(commonSeps.COMMA_SEP)
+                index2 += 1
             end
             stringBuffer.append(commonSeps.BRACE_CLOSE)
             stringBuffer.append(commonSeps.NEW_LINE)
+            index += 1
         end
         return stringBuffer.to_s
     end
@@ -142,9 +154,11 @@ class ArrayUtil
     def toStringFromObjectArray(objectArray)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
-        (0...objectArray.length).each do |index|
+        index = 0
+        while index < objectArray.length
             stringBuffer.append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(objectArray[index]))
             stringBuffer.append(commonSeps.COMMA_SEP)
+            index += 1
         end
         return stringBuffer.to_s
     end
@@ -153,9 +167,11 @@ class ArrayUtil
     def toStringFromByteArray(byteArray)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
-        (0...byteArray.length).each do |index|
+        index = 0
+        while index < byteArray.length
             stringBuffer.appendbyte(byteArray[index])
             stringBuffer.append(commonSeps.COMMA_SEP)
+            index += 1
         end
         return stringBuffer.to_s
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Rectangle"
 # require "javax/help/HelpSet"
@@ -42,7 +44,7 @@ class AbstractInputRobot
 
     def mouseMove_j1(point)
         self.mouseMove(point.x, point.y)
-        @logUtil.putF("Moved Mouse To: x: " + (point.x).to_s + " y: " + (point.y).to_s, self, "moveMouse")
+        @logUtil.putF("Moved Mouse To: x: " + (point.x).java_text + " y: " + (point.y).java_text, self, "moveMouse")
     end
     
 
@@ -50,7 +52,7 @@ class AbstractInputRobot
     def mouseMoveToTarget_j3(rectangle, x, y)
         point = PointHelper.getCenterPoint(rectangle)
         self.mouseMove(point.x + x, point.y + y)
-        @logUtil.putF("Moved Mouse To: x: " + (point.x).to_s + " y: " + (point.y).to_s + " in the middle of: " + (rectangle).to_s, self, "moveMouseToTarget")
+        @logUtil.putF("Moved Mouse To: x: " + (point.x).java_text + " y: " + (point.y).java_text + " in the middle of: " + (rectangle).java_text, self, "moveMouseToTarget")
     end
     
 

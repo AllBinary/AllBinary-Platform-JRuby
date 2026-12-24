@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -40,7 +42,7 @@ class FileListFetcher
             return files
         rescue StandardError => e
             puts(e.full_message)
-            puts("Error: " + (e).to_s + "\nMsg: " + e.message)
+            puts("Error: " + (e).java_text + "\nMsg: " + (e.message).java_text)
         end
         return nil
     end
@@ -50,15 +52,17 @@ class FileListFetcher
         begin
             includeExtensionBasicArrayList = ::Org::Allbinary::Util::BasicArrayListD.new()
             size = includeExtensions.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 includeExtensionBasicArrayList.add(includeExtensions[index])
+                index += 1
             end
             visitorFileFilter = ::Org::Allbinary::Logic::Io::FilePackage::Filter::VisitorFileFilter.new(::Org::Allbinary::Logic::Io::FilePackage::Directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor.new(includeExtensionBasicArrayList))
             files = @subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         rescue StandardError => e
             puts(e.full_message)
-            puts("Error: " + (e).to_s + "\nMsg: " + e.message)
+            puts("Error: " + (e).java_text + "\nMsg: " + (e.message).java_text)
         end
         return nil
     end
@@ -73,7 +77,7 @@ class FileListFetcher
             return files
         rescue StandardError => e
             puts(e.full_message)
-            puts("Error: " + (e).to_s + "\nMsg: " + e.message)
+            puts("Error: " + (e).java_text + "\nMsg: " + (e.message).java_text)
         end
         return nil
     end
@@ -88,7 +92,7 @@ class FileListFetcher
             return files
         rescue StandardError => e
             puts(e.full_message)
-            puts("Error: " + (e).to_s + "\nMsg: " + e.message)
+            puts("Error: " + (e).java_text + "\nMsg: " + (e.message).java_text)
         end
         return nil
     end
@@ -110,15 +114,17 @@ class FileListFetcher
         begin
             includeExtensionBasicArrayList = ::Org::Allbinary::Util::BasicArrayListD.new()
             size = includeExtensions.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 includeExtensionBasicArrayList.add(includeExtensions[index])
+                index += 1
             end
             visitorFileFilter = ::Org::Allbinary::Logic::Io::FilePackage::Filter::VisitorFileFilter.new(::Org::Allbinary::Logic::Io::FilePackage::Directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.new(includeExtensionBasicArrayList))
             files = @subDirectory.search(visitorFileFilter, AbFile.createAbFile(path))
             return files
         rescue StandardError => e
             puts(e.full_message)
-            puts("Error: " + (e).to_s + "\nMsg: " + e.message)
+            puts("Error: " + (e).java_text + "\nMsg: " + (e.message).java_text)
         end
         return nil
     end
@@ -133,7 +139,7 @@ class FileListFetcher
             return files
         rescue StandardError => e
             puts(e.full_message)
-            puts("Error: " + (e).to_s + "\nMsg: " + e.message)
+            puts("Error: " + (e).java_text + "\nMsg: " + (e.message).java_text)
         end
         return nil
     end
@@ -156,7 +162,7 @@ class FileListFetcher
             return files
         rescue StandardError => e
             puts(e.full_message)
-            puts("Error: " + (e).to_s + "\nMsg: " + e.message)
+            puts("Error: " + (e).java_text + "\nMsg: " + (e.message).java_text)
         end
         return nil
     end

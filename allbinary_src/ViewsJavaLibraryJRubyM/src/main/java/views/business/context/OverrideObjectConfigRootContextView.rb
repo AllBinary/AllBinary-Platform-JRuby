@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
 module ::Views; module Business; module Context
@@ -32,7 +34,7 @@ class OverrideObjectConfigRootContextView < ::Views::Business::Context::Modules:
         super(transformInfoInterface)
         jfields_views_business_context_OverrideObjectConfigRootContextView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "OverrideObjectRootContextView()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "OverrideObjectRootContextView()")
         end
     end
     
@@ -41,7 +43,7 @@ class OverrideObjectConfigRootContextView < ::Views::Business::Context::Modules:
     def view()
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, "view()")
+                @logUtil.putF("View Name: " + (self.getTransformInfoInterface().getName()).java_text, self, "view()")
             end
             rootTransformInfoInterface = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp.new(self.getTransformInfoInterface())
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
@@ -49,15 +51,15 @@ class OverrideObjectConfigRootContextView < ::Views::Business::Context::Modules:
             stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
             nameStart = stringBuffer.to_s
             if self.getTransformInfoInterface().getName().indexOf(::Org::Allbinary::Logic::Visual::Transform::Info::GeneratorTransformInfoData::NAME) > 0
-                rootTransformInfoInterface.setName(nameStart + (::Org::Allbinary::Logic::Visual::Transform::Info::GeneratorTransformInfoData::NAME).to_s)
+                rootTransformInfoInterface.setName((nameStart).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::GeneratorTransformInfoData::NAME).java_text)
             elsif self.getTransformInfoInterface().getName().indexOf(::Org::Allbinary::Logic::Visual::Transform::Info::RootTransformInfoData::NAME) > 0
-                rootTransformInfoInterface.setName(nameStart + (::Org::Allbinary::Logic::Visual::Transform::Info::RootTransformInfoData::NAME).to_s)
+                rootTransformInfoInterface.setName((nameStart).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::RootTransformInfoData::NAME).java_text)
             else
                 raise StandardError.new("Override Currently Not Supported")
             end
             overrideObjectConfigDocument = self.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc()
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Retrieved OverrideObjectConfig: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(overrideObjectConfigDocument), self, "view()")
+                @logUtil.putF("Retrieved OverrideObjectConfig: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(overrideObjectConfigDocument)).java_text, self, "view()")
             end
             transformFactory = ::Org::Allbinary::Logic::Visual::Transform::TransformFactory.getInstance()
             rootComponentInterface = transformFactory.getInstance(@abeClientInformation, rootTransformInfoInterface.getName(), rootTransformInfoInterface)
@@ -66,7 +68,7 @@ class OverrideObjectConfigRootContextView < ::Views::Business::Context::Modules:
             transformInfoObjectConfigInterface = ::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(@abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
             componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Set OverrideObjectConfig: " + componentInterface.getTransformInfoInterface().getObjectConfigInterface().to_s, self, "view()")
+                @logUtil.putF("Set OverrideObjectConfig: " + (componentInterface.getTransformInfoInterface().getObjectConfigInterface().to_s).java_text, self, "view()")
             end
             return componentInterface.view()
         rescue StandardError => e

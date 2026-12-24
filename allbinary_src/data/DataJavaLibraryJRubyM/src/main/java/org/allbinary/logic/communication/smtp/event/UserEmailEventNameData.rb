@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.smtp.event
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event
 
@@ -38,7 +39,7 @@ class UserEmailEventNameData
     def initNextId()
         java_monitor.synchronize do
         @eventNameId = @@nextId
-        @@nextId += 1
+        @@nextId = ((((@@nextId + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     

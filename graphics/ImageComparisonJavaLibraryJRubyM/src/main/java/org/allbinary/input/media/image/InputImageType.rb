@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Media; module Image
 
@@ -37,7 +39,7 @@ class InputImageType
     
 
     def toString()
-        return "ImageType: " + self.getName()
+        return "ImageType: " + (self.getName()).java_text
     end
     alias_method :to_s, :toString
     

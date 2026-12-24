@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/TagHelper"
 
@@ -36,8 +38,8 @@ class StoreFrontHelper < TagHelper
         storeName = hashMap.get(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME)
         if storeName != nil
             @storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(storeName)
-            @currentLocation = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE, "%20").all(@storeFrontInterface.getCurrentHostName() + @storeFrontInterface.getCurrentHostNamePath())
-            @currentHomeLocation = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE, "%20").all(@storeFrontInterface.getCurrentHomeHostName() + @storeFrontInterface.getCurrentHomeHostNamePath())
+            @currentLocation = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE, "%20").all((@storeFrontInterface.getCurrentHostName()).java_text + (@storeFrontInterface.getCurrentHostNamePath()).java_text)
+            @currentHomeLocation = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE, "%20").all((@storeFrontInterface.getCurrentHomeHostName()).java_text + (@storeFrontInterface.getCurrentHomeHostNamePath()).java_text)
         else
             stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
             @storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFront.new()

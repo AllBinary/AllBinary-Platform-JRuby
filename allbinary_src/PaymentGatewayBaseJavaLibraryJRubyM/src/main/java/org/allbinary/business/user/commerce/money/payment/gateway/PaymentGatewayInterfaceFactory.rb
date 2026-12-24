@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayInterfaceFactoryInterface"
 
@@ -67,7 +69,7 @@ class PaymentGatewayInterfaceFactory
             gatewayName = hashMap.get(PaymentGatewayData::NAME.to_s)
             paymentType = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentTypeUtil.getInstance().get(gatewayName)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENT)
-                @logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + paymentType.getName() + " with: " + (hashMap).to_s, self, commonStrings.GET_INSTANCE)
+                @logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + (paymentType.getName()).java_text + " with: " + (hashMap).java_text, self, commonStrings.GET_INSTANCE)
             end
             paymentGatewayInterfaceFactoryInterface = paymentType.getPaymentGatewayInterfaceFactoryInterface()
             return paymentGatewayInterfaceFactoryInterface.getInstance(hashMap)

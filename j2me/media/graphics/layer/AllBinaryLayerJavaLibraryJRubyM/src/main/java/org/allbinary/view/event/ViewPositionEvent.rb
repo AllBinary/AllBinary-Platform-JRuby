@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.view.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/AllBinaryEventObject"
 
 module ::Org; module Allbinary; module View; module Event

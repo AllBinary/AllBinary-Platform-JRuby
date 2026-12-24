@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.backup
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Backup
 
@@ -54,7 +56,7 @@ class BlisketBackupFactory
             backupPath = stringBuffer.to_s
             path = ::Org::Allbinary::Logic::Io::Path::AbPath.new(backupPath, @stringUtil.EMPTY_STRING)
             fileBasicArrayList = self.getFileBasicArrayList(backupPath)
-            self.backup(fileBasicArrayList, (path.toFileSystemString()).to_s + "backup.zip")
+            self.backup(fileBasicArrayList, (path.toFileSystemString()).java_text + "backup.zip")
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "backup()", e)
         end
@@ -75,7 +77,8 @@ class BlisketBackupFactory
             size = storeFrontNamesBasicArrayList.size()
             nextStore = nil
             viewsPath = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 nextStore = storeFrontNamesBasicArrayList.get(index)
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath())
@@ -89,8 +92,9 @@ class BlisketBackupFactory
                 stringBuffer.append(viewsPath)
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringBuffer.to_s, self, "backupViews()")
                 fileBasicArrayList.addAllList(self.getFileBasicArrayList(viewsPath))
+                index += 1
             end
-            self.backup(fileBasicArrayList, (path.toFileSystemString()).to_s + "backupViews.zip")
+            self.backup(fileBasicArrayList, (path.toFileSystemString()).java_text + "backupViews.zip")
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "backupViews()", e)
         end
@@ -112,7 +116,8 @@ class BlisketBackupFactory
             nextStore = nil
             storeFrontInterface = nil
             resourcesPath = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 nextStore = storeFrontNamesBasicArrayList.get(index)
                 storeFrontInterface = storeFrontsEntity.getStoreFrontInterface(nextStore)
                 stringBuffer.delete(0, stringBuffer.length())
@@ -127,8 +132,9 @@ class BlisketBackupFactory
                 stringBuffer.append(resourcesPath)
                 ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringBuffer.to_s, self, "backupResources()")
                 fileBasicArrayList.addAllList(self.getFileBasicArrayList(resourcesPath))
+                index += 1
             end
-            self.backup(fileBasicArrayList, (path.toFileSystemString()).to_s + "backupResources.zip")
+            self.backup(fileBasicArrayList, (path.toFileSystemString()).java_text + "backupResources.zip")
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "backupResources()", e)
         end
@@ -148,15 +154,17 @@ class BlisketBackupFactory
             storeFrontNamesBasicArrayList = storeFrontsEntity.getStoreFrontNames()
             size = storeFrontNamesBasicArrayList.size()
             nextStore = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 nextStore = storeFrontNamesBasicArrayList.get(index)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Backup Store Jsps: " + nextStore, self, "backupJsps()")
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Backup Store Jsps: " + (nextStore).java_text, self, "backupJsps()")
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath())
                 stringBuffer.append(nextStore)
                 fileBasicArrayList.addAllList(self.getFileBasicArrayList(stringBuffer.to_s))
+                index += 1
             end
-            self.backup(fileBasicArrayList, (path.toFileSystemString()).to_s + "backupJsps.zip")
+            self.backup(fileBasicArrayList, (path.toFileSystemString()).java_text + "backupJsps.zip")
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "backupJsps()", e)
         end
@@ -171,7 +179,7 @@ class BlisketBackupFactory
             stringBuffer.append(zipFile)
             stringBuffer.append(" BasicArrayList: ")
             stringBuffer.appendint(fileBasicArrayList.size())
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Creating Backup Zip File: " + stringBuffer.to_s, self, "backup()")
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Creating Backup Zip File: " + (stringBuffer.to_s).java_text, self, "backup()")
             ::Org::Allbinary::Logic::Io::FilePackage::Zip::ZipFileUtil.getInstance().create(zipFile, fileBasicArrayList)
             @logUtil.putF("Created Backup Zip File", self, "backup()")
         rescue StandardError => e

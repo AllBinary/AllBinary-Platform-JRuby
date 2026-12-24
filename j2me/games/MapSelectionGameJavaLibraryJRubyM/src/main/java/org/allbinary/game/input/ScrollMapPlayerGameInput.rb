@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/PlayerGameInput"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -47,8 +49,8 @@ class ScrollMapPlayerGameInput < PlayerGameInput
     # throws Exception
     def move(dx, dy)
         terrainTiledLayer = @geographicMapInterface.getAllBinaryTiledLayer()
-        terrainTiledLayer.moveDXY(-dx, -dy)
-        @scrollMapEvent.setDxDy(-dx, -dy)
+        terrainTiledLayer.moveDXY(((((-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @scrollMapEvent.setDxDy(((((-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         ::Org::Allbinary::Layer::Event::ScrollMapEventHandler.getInstance().fireEvent(@scrollMapEvent)
     end
     java_overload :move, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
@@ -68,7 +70,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
         self.move(-terrainTiledLayer.getXP(), 0)
         if terrainTiledLayer.getWidth() < displayInfo.getLastWidth()
             diffX = ((displayInfo.getLastWidth() - terrainTiledLayer.getWidth()) >> 1)
-            self.move(-diffX, 0)
+            self.move(((((-diffX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
         else
             diffX = ((terrainTiledLayer.getWidth() - displayInfo.getLastWidth()) >> 1)
             self.move(diffX, 0)
@@ -89,7 +91,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             self.move(0, diffY)
         elsif anchor == ::Javax::Microedition::Lcdui::Graphics::VCENTER
             @logUtil.putF("Center", self, "scrollY")
-            diffY = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight()) / 2
+            diffY = ((terrainTiledLayer.getHeight() - displayInfo.getLastHeight())).java_div(2)
             self.move(0, diffY)
         else
             raise StandardError.new("No Such Anchor Supported")
@@ -160,10 +162,12 @@ class ScrollMapPlayerGameInput < PlayerGameInput
         begin
             size = @inputList.size()
             key = 0
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 gameKeyEvent = @inputList.get(index)
                 key = gameKeyEvent.getKey()
                 self.processInputKey(key)
+                index += 1
             end
             if @isSingleKeyProcessing
                 self.clear()
@@ -203,7 +207,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
 
     def keepOnMapMaxY(newY)
         y = @geographicMapInterface.getAllBinaryTiledLayer().getYP()
-        if y > @maxBottom + @border
+        if y > ((((@maxBottom + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return false
         else
             return true
@@ -214,7 +218,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
 
     def keepOnMapMinY(newY)
         y = @geographicMapInterface.getAllBinaryTiledLayer().getYP()
-        if y < -@border
+        if y < ((((-@border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return false
         else
             return true
@@ -225,7 +229,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
 
     def keepOnMapMaxX(newX)
         x = @geographicMapInterface.getAllBinaryTiledLayer().getXP()
-        if x < -@maxRight - @border
+        if x < ((((((((-@maxRight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return false
         else
             return true

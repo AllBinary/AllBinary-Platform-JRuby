@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "views/HttpComponentView"
 
 module ::Views; module Business; module Context
@@ -33,7 +35,7 @@ class HttpContextView < ::Views::HttpComponentView
         super(transformInfoInterface)
         jfields_views_business_context_HttpContextView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         self.setTransformDocumentInterface(::Org::Allbinary::Logic::Visual::Transform::DataPackage::TransformHttpRequestDocumentFactory.getInstance(self.getPageContext(), self.getWeblisketSession()))
     end

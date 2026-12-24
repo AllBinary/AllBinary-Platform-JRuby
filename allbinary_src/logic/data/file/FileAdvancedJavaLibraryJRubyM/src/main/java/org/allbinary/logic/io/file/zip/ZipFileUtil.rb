@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.zip
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/zip/ZipEntry"
 # require "java/util/zip/ZipInputStream"
 # require "java/util/zip/ZipOutputStream"
@@ -53,7 +55,8 @@ class ZipFileUtil
             fileInputStream = nil
             size = fileBasicArrayList.size()
             current = 0
-            (0...size).each do |i|
+            i = 0
+            while i < size
                 file = fileBasicArrayList.get(i)
                 if file.isDirectory()
                 elsif file.isFile()
@@ -69,10 +72,11 @@ class ZipFileUtil
                         outputStream.closeEntry()
                         streamUtil.close(fileInputStream)
                     rescue StandardError => e
-                        @logUtil.putF("Skipping File (Probably Local): " + (file.getPath()).to_s, self, "create()")
+                        @logUtil.putF("Skipping File (Probably Local): " + (file.getPath()).java_text, self, "create()")
                     end
                 end
-                current += 1
+                current = ((((current + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                i += 1
             end
             streamUtil.close(outputStream)
         rescue StandardError => e
@@ -94,7 +98,7 @@ class ZipFileUtil
                 entryName = zipEntry.getName()
                 if zipEntry.isDirectory()
                 else
-                    entryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(path + entryName)
+                    entryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((path).java_text + (entryName).java_text)
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("ZipEntry Name: ")
                     stringBuffer.append(entryName)

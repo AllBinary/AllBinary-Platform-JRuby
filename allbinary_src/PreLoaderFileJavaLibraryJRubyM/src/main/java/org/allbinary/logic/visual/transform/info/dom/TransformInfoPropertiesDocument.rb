@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info.dom
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info; module Dom
 
@@ -46,10 +48,12 @@ class TransformInfoPropertiesDocument
             size = transformInfoNodeVector.size()
             node = nil
             transformInfoProperties = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 node = transformInfoNodeVector.get(index)
                 transformInfoProperties = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoPropertiesFactory.getInstance().getInstance(node)
                 transformInfoPropertiesHashMap.put(transformInfoProperties.getName(), transformInfoProperties)
+                index += 1
             end
             return transformInfoPropertiesHashMap
         rescue StandardError => e

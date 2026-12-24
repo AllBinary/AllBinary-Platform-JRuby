@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefront.statistics.users
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatisticsInterface"
 
@@ -37,11 +39,13 @@ class StoreFrontUsersStatistics
         userVector = userEntityInterface.getCustomers()
         @totalNumberOfUsers = userVector.size()
         size = userVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             userInterface = userVector.get(index)
             nextUserRole = userInterface.getRole()
             currentNumberOfUsersForRole = self.getNewTotal(nextUserRole)
             @totalUsersByRoleHashMap.put(nextUserRole, currentNumberOfUsersForRole)
+            index += 1
         end
     end
     
@@ -51,7 +55,7 @@ class StoreFrontUsersStatistics
         if numberOfUsersForRoleLong == nil
             numberOfUsersForRoleLong = 0
         end
-        return numberOfUsersForRoleLong.to_i + 1
+        return ((jw = (numberOfUsersForRoleLong.to_i + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     java_overload :getNewTotal, 1
     
@@ -76,10 +80,12 @@ class StoreFrontUsersStatistics
         nextUserRole = nil
         userRoleArray = setOfUserRoles.toArray()
         size = userRoleArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextUserRole = userRoleArray[index]
             totalForRole = @totalUsersByRoleHashMap.get(nextUserRole)
             hashMap.put(nextUserRole.to_s, totalForRole.to_s)
+            index += 1
         end
         return hashMap
     end

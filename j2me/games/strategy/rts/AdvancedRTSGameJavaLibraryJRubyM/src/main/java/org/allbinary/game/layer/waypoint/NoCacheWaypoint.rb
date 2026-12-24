@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.waypoint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/building/event/BuildingEventListenerInterface"
 require "org/allbinary/game/layer/waypoint/WaypointBase"
 
@@ -67,11 +69,13 @@ class NoCacheWaypoint < WaypointBase
         endList = @ownerLayer.getEndGeographicMapCellPositionList()
         endGeographicMapCellPosition = ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getRandom(endList)
         if startGeographicMapCellPosition == endGeographicMapCellPosition
-            (endList.size() - 1).step(0, -(1)) do |index|
+            index = ((((endList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 endGeographicMapCellPosition = endList.get(index)
                 if startGeographicMapCellPosition != endGeographicMapCellPosition
                     break
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         return endGeographicMapCellPosition
@@ -89,7 +93,7 @@ class NoCacheWaypoint < WaypointBase
             if @ownerLayer.shouldHandleStartSameAsEnd()
                 return ::Org::Allbinary::Util::BasicArrayListUtil.getInstance().getImmutableInstance()
             else
-                raise StandardError.new("Start should not be End: " + (endGeographicMapCellPosition).to_s)
+                raise StandardError.new("Start should not be End: " + (endGeographicMapCellPosition).java_text)
             end
         end
         geographicMapCompositeInterface = @allBinaryGameLayerManagerP

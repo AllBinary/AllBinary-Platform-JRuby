@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment; module Gateway; module Transaction
 
@@ -45,7 +47,7 @@ class PaymentTransactionInterfaceFactory
                 paymentTransactionInterface = paymentTransactionInterfaceFactoryInterface.getInstance(orderReview)
                 return paymentTransactionInterface
             end
-            raise StandardError.new("Failed to create PaymentTransactionInterface: " + "GatewayName is: " + gatewayName)
+            raise StandardError.new("Failed to create PaymentTransactionInterface: " + "GatewayName is: " + (gatewayName).java_text)
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENTERROR)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()

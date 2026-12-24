@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Dimension"
 # require "java/awt/event/ActionEvent"
 # require "java/awt/event/ActionListener"
@@ -212,9 +214,11 @@ class GenericProfileActionsJPanel < JPanel
     def deleteActionJButtonActionPerformed(evt)
         begin
             anyType = @genericProfileActionsJList.getSelectedValues()
-            (0...anyType.length).each do |index|
+            index = 0
+            while index < anyType.length
                 nextSelectedValueString = anyType[index]
                 self.getGenericProfileActions().remove(nextSelectedValueString)
+                index += 1
             end
             self.selectFirstElement()
         rescue StandardError => e

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/displayable/canvas/GameCommandCanvas"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas
@@ -39,8 +41,10 @@ class BasicPaintablesCanvas < GameCommandCanvas
     def paint(graphics)
         @colorFillPaintable.paint(graphics)
         graphics.setColor(@foregroundColor)
-        (@paintableArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@paintableArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @paintableArray[index].paint(graphics)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         BasicPaintablesCanvas.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end

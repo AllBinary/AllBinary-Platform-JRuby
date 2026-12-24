@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/TagHelper"
 
@@ -34,7 +36,7 @@ class StoreTagWorkFlowHelper < ::Admin::Taghelpers::TagHelper
         super()
         jfields_taghelpers_StoreTagWorkFlowHelper
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
-            @logUtil.putF("Properties: " + hashMap.to_s, self, "StoreTagWorkFlowHelper()")
+            @logUtil.putF("Properties: " + (hashMap.to_s).java_text, self, "StoreTagWorkFlowHelper()")
         end
         @storeWorkFlowInterface = ::Org::Allbinary::Logic::ControlPackage::Workflow::StoreTagWorkFlowFactory.getInstance().getInstance(@abeClientInformation, hashMap, pageContext)
     end

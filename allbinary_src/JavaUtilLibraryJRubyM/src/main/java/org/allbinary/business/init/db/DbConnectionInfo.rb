@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.init.db
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/init/db/DatabaseConnectionInfoInterface"
 
 module ::Org; module Allbinary; module Business; module Init; module Db

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.order.status
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Inventory; module Order; module Status
 
@@ -53,8 +55,8 @@ class OrderStatusEmail
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
                 @logUtil.putF("Order Email", self, "emailStoreAdmin")
             end
-            adminEmailSubject = "Order " + (@orderHistory.getStatus()).to_s + " Attempt"
-            adminEmailTextBody = "Order attempt: " + (@orderHistory.getId()).to_s + " Preprocessing by: " + (@user.getUserName()).to_s
+            adminEmailSubject = "Order " + (@orderHistory.getStatus()).java_text + " Attempt"
+            adminEmailTextBody = "Order attempt: " + (@orderHistory.getId()).java_text + " Preprocessing by: " + (@user.getUserName()).java_text
             adminBasicEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::AdminEmailInfo.new(adminEmailSubject, adminEmailTextBody)
             storeAdminBasicEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::StoreEmailInfo.new(@storeFrontInterface, adminEmailSubject, adminEmailTextBody)
             storeAdminEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::EmailInfo.new(storeAdminBasicEmailInfo)
@@ -78,8 +80,8 @@ class OrderStatusEmail
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
                 @logUtil.putF("Email User", self, "notifyUser()")
             end
-            subject = "Order " + (@orderHistory.getStatus()).to_s + " Attempt"
-            textBody = "Order attempt: " + (@orderHistory.getId()).to_s + " Preprocessing by: " + (@user.getUserName()).to_s
+            subject = "Order " + (@orderHistory.getStatus()).java_text + " Attempt"
+            textBody = "Order attempt: " + (@orderHistory.getId()).java_text + " Preprocessing by: " + (@user.getUserName()).java_text
             basicEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::StoreEmailInfo.new(@storeFrontInterface, subject, textBody)
             emailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::EmailInfo.new(basicEmailInfo)
             userEmailEventNameData = ::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventNameData.getInstance(@orderHistory.getStatus())

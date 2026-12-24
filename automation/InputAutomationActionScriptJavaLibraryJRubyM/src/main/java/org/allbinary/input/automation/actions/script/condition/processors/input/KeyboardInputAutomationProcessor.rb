@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module Actions; module Script; module Condition; module Processors; module Input
 
@@ -28,23 +30,28 @@ class KeyboardInputAutomationProcessor
     def self.process(keyActionScriptInputInterface)
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).to_s + keyActionScriptInputInterface.to_s, "KeyInputAutomationProcessor", commonStrings.PROCESS)
+        logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (keyActionScriptInputInterface.to_s).java_text, "KeyInputAutomationProcessor", commonStrings.PROCESS)
         inputRobotInterface = keyActionScriptInputInterface.getInputRobotInterface()
         integer = keyActionScriptInputInterface.getKeyArray()
         if keyActionScriptInputInterface.getDelayBetweenKeys() == 0
-            (0...keyActionScriptInputInterface.getKeyArray().length).each do |index|
+            index = 0
+            while index < keyActionScriptInputInterface.getKeyArray().length
                 if keyActionScriptInputInterface.isPress()
                     inputRobotInterface.keyPress(integer[index])
                 end
+                index += 1
             end
             sleep((keyActionScriptInputInterface.getTime()) / 1000.0)
-            (keyActionScriptInputInterface.getKeyArray().length - 1).step(0, -(1)) do |index|
+            index = ((((keyActionScriptInputInterface.getKeyArray().length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 if keyActionScriptInputInterface.isRelease()
                     inputRobotInterface.keyRelease(integer[index])
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         else
-            (0...keyActionScriptInputInterface.getKeyArray().length).each do |index|
+            index = 0
+            while index < keyActionScriptInputInterface.getKeyArray().length
                 if keyActionScriptInputInterface.isPress()
                     inputRobotInterface.keyPress(integer[index])
                 end
@@ -55,9 +62,10 @@ class KeyboardInputAutomationProcessor
                 timeHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(keyActionScriptInputInterface.getDelayBetweenKeys())
                 toLong = 0
                 while !(timeHelper.isTimeTNT()) || toLong > 6000
-                    toLong += 1
+                    toLong = ((((toLong + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     sleep((50) / 1000.0)
                 end
+                index += 1
             end
         end
     end

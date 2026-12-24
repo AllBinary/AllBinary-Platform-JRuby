@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.configuration.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationInterface"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Configuration; module User

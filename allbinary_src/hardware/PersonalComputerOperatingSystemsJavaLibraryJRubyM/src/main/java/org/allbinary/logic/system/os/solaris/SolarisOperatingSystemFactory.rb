@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.os.solaris
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os; module Solaris
 
@@ -47,7 +49,7 @@ class SolarisOperatingSystemFactory
                 if operatingSystems.isUnknownSpecificOSAllowed()
                     operatingSystemInterface = SolarisOS.new()
                 else
-                    raise StandardError.new("Specific Solaris OS Not Supported: " + osName)
+                    raise StandardError.new("Specific Solaris OS Not Supported: " + (osName).java_text)
                 end
             end
             return operatingSystemInterface

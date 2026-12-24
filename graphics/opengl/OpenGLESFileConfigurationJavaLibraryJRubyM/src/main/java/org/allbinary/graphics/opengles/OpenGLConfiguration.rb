@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles
 
@@ -76,7 +78,7 @@ class OpenGLConfiguration
         elsif @tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM.getName()) == 0
             self.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
         else
-            raise StandardError.new("OpenGLConfiguration: Error reading version selector: " + version)
+            raise StandardError.new("OpenGLConfiguration: Error reading version selector: " + (version).java_text)
         end
         type = dataInputStream.readUTF()
         if @tsUtil.compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) == 0
@@ -94,7 +96,7 @@ class OpenGLConfiguration
         elsif @tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0
             self.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
         else
-            raise StandardError.new("OpenGLConfiguration: Error reading image color: " + (imageColor).to_s)
+            raise StandardError.new("OpenGLConfiguration: Error reading image color: " + (imageColor).java_text)
         end
         color = dataInputStream.readUTF()
         if @tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) == 0
@@ -104,9 +106,9 @@ class OpenGLConfiguration
         elsif @tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) == 0
             self.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
         else
-            raise StandardError.new("OpenGLConfiguration: Error reading color: " + (color).to_s)
+            raise StandardError.new("OpenGLConfiguration: Error reading color: " + (color).java_text)
         end
-        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Read Configuration: " + self.to_s, self, "read")
+        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Read Configuration: " + (self.to_s).java_text, self, "read")
     end
     
 
@@ -114,7 +116,7 @@ class OpenGLConfiguration
     def write()
         closeable = ::Org::Allbinary::Logic::Io::NullCloseable::NULL_CLOSEABLE
         begin
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Write Configuration: " + self.to_s, self, "write")
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Write Configuration: " + (self.to_s).java_text, self, "write")
             fileInputStreamFactory = ::Org::Allbinary::Logic::Io::FileStreamFactory.getInstance()
             fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, @FILE)
             dataOutputStream = ::Org::Allbinary::Logic::Io::AbDataOutputStream.new(fileOutputStream)
@@ -147,13 +149,13 @@ class OpenGLConfiguration
                     if !(features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))
                         @logUtil.putF("Turning on OpenGL as Default", self, @commonStrings.INIT)
                         features.addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-                        @logUtil.putF("Using OpenGL Type Feature: " + (self.getType()).to_s, self, @commonStrings.INIT)
+                        @logUtil.putF("Using OpenGL Type Feature: " + (self.getType()).java_text, self, @commonStrings.INIT)
                         features.addDefault(self.getType())
-                        @logUtil.putF("Using OpenGL ImageColor Feature: " + (self.getImageColor()).to_s, self, @commonStrings.INIT)
+                        @logUtil.putF("Using OpenGL ImageColor Feature: " + (self.getImageColor()).java_text, self, @commonStrings.INIT)
                         features.addDefault(self.getImageColor())
-                        @logUtil.putF("Using OpenGL Color Feature: " + (self.getColor()).to_s, self, @commonStrings.INIT)
+                        @logUtil.putF("Using OpenGL Color Feature: " + (self.getColor()).java_text, self, @commonStrings.INIT)
                         features.addDefault(self.getColor())
-                        @logUtil.putF("Using OpenGL Version Selector Feature: " + (self.getVersionSelector()).to_s, self, @commonStrings.INIT)
+                        @logUtil.putF("Using OpenGL Version Selector Feature: " + (self.getVersionSelector()).java_text, self, @commonStrings.INIT)
                         features.addDefault(self.getVersionSelector())
                     end
                 else

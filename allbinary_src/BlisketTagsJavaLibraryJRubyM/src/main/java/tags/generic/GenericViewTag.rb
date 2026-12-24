@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.generic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "tags/TransformTag"
 
 module ::Tags; module Generic

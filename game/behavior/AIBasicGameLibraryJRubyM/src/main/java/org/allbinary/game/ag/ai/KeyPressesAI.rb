@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
@@ -34,8 +36,10 @@ class KeyPressesAI < ::Org::Allbinary::Game::Ai::BasicAI
         @keys = Array.new(hashtable.size(), nil)
         objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(hashtable)
         size = objectArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @keys[index] = hashtable.get(objectArray[index])
+            index += 1
         end
     end
     
@@ -43,8 +47,10 @@ class KeyPressesAI < ::Org::Allbinary::Game::Ai::BasicAI
     # throws Exception
     def processAI(allBinaryLayerManager)
         if @on
-            (0...@keys.length).each do |index|
+            index = 0
+            while index < @keys.length
                 KeyPressesAI.superclass.java_super_method(:processKeyAI, 1).bind(self).call(@keys[index].to_i)
+                index += 1
             end
         end
     end

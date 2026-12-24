@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 require "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface"
 require "org/allbinary/game/tracking/TrackingEventListenerInterface"
@@ -96,7 +98,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
         ownerLayerInterface = self.getOwnerLayerInterface()
         groupArray = layerInterface.getGroupInterface()
         ownerGroupArray = ownerLayerInterface.getGroupInterface()
-        if groupArray == ownerGroupArray
+        if (groupArray).equal?(ownerGroupArray)
             return
         end
         x = @lastTrackingLayerInterface.getXP()
@@ -107,13 +109,13 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
         if @mathUtil.abs(yDistance) > @mathUtil.abs(xDistance)
             if yDistance > @MIN_DISTANCE
                 @directionOfTarget = directionFactory.UP
-            elsif yDistance < -@MIN_DISTANCE
+            elsif yDistance < ((((-@MIN_DISTANCE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 @directionOfTarget = directionFactory.DOWN
             end
         else
             if xDistance > @MIN_DISTANCE
                 @directionOfTarget = directionFactory.LEFT
-            elsif xDistance < -@MIN_DISTANCE
+            elsif xDistance < ((((-@MIN_DISTANCE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 @directionOfTarget = directionFactory.RIGHT
             end
         end
@@ -142,7 +144,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
         if ownerLayerInterface.getXP() > x
             self.moveLeft()
         end
-        if ownerLayerInterface.getXP() > x - 3 && ownerLayerInterface.getXP() < x + 3
+        if ownerLayerInterface.getXP() > ((((x - 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) && ownerLayerInterface.getXP() < ((((x + 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.setDive()
         end
     end
@@ -158,7 +160,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
         if ownerLayerInterface.getYP() > y
             self.moveUp()
         end
-        if ownerLayerInterface.getYP() > y - 3 && ownerLayerInterface.getYP() < y + 3
+        if ownerLayerInterface.getYP() > ((((y - 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) && ownerLayerInterface.getYP() < ((((y + 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.setDive()
         end
     end
@@ -282,6 +284,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
         if self.getOwnerLayerInterface() == destroyedEvent.getLayerInterface()
             ::Org::Allbinary::Game::Tracking::TrackingEventHandler.getInstance().removeListener(self)
             ::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEventHandler.getInstance().removeListener(self)
+            @list.clear()
         end
     end
     java_overload :onDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end

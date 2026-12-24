@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
@@ -118,6 +120,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
     def setAndRemove()
         @string = @gameNotification.stringList.removeAt(0)
         @processor = @setAndRemoveProcessor
+        @myFontProcessor = @updateMyFontProcessor
     end
     java_overload :setAndRemove, 0
     
@@ -128,7 +131,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
         @point.setX(self.getX())
         @point.setY(self.getY())
         time = @gameNotification.timeList.removeAt(0)
-        iTime = time.to_i * 1000
+        iTime = ((((time.to_i * 1000) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if iTime == 0
             iTime = 500
         end
@@ -143,6 +146,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
         index = @circularIndexUtil.getIndex()
         @string = @permanentGameNotification.stringList.objectArray[index]
         @processor = @nextUnremoveableProcessor
+        @myFontProcessor = @updateMyFontProcessor
     end
     java_overload :setNextUnremoveable, 0
     
@@ -154,7 +158,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
         @point.setX(self.getX())
         @point.setY(self.getY())
         time = @permanentGameNotification.timeList.objectArray[index]
-        @timeDelayHelper.delay = time.to_i * 1000
+        @timeDelayHelper.delay = ((((time.to_i * 1000) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.setBasicColorP(@permanentGameNotification.colorList.objectArray[index])
         @circularIndexUtil.next_()
     end

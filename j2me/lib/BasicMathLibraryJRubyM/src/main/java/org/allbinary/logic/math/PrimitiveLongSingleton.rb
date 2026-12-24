@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
 
@@ -41,10 +43,12 @@ class PrimitiveLongSingleton
     # throws Exception
     def getNumberFromChar(numberAsChar)
         size = @NUMBER_CHAR_ARRAY.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if @NUMBER_CHAR_ARRAY[index] == numberAsChar
                 return @NUMBER_ARRAY[index]
             end
+            index += 1
         end
         raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("numberAsChar was not in array: ").appendchar(numberAsChar).to_s)
     end

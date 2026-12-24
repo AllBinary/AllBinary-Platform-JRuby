@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/nio/ByteBuffer"
 # require "java/nio/ByteOrder"
 # require "java/nio/FloatBuffer"
@@ -72,7 +74,7 @@ class OpenGLESGL11VBOImage < OpenGLESImage
 
     def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
         @regionRectangleFloatArray[0] = (x).to_f
-        @regionRectangleFloatArray[7] = (viewHeight - y).to_f
+        @regionRectangleFloatArray[7] = (((((viewHeight - y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f
         @regionRectangleFloatArray[1] = @regionRectangleFloatArray[7] - height
         @regionRectangleFloatArray[3] = (x).to_f + width
         @regionRectangleFloatArray[4] = @regionRectangleFloatArray[1]

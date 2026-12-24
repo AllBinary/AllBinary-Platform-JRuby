@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.geographic.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/geographic/map/MiniMapLayer"
 
 module ::Org; module Allbinary; module Game; module Layer; module Geographic; module Map

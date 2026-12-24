@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -40,11 +42,11 @@ class NoDecimalTrigTable
 
     def initialize()
         jfields_org_allbinary_math_NoDecimalTrigTable
-        _TOTAL_ANGLE = ((AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        _MAX_VALUE = (((2147483647).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        _TOTAL_ANGLE = AngleFactory.getInstance().TOTAL_ANGLE
+        _MAX_VALUE = (2147483647)
         @noDecimalSin = (Array.new(_TOTAL_ANGLE, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :J) }
         @noDecimalCos = (Array.new(_TOTAL_ANGLE, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :J) }
-        @noDecimalTan = (Array.new(_TOTAL_ANGLE + 1, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :J) }
+        @noDecimalTan = (Array.new(((((_TOTAL_ANGLE + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :J) }
         @noDecimalSin[0] = 0
         @noDecimalSin[1] = 174
         @noDecimalSin[2] = 348
@@ -1146,18 +1148,19 @@ class NoDecimalTrigTable
 
     # throws Exception
     def antiTan(dx, dy)
-        _MAX_VALUE = (((2147483647).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-        _MIN_VALUE = ((((-2147483648)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-        ratio = (_MAX_VALUE - 1)
+        _MAX_VALUE = (2147483647)
+        _MIN_VALUE = ((-2147483648))
+        ratio = (((jw = (_MAX_VALUE - 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808))
         if dy != 0
             dxl = (dx)
-            ratio = @SCALE * dxl / dy
+            ratio = (((jw = (@SCALE * dxl)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)).java_div(dy)
             if dx <= 0 && dy < 0
                 ratio = @mathUtil.abslong(ratio)
             end
         end
         if (dx >= 0 && dy < 0)
-            (180).step(90 + 1, -(1)) do |index|
+            index = 180
+            while index > 90
                 if ratio <= @noDecimalTan[index]
                     if ratio > @noDecimalTan[index - 1]
                         return ((((index).to_i + 32768) % 65536 - 32768))
@@ -1165,15 +1168,19 @@ class NoDecimalTrigTable
                         return ((((index).to_i + 32768) % 65536 - 32768))
                     end
                 end
+                index -= 1
             end
         elsif (dx < 0 && dy <= 0)
-            (270).step(180 + 1, -(1)) do |index|
+            index = 270
+            while index > 180
                 if ratio < @noDecimalTan[index] && ratio >= @noDecimalTan[index - 1]
                     return ((((index).to_i + 32768) % 65536 - 32768))
                 end
+                index -= 1
             end
         elsif (dx < 0 && dy > 0)
-            ((@noDecimalTan.length - 1)).step(270 + 1, -(1)) do |index|
+            index = (((((@noDecimalTan.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            while index > 270
                 if ratio < @noDecimalTan[index]
                     if ratio >= @noDecimalTan[index - 1]
                         return ((((index).to_i + 32768) % 65536 - 32768))
@@ -1181,12 +1188,15 @@ class NoDecimalTrigTable
                         return ((((index).to_i + 32768) % 65536 - 32768))
                     end
                 end
+                index -= 1
             end
         elsif (dx >= 0 && dy >= 0)
-            (90).step(0 + 1, -(1)) do |index|
+            index = 90
+            while index > 0
                 if ratio < @noDecimalTan[index] && ratio >= @noDecimalTan[index - 1]
                     return ((((index).to_i + 32768) % 65536 - 32768))
                 end
+                index -= 1
             end
         end
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
@@ -1208,30 +1218,34 @@ class NoDecimalTrigTable
         _TARGET_ANGLE = " Targeting angle: "
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringMaker.append("screenX: ").appendint(screenX).append(" screenY: ").appendint(screenY).append(" targetX: ").appendint(targetX).append(" targetY: ").appendint(targetY).to_s, self, _METHOD_NAME)
-        targetX2 = -targetX
-        targetY2 = -targetY
-        screenX2 = -screenX
-        screenY2 = -screenY
+        targetX2 = ((((-targetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        targetY2 = ((((-targetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        screenX2 = ((((-screenX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        screenY2 = ((((-screenY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         dx = (Array.new(4, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-        dx[0] = (screenX - targetX)
-        dx[1] = (screenX - targetX2)
-        dx[2] = (screenX2 - targetX)
-        dx[3] = (screenX2 - targetX2)
+        dx[0] = (((((screenX - targetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[1] = (((((screenX - targetX2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[2] = (((((screenX2 - targetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dx[3] = (((((screenX2 - targetX2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         dy = (Array.new(4, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-        dy[0] = (screenY - targetY)
-        dy[1] = (screenY - targetY2)
-        dy[2] = (screenY2 - targetY)
-        dy[3] = (screenY2 - targetY2)
+        dy[0] = (((((screenY - targetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[1] = (((((screenY - targetY2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[2] = (((((screenY2 - targetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        dy[3] = (((((screenY2 - targetY2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         angleOfTarget = 0
         angleFactory = AngleFactory.getInstance()
         angle = nil
-        (0...dx.length).each do |index|
-            (0...dy.length).each do |index2|
+        index = 0
+        while index < dx.length
+            index2 = 0
+            while index2 < dy.length
                 angleOfTarget = self.antiTan(dx[index], dy[index2])
                 angle = angleFactory.getAt(angleOfTarget)
                 stringMaker.delete(0, stringMaker.length())
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringMaker.append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().DX_LABEL).appendint(dx[index]).append(PositionStrings.getInstance().DY_LABEL).appendint(dy[index2]).append(_TARGET_ANGLE).appendshort(angleOfTarget).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().EQUALS).appendshort(((((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768)).to_s, self, _METHOD_NAME)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringMaker.append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().INDEX_LABEL).appendint(index).append(" index2: ").appendint(index2).append(PositionStrings.getInstance().DX_LABEL).appendint(dx[index]).append(PositionStrings.getInstance().DY_LABEL).appendint(dy[index2]).append(_TARGET_ANGLE).appendshort(angleOfTarget).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().EQUALS).appendshort(((((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768)).to_s, self, _METHOD_NAME)
+                index2 += 1
             end
+            index += 1
         end
         angleOfTarget = self.antiTan(dx[0], dy[0])
         return angleOfTarget

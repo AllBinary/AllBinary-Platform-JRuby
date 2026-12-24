@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package workflows.template.data
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/tagext/TagSupport"
 
 module ::Workflows; module Template; module DataPackage

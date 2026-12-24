@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os
 
@@ -49,7 +50,7 @@ class OperatingSystemFactory
             osArch = systemProperties.getArch()
             osVersion = systemProperties.getVersion()
             if !(@hasDetected)
-                @logUtil.putF("osName: " + osName, self, @commonStrings.GET_INSTANCE)
+                @logUtil.putF("osName: " + (osName).java_text, self, @commonStrings.GET_INSTANCE)
                 @hasDetected = true
                 if (osName.index(operatingSystems.LINUX) || -1) >= 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
@@ -70,7 +71,7 @@ class OperatingSystemFactory
                     raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OS Not Supported: ").append(osName).to_s)
                 end
                 log = ::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("OperatingSystem Info: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(@genericOperatingSystem)).to_s, self, @commonStrings.GET_INSTANCE)
-                puts(log.to_s)
+                puts((log.to_s).java_text)
                 @logUtil.putL(log)
             end
             return @genericOperatingSystem

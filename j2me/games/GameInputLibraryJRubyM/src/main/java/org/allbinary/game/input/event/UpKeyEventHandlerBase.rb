@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
@@ -68,7 +69,7 @@ class UpKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
     # throws Exception
     def fireEventForInteger(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 playerGameInput = @list.objectArray[index]
                 playerGameInput.onUpKeyEvent(eventObject)
@@ -85,7 +86,7 @@ class UpKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fireEventForInteger, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
@@ -104,7 +105,8 @@ class UpKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
         stringBuffer.append(super.to_s)
         stringBuffer.append(TOTAL_LISTENERS)
         stringBuffer.appendint(@list.size())
-        (0...@list.size()).each do |index|
+        index = 0
+        while index < @list.size()
             begin
                 eventListenerInterface = @list.get(index)
                 stringBuffer.append(LISTENER_LABEL)
@@ -112,6 +114,7 @@ class UpKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.TOSTRING, e)
             end
+            index += 1
         end
         return stringBuffer.to_s
     end

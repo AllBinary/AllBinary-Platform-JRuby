@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.compound
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 require "org/allbinary/animation/compound/CompoundAnimationInterface"
 
@@ -187,7 +189,7 @@ class AutoCompoundRotationAnimation < ::Org::Allbinary::Animation::RotationAnima
     # throws Exception
     def set(gl)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].set(gl)
         end
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/audio/CompositeSound"
 
 module ::Org; module Allbinary; module Media; module Audio

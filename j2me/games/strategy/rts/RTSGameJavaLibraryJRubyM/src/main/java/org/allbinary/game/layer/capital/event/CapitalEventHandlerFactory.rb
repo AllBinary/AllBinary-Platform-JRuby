@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.capital.event
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Capital; module Event
 
@@ -21,21 +23,25 @@ class CapitalEventHandlerFactory
     
 
     def self.static_init
-        (@@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray[index] = CapitalEventHandler.new()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
 
     def self.getInstance(groupInterface)
-        groupId = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        groupId = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         return @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray[groupId]
     end
     
 
     def self.removeAll()
-        (@@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @@jfields_org_allbinary_game_layer_capital_event_CapitalEventHandlerFactory_capitalEventHandlerArray[index].removeAllListeners()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 

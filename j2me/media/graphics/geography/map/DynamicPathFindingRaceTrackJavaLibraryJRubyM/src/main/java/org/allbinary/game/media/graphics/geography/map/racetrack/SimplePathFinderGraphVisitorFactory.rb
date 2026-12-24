@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase"
 
 module ::Org; module Allbinary; module Game; module Media; module Graphics; module Geography; module Map; module Racetrack

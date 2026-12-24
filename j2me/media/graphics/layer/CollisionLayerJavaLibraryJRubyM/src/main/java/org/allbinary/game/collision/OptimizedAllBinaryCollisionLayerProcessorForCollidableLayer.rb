@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.collision
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/LayerProcessor"
 
 module ::Org; module Allbinary; module Game; module Collision
@@ -36,13 +38,15 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer < ::Org::Allbi
             size = layerManager.getSize()
             collidableInterfaceCompositeInterface2 = nil
             collidableBase2 = nil
-            (startIndex + 1...size).each do |index|
+            index = ((((startIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index < size
                 collidableInterfaceCompositeInterface2 = layerManager.getLayerAt(index)
                 collidableBase2 = collidableInterfaceCompositeInterface2.getCollidableInferface()
                 if collidableBase2.isCollidable(collidableInterfaceCompositeInterface) && collidableBase.isCollision(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
                     collidableBase.collide(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
                     collidableBase2.collide(collidableInterfaceCompositeInterface2, collidableInterfaceCompositeInterface)
                 end
+                index += 1
             end
         end
     end

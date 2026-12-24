@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
@@ -30,7 +32,7 @@ class TopUBoundBounceAIFactory
         maxDistancePerTick = (velocityInterface.getMaxForwardVelocity() >> velocityInterface.getVelocityXBasicDecimalP().getScaledFactor())
         halfWidth = ownerLayerInterface.getWidth() * 2 + maxDistancePerTick + 1
         halfHeight = ownerLayerInterface.getHeight() * 2 + maxDistancePerTick + 1
-        point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(halfWidth, halfHeight + 60)
+        point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(halfWidth, ((((halfHeight + 60) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         rectangle = ::Org::Allbinary::Graphics::Rectangle.new(point, (displayInfo.getLastWidth() - halfWidth - point.getX()), (displayInfo.getLastHeight() - halfHeight - point.getY()))
         return BoundBounceAI.new(ownerLayerInterface, gameInput, ::Org::Allbinary::Bounds::TopULayerBounds.new(rectangle), ReverseVelocityBoundsVisitor.new(ownerLayerInterface))

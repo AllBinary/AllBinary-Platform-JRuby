@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.gyro.action
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gyro; module Action

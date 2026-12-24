@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.game
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/image/BufferedImage"
 
@@ -28,15 +30,17 @@ class GraphicsAnalysisUtil
 
     # throws Exception
     def self.getNominator(bufferedImage, min_x, max_x, y)
-        (max_x.to_i).step(min_x.to_i + 1, -(1)) do |index|
+        index = max_x.to_i
+        while index > min_x.to_i
             colorInteger = (bufferedImage.getRGB(index, y.to_i)).to_s
             automaticCacheInterface = ::Org::Allbinary::Graphics::Color::ColorCacheFactory.getInstance()
             colorCacheable = automaticCacheInterface.get(colorInteger)
             color = colorCacheable.getColor()
             if color.getRed() < MAX && color.getGreen() < MAX && color.getBlue() < MAX
             else
-                return index - min_x.to_i
+                return (((((index - min_x.to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return 0.0
     end

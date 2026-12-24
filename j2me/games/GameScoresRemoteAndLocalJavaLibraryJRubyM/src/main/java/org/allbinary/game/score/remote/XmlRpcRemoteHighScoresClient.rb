@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score.remote
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 require "org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient"
 
@@ -43,10 +45,10 @@ class XmlRpcRemoteHighScoresClient < ::Org::Allbinary::Logic::Communication::Xml
             param = ::Org::Allbinary::Util::BasicArrayListD.new()
             serverUrl = getClientInfo().getLicenseServer(self.getServer())
             index = (serverUrl.rindex("/") || -1)
-            serverUrl = serverUrl[0...index + 1] + @page
+            serverUrl = serverUrl[0...((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] + (@page).java_text
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append(TRYING)
-            stringBuffer.appendint(((self.getServer()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint(((self.getServer()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
             stringBuffer.append(SEP)
             stringBuffer.append(serverUrl)
             @logUtil.putF(stringBuffer.to_s, self, @commonStrings.GET)
@@ -54,14 +56,14 @@ class XmlRpcRemoteHighScoresClient < ::Org::Allbinary::Logic::Communication::Xml
             self.setClient(xmlRpcClient)
             xmlRpcClient.setBasicAuthentication(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             hashtable = anyType
-            @logUtil.putF((CLIENT_INFO).to_s + hashtable.to_s, self, @commonStrings.GET)
+            @logUtil.putF((CLIENT_INFO).java_text + (hashtable.to_s).java_text, self, @commonStrings.GET)
             param.add(hashtable)
             result = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, cryptInterface)
-            @logUtil.putF((RESULT).to_s + result.to_s, self, @commonStrings.GET)
+            @logUtil.putF((RESULT).java_text + (result.to_s).java_text, self, @commonStrings.GET)
             @isOnline = true
             return result
         rescue IOError => e
-            @logUtil.put(TRYING_OTHER_SERVERS + ::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e), self, @commonStrings.GET, e)
+            @logUtil.put((TRYING_OTHER_SERVERS).java_text + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).java_text, self, @commonStrings.GET, e)
             if !(e.message.startsWith(HOST_NOT_RESOLVED))
                 return self.tryAnother(anyType)
             else

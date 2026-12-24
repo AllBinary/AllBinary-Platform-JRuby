@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -87,9 +89,11 @@ class ImageModifierUtil
         size = originalImageArray.length
         @alphaArray = (Array.new(size, false)).tap { |java_array| java_array.instance_variable_set(:@java_component, :Z) }
         imageArray = Array.new(size, nil)
-        (0...size).each do |index|
+        index = 0
+        while index < size
             imageArray[index] = originalImageArray[index]
             self.handleImage(imageArray, index, originalImageArray[index])
+            index += 1
         end
         return imageArray
     end
@@ -107,7 +111,7 @@ class ImageModifierUtil
 
                     define_method(:onSuccess) do |resource|
                         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
-                        logUtil.putF((java_outer_self.resourceCallbackStrings.DONE).to_s + image.getName(), self, java_outer_self.resourceCallbackStrings.HANDLE_IMAGE)
+                        logUtil.putF((java_outer_self.resourceCallbackStrings.DONE).java_text + (image.getName()).java_text, self, java_outer_self.resourceCallbackStrings.HANDLE_IMAGE)
                         (respond_to?(:copy, true) ? self : java_outer_self).copy(imageArray, index, image, image3)
                     end
                     java_overload :onSuccess, 1
@@ -122,7 +126,7 @@ class ImageModifierUtil
                 image3.addCallback(callback)
             end
         else
-            @logUtil.putF(@resourceCallbackStrings.NULL + image.isMutable(), self, @resourceCallbackStrings.HANDLE_IMAGE)
+            @logUtil.putF((@resourceCallbackStrings.NULL).java_text + (image.isMutable()).java_text, self, @resourceCallbackStrings.HANDLE_IMAGE)
         end
     end
     
@@ -134,15 +138,17 @@ class ImageModifierUtil
             graphics.drawImage(image, 0, 0, ::Org::Allbinary::Graphics::Anchor::TOP_LEFT)
             imageArray[index] = image2
         rescue StandardError => e
-            @logUtil.putF(@commonStrings.EXCEPTION_LABEL + @resourceCallbackStrings.DONE, self, @resourceCallbackStrings.HANDLE_IMAGE)
+            @logUtil.putF((@commonStrings.EXCEPTION_LABEL).java_text + (@resourceCallbackStrings.DONE).java_text, self, @resourceCallbackStrings.HANDLE_IMAGE)
         end
     end
     
 
     def reset()
         size = @alphaArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @alphaArray[index] = true
+            index += 1
         end
     end
 end
@@ -156,14 +162,10 @@ module ::Org; module Allbinary; module Logic; module Communication; module Log; 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
 module ::Org; module Microemu; module Device; module Playn; autoload :PlaynImage, "org/microemu/device/playn/PlaynImage" unless const_defined?(:PlaynImage, false); end; end; end; end
 module ::Org; module Microemu; module Device; autoload :ResourceCallbackStrings, "org/microemu/device/ResourceCallbackStrings" unless const_defined?(:ResourceCallbackStrings, false); end; end; end
-module ::Playn; module Core; autoload :Canvas, "playn/core/Canvas" unless const_defined?(:Canvas, false); end; end
+module ::Playn; module Core; autoload :CoreCanvas, "playn/core/CoreCanvas" unless const_defined?(:CoreCanvas, false); end; end
 module ::Playn; module Core; autoload :CanvasImage, "playn/core/CanvasImage" unless const_defined?(:CanvasImage, false); end; end
 module ::Playn; module Core; module Util; autoload :Callback, "playn/core/util/Callback" unless const_defined?(:Callback, false); end; end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
+module ::Playn; module Core; autoload :CoreImage, "playn/core/CoreImage" unless const_defined?(:CoreImage, false); end; end
 
 end; end; end; end
 

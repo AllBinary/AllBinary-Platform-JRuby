@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/JspTagException"
 # require "javax/servlet/jsp/tagext/TagSupport"
@@ -101,7 +102,7 @@ class FileAuthenticationTag < ::Tags::CustomTagSupport
 
     def nextAttempt()
         if @attemptsInteger != nil && @attemptsInteger.to_i > 0
-            @weblisketSession.setAttempts(@attemptsInteger.to_i + 1)
+            @weblisketSession.setAttempts(((((@attemptsInteger.to_i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else
             @weblisketSession.setAttempts(1)
         end
@@ -274,11 +275,13 @@ class FileAuthenticationTag < ::Tags::CustomTagSupport
         begin
             if ::Org::Allbinary::Logic::Java::Bool::BooleanUtil.getInstance().getFromString(@authenticated)
                 size = @roles.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     mustBeOfRole = @roles.get(index)
                     if @sessionUserName != nil && @role.equals(mustBeOfRole)
                         return true
                     end
+                    index += 1
                 end
                 return false
             end
@@ -297,7 +300,7 @@ class FileAuthenticationTag < ::Tags::CustomTagSupport
     def processIfNewLogin()
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERERROR)
-                @logUtil.putF("Starting for User: " + @userName + " Attempt: " + (@weblisketSession.getAttempts()).to_s, self, "processIfNewLogin()")
+                @logUtil.putF("Starting for User: " + (@userName).java_text + " Attempt: " + (@weblisketSession.getAttempts()).to_s, self, "processIfNewLogin()")
             end
             if @userName != nil && (@userName <=> ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING) != 0 && @password != nil && (@password <=> ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING) != 0
                 login = nil

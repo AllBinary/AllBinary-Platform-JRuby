@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
 
@@ -45,18 +47,20 @@ class VectorRotationGenerator
     def getInstanceFrames(width, height, points, frames)
         begin
             totalAngle = @angleFactory.TOTAL_ANGLE
-            angleIncrement = totalAngle / frames
-            pointsBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new(totalAngle / angleIncrement)
+            angleIncrement = (totalAngle).java_div(frames)
+            pointsBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new((totalAngle).java_div(angleIncrement))
             pointBasicArrayList = ::Org::Allbinary::Util::BasicArrayListS.new(points.length)
             pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
             size = points.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 pointBasicArrayList.add(pointFactory.createXY(points[index][0], points[index][1]))
+                index += 1
             end
             index = 0
             while index < totalAngle
                 pointsBasicArrayList.add(self.getListAtAngle(width, height, pointBasicArrayList, @angleFactory.getAt(index)))
-                index += angleIncrement
+                index = ((((index + angleIncrement) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             newPoints = @vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, pointBasicArrayList.size())
             return newPoints
@@ -72,9 +76,9 @@ class VectorRotationGenerator
     def getListAtAngle(width, height, pointBasicArrayList, angle)
         graphicsPipe = ::Org::Allbinary::Graphics::Pipeline::BasicGraphicsPipeline.new(pointBasicArrayList)
         graphicsPipe.createMatrix()
-        graphicsPipe.translate(-width >> 1, -height >> 1)
+        graphicsPipe.translate(((((-(width) >> ((1) & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-(height) >> ((1) & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         graphicsPipe.rotateToAngle(angle)
-        graphicsPipe.translate((width >> 1), (height >> 1))
+        graphicsPipe.translate(((width) >> ((1) & 31)), ((height) >> ((1) & 31)))
         return graphicsPipe.getMatrix()
     end
 

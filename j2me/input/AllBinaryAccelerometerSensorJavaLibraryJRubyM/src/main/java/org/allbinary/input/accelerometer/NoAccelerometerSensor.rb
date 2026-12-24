@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.accelerometer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/gyro/AllBinaryOrientationSensor"
 
 module ::Org; module Allbinary; module Input; module Accelerometer

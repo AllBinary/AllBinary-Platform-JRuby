@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/image/ImageCompleteUtil"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -46,7 +48,7 @@ class ImageWaitCompleteUtil < ImageCompleteUtil
     # throws Exception
     def handleTimeout(name)
         if @timeDelayHelper.isTimeTNT()
-            raise StandardError.new("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+            raise StandardError.new("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name).java_text)
         end
     end
     java_overload :handleTimeout, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
@@ -58,7 +60,7 @@ class ImageWaitCompleteUtil < ImageCompleteUtil
         playnCoreImage = playnImage.getImage()
         while !(playnCoreImage.isReady()) || playnCoreImage.width() + playnCoreImage.height() <= 0
             if timeDelayHelper.isTimeTNT()
-                raise StandardError.new("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+                raise StandardError.new("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name).java_text)
             end
         end
         if !(image.isReady())
@@ -75,8 +77,10 @@ class ImageWaitCompleteUtil < ImageCompleteUtil
         objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(hashtable)
         size = objectArray.length
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Image Total: " + (size).to_s, self, "waitForAll")
-        (0...size).each do |index|
+        index = 0
+        while index < size
             self.waitForATime(hashtable.get(objectArray[index]), objectArray[index], @allTimeDelayHelper)
+            index += 1
         end
     end
     java_overload :waitForAll, 0
@@ -90,8 +94,7 @@ module ::Org; module Allbinary; module TimePackage; autoload :TimeDelayHelper, "
 module ::Org; module Allbinary; module Util; autoload :ABHashtable, "org/allbinary/util/ABHashtable" unless const_defined?(:ABHashtable, false); end; end; end
 module ::Org; module Allbinary; module Util; autoload :HashtableUtil, "org/allbinary/util/HashtableUtil" unless const_defined?(:HashtableUtil, false); end; end; end
 module ::Org; module Microemu; module Device; module Playn; autoload :PlaynImage, "org/microemu/device/playn/PlaynImage" unless const_defined?(:PlaynImage, false); end; end; end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
+module ::Playn; module Core; autoload :CoreImage, "playn/core/CoreImage" unless const_defined?(:CoreImage, false); end; end
 
 end; end; end; end
 

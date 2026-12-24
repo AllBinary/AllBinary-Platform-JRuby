@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.compound
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/AnimationInterfaceFactoryInterface"
 
 module ::Org; module Allbinary; module Animation; module Compound
@@ -40,8 +42,10 @@ class CompoundAnimationInterfaceFactory
     def getInstance(instanceId)
         size = @basicAnimationInterfaceFactoryInterfaceArrayP.length
         animationInterfaceArray = self.createArray(size)
-        (0...size).each do |index|
+        index = 0
+        while index < size
             animationInterfaceArray[index] = @basicAnimationInterfaceFactoryInterfaceArrayP[index].getInstance(instanceId)
+            index += 1
         end
         return self.createAnimation(animationInterfaceArray)
     end
@@ -68,8 +72,10 @@ class CompoundAnimationInterfaceFactory
 
     def setInitialScale(scaleProperties)
         size = @basicAnimationInterfaceFactoryInterfaceArrayP.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @basicAnimationInterfaceFactoryInterfaceArrayP[index].setInitialScale(scaleProperties)
+            index += 1
         end
     end
     java_overload :setInitialScale, 1

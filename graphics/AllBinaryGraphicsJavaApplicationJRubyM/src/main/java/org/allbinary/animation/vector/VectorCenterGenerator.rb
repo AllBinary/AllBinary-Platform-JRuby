@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.vector
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation; module Vector
 
@@ -44,27 +46,29 @@ class VectorCenterGenerator
     def calculate(hashMap)
         graphicItemArray = hashMap.keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = hashMap.get(graphicItemArray[index])
             if item.getName() == ::Org::Allbinary::Graphics::J2me::Workarea::Tools::LinesGraphicItem.getStaticName()
                 self.getInstance(item.getPointsInterface().getPoints())
             end
+            index += 1
         end
         @logUtil.putF("minX: " + (@minX).to_s + " minY: " + (@minY).to_s + " maxX: " + (@maxX).to_s + " maxY: " + (@maxY).to_s, self, @commonStrings.GET_INSTANCE)
-        self.setWidth(@maxX - @minX)
-        self.setHeight(@maxY - @minY)
+        self.setWidth(((((@maxX - @minX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.setHeight(((((@maxY - @minY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         max = self.getWidth()
         if getHeight() > max
             max = self.getHeight()
         end
-        middle = max / 2
+        middle = (max).java_div(2)
         commonLabels = ::Org::Allbinary::StringPackage::CommonLabels.getInstance()
         s = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(commonLabels.WIDTH_LABEL).appendint(getWidth()).append(commonLabels.HEIGHT_LABEL).appendint(getHeight()).append(" max: ").appendint(max).append(" middle: ").appendint(middle).to_s
         @logUtil.putF(s, self, @commonStrings.GET_INSTANCE)
-        currentMiddleX = @minX + self.getWidth() / 2
-        currentMiddleY = @minY + self.getHeight() / 2
-        @dx = middle - currentMiddleX
-        @dy = middle - currentMiddleY
+        currentMiddleX = ((((@minX + (self.getWidth()).java_div(2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        currentMiddleY = ((((@minY + (self.getHeight()).java_div(2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @dx = ((((middle - currentMiddleX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @dy = ((((middle - currentMiddleY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
@@ -74,12 +78,14 @@ class VectorCenterGenerator
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(" dx: ").appendint(@dx).append(" dy: ").appendint(@dy).to_s, self, @commonStrings.GET_INSTANCE)
         graphicItemArray = hashMap.keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = hashMap.get(graphicItemArray[index])
             list = VectorCenterGenerator.translate(item.getPointsInterface().getPoints(), @dx, @dy)
             newPoints = ::Org::Allbinary::Graphics::J2me::Workarea::Tools::Points.new()
             newPoints.addPoints(list)
             item.setPointsInterface(newPoints)
+            index += 1
         end
     end
     
@@ -88,7 +94,8 @@ class VectorCenterGenerator
     def getInstance(pointVector)
         begin
             size = pointVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 point = pointVector.get(index)
                 if point.getX() < @minX
                     @minX = point.getX()
@@ -102,6 +109,7 @@ class VectorCenterGenerator
                 if point.getY() > @maxY
                     @maxY = point.getY()
                 end
+                index += 1
             end
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.GET_INSTANCE, e)

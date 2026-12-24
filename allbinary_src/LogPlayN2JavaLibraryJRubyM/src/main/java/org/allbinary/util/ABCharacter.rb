@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.util
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 
 module ::Org; module Allbinary; module Util
@@ -22,7 +24,7 @@ class ABCharacter
     
 
     def self.toString(ch)
-        return (ch).to_s
+        return (ch).java_text
     end
 end
 

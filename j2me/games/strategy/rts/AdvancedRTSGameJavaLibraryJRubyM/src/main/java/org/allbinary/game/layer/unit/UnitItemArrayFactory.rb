@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.unit
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Layer; module Unit
@@ -72,10 +74,12 @@ class UnitItemArrayFactory
     
 
     def indexOf(basicGameResources)
-        (@resources.length - 1).step(0, -(1)) do |index|
+        index = ((((@resources.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if @resources[index] == basicGameResources
                 return index
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return -1
     end

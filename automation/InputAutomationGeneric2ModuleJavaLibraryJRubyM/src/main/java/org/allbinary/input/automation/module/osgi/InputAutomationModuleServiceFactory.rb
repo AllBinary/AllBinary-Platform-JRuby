@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.osgi
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/osgi/framework/ServiceFactory"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Osgi

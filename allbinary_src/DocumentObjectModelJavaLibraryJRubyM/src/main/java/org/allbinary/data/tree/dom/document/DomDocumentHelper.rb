@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom.document
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/StringBufferInputStream"
 # require "javax/xml/parsers/DocumentBuilder"
 # require "javax/xml/parsers/DocumentBuilderFactory"

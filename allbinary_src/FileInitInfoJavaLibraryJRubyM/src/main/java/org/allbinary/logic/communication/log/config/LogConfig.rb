@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log.config
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config
 
@@ -132,10 +134,12 @@ class LogConfig
         logConfigTypesNode = logConfigTypesNodeList.item(0)
         logConfigTypeNodeVector = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodes(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeData.getInstance().NAME, logConfigTypesNode.getChildNodes())
         size = logConfigTypeNodeVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             node = logConfigTypeNodeVector.get(i)
             logType = ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes.getInstance(node)
             logKeyVector.add(logType)
+            i += 1
         end
         return logKeyVector
     end

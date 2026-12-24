@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.time
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module TimePackage
 
@@ -36,7 +38,7 @@ class TimeDelayHelper
 
     def isTimeTNT()
         currentTime = (::Time.now.to_f * 1000).to_i
-        if currentTime - @startTime > @delay
+        if ((jw = (currentTime - @startTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808) > @delay
             @startTime = currentTime
             return true
         end
@@ -46,7 +48,7 @@ class TimeDelayHelper
 
     def isTimeSinceTNT(delay)
         currentTime = (::Time.now.to_f * 1000).to_i
-        if currentTime - @startTime > delay
+        if ((jw = (currentTime - @startTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808) > delay
             @startTime = currentTime
             return true
         end
@@ -55,7 +57,7 @@ class TimeDelayHelper
     
 
     def isTime(currentTime)
-        if currentTime - @startTime > @delay
+        if ((jw = (currentTime - @startTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808) > @delay
             @startTime = currentTime
             return true
         end
@@ -64,7 +66,7 @@ class TimeDelayHelper
     
 
     def isTimeWithoutReset(currentTime)
-        if currentTime - @startTime > @delay
+        if ((jw = (currentTime - @startTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808) > @delay
             return true
         end
         return false
@@ -72,7 +74,7 @@ class TimeDelayHelper
     
 
     def isTimeSince(delay, currentTime)
-        if currentTime - @startTime > @delay
+        if ((jw = (currentTime - @startTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808) > @delay
             @startTime = currentTime
             return true
         end
@@ -86,7 +88,7 @@ class TimeDelayHelper
     
 
     def getElapsed(currentTime)
-        return currentTime - @startTime
+        return ((jw = (currentTime - @startTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     
 

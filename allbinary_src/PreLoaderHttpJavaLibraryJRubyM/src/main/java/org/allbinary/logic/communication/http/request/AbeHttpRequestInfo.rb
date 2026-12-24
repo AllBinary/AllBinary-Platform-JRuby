@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module Request
@@ -67,7 +69,7 @@ class AbeHttpRequestInfo
             key = enumuration.nextElement()
             value = httpServletRequest.getHeader(key)
             if (key.index("user") || -1) >= 0
-                @httpUserAgent = "key: " + key + " value: " + value
+                @httpUserAgent = "key: " + (key).java_text + " value: " + (value).java_text
             end
         end
         @remoteHostByAddr = stringUtil.EMPTY_STRING

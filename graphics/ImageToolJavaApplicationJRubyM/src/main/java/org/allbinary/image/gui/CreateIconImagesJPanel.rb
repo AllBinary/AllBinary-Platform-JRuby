@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.gui
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/Raster"
 require "org/allbinary/media/image/ImageProcessorInputCompositeInterface"
@@ -45,8 +47,10 @@ class CreateIconImagesJPanel < JPanel
         @imageProcessorInput = imageProcessorInput
         numberStringArray = Array.new(101, nil)
         numberStringArray[0] = (-1).to_s
-        (1...100).each do |index|
+        index = 1
+        while index < 100
             numberStringArray[index] = (index).to_s
+            index += 1
         end
         araster = @imageProcessorInput.getBufferedImageArray()[0].getAlphaRaster()
         if araster == nil
@@ -78,15 +82,17 @@ class CreateIconImagesJPanel < JPanel
                     size = iconWidthList.size()
                     width = 0
                     height = 0
-                    (0...size).each do |index2|
+                    index2 = 0
+                    while index2 < size
                         width = (iconWidthList.get(index2)).to_i
                         height = (iconHeightList.get(index2)).to_i
                         generatedBufferedImageArray = imageUtil.createBufferedImage3(imageProcessorInput.getBufferedImageArray(), width, height, true)
                         imagePersistanceUtil = ::Org::Allbinary::Media::Image::ImagePersistanceUtil.getInstance()
-                        (0...generatedBufferedImageArray.length).each do |index|
+                        index = 0
+                        while index < generatedBufferedImageArray.length
                             filePath = files[index].getAbsolutePath()
                             endIndex = (filePath.rindex("\\") || -1)
-                            path = filePath[0...endIndex + 1]
+                            path = filePath[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
                             stringMaker.delete(0, stringMaker.length())
                             stringMaker.append(path).append(_ANDROID).appendint(width).append(::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance()._PNG)
                             newFilePath = stringMaker.to_s
@@ -95,7 +101,9 @@ class CreateIconImagesJPanel < JPanel
                             stringMaker.append(path).append(_IOS).appendint(width).append(::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance()._PNG)
                             newFilePath = stringMaker.to_s
                             imagePersistanceUtil.saveWithBatik(::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index])
+                            index += 1
                         end
+                        index2 += 1
                     end
                     java_outer_self.getParent().repaint()
                 rescue StandardError => e

@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.media
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"
 # require "javax/imageio/ImageIO"

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.template
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -36,7 +38,7 @@ class InsertCustomizerValidationView < ::Views::Business::Context::Modules::Stor
         super(transformInfoInterface)
         jfields_views_business_context_modules_storefront_customizer_template_InsertCustomizerValidationView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         requestHashMap = ::Org::Allbinary::Logic::Communication::Http::Request::RequestParams.new(self.getPageContext()).toHashMap()
         @viewName = requestHashMap.get(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME)
@@ -62,11 +64,12 @@ class InsertCustomizerValidationView < ::Views::Business::Context::Modules::Stor
                     stringBuffer.append(" Components")
                     @logUtil.putF(stringBuffer.to_s, self, @commonStrings.IS_VALID)
                 end
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     transformInfo = componentVector.get(index)
                     transformInfoName = transformInfo.getName()
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                        @logUtil.putF("Setting Template Component with ViewName: " + transformInfoName, self, @commonStrings.IS_VALID)
+                        @logUtil.putF("Setting Template Component with ViewName: " + (transformInfoName).java_text, self, @commonStrings.IS_VALID)
                     end
                     componentInterface = ::Org::Allbinary::Logic::Visual::Transform::TransformFactory.getInstance().getInstance(@abeClientInformation, transformInfoName, self.getTransformInfoInterface())
                     templateViewObjectConfig = ::Views::Business::Context::Modules::Storefront::Customizer::Template::ObjectConfig::InsertTemplateCustomizerTransformInfoObjectConfig.new(componentInterface.getTransformInfoInterface(), componentInterface.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
@@ -112,6 +115,7 @@ class InsertCustomizerValidationView < ::Views::Business::Context::Modules::Stor
                     componentInterface.getTransformInfoInterface().setObjectConfigInterface(templateViewObjectConfig)
                     updatedTransformInfoHashMap = componentInterface.getTransformInfoInterface().toHashMap()
                     ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance().update(updatedTransformInfoHashMap)
+                    index += 1
                 end
             end
             return isValid

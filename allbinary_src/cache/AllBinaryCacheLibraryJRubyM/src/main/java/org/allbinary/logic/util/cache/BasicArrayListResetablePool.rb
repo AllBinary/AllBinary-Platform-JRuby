@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.cache
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/AbstractArrayListPool"
 
 module ::Org; module Allbinary; module Logic; module Util; module Cache
@@ -36,7 +38,7 @@ class BasicArrayListResetablePool < AbstractArrayListPool
     def remove(key)
         size = @buffers.size()
         if size > 0
-            return @buffers.removeAt(size - 1)
+            return @buffers.removeAt(((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else
             return @cacheableInterfaceFactoryInterface.getInstance(key)
         end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.activity
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "android/app/Activity"
 require "org/allbinary/android/GenericMotionEventVerifyInterface"
 require "org/allbinary/game/configuration/event/GameFeatureListenerInterface"

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.behavior.topview.placement
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor"
 
 module ::Org; module Allbinary; module Game; module Behavior; module Topview; module Placement
@@ -39,13 +41,15 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
         mapArray = tileLayer.getMapArray()
         size = mapData.length
         size2 = mapData[0].length
-        (0...size).each do |index|
-            (0...size2).each do |index2|
+        index = 0
+        while index < size
+            index2 = 0
+            while index2 < size2
                 if mapArray[index][index2] == 14
                 else
                     self.visit2(mapArray, mapData, index, index2)
                 end
-                if index % 7 == 0
+                if (index).remainder(7) == 0
                     if mapArray[index][index2] == 19
                         randomInt = @randomFactory.getAbsoluteNextIntAllowZero(3)
                         if randomInt == 0
@@ -66,7 +70,7 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
                         end
                     end
                 end
-                if index2 % 7 == 0
+                if (index2).remainder(7) == 0
                     if mapArray[index][index2] == 34
                         randomInt = @randomFactory.getAbsoluteNextIntAllowZero(4)
                         if randomInt == 0
@@ -80,7 +84,9 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
                         end
                     end
                 end
+                index2 += 1
             end
+            index += 1
         end
     end
     java_overload :visit, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Mapeditor::Core::TiledMap)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) end
@@ -90,30 +96,36 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         countX = 0
         countY = 0
-        index3 = index - 1
-        (index2 - 1).step(0 + 1, -(1)) do |index4|
-            index3 -= 1
+        index3 = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        index4 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index4 > 0
+            index3 = ((((index3 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index3 < 0 || index4 < 0
                 return
             end
             if mapArray[index3][index4] != 14 || mapData[index3][index4] != 0
                 if countX > 10 && countY > 10
-                    (index3 + 1...index - 1).each do |index5|
-                        (index4 + 1...index2 - 1).each do |index6|
+                    index5 = ((((index3 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    while index5 < ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        index6 = ((((index4 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        while index6 < ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             if mapArray[index5][index6] != 14 || mapData[index5][index6] != 0
                                 return
                             end
+                            index6 += 1
                         end
+                        index5 += 1
                     end
-                    x = index - (countX / 2)
-                    y = index2 - (countY / 2)
+                    x = ((((index - ((countX).java_div(2))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    y = ((((index2 - ((countY).java_div(2))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if x >= 0 && y >= 0 && x < mapData.length && y < mapData[0].length
                     end
                 end
                 return
             end
-            countY += 1
-            countX += 1
+            countY = ((((countY + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            countX = ((((countX + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index4 -= 1
         end
     end
     java_overload :visit2, 4 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || (java_overload_args[0][0].nil? || java_overload_args[0][0].is_a?(::Array))))) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end

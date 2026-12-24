@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.compound
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
 module ::Views; module Compound

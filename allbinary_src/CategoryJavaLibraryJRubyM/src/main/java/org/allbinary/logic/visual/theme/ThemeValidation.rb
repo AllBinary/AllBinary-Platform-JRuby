@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/ValidationInterface"
 require "org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface"
@@ -116,7 +118,7 @@ class ThemeValidation
 
     # throws Exception
     def init_j1(storeThemeCategoryInterface)
-        @fileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(storeThemeCategoryInterface.getRootFilePath().to_s + @categoryAbPath.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        @fileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((storeThemeCategoryInterface.getRootFilePath().to_s).java_text + (@categoryAbPath.to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         @webAppAbPath = storeThemeCategoryInterface.getWebAppPath()
     end
 
@@ -147,7 +149,7 @@ class ThemeValidation
     
 
     def getPreviewImagePath()
-        return @webAppAbPath.to_s + @categoryAbPath.to_s
+        return (@webAppAbPath.to_s).java_text + (@categoryAbPath.to_s).java_text
     end
     java_overload :getPreviewImagePath, 0
     
@@ -161,7 +163,7 @@ class ThemeValidation
     # throws Exception
     def getCssStyleValidation()
         if @styleValidationInterface == nil
-            cssStyleFileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(@fileAbPath.to_s, @themeName + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + (::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION).to_s)
+            cssStyleFileAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(@fileAbPath.to_s, (@themeName).java_text + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + (::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION).java_text)
             cryptFileReader = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Category::CategoryData.getInstance().ENCRYPTED_EXTENSION)
             document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(cryptFileReader.get(cssStyleFileAbPath))
             @styleValidationInterface = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Includes::Style::Css::Template::Retail::CssStyleValidation.new(document)

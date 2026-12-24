@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface"
 require "org/allbinary/layer/AllBinaryLayer"
 require "org/allbinary/view/event/ViewPositionEventListenerInterface"
@@ -123,14 +125,14 @@ class AllBinaryGameLayer < ::Org::Allbinary::Layer::AllBinaryLayer
 
     def setWidth(width)
         AllBinaryGameLayer.superclass.java_super_method(:setLayerWidth, 1).bind(self).call(width)
-        self.setHalfWidth(width >> 1)
+        self.setHalfWidth((width) >> ((1) & 31))
     end
     java_overload :setWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setHeight(height)
         AllBinaryGameLayer.superclass.java_super_method(:setLayerHeight, 1).bind(self).call(height)
-        self.setHalfHeight(height >> 1)
+        self.setHalfHeight((height) >> ((1) & 31))
     end
     java_overload :setHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end

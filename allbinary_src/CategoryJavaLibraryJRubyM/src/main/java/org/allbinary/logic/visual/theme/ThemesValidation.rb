@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/Validation"
 
@@ -89,9 +91,11 @@ class ThemesValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Vali
     def toXmlNode(document)
         node = document.createElement(ThemesData.getInstance().NAME)
         size = @themeVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             themeDomNodeInterface = @themeVector.get(i)
             node.appendChild(themeDomNodeInterface.toXmlNode(document))
+            i += 1
         end
         return node
     end

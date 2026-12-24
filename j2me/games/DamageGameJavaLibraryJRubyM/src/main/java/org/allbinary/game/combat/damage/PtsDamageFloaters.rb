@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.combat.damage
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/damage/DamageFloaters"
 
 module ::Org; module Allbinary; module Game; module Combat; module Damage
@@ -40,8 +42,10 @@ class PtsDamageFloaters < DamageFloaters
         @primitiveLongUtil = ::Org::Allbinary::Logic::MathPackage::PrimitiveLongUtil.createPowerOfTen(100000)
         @layerInterface = layerInterface
         _CHAR_ARRAY = ::Org::Allbinary::Logic::Java::Character::CharArrayFactory.getInstance().getZeroCharArray()
-        (@lastDamageString.length - 1).step(0, -(1)) do |index|
+        index = ((((@lastDamageString.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @lastDamageString[index] = _CHAR_ARRAY
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -60,14 +64,16 @@ class PtsDamageFloaters < DamageFloaters
         viewPosition = @layerInterface.getViewPosition()
         x = viewPosition.getX()
         y = viewPosition.getY()
-        (@lastDamage.length - 1).step(0, -(1)) do |index|
+        index = ((((@lastDamage.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if @lastDamage[index] != 0
-                delta = 10 * (index + 2)
+                delta = ((((10 * (index + 2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 @basicSetColorUtil.setBasicColorP(graphics, @@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer.get())
-                graphics.drawChars(@lastDamageString[index], 0, @lastDamageStringSizeArray[index], x - @myRandomFactory.getNextInt(delta), y - delta, 0)
+                graphics.drawChars(@lastDamageString[index], 0, @lastDamageStringSizeArray[index], x - @myRandomFactory.getNextInt(delta), ((((y - delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
                 @@jfields_org_allbinary_game_combat_damage_PtsDamageFloaters_basicColorArrayIndexer.next_()
             end
             @lastDamage[index] = 0
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

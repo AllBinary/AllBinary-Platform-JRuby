@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/Paintable"
 
@@ -60,7 +62,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @drawStringUtil.updateMeasurement(graphics, @label)
         _BORDER = 0
         if ::Org::Allbinary::J2MEUtil.isHTML() || isOpenGL
-            _BORDER = ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font) / 2
+            _BORDER = (::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)).java_div(2)
         elsif ::Org::Allbinary::AndroidUtil.isAndroid() || ::Org::Allbinary::J2MEUtil.isJ2SE() || ::Org::Allbinary::Game::Layer::SWTUtil.isSWT
             _BORDER = ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)
         else
@@ -69,14 +71,14 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @BORDER = _BORDER
         @heightOffset = @rectangle.getHeight() - (font.getHeight() * NAME.length())
         if ::Org::Allbinary::Graphics::Opengles::OpenGLFeatureUtil.getInstance().isAnyThreed()
-            @heightOffset -= font.getHeight() + 2
+            @heightOffset = ((((@heightOffset - font.getHeight() + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if ::Org::Allbinary::AndroidUtil.isAndroid()
                 @heightOffset = font.getHeight()
             else
-                @heightOffset -= font.getHeight() + 2
+                @heightOffset = ((((@heightOffset - font.getHeight() + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
-        @offset = (@heightOffset >> 1) + ((::Org::Allbinary::Graphics::Threed::SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0))
+        @offset = ((((((@heightOffset) >> ((1) & 31)) + ((::Org::Allbinary::Graphics::Threed::SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
     java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
@@ -106,7 +108,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         height = @rectangle.getHeight()
         @animationInterface.paintXY(graphics, x, y)
         @basicSetColorUtil.setBasicColorP(graphics, @foregroundBasicColor)
-        @drawStringUtil.paintVerticle(graphics, @label, x + @BORDER, y + @offset, 0)
+        @drawStringUtil.paintVerticle(graphics, @label, ((((x + @BORDER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
         graphics.drawRect(x, y, width, height)
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

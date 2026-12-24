@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.waypoint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/building/event/BuildingEventListenerInterface"
 require "org/allbinary/game/layer/waypoint/WaypointBase"
 
@@ -46,7 +48,7 @@ class Waypoint < WaypointBase
         geographicMapCompositeInterface = allBinaryGameLayerManager
         geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        if @paths != @basicArrayListUtil.NULL_ARRAY_OF_ARRAY
+        if !(@paths).equal?(@basicArrayListUtil.NULL_ARRAY_OF_ARRAY)
             raise RuntimeError.new()
         end
         @endList = @ownerLayer.getEndGeographicMapCellPositionList()
@@ -58,9 +60,9 @@ class Waypoint < WaypointBase
 
     def releaseCachedPaths()
         columnIndex = @paths.length
-        while (columnIndex -= 1) >= 0
+        while (columnIndex = ((((columnIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             rowIndex = @paths.length
-            while (rowIndex -= 1) >= 0
+            while (rowIndex = ((((rowIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 pathsList = @paths[columnIndex][rowIndex]
                 if pathsList != @basicArrayListUtil.getImmutableInstance()
                     ::Org::Allbinary::Media::Graphics::Geography::Pathfinding::BasicGeographicMapExtractedPathsCacheFactory.getInstance().release(pathsList)
@@ -93,11 +95,13 @@ class Waypoint < WaypointBase
     def getEndGeographicMapCellPosition(startGeographicMapCellPosition)
         endGeographicMapCellPosition = @basicArrayListUtil.getRandom(@endList)
         if startGeographicMapCellPosition == endGeographicMapCellPosition
-            (@endList.size() - 1).step(0, -(1)) do |index|
+            index = ((((@endList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 endGeographicMapCellPosition = @endList.get(index)
                 if startGeographicMapCellPosition != endGeographicMapCellPosition
                     break
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         return endGeographicMapCellPosition
@@ -155,9 +159,9 @@ class Waypoint < WaypointBase
 
     def clearPaths()
         columnIndex = @paths.length
-        while (columnIndex -= 1) >= 0
+        while (columnIndex = ((((columnIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             rowIndex = @paths.length
-            while (rowIndex -= 1) >= 0
+            while (rowIndex = ((((rowIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 @paths[columnIndex][rowIndex] = @basicArrayListUtil.getImmutableInstance()
             end
         end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison.motion
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 # require "java/awt/image/BufferedImage"
 require "org/allbinary/media/image/comparison/motion/MotionRectangles"
@@ -45,28 +47,30 @@ class ConstrainedMotionRectangles < MotionRectangles
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         vector2 = motionRectangles.getVector()
         size = vector2.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             motionRectangle = vector2.get(index)
             rectangle = motionRectangle.getRectangle()
             isTooSmall = self.getMotionRectangleConstraintsInterface().isTooSmall(rectangle)
             if isTooSmall
-                next
+                index += 1; next
             end
             isAreaTooSmall = self.getMotionRectangleConstraintsInterface().isAreaTooSmall(rectangle)
             if isAreaTooSmall
-                next
+                index += 1; next
             end
             isTooBig = self.getMotionRectangleConstraintsInterface().isTooBig(rectangle)
             if isTooBig
-                next
+                index += 1; next
             end
             isValid = self.getMotionRectangleConstraintsInterface().isValid(self.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle.getRectangle())
             if !(isValid)
-                next
+                index += 1; next
             end
             if !(isTooSmall) && !(isAreaTooSmall) && !(isTooBig) && isValid
                 vector.add(motionRectangle)
             end
+            index += 1
         end
         self.setVector(vector)
     end

@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/RunnableCanvas"
 require "org/allbinary/game/IntermissionCompositeInterface"
 require "org/allbinary/game/IntermissionEnableListenerInterface"
@@ -147,7 +148,7 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def updateMeasurement(graphics)
         begin
             font = graphics.getFont()
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).append(@canvasStrings.FD_WIDTH).appendint(((::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@canvasStrings.FD_HEIGHT).appendint(((font.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @canvasStrings.UPDATE_MEASUREMENT)
+            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@commonStrings.START).append(@canvasStrings.FD_WIDTH).appendint(((::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@canvasStrings.FD_HEIGHT).appendint(((font.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s, self, @canvasStrings.UPDATE_MEASUREMENT)
             @fontHeightP = font.getHeight()
             @myFormUtil.updateMeasurement(graphics)
             popupMenuRectangle = @myFormUtil.getPopupMenuRectangle()
@@ -295,8 +296,10 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         commandTextItemArrayFactory = gameLimitedCommandTextItemArrayFactory.getCommandTextItemArrayFactory()
         items = commandTextItemArrayFactory.getInstance(self.getCommandStack(), @gameLayerManager.getBackgroundBasicColor(), @gameLayerManager.getForegroundBasicColor())
         size = items.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             scrollSelectionForm.append(items[index])
+            index += 1
         end
         formType = ::Org::Allbinary::Graphics::Form::FormTypeFactory.getInstance().getFormType()
         rectangle = @formUtil.createFormRectangle()
@@ -752,10 +755,12 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def removeAllGameKeyInputListeners2()
         @logUtil.putF("Remove PlayerInput Listeners", self, "removeAllGameKeyInputListeners")
-        (@localPlayerGameInputList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@localPlayerGameInputList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             playerGameInput = @localPlayerGameInputList.get(index)
             self.removeKeyInputListener(playerGameInput)
             playerGameInput.removeNonAIInputGameKeyEvents()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :removeAllGameKeyInputListeners2, 0
@@ -875,11 +880,13 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def buildGame2()
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@gameInputStrings.ENABLE_PLAYER_GAME_INPUTS).appendint(@localPlayerGameInputList.size()).to_s, self, @BUILD_GAME)
         playerGameInput = nil
-        (@localPlayerGameInputList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@localPlayerGameInputList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             playerGameInput = @localPlayerGameInputList.get(index)
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@gameInputStrings.ENABLE_PLAYER_GAME_INPUT).append(playerGameInput.to_s).to_s, self, @BUILD_GAME)
             playerGameInput.removeNonAIInputGameKeyEvents()
             self.addKeyInputListener(playerGameInput)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :buildGame2, 0
@@ -1353,9 +1360,11 @@ class AllBinaryGameCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def clearPlayerGameInputList()
         playerGameInput = nil
-        (@localPlayerGameInputList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@localPlayerGameInputList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             playerGameInput = @localPlayerGameInputList.get(index)
             @gameKeyEventHandler.removeListener(playerGameInput)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @localPlayerGameInputList.clear()
     end

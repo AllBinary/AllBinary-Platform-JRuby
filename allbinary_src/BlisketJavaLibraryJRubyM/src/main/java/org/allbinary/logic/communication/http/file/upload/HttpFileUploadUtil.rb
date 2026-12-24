@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.file.upload
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module FilePackage; module Upload
 
@@ -42,7 +44,7 @@ class HttpFileUploadUtil
             if anyType.is_a?(::Org::Apache::Commons::Fileupload::FileItem)
                 return true
             else
-                raise StandardError.new("Object Not Instance Of FileItem but is: " + (::Org::Allbinary::Logic::Java::AnyType::Clazz::ClassUtil.viewAll(anyType, ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)).to_s)
+                raise StandardError.new("Object Not Instance Of FileItem but is: " + (::Org::Allbinary::Logic::Java::AnyType::Clazz::ClassUtil.viewAll(anyType, ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)).java_text)
             end
         end
         return false
@@ -89,7 +91,7 @@ class HttpFileUploadUtil
         stringBuffer.append(fileItem.getName())
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append("Size:")
-        stringBuffer.appendlong(((fileItem.getSize()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendlong(((fileItem.getSize()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
             logUtil.putF(stringBuffer.to_s, HttpFileUploadUtil.getInstance(), "log()")
         end

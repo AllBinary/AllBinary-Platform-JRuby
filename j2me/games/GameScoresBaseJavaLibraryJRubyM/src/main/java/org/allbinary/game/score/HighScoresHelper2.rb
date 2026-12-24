@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/score/HighScoresHelperBase"
 
 module ::Org; module Allbinary; module Game; module Score
@@ -63,7 +65,7 @@ class HighScoresHelper2 < HighScoresHelperBase
         index = 0
         while highScores.getTotal() < 1 && index < @highScoresArrayP.length
             highScores = @highScoresArrayP[@circularIndexUtil.next_()]
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         self.setSelectedHighScores(highScores)
     end

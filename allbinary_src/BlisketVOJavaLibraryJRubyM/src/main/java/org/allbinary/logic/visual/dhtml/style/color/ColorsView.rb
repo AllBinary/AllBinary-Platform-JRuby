@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.color
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Color
@@ -62,7 +64,8 @@ class ColorsView
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ColorsData.getInstance().NAME, "RGB Colors In Hex")
         blackNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, "000000")
         node.appendChild(blackNode)
-        (0...@MAX).step(@delta) do |index|
+        index = 0
+        while index < @MAX
             hexColorStringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             if index < @HEXRADIX
                 hexColorStringBuffer.append(@commonPhoneStrings.ZERO)
@@ -78,36 +81,61 @@ class ColorsView
             hexColorStringBuffer.append(Integer.toString(index, @HEXRADIX))
             colorNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, hexColorStringBuffer.to_s)
             node.appendChild(colorNode)
+            index = ((((index + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         whiteNode = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, "FFFFFF")
         node.appendChild(whiteNode)
-        (@MAX / 2...@MAX).step(@delta) do |blueIndex|
-            (0...@MAX / 2).step(@delta) do |greenIndex|
-                (0...@MAX / 2).step(@delta) do |redIndex|
+        blueIndex = (@MAX).java_div(2)
+        while blueIndex < @MAX
+            greenIndex = 0
+            while greenIndex < (@MAX).java_div(2)
+                redIndex = 0
+                while redIndex < (@MAX).java_div(2)
                     node.appendChild(self.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    redIndex = ((((redIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
+                greenIndex = ((((greenIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            blueIndex = ((((blueIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        (@MAX / 2...@MAX).step(@delta) do |redIndex|
-            (0...@MAX / 2).step(@delta) do |greenIndex|
-                (0...@MAX / 2).step(@delta) do |blueIndex|
+        redIndex = (@MAX).java_div(2)
+        while redIndex < @MAX
+            greenIndex = 0
+            while greenIndex < (@MAX).java_div(2)
+                blueIndex = 0
+                while blueIndex < (@MAX).java_div(2)
                     node.appendChild(self.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    blueIndex = ((((blueIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
+                greenIndex = ((((greenIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            redIndex = ((((redIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        (@MAX / 2...@MAX).step(@delta) do |greenIndex|
-            (0...@MAX / 2).step(@delta) do |redIndex|
-                (0...@MAX / 2).step(@delta) do |blueIndex|
+        greenIndex = (@MAX).java_div(2)
+        while greenIndex < @MAX
+            redIndex = 0
+            while redIndex < (@MAX).java_div(2)
+                blueIndex = 0
+                while blueIndex < (@MAX).java_div(2)
                     node.appendChild(self.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    blueIndex = ((((blueIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
+                redIndex = ((((redIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            greenIndex = ((((greenIndex + @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        (0...@MAX).step(2 * @delta) do |greenIndex|
-            (0...@MAX).step(2 * @delta) do |redIndex|
-                (0...@MAX).step(2 * @delta) do |blueIndex|
+        greenIndex = 0
+        while greenIndex < @MAX
+            redIndex = 0
+            while redIndex < @MAX
+                blueIndex = 0
+                while blueIndex < @MAX
                     node.appendChild(self.getColorNode(document, redIndex, greenIndex, blueIndex))
+                    blueIndex = ((((blueIndex + ((((2 * @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
+                redIndex = ((((redIndex + ((((2 * @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            greenIndex = ((((greenIndex + ((((2 * @delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return node
     end

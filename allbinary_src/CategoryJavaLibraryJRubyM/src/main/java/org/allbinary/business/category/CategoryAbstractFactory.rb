@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/category/CategoryFactoryInterface"
 
 module ::Org; module Allbinary; module Business; module Category

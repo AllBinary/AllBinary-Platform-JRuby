@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.motion
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/input/motion/AnalogControllerVisitor"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion
@@ -25,9 +27,11 @@ class AllAnalogControllerVisitor < AnalogControllerVisitor
     def process(allbinaryLayerManager, analogLocationInputProcessor)
         analogLocationInputList = ::Org::Allbinary::Game::Input::Analog::AnalogLocationInputFactory.getInstance().getList()
         analogLocationInput = nil
-        (analogLocationInputList.size() - 1).step(0, -(1)) do |index|
+        index = ((((analogLocationInputList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             analogLocationInput = analogLocationInputList.get(index)
             analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AnalogLocationInputProcessor)) end

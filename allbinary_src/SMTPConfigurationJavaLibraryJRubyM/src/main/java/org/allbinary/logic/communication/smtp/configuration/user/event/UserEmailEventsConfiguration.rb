@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.configuration.user.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationInterface"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Configuration; module User; module Event
@@ -68,7 +70,7 @@ class UserEmailEventsConfiguration
 
     def addUserEmailEventConfiguration(userEmailEventConfigurationInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
-            @logUtil.putF("Adding: " + (userEmailEventConfigurationInterface.log()).to_s, self, "addUserEmailEventConfiguration")
+            @logUtil.putF("Adding: " + (userEmailEventConfigurationInterface.log()).java_text, self, "addUserEmailEventConfiguration")
         end
         @emailEventHashMap.put(userEmailEventConfigurationInterface.getName(), userEmailEventConfigurationInterface)
     end

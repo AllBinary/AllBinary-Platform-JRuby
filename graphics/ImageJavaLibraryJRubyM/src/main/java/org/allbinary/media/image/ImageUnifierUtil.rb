@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/GraphicsEnvironment"
 # require "java/awt/GraphicsDevice"
 # require "java/awt/GraphicsConfiguration"
@@ -51,20 +53,22 @@ class ImageUnifierUtil
     def getImage(bufferedImageArray, imageUnifierProperties)
         newBufferedImage = @imageUtil.create(imageUnifierProperties.getWidth(), imageUnifierProperties.getHeight())
         commonLabels = ::Org::Allbinary::StringPackage::CommonLabels.getInstance()
-        @logUtil.putF("Setting Image - " + (commonLabels.WIDTH_LABEL).to_s + (newBufferedImage.getWidth()).to_s + (commonLabels.HEIGHT_LABEL).to_s + (newBufferedImage.getHeight()).to_s, self, "getImage")
+        @logUtil.putF("Setting Image - " + (commonLabels.WIDTH_LABEL).java_text + (newBufferedImage.getWidth()).java_text + (commonLabels.HEIGHT_LABEL).java_text + (newBufferedImage.getHeight()).java_text, self, "getImage")
         g = newBufferedImage.createGraphics()
         columnIndex = 0
         rowIndex = 0
-        (0...bufferedImageArray.length).each do |index|
-            x = imageUnifierProperties.getImageUnifierCell().getWidth().to_i * ((columnIndex += 1) - 1)
-            y = imageUnifierProperties.getImageUnifierCell().getHeight().to_i * rowIndex
+        index = 0
+        while index < bufferedImageArray.length
+            x = ((((imageUnifierProperties.getImageUnifierCell().getWidth().to_i * (jp = columnIndex; columnIndex = ((((columnIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((imageUnifierProperties.getImageUnifierCell().getHeight().to_i * rowIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @logUtil.putF("Adding Image: " + (index).to_s + " x: " + (x).to_s + " y: " + (y).to_s, self, "getImage")
             g.drawImage(bufferedImageArray[index], x, y, imageUnifierProperties.getImageUnifierCell().getWidth().to_i, imageUnifierProperties.getImageUnifierCell().getHeight().to_i, nil)
-            totalColumnsMinusOne = (imageUnifierProperties.getColumns().to_i - 1)
+            totalColumnsMinusOne = (((((imageUnifierProperties.getColumns().to_i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             if columnIndex > totalColumnsMinusOne
-                rowIndex += 1
+                rowIndex = ((((rowIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 columnIndex = 0
             end
+            index += 1
         end
         g.dispose()
         return newBufferedImage

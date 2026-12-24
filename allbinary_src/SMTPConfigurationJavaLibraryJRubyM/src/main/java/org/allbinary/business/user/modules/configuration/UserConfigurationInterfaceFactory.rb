@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.modules.configuration
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Modules; module Configuration
 
@@ -33,7 +35,7 @@ class UserConfigurationInterfaceFactory
 
     # throws Exception
     def self.getInstance_j1_2(userRole)
-        abPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH, (@@jfields_org_allbinary_business_user_modules_configuration_UserConfigurationInterfaceFactory_configurationName).to_s + userRole.to_s + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + (UserConfigurationData::UNCRYPTED_EXTENSION).to_s)
+        abPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().USERCONFIGURATIONPATH).java_text, (@@jfields_org_allbinary_business_user_modules_configuration_UserConfigurationInterfaceFactory_configurationName).java_text + (userRole.to_s).java_text + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + (UserConfigurationData::UNCRYPTED_EXTENSION).java_text)
         documentString = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(UserConfigurationData::UNCRYPTED_EXTENSION, UserConfigurationData::ENCRYPTED_EXTENSION).get(abPath)
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(documentString)
         return UserConfigurationInterfaceFactory.getInstance(document)

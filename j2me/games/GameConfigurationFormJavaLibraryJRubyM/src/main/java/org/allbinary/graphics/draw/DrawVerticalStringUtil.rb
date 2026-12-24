@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.draw
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Draw
 
@@ -44,22 +46,24 @@ class DrawVerticalStringUtil
         @charHeight = font.getHeight()
         @offsetY = 0
         if ::Org::Allbinary::J2MEUtil.isHTML()
-            @charHeight += 1
+            @charHeight = ((((@charHeight + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         elsif openGLFeatureUtil.isAnyThreed()
-            @charHeight += 2
+            @charHeight = ((((@charHeight + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if ::Org::Allbinary::AndroidUtil.isAndroid()
             else
-                @offsetY = 2 + (@charHeight * 2 / 3)
+                @offsetY = ((((2 + ((((((@charHeight * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(3))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         size = string.length
         aChar = "\0"
         offsetXArray = (Array.new(size, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             aChar = string[index]
             if openGLFeatureUtil.isAnyThreed()
-                offsetXArray[index] = font.charWidth(aChar) / 2
+                offsetXArray[index] = (font.charWidth(aChar)).java_div(2)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @offsetXArray = offsetXArray
     end
@@ -68,9 +72,11 @@ class DrawVerticalStringUtil
     def paintVerticle(graphics, string, x, y, anchor)
         size = string.length
         aChar = "\0"
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             aChar = string[index]
-            graphics.drawChar(aChar, x + @offsetXArray[index], y + (@charHeight * index) + @offsetY, anchor)
+            graphics.drawChar(aChar, ((((x + @offsetXArray[index]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + (@charHeight * index) + @offsetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), anchor)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -78,7 +84,7 @@ class DrawVerticalStringUtil
     def drawCenterString(graphics, string, offset, length, x, y)
         width = (graphics.getFont().substringWidth(string, offset, length) >> 1)
         begin
-            graphics.drawSubstring(string, offset, length, x - width, y, @anchor)
+            graphics.drawSubstring(string, offset, length, ((((x - width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @anchor)
         rescue StandardError => e
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Exception: stringLength: ").appendint(string.length).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length).to_s, self, "drawCenterString")
         end
@@ -87,36 +93,38 @@ class DrawVerticalStringUtil
 
     def drawCenterStrings(graphics, stringArray, maxWidth, x, y)
         extraLines = 0
-        (0...stringArray.length).each do |index|
+        index = 0
+        while index < stringArray.length
             string = stringArray[index]
             if string != @EMPTY_STRING
                 width = graphics.getFont().stringWidth(string)
                 minTotalLines = 1
                 if width > maxWidth
-                    minTotalLines = (width / maxWidth) + 1
+                    minTotalLines = ((((((width).java_idiv(maxWidth)) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
-                linePortion = string.length / minTotalLines
+                linePortion = (string.length).java_idiv(minTotalLines)
                 offset = 0
                 currentLength = linePortion
                 size = string.length
                 while offset < size
-                    if offset + currentLength > size
-                        currentLength = size - offset
+                    if ((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > size
+                        currentLength = ((((size - offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     end
-                    if offset + currentLength != size
-                        while currentLength > 0 && stringArray[index].charAt(offset + currentLength) != " "
-                            currentLength -= 1
+                    if ((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) != size
+                        while currentLength > 0 && stringArray[index].charAt(((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) != " "
+                            currentLength = ((((currentLength - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         end
                         if currentLength <= 4
                             currentLength = linePortion
                         end
                     end
-                    self.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + ((extraLines += 1) - 1)) * @charHeight))
-                    offset = offset + currentLength
+                    self.drawCenterString(graphics, string, offset, currentLength, x, ((((y + ((index + (jp = extraLines; extraLines = ((((extraLines + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)) * @charHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    offset = ((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     currentLength = linePortion
                 end
-                extraLines -= 1
+                extraLines = ((((extraLines - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index += 1
         end
     end
 

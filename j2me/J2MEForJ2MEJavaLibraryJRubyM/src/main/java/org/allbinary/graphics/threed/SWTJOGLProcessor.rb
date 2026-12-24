@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.threed
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/lang/Runnable"
 
 module ::Org; module Allbinary; module Graphics; module Threed

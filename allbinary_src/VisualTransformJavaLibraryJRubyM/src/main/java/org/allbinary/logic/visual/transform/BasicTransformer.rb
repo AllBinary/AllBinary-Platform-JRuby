@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/xml/transform/URIResolver"
 require "org/allbinary/logic/visual/transform/AbTransformer"
 
@@ -50,7 +52,7 @@ class BasicTransformer < AbTransformer
             abCrypt = ::Org::Allbinary::Logic::ControlPackage::Crypt::Jcehelper::AbCrypt.new(::Org::Allbinary::Logic::ControlPackage::Crypt::Jcehelper::KeySpecFactory::DESEDE, ::Org::Allbinary::Logic::System::Security::AbKeys.getInstance().getKey(@abeClientInformation, file.getAbsolutePath()))
             decrypted = abCrypt.decrypt(outputStream.toByteArray())
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Decrypted Template: \n" + (decrypted.pack("c*").force_encoding("UTF-8")).to_s, self, "setEncryptedTemplateFileAsInputStream(file)")
+                @logUtil.putF("Decrypted Template: \n" + (decrypted.pack("c*").force_encoding("UTF-8")).java_text, self, "setEncryptedTemplateFileAsInputStream(file)")
             end
             self.setInputStream(::JavaRuntime::Io::ByteArrayInputStream.new(decrypted))
             self.setURIResolver(::Org::Allbinary::DataPackage::Tree::Dom::BasicUriResolver.new(::Org::Allbinary::Logic::Visual::Transform::Info::Template::TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
@@ -83,13 +85,13 @@ class BasicTransformer < AbTransformer
             abCrypt = ::Org::Allbinary::Logic::ControlPackage::Crypt::Jcehelper::AbCrypt.new(::Org::Allbinary::Logic::ControlPackage::Crypt::Jcehelper::KeySpecFactory::DESEDE, ::Org::Allbinary::Logic::System::Security::AbKeys.getInstance().getKey(@abeClientInformation, self.getTransformInfoInterface().getName()))
             decrypted = abCrypt.decrypt(outputStream.toByteArray())
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Decrypted Template: \n" + decrypted.to_s, self, "setEncryptedTemplateAsInputStream()")
+                @logUtil.putF("Decrypted Template: \n" + (decrypted.to_s).java_text, self, "setEncryptedTemplateAsInputStream()")
             end
             self.setInputStream(::JavaRuntime::Io::ByteArrayInputStream.new(decrypted))
             self.setURIResolver(::Org::Allbinary::DataPackage::Tree::Dom::BasicUriResolver.new(::Org::Allbinary::Logic::Visual::Transform::Info::Template::TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION))
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
-                @logUtil.put("Failed to set with template: " + (self.getTransformInfoInterface().getTemplateFilePath()).to_s, self, "setEncryptedTemplateFileAsInputStream()", e)
+                @logUtil.put("Failed to set with template: " + (self.getTransformInfoInterface().getTemplateFilePath()).java_text, self, "setEncryptedTemplateFileAsInputStream()", e)
             end
             raise e
         ensure
@@ -142,14 +144,14 @@ class BasicTransformer < AbTransformer
                             @logUtil.putF(self.getTransformInfoInterface().log(), self, "setTemplateAsInputStream()")
                         end
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                            @logUtil.putF("Template File isFile=" + (file.isFile()).to_s, self, "setTemplateAsInputStream()")
+                            @logUtil.putF("Template File isFile=" + (file.isFile()).java_text, self, "setTemplateAsInputStream()")
                         end
                         if file.isFile()
                             inputStream = ::Org::Allbinary::Logic::Io::AbFileInputStream.createFromAbFile(file)
                             outputStream = ::JavaRuntime::Io::ByteArrayOutputStream.new()
                             outputStream = @streamUtil.get(inputStream, outputStream, (Array.new(16384, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) })
                             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                                @logUtil.putF("Template: " + outputStream.to_s, self, "getTemplateAsInputStream()")
+                                @logUtil.putF("Template: " + (outputStream.to_s).java_text, self, "getTemplateAsInputStream()")
                             end
                             self.setInputStream(::JavaRuntime::Io::ByteArrayInputStream.new(outputStream.toByteArray()))
                             self.setURIResolver(::Org::Allbinary::DataPackage::Tree::Dom::BasicUriResolver.new(transformInfoTemplateData.UNCRYPTED_EXTENSION))
@@ -166,7 +168,7 @@ class BasicTransformer < AbTransformer
                         self.setEncryptedTemplateFileAsInputStream(file)
                     end
                 else
-                    raise StandardError.new("View Template File Type Is Not Recognized: " + (self.getTransformInfoInterface().getTemplateFilePath()).to_s)
+                    raise StandardError.new("View Template File Type Is Not Recognized: " + (self.getTransformInfoInterface().getTemplateFilePath()).java_text)
                 end
             else
                 self.setEncryptedTemplateAsInputStream()

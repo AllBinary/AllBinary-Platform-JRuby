@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.eclipse.swt.graphics
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Eclipse; module Swt; module Graphics
 

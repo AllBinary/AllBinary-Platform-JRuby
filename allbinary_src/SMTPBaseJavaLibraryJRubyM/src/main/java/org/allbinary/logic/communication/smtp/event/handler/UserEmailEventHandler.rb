@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.smtp.event.handler
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; module Handler
 
@@ -47,9 +48,11 @@ class UserEmailEventHandler
     def addListener_j1_1(vector)
         java_monitor.synchronize do
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             userEmailEventListenerInterface = vector.get(index)
             self.addListener(userEmailEventListenerInterface)
+            index += 1
         end
         end
     end
@@ -84,9 +87,11 @@ class UserEmailEventHandler
         java_monitor.synchronize do
         emailEvent = ::Org::Allbinary::Logic::Communication::Smtp::Event::EmailEvent.new(self, @userEmailEventNameData, @emailInfo, 0)
         size = @emailVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             emailEventListenerInterface = @emailVector.get(index)
             emailEventListenerInterface.onEmailSendRequest(emailEvent)
+            index += 1
         end
         end
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package workflows.template.data
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 # require "javax/servlet/jsp/tagext/TagSupport"
 require "org/allbinary/logic/control/workflow/WorkFlowInterface"
@@ -38,7 +40,7 @@ class BasicWorkFlow
     def initialize(propertiesHashMap, pageContext)
         jfields_workflows_template_data_BasicWorkFlow
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().WORKFLOW)
-            @logUtil.putF("Properties: " + propertiesHashMap.to_s, self, "BasicWorkFlow()")
+            @logUtil.putF("Properties: " + (propertiesHashMap.to_s).java_text, self, "BasicWorkFlow()")
         end
         @propertiesHashMap = propertiesHashMap
         @pageContext = pageContext

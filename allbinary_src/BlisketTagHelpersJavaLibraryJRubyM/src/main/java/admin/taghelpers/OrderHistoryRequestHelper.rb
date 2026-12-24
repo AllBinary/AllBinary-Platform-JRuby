@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/TagHelper"
@@ -59,7 +61,7 @@ class OrderHistoryRequestHelper < TagHelper
                     @status = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PARTIALLYSHIPPED
                 end
             end
-            success = "Status successfully set to: " + @status
+            success = "Status successfully set to: " + (@status).java_text
             ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().setStatus(@id, @status)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF("Success", self, "setOrderStatus()")
@@ -80,7 +82,7 @@ class OrderHistoryRequestHelper < TagHelper
             if newStatus == nil
                 newStatus = @status
             end
-            success = "Status successfully set to: " + newStatus
+            success = "Status successfully set to: " + (newStatus).java_text
             ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().setStatus(@id, newStatus)
             orderHistory = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().getOrder(@id)
             ::Org::Allbinary::Business::User::Commerce::Inventory::Order::Status::OrderStatusEmail.new(@abeClientInformation, orderHistory).process()

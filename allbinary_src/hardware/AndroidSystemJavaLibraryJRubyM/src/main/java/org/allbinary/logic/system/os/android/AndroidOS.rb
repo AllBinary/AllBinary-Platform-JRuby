@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.os.android
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/os/GenericOperatingSystem"
 
 module ::Org; module Allbinary; module Logic; module System; module Os; module Android
@@ -66,11 +68,11 @@ class AndroidOS < ::Org::Allbinary::Logic::System::Os::GenericOperatingSystem
         @stringBuffer.append(commonStrings.SPACE)
         @stringBuffer.append("NetworkType")
         @stringBuffer.append(commonStrings.EQUALS)
-        @stringBuffer.appendint(((properties.getNetworkType()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        @stringBuffer.appendint(((properties.getNetworkType()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         @stringBuffer.append(commonStrings.SPACE)
         @stringBuffer.append("PhoneType")
         @stringBuffer.append(commonStrings.EQUALS)
-        @stringBuffer.appendint(((properties.getPhoneType()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        @stringBuffer.appendint(((properties.getPhoneType()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         @stringBuffer.append(commonStrings.SPACE)
         @stringBuffer.append("SimCountryIso")
         @stringBuffer.append(commonStrings.EQUALS)

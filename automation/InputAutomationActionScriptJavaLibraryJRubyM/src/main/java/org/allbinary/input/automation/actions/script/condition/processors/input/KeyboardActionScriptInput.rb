@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/KeyEvent"
 require "org/allbinary/input/automation/actions/script/condition/processors/input/BasicProfileActionScriptInput"
 require "org/allbinary/input/automation/actions/script/condition/processors/input/KeyboardActionScriptInputInterface"
@@ -51,7 +53,8 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
         if actionNode != nil
             nodeList = actionNode.getChildNodes()
             vector = ::Org::Allbinary::Util::BasicArrayListD.new()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 childNode = nodeList.item(index)
                 if childNode.getNodeName().startsWith(KeyboardActionScriptInputData::KEY)
                     keyString = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
@@ -61,13 +64,14 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
                     self.setDelayBetweenKeys((time).to_s.to_i)
                 elsif childNode.getNodeName().compareTo(KeyboardActionScriptInputData::PRESS) == 0
                     value = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
-                    self.setPress((value).to_s)
+                    self.setPress((value).java_text)
                 elsif childNode.getNodeName().compareTo(KeyboardActionScriptInputData::RELEASE) == 0
                     value = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
-                    self.setRelease((value).to_s)
+                    self.setRelease((value).java_text)
                 else
                     raise StandardError.new("Action Script Input Unknown Node")
                 end
+                index += 1
             end
             self.setKeyArray(vector.toArrayType(Array.new(vector.size(), nil)))
         else
@@ -149,8 +153,8 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     
 
     def setKeyArray(keyArray)
-        if keyArray != nil
-            @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START + keyArray.length, self, "setKeyArray")
+        if !(keyArray).equal?(nil)
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (keyArray.length).to_s, self, "setKeyArray")
         end
         @keyArray = keyArray
     end
@@ -170,7 +174,7 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
     
 
     def setText(text)
-        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).to_s + text, self, "setText")
+        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (text).java_text, self, "setText")
         integerArray = self.integerArrayValue(text)
         self.setKeyArray(integerArray)
     end
@@ -187,32 +191,32 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
             else
                 stringBuffer.append("&#" + (nextInteger).to_s + ";")
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringBuffer.to_s
     end
     
 
     def integerArrayValue(text)
-        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).to_s + text, self, "integerArrayValue")
+        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (text).java_text, self, "integerArrayValue")
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         index = 0
         while index < text.length
             aChar = text[index]
             if aChar == "&"
-                if text[index + 1] == "#"
-                    endIndex = (text.index(";", index + 1) || -1)
+                if text[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == "#"
+                    endIndex = (text.index(";", ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) || -1)
                     if endIndex != -1
-                        nextCharString = text[index + 2...endIndex]
-                        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).to_s + " Char String: " + nextCharString, self, "integerArrayValue")
+                        nextCharString = text[((((index + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...endIndex]
+                        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).java_text + " Char String: " + (nextCharString).java_text, self, "integerArrayValue")
                         vector.add((nextCharString[index...nextCharString.length]).to_s)
-                        index = index + nextCharString.length + 3
+                        index = ((((index + nextCharString.length + 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         next
                     end
                 end
             end
-            vector.add(::Org::Allbinary::Input::KeySingletonFactory.getHashtable().get((aChar).to_s))
-            index += 1
+            vector.add(::Org::Allbinary::Input::KeySingletonFactory.getHashtable().get((aChar).java_text))
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         integerArray = vector.toArrayType(Array.new(vector.size(), nil))
         return integerArray
@@ -222,13 +226,15 @@ class KeyboardActionScriptInput < BasicProfileActionScriptInput
 
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
-        (0...self.getKeyArray().length).each do |index|
-            hashMap.put(KeyboardActionScriptInputData::KEY + index, (self.getKeyArray()[index]).to_s)
+        index = 0
+        while index < self.getKeyArray().length
+            hashMap.put((KeyboardActionScriptInputData::KEY).java_text + (index).to_s, (self.getKeyArray()[index]).to_s)
+            index += 1
         end
         hashMap.put(KeyboardActionScriptInputData::DELAY_BETWEEN_KEYS, (self.getDelayBetweenKeys()).to_s)
-        hashMap.put(KeyboardActionScriptInputData::PRESS, (self.isPress()).to_s)
-        hashMap.put(KeyboardActionScriptInputData::RELEASE, (self.isRelease()).to_s)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        hashMap.put(KeyboardActionScriptInputData::PRESS, (self.isPress()).java_text)
+        hashMap.put(KeyboardActionScriptInputData::RELEASE, (self.isRelease()).java_text)
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0

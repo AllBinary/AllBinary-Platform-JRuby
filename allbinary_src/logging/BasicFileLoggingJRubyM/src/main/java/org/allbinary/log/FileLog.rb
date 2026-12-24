@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/BufferedWriter"
 # require "java/io/FileReader"
 # require "java/io/RandomAccessFile"
@@ -44,7 +45,7 @@ class FileLog
             canWrite = @@logFile.canWrite()
             return canWrite
         rescue StandardError => e
-            puts("Error Creating Log: " + (e).to_s)
+            puts("Error Creating Log: " + (e).java_text)
             return false
         end
         end
@@ -57,7 +58,7 @@ class FileLog
             stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             @@logFileBak = ::JavaRuntime::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, stringMaker.append(@@jfields_org_allbinary_log_FileLog_backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
             while @@logFileBak.isFile()
-                @@backupIndex += 1
+                @@backupIndex = ((((@@backupIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 stringMaker.delete(0, stringMaker.length())
                 @@logFileBak = ::JavaRuntime::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, stringMaker.append(@@jfields_org_allbinary_log_FileLog_backupFileName).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).appendint(@@backupIndex).to_s)
             end
@@ -75,7 +76,7 @@ class FileLog
             @@logFile.delete()
             return true
         rescue StandardError => e
-            puts("Error Creating Backup: " + (e).to_s)
+            puts("Error Creating Backup: " + (e).java_text)
             return false
         end
         end
@@ -118,9 +119,9 @@ class FileLog
             @@fileOut.write(message, 0, message.length)
             @@fileOut.newLine()
             @@fileOut.flush()
-            return String.new((ORG_ALLBINARY).to_s + message)
+            return String.new((ORG_ALLBINARY).java_text + (message).java_text)
         rescue StandardError => e
-            return String.new("Error: " + (e).to_s)
+            return String.new("Error: " + (e).java_text)
         end
         end
     end
@@ -158,9 +159,9 @@ class FileLog
             @@fileOut.write(message, 0, message.length)
             @@fileOut.newLine()
             @@fileOut.flush()
-            return String.new((ORG_ALLBINARY).to_s + message)
+            return String.new((ORG_ALLBINARY).java_text + (message).java_text)
         rescue StandardError => e
-            return String.new("Error: " + (e).to_s)
+            return String.new("Error: " + (e).java_text)
         end
         end
     end
@@ -183,7 +184,7 @@ class FileLog
     
 
     def self.getFilePath()
-        return @@jfields_org_allbinary_log_FileLog_logPath + @@jfields_org_allbinary_log_FileLog_fileName
+        return (@@jfields_org_allbinary_log_FileLog_logPath).java_text + (@@jfields_org_allbinary_log_FileLog_fileName).java_text
     end
 
     def self.stringUtil()
@@ -306,7 +307,7 @@ class FileLog
         begin
             @@jfields_org_allbinary_log_FileLog_stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
             @@jfields_org_allbinary_log_FileLog_extension = String.new("dat")
-            @@jfields_org_allbinary_log_FileLog_fileName = String.new("log." + (@@jfields_org_allbinary_log_FileLog_extension).to_s)
+            @@jfields_org_allbinary_log_FileLog_fileName = String.new("log." + (@@jfields_org_allbinary_log_FileLog_extension).java_text)
             @@jfields_org_allbinary_log_FileLog_backupFileName = @@jfields_org_allbinary_log_FileLog_fileName.concat(".bak")
             @@logFile = ::JavaRuntime::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, @@jfields_org_allbinary_log_FileLog_fileName)
             @@logFileBak = nil

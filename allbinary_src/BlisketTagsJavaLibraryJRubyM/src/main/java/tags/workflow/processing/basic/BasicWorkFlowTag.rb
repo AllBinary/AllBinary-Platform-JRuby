@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.workflow.processing.basic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/StoreWorkFlowTag"
 

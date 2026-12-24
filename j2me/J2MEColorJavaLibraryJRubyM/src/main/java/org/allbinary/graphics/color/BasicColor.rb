@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.color
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -52,13 +54,13 @@ class BasicColor
         else
             tempValue = value
         end
-        alphaInt = ((tempValue >> 24) & 255)
+        alphaInt = (((tempValue) >> ((24) & 31)) & 255)
         @alpha = (((alphaInt).to_i + 32768) % 65536 - 32768)
         @alphaComponent = ((alphaInt).to_f) / 255.0
-        redInt = ((tempValue >> 16) & 255)
+        redInt = (((tempValue) >> ((16) & 31)) & 255)
         @red = (((redInt).to_i + 32768) % 65536 - 32768)
         @redComponent = ((redInt).to_f) / 255.0
-        greenInt = ((tempValue >> 8) & 255)
+        greenInt = (((tempValue) >> ((8) & 31)) & 255)
         @green = (((greenInt).to_i + 32768) % 65536 - 32768)
         @greenComponent = ((greenInt).to_f) / 255.0
         blueInt = ((tempValue) & 255)

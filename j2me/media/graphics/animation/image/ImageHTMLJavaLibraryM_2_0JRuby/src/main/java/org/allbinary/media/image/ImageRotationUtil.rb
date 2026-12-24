@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -42,7 +44,7 @@ class ImageRotationUtil
             canvas = @playnUtil.getCanvas(canvasImage)
             canvas.save()
             canvas.clear()
-            canvas.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
+            canvas.translate((originalImage.getWidth()).java_div(2), (originalImage.getHeight()).java_div(2))
             image2 = self.rotateImageCanvasSurface(originalImage, image, canvas, totalAngle)
             self.drawImage(originalImage, image, canvas)
             canvas.restore()
@@ -55,9 +57,9 @@ class ImageRotationUtil
 
     def rotateImageCanvasSurfaceClear(originalImage, image, canvasSurface, totalAngle)
         if image.isMutable()
-            canvasSurface.translate(-originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
+            canvasSurface.translate((-originalImage.getWidth()).java_div(2), (-originalImage.getHeight()).java_div(2))
             canvasSurface.clear()
-            canvasSurface.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
+            canvasSurface.translate((originalImage.getWidth()).java_div(2), (originalImage.getHeight()).java_div(2))
             return self.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
         else
             return nil
@@ -67,7 +69,7 @@ class ImageRotationUtil
 
     def rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
         if image.isMutable()
-            canvasSurface.rotate((((totalAngle) * Math::PI / 180)).to_f)
+            canvasSurface.rotate(((totalAngle) * Math::PI / 180))
             return image
         else
             return nil
@@ -84,7 +86,7 @@ class ImageRotationUtil
             originalHTMLImage = originalImage
             originalPlayNImage = originalHTMLImage.getImage()
         end
-        canvasSurface.draw(originalPlayNImage, -originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
+        canvasSurface.draw(originalPlayNImage, (-originalImage.getWidth()).java_div(2), (-originalImage.getHeight()).java_div(2))
     end
     
 
@@ -132,7 +134,7 @@ end
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end
 module ::Org; module Microemu; module Device; module Playn; autoload :PlaynImmutableImage, "org/microemu/device/playn/PlaynImmutableImage" unless const_defined?(:PlaynImmutableImage, false); end; end; end; end
 module ::Org; module Microemu; module Device; module Playn; autoload :PlaynMutableImage, "org/microemu/device/playn/PlaynMutableImage" unless const_defined?(:PlaynMutableImage, false); end; end; end; end
-module ::Playn; module Core; autoload :Canvas, "playn/core/Canvas" unless const_defined?(:Canvas, false); end; end
+module ::Playn; module Core; autoload :CoreCanvas, "playn/core/CoreCanvas" unless const_defined?(:CoreCanvas, false); end; end
 module ::Playn; module Core; autoload :CoreImage, "playn/core/CoreImage" unless const_defined?(:CoreImage, false); end; end
 module ::Playn; module Core; autoload :ImageImpl, "playn/core/ImageImpl" unless const_defined?(:ImageImpl, false); end; end
 module ::Playn; module Html; autoload :HTMLPlaynUtil, "playn/html/HTMLPlaynUtil" unless const_defined?(:HTMLPlaynUtil, false); end; end

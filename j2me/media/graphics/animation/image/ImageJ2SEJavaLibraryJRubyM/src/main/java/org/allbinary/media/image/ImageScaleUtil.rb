@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/geom/AffineTransform"
 # require "java/awt/image/BufferedImage"
@@ -55,9 +57,9 @@ class ImageScaleUtil
         scaleY = scaleNominatorY / scaleDenominatorY
         image = nil
         if cached
-            image = imageCache.get(self.class.java_name, (((width).to_f * scaleX)).to_i, (((height).to_f * scaleY)).to_i)
+            image = imageCache.get(self.class.java_name, (((width).to_f * scaleX)).java_d2i, (((height).to_f * scaleY)).java_d2i)
         else
-            image = imageCache.get("createImage", (((width).to_f * scaleX)).to_i, (((height).to_f * scaleY)).to_i)
+            image = imageCache.get("createImage", (((width).to_f * scaleX)).java_d2i, (((height).to_f * scaleY)).java_d2i)
         end
         self.scale(originalImage, image, scaleX, scaleY, true)
         return image

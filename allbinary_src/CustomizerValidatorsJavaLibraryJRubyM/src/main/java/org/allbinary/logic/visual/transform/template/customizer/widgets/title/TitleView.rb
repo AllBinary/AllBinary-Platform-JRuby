@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Template; module Customizer; module Widgets; module Title
@@ -58,7 +60,7 @@ class TitleView
             @title = NAME
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Title: " + (self.getTitle()).to_s, self, "Consructor()")
+            @logUtil.putF("Title: " + (self.getTitle()).java_text, self, "Consructor()")
         end
     end
     
@@ -66,7 +68,7 @@ class TitleView
     def jnew_org_allbinary_logic_visual_transform_template_customizer_widgets_title_TitleView_1_2(hashMap)
         jfields_org_allbinary_logic_visual_transform_template_customizer_widgets_title_TitleView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("HashMap: " + hashMap.to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         self.getFormData(hashMap)
     end
@@ -99,7 +101,7 @@ class TitleView
     def toXmlNode(document)
         hashMap = self.toHashMap()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("TitleView HashMap: " + hashMap.to_s, self, "toXmlNode()")
+            @logUtil.putF("TitleView HashMap: " + (hashMap.to_s).java_text, self, "toXmlNode()")
         end
         return ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, TitleData.getInstance().NAME, hashMap)
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.graphics.hud
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
 module ::Org; module Allbinary; module Game; module Graphics; module Hud
@@ -89,28 +91,28 @@ class BasicHud_1
         anchor = 0
         basicHudFactory = BasicHudFactory.getInstance()
         if basicHudFactory.BOTTOMLEFT == self.getLocation()
-            x = @bufferZone + 2
-            y = height - maxHeight - @bufferZone
+            x = ((((@bufferZone + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((height - maxHeight - @bufferZone) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = ::Javax::Microedition::Lcdui::Graphics::BOTTOM & ::Javax::Microedition::Lcdui::Graphics::LEFT
         elsif basicHudFactory.BOTTOMRIGHT == self.getLocation()
-            x = width - maxWidth
-            y = height - maxHeight - @bufferZone
+            x = ((((width - maxWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((height - maxHeight - @bufferZone) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = ::Javax::Microedition::Lcdui::Graphics::BOTTOM & ::Javax::Microedition::Lcdui::Graphics::RIGHT
         elsif basicHudFactory.TOPLEFT == self.getLocation()
-            x = @bufferZone + 2
-            y = @bufferZone + 5
+            x = ((((@bufferZone + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((@bufferZone + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT
         elsif basicHudFactory.TOPRIGHT == self.getLocation()
-            x = width - maxWidth
-            y = @bufferZone + 5
+            x = ((((width - maxWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((@bufferZone + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = ::Javax::Microedition::Lcdui::Graphics::TOP & ::Javax::Microedition::Lcdui::Graphics::RIGHT
         elsif basicHudFactory.TOPCENTER == self.getLocation()
-            x = ((width - maxWidth) / 2)
-            y = @bufferZone + 5
+            x = (((((((width - maxWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_div(2))
+            y = ((((@bufferZone + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = ::Javax::Microedition::Lcdui::Graphics::TOP & ::Javax::Microedition::Lcdui::Graphics::HCENTER
         elsif basicHudFactory.BOTTOMCENTER == self.getLocation()
-            x = ((width - maxWidth) / 2)
-            y = height - maxHeight - @bufferZone
+            x = (((((((width - maxWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_div(2))
+            y = ((((height - maxHeight - @bufferZone) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             anchor = ::Javax::Microedition::Lcdui::Graphics::BOTTOM & ::Javax::Microedition::Lcdui::Graphics::HCENTER
         elsif basicHudFactory.ABSOLUTE == self.getLocation()
             x = maxHeight
@@ -216,7 +218,7 @@ class BasicHud_1
         @myFontProcessor.process(graphics)
         @basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         graphics.drawString(string, @x, self.getY(), @hudGraphicsPosition.getAnchor())
-        graphics.drawString(string2, @x + offset, self.getY(), @hudGraphicsPosition.getAnchor())
+        graphics.drawString(string2, ((((@x + offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), @hudGraphicsPosition.getAnchor())
     end
     java_overload :paintSSO, 4
     
@@ -224,8 +226,8 @@ class BasicHud_1
     def paintSSOO(graphics, string, string2, offset, offset2)
         @myFontProcessor.process(graphics)
         graphics.setColor(self.getColor())
-        graphics.drawString(string, @x + offset, self.getY(), @hudGraphicsPosition.getAnchor())
-        graphics.drawString(string2, @x + offset2, self.getY(), @hudGraphicsPosition.getAnchor())
+        graphics.drawString(string, ((((@x + offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), @hudGraphicsPosition.getAnchor())
+        graphics.drawString(string2, ((((@x + offset2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.getY(), @hudGraphicsPosition.getAnchor())
     end
     java_overload :paintSSOO, 5
     
@@ -234,8 +236,8 @@ class BasicHud_1
         @myFontProcessor.process(graphics)
         @basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         y = self.getY()
-        graphics.drawChars(charArray, offset, len, @x + xOffset, y, @hudGraphicsPosition.getAnchor())
-        graphics.drawChars(charArray2, offset2, len2, @x + xOffset2, y, @hudGraphicsPosition.getAnchor())
+        graphics.drawChars(charArray, offset, len, ((((@x + xOffset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @hudGraphicsPosition.getAnchor())
+        graphics.drawChars(charArray2, offset2, len2, ((((@x + xOffset2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @hudGraphicsPosition.getAnchor())
     end
     java_overload :paintDXY, 9
     
@@ -245,7 +247,7 @@ class BasicHud_1
         @basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         y = self.getY()
         graphics.drawChars(charArray, offset, len, @x, y, @hudGraphicsPosition.getAnchor())
-        graphics.drawChars(charArray2, offset2, len2, @x + xOffset, y, @hudGraphicsPosition.getAnchor())
+        graphics.drawChars(charArray2, offset2, len2, ((((@x + xOffset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @hudGraphicsPosition.getAnchor())
     end
     java_overload :paintDX, 8
     
@@ -262,7 +264,7 @@ class BasicHud_1
     def paintString(graphics, string)
         @myFontProcessor.process(graphics)
         @basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
-        y = self.getY() + @offsetY
+        y = ((((self.getY() + @offsetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         graphics.drawString(string, @x, y, @hudGraphicsPosition.getAnchor())
     end
     java_overload :paintString, 2

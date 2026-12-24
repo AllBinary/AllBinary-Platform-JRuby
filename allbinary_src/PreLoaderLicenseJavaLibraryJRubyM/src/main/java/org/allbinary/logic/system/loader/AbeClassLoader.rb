@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 # require "java/util/Map"
 require "java/lang/ClassLoader"
@@ -29,7 +30,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
         @logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         @abCryptUtil = ::Org::Allbinary::Logic::System::Security::AbCryptUtil.getInstance()
         @LOAD_CLASS = "loadClass"
-        @ENCRYPTED_EXTENSION = (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).to_s + "abc"
+        @ENCRYPTED_EXTENSION = (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + "abc"
         @key = nil unless instance_variable_defined?(:@key)
     end
     
@@ -38,7 +39,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
         super(parent)
         jfields_org_allbinary_logic_system_loader_AbeClassLoader
         @key = key
-        (AbeClassLoader.instance_exec((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + "WEB-INF/classes/") { |java_value| remove_const(:PATH) if const_defined?(:PATH, false); const_set(:PATH, java_value) })
+        (AbeClassLoader.instance_exec((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + "WEB-INF/classes/") { |java_value| remove_const(:PATH) if const_defined?(:PATH, false); const_set(:PATH, java_value) })
     end
     
 
@@ -71,30 +72,30 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
                         return normalClass
                     end
                 rescue NameError => e
-                    logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstance("Failed to Load Class: " + name + "\nwith: " + loadedWith, self, @LOAD_CLASS, e))
+                    logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstance("Failed to Load Class: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS, e))
                 rescue StandardError => e
-                    logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstance("Failed to Load Class: " + name + "\nwith: " + loadedWith, self, @LOAD_CLASS, e))
+                    logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstance("Failed to Load Class: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS, e))
                 rescue StandardError => e
-                    logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " + name + "\nwith: " + loadedWith, self, @LOAD_CLASS))
+                    logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS))
                 end
                 classBytes = self.loadClassBytesFromFile(name)
-                if classBytes == nil
-                    raise NameError.new("My Bytes not loaded for: " + name + "\nwith: " + "loadClassBytes")
+                if (classBytes).equal?(nil)
+                    raise NameError.new("My Bytes not loaded for: " + (name).java_text + "\nwith: " + "loadClassBytes")
                 end
                 myClass = defineClass(name, classBytes, 0, classBytes.length)
                 if myClass == nil
-                    raise NameError.new("My Class Not Defineable for: " + name + "\nwith: " + "loadClassBytes")
+                    raise NameError.new("My Class Not Defineable for: " + (name).java_text + "\nwith: " + "loadClassBytes")
                 end
                 @@classes.put(name, myClass)
             else
-                logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF("Already Loaded: " + name + "\nwith: " + loadedWith, self, @LOAD_CLASS))
+                logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF("Already Loaded: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS))
             end
             resolveClass(myClass)
             return myClass
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
                 logBuffer.logAll()
-                @logUtil.put("Failure loading: " + name + "\nwith: " + loadedWith, self, @LOAD_CLASS, e)
+                @logUtil.put("Failure loading: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS, e)
             end
             return nil
         end
@@ -114,24 +115,24 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
         in_ = nil
         cname = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
         begin
-            cname = (PATH).to_s + name.gsub(".", ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATORCHAR) + @ENCRYPTED_EXTENSION
+            cname = (PATH).java_text + name.gsub(".", ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATORCHAR) + (@ENCRYPTED_EXTENSION).java_text
             in_ = ::JavaRuntime::Io::FileInputStream.new(cname)
             decrypted = @abCryptUtil.decrypt(in_, @key)
             return decrypted
         rescue IOError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.put("(Before LogBuffer Output) Failure loading Encrypted: " + name + " File: " + cname, "AbeClassLoader", "loadClassBytes", e)
+                @logUtil.put("(Before LogBuffer Output) Failure loading Encrypted: " + (name).java_text + " File: " + (cname).java_text, "AbeClassLoader", "loadClassBytes", e)
             end
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(in_)
         rescue StandardError => e
             loadedWith = "loadClassBytes"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.put("(Before LogBuffer Output) Failed to Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, self, "loadClassBytes", e)
+                @logUtil.put("(Before LogBuffer Output) Failed to Loaded Class: " + (name).java_text + " File: " + (cname).java_text + "\nwith: " + (loadedWith).java_text, self, "loadClassBytes", e)
             end
         rescue StandardError => e
             loadedWith = "loadClassBytes"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, self, "loadClassBytes")
+                @logUtil.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + (name).java_text + " File: " + (cname).java_text + "\nwith: " + (loadedWith).java_text, self, "loadClassBytes")
             end
         end
         return nil
@@ -154,37 +155,37 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
                     end
                 rescue NameError => e
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADER)
-                        @logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, @LOAD_CLASS)
+                        @logUtil.putF("Failed Loaded Class: " + (name).java_text + " with: " + (loadedWith).java_text, self, @LOAD_CLASS)
                     end
                 rescue StandardError => e
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADER)
-                        @logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, @LOAD_CLASS)
+                        @logUtil.putF("Failed Loaded Class: " + (name).java_text + " with: " + (loadedWith).java_text, self, @LOAD_CLASS)
                     end
                 rescue StandardError => e
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADER)
-                        @logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, @LOAD_CLASS)
+                        @logUtil.putF("Failed Loaded Class: " + (name).java_text + " with: " + (loadedWith).java_text, self, @LOAD_CLASS)
                     end
                 end
                 loadedWith = "loadClassBytes"
                 classBytes = self.loadClassBytesFromFile(name)
-                if classBytes == nil
-                    raise NameError.new("Bytes not loaded for: " + name)
+                if (classBytes).equal?(nil)
+                    raise NameError.new("Bytes not loaded for: " + (name).java_text)
                 end
                 myClass = defineClass(name, classBytes, 0, classBytes.length)
                 if myClass == nil
-                    raise NameError.new("Class Not Defineable for: " + name)
+                    raise NameError.new("Class Not Defineable for: " + (name).java_text)
                 end
                 @@classes.put(name, myClass)
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADER)
-                    @logUtil.putF("Already Loaded: " + name + " with: " + loadedWith, self, @LOAD_CLASS)
+                    @logUtil.putF("Already Loaded: " + (name).java_text + " with: " + (loadedWith).java_text, self, @LOAD_CLASS)
                 end
             end
             resolveClass(myClass)
             return myClass
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
-                @logUtil.put("Failure loading: " + name, "AbeClassLoader", @LOAD_CLASS, e)
+                @logUtil.put("Failure loading: " + (name).java_text, "AbeClassLoader", @LOAD_CLASS, e)
             end
             return nil
         end

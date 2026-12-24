@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.game.test
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/input/automation/module/AbstractInputAutomationWorker"
 
@@ -51,11 +53,13 @@ class TestInputAutomationCaptureWorker < ::Org::Allbinary::Input::Automation::Mo
             set = hashMap.keySet()
             actionNameArray = set.toArray()
             size = actionNameArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 actionNameString = actionNameArray[index]
                 genericProfileAction = hashMap.get(actionNameString)
                 genericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
                 vector = genericProfileActionScript.getProfileActionConditionInterfaceVector()
+                index += 1
             end
             cacheInterface.get(anyType)
         else

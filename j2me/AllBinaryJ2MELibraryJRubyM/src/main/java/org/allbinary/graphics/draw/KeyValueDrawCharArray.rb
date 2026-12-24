@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.draw
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
 module ::Org; module Allbinary; module Graphics; module Draw
@@ -42,7 +44,7 @@ class KeyValueDrawCharArray
 
     def updateMeasurement(graphics)
         labelWidth = graphics.getFont().stringWidth(@LABEL) - @LABEL.length
-        @valueX = labelWidth + @labelX
+        @valueX = ((((labelWidth + @labelX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
     java_overload :updateMeasurement, 1

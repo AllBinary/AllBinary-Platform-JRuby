@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/Validation"
 
@@ -101,13 +103,13 @@ class LogoValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Valida
             end
             if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@logoAbPath.to_s, 0, 512))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                    @logUtil.putF("logoPath is invalid: " + @logoAbPath.to_s, self, @commonStrings.IS_VALID)
+                    @logUtil.putF("logoPath is invalid: " + (@logoAbPath.to_s).java_text, self, @commonStrings.IS_VALID)
                 end
                 return false
             end
             if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(@logoFile, fileData.MINLEN, fileData.MAXLEN))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                    @logUtil.putF("logoFile is invalid: " + @logoFile, self, @commonStrings.IS_VALID)
+                    @logUtil.putF("logoFile is invalid: " + (@logoFile).java_text, self, @commonStrings.IS_VALID)
                 end
                 return false
             end

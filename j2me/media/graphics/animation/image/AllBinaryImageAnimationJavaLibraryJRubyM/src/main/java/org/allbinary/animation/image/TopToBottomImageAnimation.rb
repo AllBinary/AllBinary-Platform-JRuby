@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/ImageSegmentAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -68,7 +70,7 @@ class TopToBottomImageAnimation < ImageSegmentAnimation
     
 
     def update()
-        @currentHeight = self.getDrawHeight() * self.getFrame() / self.getSize()
+        @currentHeight = (self.getDrawHeight() * self.getFrame()).java_div(self.getSize())
     end
     java_overload :update, 0
     

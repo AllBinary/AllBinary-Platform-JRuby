@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.servlet.file
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 # require "javax/servlet/ServletException"
 # require "javax/servlet/http/HttpServlet"
@@ -53,11 +55,11 @@ class DownloadFileServlet < HttpServlet
             beginIndex = (requestPath.index(@DOWNLOAD) || -1)
             filePath = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
             if beginIndex >= 0
-                filePath = requestPath[beginIndex + @DOWNLOAD.length..]
+                filePath = requestPath[((((beginIndex + @DOWNLOAD.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
             else
                 response.sendError(HttpServletResponse::SC_NOT_FOUND)
             end
-            file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + filePath)
+            file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (filePath).java_text)
             if !(file.exists())
                 response.sendError(HttpServletResponse::SC_NOT_FOUND)
                 return
@@ -74,7 +76,7 @@ class DownloadFileServlet < HttpServlet
                     response.reset()
                     response.setBufferSize(@DEFAULT_BUFFER_SIZE)
                     response.setContentType(contentType)
-                    response.setHeader("Content-Length", (file.length()).to_s)
+                    response.setHeader("Content-Length", (file.length()).java_text)
                     stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
                     stringBuffer.append("attachment; filename=\"")
                     stringBuffer.append(file.getName())

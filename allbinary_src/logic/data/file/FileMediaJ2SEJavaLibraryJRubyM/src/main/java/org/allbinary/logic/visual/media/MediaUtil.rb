@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.media
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"
 
@@ -38,9 +40,9 @@ class MediaUtil
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
             hashMap = self.getImageBufferPropertyHashMap(bufferedImage)
-            @logUtil.putF("Image Properties: " + hashMap.to_s, self, "saveImageFile()")
+            @logUtil.putF("Image Properties: " + (hashMap.to_s).java_text, self, "saveImageFile()")
         end
-        imageFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(category + newImageFileName)
+        imageFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((category).java_text + (newImageFileName).java_text)
         imageFile.createNewFile()
         imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
         newBufferedImage = imageUtil.createBufferedImageForSave(bufferedImage, newWidth, newHeight)
@@ -75,10 +77,12 @@ class MediaUtil
     def self.getImageBufferPropertyHashMap(bufferedImage)
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         propertyStringArray = bufferedImage.getPropertyNames()
-        if propertyStringArray != nil
-            (0...propertyStringArray.length).each do |index|
+        if !(propertyStringArray).equal?(nil)
+            index = 0
+            while index < propertyStringArray.length
                 propertyObject = bufferedImage.getProperty(propertyStringArray[index])
                 hashMap.put(propertyStringArray[index], propertyObject.to_s)
+                index += 1
             end
         end
         return hashMap

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.opengles.vbo
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor"
 
 module ::Org; module Allbinary; module Graphics; module Opengles; module Vbo

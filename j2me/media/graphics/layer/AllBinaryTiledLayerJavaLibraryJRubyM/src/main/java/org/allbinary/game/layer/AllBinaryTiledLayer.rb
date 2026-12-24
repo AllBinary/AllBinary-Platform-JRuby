@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/PaintableInterface"
 require "org/allbinary/layer/Layer"
 require "org/allbinary/layer/NamedInterface"
@@ -49,8 +51,8 @@ class AllBinaryTiledLayer < ::Org::Allbinary::Layer::Layer
         @cellHeight = cellHeight
         @halfWidth = (self.getWidth() >> 1)
         @halfHeight = (self.getHeight() >> 1)
-        @halfCellWidth = (cellWidth >> 1)
-        @halfCellHeight = (cellHeight >> 1)
+        @halfCellWidth = ((cellWidth) >> ((1) & 31))
+        @halfCellHeight = ((cellHeight) >> ((1) & 31))
     end
     
 
@@ -67,10 +69,14 @@ class AllBinaryTiledLayer < ::Org::Allbinary::Layer::Layer
         @logUtil.putF(stringBuffer.to_s, self, "setCells")
         rows = self.getRows()
         columns = self.getColumns()
-        (0...columns).each do |col|
-            (0...rows).each do |row|
+        col = 0
+        while col < columns
+            row = 0
+            while row < rows
                 self.setCell(col, row, mapTwoDArray[row][col])
+                row += 1
             end
+            col += 1
         end
     end
     java_overload :setCells, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || (java_overload_args[0][0].nil? || java_overload_args[0][0].is_a?(::Array))))) end
@@ -79,13 +85,17 @@ class AllBinaryTiledLayer < ::Org::Allbinary::Layer::Layer
     def updateCells(mapTwoDArray, fromTileId, toTileId)
         rows = self.getRows()
         columns = self.getColumns()
-        (0...columns).each do |col|
-            (0...rows).each do |row|
+        col = 0
+        while col < columns
+            row = 0
+            while row < rows
                 if fromTileId == mapTwoDArray[row][col]
                     mapTwoDArray[row][col] = toTileId
                     self.setCell(col, row, mapTwoDArray[row][col])
                 end
+                row += 1
             end
+            col += 1
         end
     end
     java_overload :updateCells, 3 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || (java_overload_args[0][0].nil? || java_overload_args[0][0].is_a?(::Array))))) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
@@ -120,7 +130,7 @@ class AllBinaryTiledLayer < ::Org::Allbinary::Layer::Layer
     
 
     def getZ2()
-        return (((@z + self.getDepth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return (((@z + self.getDepth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
     java_overload :getZ2, 0
     

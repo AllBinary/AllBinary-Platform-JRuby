@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison.motion
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 require "org/allbinary/media/image/comparison/motion/MotionRectangles"
 
@@ -33,9 +35,11 @@ class ConsolidateMotionRectangles < MotionRectangles
         jfields_org_allbinary_media_image_comparison_motion_ConsolidateMotionRectangles
         vector = motionRectangles.getVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             motionRectangle = vector.get(index)
             vector.add(motionRectangle.clone())
+            index += 1
         end
         self.consolidateMotionRectangles()
     end
@@ -46,9 +50,11 @@ class ConsolidateMotionRectangles < MotionRectangles
         @logUtil.putF("Start - Size Before: " + (vector.size()).to_s, self, "consolidateMotionRectangleConstraints")
         removeVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             motionRectangle = vector.get(index)
-            (index + 1...vector.size()).each do |i|
+            i = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while i < vector.size()
                 motionRectangle2 = vector.get(i)
                 rectangle = motionRectangle.getRectangle()
                 rectangle2 = motionRectangle2.getRectangle()
@@ -59,7 +65,9 @@ class ConsolidateMotionRectangles < MotionRectangles
                 if rectangle.x <= rectangle2.x && rectangle.y <= rectangle2.y && x2 >= rightX && y2 >= bottomY
                     removeVector.add(motionRectangle2)
                 end
+                i += 1
             end
+            index += 1
         end
         self.remove(removeVector)
     end
@@ -69,8 +77,10 @@ class ConsolidateMotionRectangles < MotionRectangles
     def remove(removeVector)
         vector = self.getVector()
         size = removeVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             vector.remove(removeVector.get(index))
+            index += 1
         end
     end
     java_overload :remove, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end

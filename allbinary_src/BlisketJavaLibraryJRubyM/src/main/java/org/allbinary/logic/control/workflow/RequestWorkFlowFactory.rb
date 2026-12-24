@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.workflow
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/ServletConfig"
 # require "javax/servlet/ServletContext"
 # require "javax/servlet/ServletRequest"

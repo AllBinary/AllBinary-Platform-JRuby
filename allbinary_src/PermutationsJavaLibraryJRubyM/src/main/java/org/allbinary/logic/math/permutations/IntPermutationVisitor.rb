@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math.permutations
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/visitor/Visitor"
 
 module ::Org; module Allbinary; module Logic; module MathPackage; module Permutations
@@ -40,11 +42,13 @@ class IntPermutationVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
     def print_j2(data, stringBuilder)
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
         size = data.length
-        (0...size).each do |i|
+        i = 0
+        while i < size
             stringBuilder.appendint(data[i])
             stringBuilder.append(commonSeps.SPACE)
+            i += 1
         end
-        puts(stringBuilder.to_s)
+        puts((stringBuilder.to_s).java_text)
     end
 
     def print(*java_overload_args)

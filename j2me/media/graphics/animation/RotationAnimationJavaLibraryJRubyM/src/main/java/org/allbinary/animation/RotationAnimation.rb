@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 require "org/allbinary/animation/RotationAnimationInterface"
 
@@ -100,7 +102,7 @@ class RotationAnimation < IndexedAnimation
     
 
     def adjustFrame(angle)
-        self.setFrame(@frameUtil.getFrameForAngle(angle, ((@angleInfo.getAngleIncrementInfo().getAngleIncrement()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })))
+        self.setFrame(@frameUtil.getFrameForAngle(angle, ((@angleInfo.getAngleIncrementInfo().getAngleIncrement()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })))
     end
     java_overload :adjustFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     

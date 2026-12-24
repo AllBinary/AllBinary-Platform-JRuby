@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -59,8 +61,8 @@ class ImageCopyUtil
 
     # throws Exception
     def createImageScale(originalImage, canvasScale, resize)
-        newWidth = (((originalImage.getWidth() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        newHeight = (((originalImage.getHeight() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        newWidth = (((originalImage.getWidth() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        newHeight = (((originalImage.getHeight() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         if resize
             if newWidth < newHeight
                 newWidth = newHeight

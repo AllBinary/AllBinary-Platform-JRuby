@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Css; module Property
@@ -52,22 +54,26 @@ class CssPropertyValues
             @logUtil.putF("Number Of Properties: " + (cssPropertyNodeVector.size()).to_s, self, "CssProperties()")
         end
         size = cssPropertyNodeVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             cssPropertyValueNode = cssPropertyNodeVector.get(index)
             valueNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::DataPackage::Tree::Dom::DomData::VALUE, cssPropertyValueNode.getChildNodes())
             propertyValue = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(valueNode)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().STYLE)
-                @logUtil.putF("Property Value: " + propertyValue, self, "CssProperties()")
+                @logUtil.putF("Property Value: " + (propertyValue).java_text, self, "CssProperties()")
             end
             indexNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::DataPackage::Tree::Dom::DomData::INDEX, cssPropertyValueNode.getChildNodes())
             indexValue = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(indexNode)
             indexPropertyValueHashMap.put(indexValue, propertyValue)
+            index += 1
         end
         size2 = indexPropertyValueHashMap.keySet().size()
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             indexInt = index
             propertyValue = indexPropertyValueHashMap.get(indexInt.to_s)
             @propertyValueVector.add(propertyValue)
+            index += 1
         end
     end
     
@@ -87,7 +93,7 @@ class CssPropertyValues
             stringBuffer.appendint(index)
             stringBuffer.append(commonSeps.BRACKET_CLOSE)
             hashMap.put(stringBuffer.to_s, value)
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             index += 1
         end
         return hashMap
@@ -99,7 +105,7 @@ class CssPropertyValues
     def toXmlNode(document)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
             hashMap = self.toHashMap()
-            @logUtil.putF("CssPropertyValues HashMap: " + hashMap.to_s, self, "toXmlNode()")
+            @logUtil.putF("CssPropertyValues HashMap: " + (hashMap.to_s).java_text, self, "toXmlNode()")
         end
         return ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, @propertyValueVector)
     end

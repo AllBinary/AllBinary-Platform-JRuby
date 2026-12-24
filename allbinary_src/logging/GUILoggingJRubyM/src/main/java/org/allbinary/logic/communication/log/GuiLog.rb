@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/GridLayout"
 # require "javax/swing/JDialog"
 # require "javax/swing/JLabel"
@@ -46,7 +47,7 @@ class GuiLog
     def showDialog(msg)
         java_monitor.synchronize do
         error = JDialog.new()
-        size = msg.length * 9
+        size = ((((msg.length * 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         x = size
         if x > 550
             x = 550
@@ -78,7 +79,7 @@ class GuiLog
         begin
             data = @logFormatUtil.get(specialMessage, anyType.class.java_name, functionName, exception)
             self.showDialog(data)
-            puts(data)
+            puts((data).java_text)
             return data
         rescue StandardError => e
             PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "put", e)
@@ -100,7 +101,7 @@ class GuiLog
         begin
             data = @logFormatUtil.get(specialMessage, className, functionName, exception)
             self.showDialog(data)
-            puts(data)
+            puts((data).java_text)
             return data
         rescue StandardError => e
             PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "put", e)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.visitor
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/io/file/visitor/BooleanFileVisitor"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Visitor
@@ -38,7 +40,7 @@ class IncludeFileExtensionsBooleanFileVisitor < BooleanFileVisitor
     def visit_j2(file, fileNameString)
         fileNameAndExtension = file.getPath()
         if fileNameAndExtension.length > fileNameString.length
-            startIndex = fileNameAndExtension.length - fileNameString.length
+            startIndex = ((((fileNameAndExtension.length - fileNameString.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             fileName = fileNameAndExtension[startIndex..]
             if (fileName <=> fileNameString) == 0
                 return true

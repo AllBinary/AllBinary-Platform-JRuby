@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/ImageBaseRotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -171,12 +173,16 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
         AllBinaryJ2SEImageRotationAnimation.superclass.java_super_method(:close, 0).bind(self).call()
         disposalUtil = ::Org::Allbinary::DisposalUtil.getInstance()
         size2 = @twoImages.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             disposalUtil.disposeImage(@twoImages[index])
+            index += 1
         end
         size = @originalImageArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             disposalUtil.disposeImage(@originalImageArray[index])
+            index += 1
         end
         disposalUtil.disposeImage(@realOriginalImage)
         disposalUtil.disposeImage(@imageToShow)
@@ -189,12 +195,16 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
         AllBinaryJ2SEImageRotationAnimation.superclass.java_super_method(:finalize, 0).bind(self).call()
         disposalUtil = ::Org::Allbinary::DisposalUtil.getInstance()
         size2 = @twoImages.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             disposalUtil.disposeImage(@twoImages[index])
+            index += 1
         end
         size = @originalImageArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             disposalUtil.disposeImage(@originalImageArray[index])
+            index += 1
         end
         disposalUtil.disposeImage(@realOriginalImage)
         disposalUtil.disposeImage(@imageToShow)

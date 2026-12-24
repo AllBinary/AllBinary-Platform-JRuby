@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.gui
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"
@@ -75,20 +77,22 @@ class MirrorImageJPanel < JPanel
                 begin
                     imageProcessorInput = java_outer_self.getImageProcessorInput()
                     bufferedImageArray = imageProcessorInput.getBufferedImageArray()
-                    (0...bufferedImageArray.length).each do |index|
+                    index = 0
+                    while index < bufferedImageArray.length
                         @result = ::Org::Allbinary::Media::Image::MirrorImageUtil.getInstance().getImage(bufferedImageArray[index], @verticleJCheckBox.isSelected(), @horizontalJCheckBox.isSelected())
                         file = imageProcessorInput.getFiles()[index]
                         if @writeOverOriginalJRadioButton.isSelected()
                         elsif @renameJRadioButton.isSelected()
                             filePath = file.getAbsolutePath()
                             extensionIndex = (filePath.index(java_outer_self.imageStrings.PNG_EXTENSION) || -1)
-                            filePath = filePath[0...extensionIndex] + "_mirror" + (java_outer_self.imageStrings.PNG_EXTENSION).to_s
-                            logUtil.putF("Renamed File: " + filePath, self, java_outer_self.commonStrings.RUN)
+                            filePath = filePath[0...extensionIndex] + "_mirror" + (java_outer_self.imageStrings.PNG_EXTENSION).java_text
+                            logUtil.putF("Renamed File: " + (filePath).java_text, self, java_outer_self.commonStrings.RUN)
                             file = ::JavaRuntime::Io::File.new(filePath)
                         end
                         isWritten = ImageIO.write(@result, java_outer_self.imageStrings.PNG, file)
-                        logUtil.putF("File: " + (file).to_s + " Wrote: " + (isWritten).to_s, self, java_outer_self.commonStrings.RUN)
+                        logUtil.putF("File: " + (file).java_text + " Wrote: " + (isWritten).to_s, self, java_outer_self.commonStrings.RUN)
                         java_outer_self.getParent().repaint()
+                        index += 1
                     end
                 rescue StandardError => e
                     logUtil.put(java_outer_self.commonStrings.EXCEPTION, self, java_outer_self.commonStrings.RUN, e)
@@ -198,15 +202,9 @@ module ::Org; module Allbinary; module Media; module Image; autoload :ImageProce
 module ::Org; module Allbinary; module Media; module Image; autoload :ImageStrings, "org/allbinary/media/image/ImageStrings" unless const_defined?(:ImageStrings, false); end; end; end; end
 module ::Org; module Allbinary; module Media; module Image; autoload :MirrorImageUtil, "org/allbinary/media/image/MirrorImageUtil" unless const_defined?(:MirrorImageUtil, false); end; end; end; end
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
+module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
+module ::Org; module Jdesktop; module Layout; autoload :LayoutStyle, "org/jdesktop/layout/LayoutStyle" unless const_defined?(:LayoutStyle, false); end; end; end
 require "java/lang/Thread"
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
-module ::Org; module Jdesktop; module Layout; autoload :GroupLayout, "org/jdesktop/layout/GroupLayout" unless const_defined?(:GroupLayout, false); end; end; end
 
 end; end; end; end
 

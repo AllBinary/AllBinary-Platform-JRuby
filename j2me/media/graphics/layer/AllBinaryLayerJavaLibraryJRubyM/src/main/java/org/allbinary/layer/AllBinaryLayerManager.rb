@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/LayerManager"
 
 module ::Org; module Allbinary; module Layer
@@ -51,8 +52,10 @@ class AllBinaryLayerManager < LayerManager
 
     def log()
         size = @basicLayerProcessorArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerProcessorInterface = @basicLayerProcessorArray[index]
+            index += 1
         end
     end
     java_overload :log, 0
@@ -84,7 +87,7 @@ class AllBinaryLayerManager < LayerManager
         @layerManagerEventHandler.fireEvent(@createLayerManagerEvent)
         layerProcessorInterface = nil
         index = @basicLayerProcessorArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             layerProcessorInterface = @basicLayerProcessorArray[index]
             if layerProcessorInterface.isProcessorLayer(layerInterface)
                 layerProcessorInterface.getLayerManager().append(layerInterface)
@@ -101,7 +104,7 @@ class AllBinaryLayerManager < LayerManager
         @layerManagerEventHandler.fireDeleteEvent(@deleteLayerManagerEvent)
         layerProcessorInterface = nil
         index = @basicLayerProcessorArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             layerProcessorInterface = @basicLayerProcessorArray[index]
             layerProcessorInterface.getLayerManager().remove(layerInterface)
         end
@@ -115,9 +118,11 @@ class AllBinaryLayerManager < LayerManager
     def process()
         layerProcessorInterface = nil
         size = @basicLayerProcessorArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerProcessorInterface = @basicLayerProcessorArray[index]
             layerProcessorInterface.process(self)
+            index += 1
         end
     end
     java_overload :process, 0
@@ -127,9 +132,11 @@ class AllBinaryLayerManager < LayerManager
     def cleanup()
         layerProcessorInterface = nil
         size = @basicLayerProcessorArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             layerProcessorInterface = @basicLayerProcessorArray[index]
             layerProcessorInterface.getLayerManager().cleanup()
+            index += 1
         end
         AllBinaryLayerManager.superclass.java_super_method(:cleanup, 0).bind(self).call()
     end

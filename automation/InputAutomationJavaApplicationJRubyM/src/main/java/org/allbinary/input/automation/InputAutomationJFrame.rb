@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/net/URI"
 # require "java/net/URL"
 # require "java/awt/Desktop"
@@ -95,7 +97,7 @@ class InputAutomationJFrame < JFrame
         jfields_org_allbinary_input_automation_InputAutomationJFrame
         self.initComponents()
         url = self.class.getResource("/help/Help.hs")
-        @logUtil.putF("URL: " + (url).to_s, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF("URL: " + (url).java_text, self, @commonStrings.CONSTRUCTOR)
         @helpSet = ::Org::Allbinary::Logic::Java::Help::JavaHelpUtil.getInstance().getHelpSet(url)
         url = self.class.getResource("/resources/allbinaryicon8bit.jpg")
         imageIcon = ImageIcon.new(url)
@@ -421,7 +423,7 @@ class InputAutomationJFrame < JFrame
                 layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGap(0, 395, 32767).addComponent(@inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE))
                 layout.setVerticalGroup(layout.createParallelGroup(GroupLayout::Alignment.LEADING).addGap(0, 256, 32767).addComponent(@inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout::PREFERRED_SIZE, GroupLayout::DEFAULT_SIZE, GroupLayout::PREFERRED_SIZE))
                 @gameRobotJTabbedPane.setEnabledAt(1, true)
-                @logUtil.putF("Setting Module: " + gameAutomationRobotModuleNameString + " and Configuration JPanel", self, "gameAutomationRobotModuleJListValueChanged")
+                @logUtil.putF("Setting Module: " + (gameAutomationRobotModuleNameString).java_text + " and Configuration JPanel", self, "gameAutomationRobotModuleJListValueChanged")
             else
                 @logUtil.putF("Module name was null", self, "gameAutomationRobotModuleJListValueChanged")
                 @gameRobotJTabbedPane.setEnabledAt(1, false)
@@ -580,7 +582,7 @@ class InputAutomationJFrame < JFrame
             if inputAutomationModuleConfigurationList == nil
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                logUtil.putF("inputAutomationModuleConfigurationList: " + (inputAutomationModuleConfigurationList).to_s, self, commonStrings.INIT)
+                logUtil.putF("inputAutomationModuleConfigurationList: " + (inputAutomationModuleConfigurationList).java_text, self, commonStrings.INIT)
                 raise StandardError.new()
             end
             inputAutomationModuleConfigurations = ::Org::Allbinary::Input::Automation::ModulePackage::Configuration::InputAutomationModuleConfigurations.new(inputAutomationConfiguration.getInputAutomationModuleConfigurationList())

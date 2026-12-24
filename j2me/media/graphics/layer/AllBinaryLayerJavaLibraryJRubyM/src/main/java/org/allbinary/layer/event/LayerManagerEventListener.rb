@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.layer.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/event/LayerManagerEventListenerInterface"
 
 module ::Org; module Allbinary; module Layer; module Event

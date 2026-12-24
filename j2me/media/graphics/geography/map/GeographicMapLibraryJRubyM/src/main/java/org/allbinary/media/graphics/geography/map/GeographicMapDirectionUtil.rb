@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
 
@@ -44,13 +46,13 @@ class GeographicMapDirectionUtil
         goColumn = toGeographicMapCellPosition.getColumn()
         goRow = toGeographicMapCellPosition.getRow()
         directionFactory = ::Org::Allbinary::Direction::DirectionFactory.getInstance()
-        if fromColumn - 1 == goColumn
+        if ((((fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
             return directionFactory.LEFT
-        elsif fromColumn + 1 == goColumn
+        elsif ((((fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
             return directionFactory.RIGHT
-        elsif fromRow - 1 == goRow
+        elsif ((((fromRow - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow
             return directionFactory.UP
-        elsif fromRow + 1 == goRow
+        elsif ((((fromRow + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow
             return directionFactory.DOWN
         elsif fromGeographicMapCellPosition == toGeographicMapCellPosition
             return directionFactory.NO_DIRECTION
@@ -69,27 +71,27 @@ class GeographicMapDirectionUtil
         goRow = toGeographicMapCellPosition.getRow()
         directionFactory = ::Org::Allbinary::Direction::DirectionFactory.getInstance()
         if fromRow == goRow
-            if fromColumn - 1 == goColumn
+            if ((((fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
                 return directionFactory.LEFT
-            elsif fromColumn + 1 == goColumn
+            elsif ((((fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
                 return directionFactory.RIGHT
             end
-        elsif fromRow - 1 == goRow
+        elsif ((((fromRow - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow
             if fromColumn == goColumn
                 return directionFactory.UP
             end
-            if fromColumn - 1 == goColumn
+            if ((((fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
                 return directionFactory.UP_LEFT
-            elsif fromColumn + 1 == goColumn
+            elsif ((((fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
                 return directionFactory.UP_RIGHT
             end
-        elsif fromRow + 1 == goRow
+        elsif ((((fromRow + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow
             if fromColumn == goColumn
                 return directionFactory.DOWN
             end
-            if fromColumn - 1 == goColumn
+            if ((((fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
                 return directionFactory.DOWN_LEFT
-            elsif fromColumn + 1 == goColumn
+            elsif ((((fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn
                 return directionFactory.DOWN_RIGHT
             end
         elsif fromGeographicMapCellPosition == toGeographicMapCellPosition

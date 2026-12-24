@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/PlayerGameInput"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas
@@ -43,7 +44,8 @@ class CheatGameInputProcessor < ::Org::Allbinary::Game::Input::PlayerGameInput
             gameLayerManager = @gameCanvas.getLayerManager()
             list = self.getGameKeyEventList()
             size = list.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 anyType = list.objectArray[index]
                 key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
                 if key == @gameKeyFactory.LEVEL_DOWN.getId()
@@ -72,6 +74,7 @@ class CheatGameInputProcessor < ::Org::Allbinary::Game::Input::PlayerGameInput
                     CheatGameInputProcessor.inputProcessor.special2(gameLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
                     break
                 end
+                index += 1
             end
             list.clear()
         rescue StandardError => e

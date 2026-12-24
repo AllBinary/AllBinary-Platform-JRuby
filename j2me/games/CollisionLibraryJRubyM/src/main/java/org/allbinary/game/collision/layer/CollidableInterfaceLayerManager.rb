@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.collision.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/LayerManager"
 
 module ::Org; module Allbinary; module Game; module Collision; module Layer

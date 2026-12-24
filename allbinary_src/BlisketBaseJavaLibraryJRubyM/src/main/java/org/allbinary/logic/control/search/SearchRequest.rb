@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.search
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/business/context/AbContext"
 

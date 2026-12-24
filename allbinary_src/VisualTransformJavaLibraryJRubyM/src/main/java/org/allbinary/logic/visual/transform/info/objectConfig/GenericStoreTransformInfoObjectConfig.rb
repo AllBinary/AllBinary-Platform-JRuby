@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info; module ObjectConfig
@@ -85,9 +87,9 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         storeName = transformInfoHttpStoreInterface.getStoreName()
         hashMap = self.createHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
         transformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        hashMap.put(transformInfoObjectConfigData.VARKEY + ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, storeName)
+        hashMap.put((transformInfoObjectConfigData.VARKEY).java_text + (::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME).java_text, storeName)
         pageName = ::Org::Allbinary::Logic::Visual::Transform::Template::Util::TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), storeName)
-        hashMap.put(transformInfoObjectConfigData.VARKEY + ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL, pageName)
+        hashMap.put((transformInfoObjectConfigData.VARKEY).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL).java_text, pageName)
         return hashMap
     end
     java_overload :createReplaceHashMap, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
@@ -100,14 +102,14 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         propertiesHashMap = transformInfoHttpStoreInterface.getPropertiesHashMap()
         templateNameOverride = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().getNonNull(propertiesHashMap.get(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("TemplateNameOverride: " + templateNameOverride, self, "generate()")
+            @logUtil.putF("TemplateNameOverride: " + (templateNameOverride).java_text, self, "generate()")
         end
         templateNameStringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         templateNameStringBuffer.append(storeName)
         templateNameStringBuffer.append(templateNameOverride)
         templateNameStringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
         templateNameStringBuffer.append(::Org::Allbinary::Logic::Visual::Transform::Info::RootTransformInfoData::NAME)
-        templateNameKey = TransformInfoObjectConfigData.getInstance().VARKEY + ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().OWNER
+        templateNameKey = (TransformInfoObjectConfigData.getInstance().VARKEY).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().OWNER).java_text
         if (objectConfigDocumentString.index(templateNameKey) || -1) != -1
             templateInterface = ::Org::Allbinary::Logic::Visual::Transform::Template::TransformTemplateFactory.getInstance().getInstance(@abeClientInformation, templateNameStringBuffer.to_s, transformInfoHttpStoreInterface.getPropertiesHashMap(), transformInfoHttpStoreInterface.getPageContext())
             selectedTemplate = templateInterface.getName()
@@ -123,7 +125,7 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         replace = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new(hashMap)
         newObjectConfigDocument = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(replace.all(objectConfigDocumentString))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Final ObjectConfig: " + ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
+            @logUtil.putF("Final ObjectConfig: " + (::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(newObjectConfigDocument)).java_text, self, "generate()")
         end
         return newObjectConfigDocument
     end

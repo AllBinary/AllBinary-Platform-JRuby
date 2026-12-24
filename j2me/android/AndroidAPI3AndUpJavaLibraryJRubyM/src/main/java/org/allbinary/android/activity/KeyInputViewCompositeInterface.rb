@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.activity
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/activity/ViewCompositeInterface"
 
 module ::Org; module Allbinary; module Android; module Activity

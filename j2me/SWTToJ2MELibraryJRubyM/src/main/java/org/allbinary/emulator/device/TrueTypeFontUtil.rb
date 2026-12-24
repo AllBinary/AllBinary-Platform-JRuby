@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.emulator.device
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/emulator/device/TrueTypeFontUtilBase"
 
 module ::Org; module Allbinary; module Emulator; module Device
@@ -88,29 +90,33 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         imageLoader = ::Org::Eclipse::Swt::Graphics::ImageLoader.new()
         width = image.getWidth()
         height = image.getHeight()
-        pixels = (Array.new(width * height, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
+        pixels = (Array.new(((((width * height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         image.getRGB(pixels, 0, width, 0, 0, width, height)
         imageData = ::Org::Eclipse::Swt::Graphics::ImageData.new(width, height, 32, ::Org::Eclipse::Swt::Graphics::PaletteData.new(0xFF0000, 0xFF00, 0xFF))
-        (0...pixels.length).each do |index|
+        index = 0
+        while index < pixels.length
             pixels[index] &= 0xFFFFFF
+            index += 1
         end
-        (0...height).each do |row|
-            imageData.setPixels(0, row, width, pixels, row * width)
+        row = 0
+        while row < height
+            imageData.setPixels(0, row, width, pixels, ((((row * width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            row += 1
         end
         imageData.transparentPixel = imageData.getPixel(0, 0)
         imageLoader.data = [imageData]
-        imageLoader.save(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD + ::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance().FONT_ATLAS, ::Org::Eclipse::Swt::SWT::IMAGE_PNG)
+        imageLoader.save((::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD).java_text + (::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance().FONT_ATLAS).java_text, ::Org::Eclipse::Swt::SWT::IMAGE_PNG)
     end
     java_overload :saveFontAtlasAsFile, 0
     
 
     def getFontBitmap(filename, cellSize, basicColor)
-        cellsPerRow2 = @CELLS_PER_ROW * 2
-        cellsPerRow3 = @CELLS_PER_ROW * 3
-        cellsPerRow4 = @CELLS_PER_ROW * 4
-        cellsPerRow5 = @CELLS_PER_ROW * 5
-        cellsPerRow6 = @CELLS_PER_ROW * 6
-        cellsPerRow7 = @CELLS_PER_ROW * 7
+        cellsPerRow2 = ((((@CELLS_PER_ROW * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow3 = ((((@CELLS_PER_ROW * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow4 = ((((@CELLS_PER_ROW * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow5 = ((((@CELLS_PER_ROW * 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow6 = ((((@CELLS_PER_ROW * 6) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        cellsPerRow7 = ((((@CELLS_PER_ROW * 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         image = ::Javax::Microedition::Lcdui::Image.createImageWH(@textureSize, @textureSize)
         graphics = image.getGraphics()
         graphics.setColor(basicColor.to_i)
@@ -118,40 +124,42 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         bounds = ::Org::Allbinary::Graphics::Rectangle.new(::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(0, 0), cellSize, cellSize)
         x = 0
         y = 0
-        (0...@size).each do |index|
+        index = 0
+        while index < @size
             @characterArray[0] = @pattern.charAt(index)
             @_characterWidth[index] = bounds.getMaxX()
             if bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight
                 biggestHeight = bounds.getMaxY() - bounds.getPoint().getX()
             end
-            x = (index % @CELLS_PER_ROW) * cellSize
-            x += (cellSize >> 1)
-            x -= (@_characterWidth[index] >> 1)
-            y = -cellSize >> 1
+            x = ((((((index).java_rem(@CELLS_PER_ROW)) * cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            x = ((((x + ((cellSize) >> ((1) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            x = ((((x - ((@_characterWidth[index]) >> ((1) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((-(cellSize) >> ((1) & 31)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index >= @CELLS_PER_ROW
-                y += cellSize
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if index >= cellsPerRow2
-                y += cellSize
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if index >= cellsPerRow3
-                y += cellSize
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if index >= cellsPerRow4
-                y += cellSize
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if index >= cellsPerRow5
-                y += cellSize
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if index >= cellsPerRow6
-                y += cellSize
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             if index >= cellsPerRow7
-                y += cellSize
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
-            y += cellSize
-            y -= (cellSize >> 2)
+            y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = ((((y - ((cellSize) >> ((2) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             graphics.drawChar(@characterArray[0], x, y, 0)
+            index += 1
         end
         return image
     end
@@ -160,34 +168,36 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
 
     def getFontWidths(filename, fontSize)
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        (0...@size).each do |index|
+        index = 0
+        while index < @size
             @characterArray[0] = @pattern.charAt(index)
             if @characterArray[0] == " "
-                @_characterWidth[index] = (fontSize / 4)
+                @_characterWidth[index] = ((fontSize).java_div(4))
             else
                 shortPatternIndex = @shortPattern.indexOf(@characterArray[0])
-                w = ((@widthFloatArray[shortPatternIndex] / 75.0)).to_i + 19
+                w = ((((((@widthFloatArray[shortPatternIndex] / 75.0)).java_d2i + 19) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 @_characterWidth[index] = w
                 if @characterArray[0] == "." || @characterArray[0] == "1"
-                    @_characterWidth[index] += 4
+                    @_characterWidth[index] = ((((@_characterWidth[index] + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if @characterArray[0] >= "a" && @characterArray[0] < "k"
-                    @_characterWidth[index] -= 2
+                    @_characterWidth[index] = ((((@_characterWidth[index] - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if @characterArray[0] >= "k" && @characterArray[0] < "v"
-                    @_characterWidth[index] -= 4
+                    @_characterWidth[index] = ((((@_characterWidth[index] - 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if @characterArray[0] >= "v" && @characterArray[0] < "z"
-                    @_characterWidth[index] -= 8
+                    @_characterWidth[index] = ((((@_characterWidth[index] - 8) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if @characterArray[0] == "D"
-                    @_characterWidth[index] -= 4
+                    @_characterWidth[index] = ((((@_characterWidth[index] - 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if @characterArray[0] >= "A" && @characterArray[0] <= "Z"
-                    @_characterWidth[index] -= 2
+                    @_characterWidth[index] = ((((@_characterWidth[index] - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             end
-            @_characterWidth[index] = (((@_characterWidth[index] * @widthScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            @_characterWidth[index] = (((@_characterWidth[index]).to_f * @widthScale)).java_d2i
+            index += 1
         end
         return @_characterWidth
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.emulator.device
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/emulator/device/TrueTypeFontUtilBase"
 
 module ::Org; module Allbinary; module Emulator; module Device

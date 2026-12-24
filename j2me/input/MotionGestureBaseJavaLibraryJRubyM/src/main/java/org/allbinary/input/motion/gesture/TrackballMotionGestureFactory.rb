@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.gesture
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture
 
@@ -39,10 +41,10 @@ class TrackballMotionGestureFactory
     def initialize()
         jfields_org_allbinary_input_motion_gesture_TrackballMotionGestureFactory
         _MAX = ::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX
-        @LEFT = MotionGestureInput.new(_MAX - 26, "L Trackball")
-        @RIGHT = MotionGestureInput.new(_MAX - 27, "R Trackball")
-        @UP = MotionGestureInput.new(_MAX - 28, "Up Trackball")
-        @DOWN = MotionGestureInput.new(_MAX - 29, "D Trackball")
+        @LEFT = MotionGestureInput.new(((((_MAX - 26) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "L Trackball")
+        @RIGHT = MotionGestureInput.new(((((_MAX - 27) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "R Trackball")
+        @UP = MotionGestureInput.new(((((_MAX - 28) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Trackball")
+        @DOWN = MotionGestureInput.new(((((_MAX - 29) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "D Trackball")
     end
 
     def self.instance()

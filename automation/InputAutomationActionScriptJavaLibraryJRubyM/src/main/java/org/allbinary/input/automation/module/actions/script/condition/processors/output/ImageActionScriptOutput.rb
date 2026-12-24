@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/module/actions/script/condition/processors/output/BasicProfileActionScriptOutput"
 require "org/allbinary/input/automation/module/actions/script/condition/processors/output/ImageActionScriptOutputInterface"
 
@@ -48,7 +50,8 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
         actionNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(ImageActionScriptOutputData::NAME, node.getChildNodes())
         if actionNode != nil
             nodeList = actionNode.getChildNodes()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 childNode = nodeList.item(index)
                 if childNode.getNodeName().compareTo(ImageActionScriptOutputData::SAVE) == 0
                     booleanString = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
@@ -61,6 +64,7 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
                 else
                     raise StandardError.new("Action Script Output Unknown Node")
                 end
+                index += 1
             end
         else
             raise StandardError.new("Action Script Output Node Null")
@@ -87,9 +91,9 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
 
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
-        hashMap.put(ImageActionScriptOutputData::DISPLAY, (self.isDisplay()).to_s)
-        hashMap.put(ImageActionScriptOutputData::SAVE, (self.isSaved()).to_s)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        hashMap.put(ImageActionScriptOutputData::DISPLAY, (self.isDisplay()).java_text)
+        hashMap.put(ImageActionScriptOutputData::SAVE, (self.isSaved()).java_text)
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0

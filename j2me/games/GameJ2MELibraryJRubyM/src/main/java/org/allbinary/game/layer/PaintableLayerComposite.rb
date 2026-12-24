@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/Paintable"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -36,7 +38,7 @@ class PaintableLayerComposite < ::Org::Allbinary::Graphics::Paint::Paintable
 
     def paint(graphics)
         index = @paintableArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @paintableArray[index].paint(graphics)
         end
     end
@@ -46,7 +48,7 @@ class PaintableLayerComposite < ::Org::Allbinary::Graphics::Paint::Paintable
     def paintThreed(graphics)
         paintableInterface = nil
         index = @paintableArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             paintableInterface = @paintableArray[index]
             paintableInterface.paintThreed(graphics)
         end

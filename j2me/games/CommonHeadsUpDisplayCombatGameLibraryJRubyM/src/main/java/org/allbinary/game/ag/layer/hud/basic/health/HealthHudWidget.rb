@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic.health
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 require "org/allbinary/game/health/HealthListenerInterface"
 require "org/allbinary/graphics/paint/PaintableInterface"
@@ -46,7 +48,7 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @animationInterface = animationInterface
         @healthInterface = healthInterface
         @healthInterface.addListener(self)
-        @healthScale = (@healthInterface.getMaxHealth() / 6) + 1
+        @healthScale = ((@healthInterface.getMaxHealth()).java_div(6)) + 1
         self.onHealthChange()
         @updateMaxWidth = healthInterface.getMaxHealth() * 16
         @updateMaxHeight = 16
@@ -56,9 +58,11 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     
 
     def update()
-        if @xArray != nil
-            (0...@xArray.length).each do |index|
-                @xArray[index] = self.getX() + (index * 16)
+        if !(@xArray).equal?(nil)
+            index = 0
+            while index < @xArray.length
+                @xArray[index] = self.getX() + (((((index * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                index += 1
             end
         end
     end
@@ -73,13 +77,13 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     
 
     def onHealthChange()
-        @max = (@healthInterface.getHealth() / @healthScale)
+        @max = ((@healthInterface.getHealth()).java_div(@healthScale))
         @timeDelayHelper = ::Org::Allbinary::TimePackage::NoTimeDelayHelper::SINGLETON
         if @max <= 1 && @healthInterface.isAlive()
             @max = 1
-            if @healthScale - @healthInterface.getHealth() > (@healthScale * 2) / 3
+            if @healthScale - @healthInterface.getHealth() > ((((((@healthScale * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_div(3)
                 @timeDelayHelper = @slowBeatTimeDelayHelper
-            elsif @healthScale - @healthInterface.getHealth() > @healthScale / 3
+            elsif @healthScale - @healthInterface.getHealth() > (@healthScale).java_div(3)
                 @timeDelayHelper = @mediumBeatTimeDelayHelper
             else
                 @timeDelayHelper = @fastBeatTimeDelayHelper
@@ -91,10 +95,12 @@ class HealthHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
 
     def paint(graphics)
         @myFontProcessor.process(graphics)
-        (0...@max).each do |index|
+        index = 0
+        while index < @max
             if @timeDelayHelper.isTime(@gameTickTimeDelayHelper.startTime)
                 @animationInterface.paintXY(graphics, @xArray[index], self.getY())
             end
+            index += 1
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.special
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/damage/DamageableInterface"
 require "org/allbinary/game/combat/destroy/DestroyableInterface"
 require "org/allbinary/game/layer/CollidableCompositeLayer"
@@ -316,9 +318,11 @@ class CollidableDestroyableDamageableLayer < ::Org::Allbinary::Game::Layer::Coll
         stringBuffer.append(commonSeps.NEW_LINE)
         groupInterfaceArray = self.getGroupInterface()
         size = groupInterfaceArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             stringBuffer.append(groupInterfaceArray[index].to_s)
             stringBuffer.append(commonSeps.COMMA)
+            index += 1
         end
         pickupBehavior = self.getPickupBehavior()
         if pickupBehavior != nil

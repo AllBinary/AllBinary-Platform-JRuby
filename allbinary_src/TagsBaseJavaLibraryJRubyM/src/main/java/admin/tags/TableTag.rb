@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/JspTagException"
@@ -256,7 +258,7 @@ class TableTag < ::Tags::PropertiesTag
             end
             if self.getTagRequestHelperFactoryInterface() != nil
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
-                    @logUtil.putF("TableTag RequestHelper: " + self.getTagRequestHelperFactoryInterface().class.java_name, self, @tagStrings.DO_START_TAG)
+                    @logUtil.putF("TableTag RequestHelper: " + (self.getTagRequestHelperFactoryInterface().class.java_name).java_text, self, @tagStrings.DO_START_TAG)
                 end
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
@@ -264,7 +266,7 @@ class TableTag < ::Tags::PropertiesTag
                 end
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
-                @logUtil.putF("TableTag this.getCommand(): " + (self.getCommand()).to_s, self, @tagStrings.DO_START_TAG)
+                @logUtil.putF("TableTag this.getCommand(): " + (self.getCommand()).java_text, self, @tagStrings.DO_START_TAG)
             end
             if self.isEnabled()
                 if self.getCommand() != nil
@@ -281,7 +283,7 @@ class TableTag < ::Tags::PropertiesTag
                     if self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::BACKUP) == 0
                         output = self.backup()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                         return SKIP_BODY
                     elsif self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::RESTORE) == 0
@@ -289,35 +291,35 @@ class TableTag < ::Tags::PropertiesTag
                         self.getPropertiesHashMap().put("total", self.getTotal())
                         output = self.restore()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                         return SKIP_BODY
                     elsif self.getCommand().compareTo(@commonStrings.DROP) == 0
                         output = self.drop()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                         return SKIP_BODY
                     elsif self.getCommand().compareTo(@commonStrings.CREATE) == 0
                         output = self.create()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                         return SKIP_BODY
                     elsif self.getCommand().compareTo(@commonStrings.INSERT) == 0
                         output = self.insert()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                     elsif self.getCommand().compareTo(@commonStrings.DELETE) == 0
                         output = self.delete()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                     elsif self.getCommand().compareTo(@commonStrings.UPDATE) == 0
                         output = self.update()
                         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                            @pageContext.getOut().print(output + "<br />")
+                            @pageContext.getOut().print((output).java_text + "<br />")
                         end
                     end
                 end

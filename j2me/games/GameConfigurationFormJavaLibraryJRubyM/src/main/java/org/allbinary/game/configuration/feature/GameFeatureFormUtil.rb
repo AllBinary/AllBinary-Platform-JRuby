@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration.feature
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Configuration; module Feature
 
@@ -43,7 +45,8 @@ class GameFeatureFormUtil
         _ADD_CHOICE = ": Adding Choice: "
         _GET_CHOICE_GROUP = "getChoiceGroup"
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameFeature = list.objectArray[index]
             stringMaker.delete(0, stringMaker.length())
             @logUtil.putF(stringMaker.append(name).append(_ADD_CHOICE).append(gameFeature.to_s).to_s, self, _GET_CHOICE_GROUP)
@@ -51,6 +54,7 @@ class GameFeatureFormUtil
             if features.isFeature(gameFeature)
                 choiceGroup.setSelectedIndex(index, true)
             end
+            index += 1
         end
         return choiceGroup
     end
@@ -63,11 +67,13 @@ class GameFeatureFormUtil
         size = hashtable.size()
         objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(hashtable)
         name = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             name = objectArray[index]
             stringMaker.delete(0, stringMaker.length())
             @logUtil.putF(stringMaker.append(_ADDING_CHOICE_GROUP).append(name).to_s, self, _ADD_CHOICE_GROUP)
             @meUtil.appendItem(form, self.getChoiceGroup(hashtable, name, option))
+            index += 1
         end
     end
     
@@ -75,13 +81,15 @@ class GameFeatureFormUtil
     # throws Exception
     def setDefault(form)
         size = form.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = form.get(index)
             if item.is_a?(::Org::Allbinary::Game::Configuration::GameConfigurationGauge)
                 ::Org::Allbinary::Game::Configuration::GameConfigurationUtil.getInstance().setDefault(item)
             elsif item.is_a?(::Javax::Microedition::Lcdui::ChoiceGroup)
                 GameFeatureUtil.getInstance().setDefault(item)
             end
+            index += 1
         end
     end
 

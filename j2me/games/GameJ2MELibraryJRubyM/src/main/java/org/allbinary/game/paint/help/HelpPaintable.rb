@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint.help
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/Paintable"
 
@@ -51,8 +53,10 @@ class HelpPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @titleBeginWidth = (font.stringWidth(@title) >> 1)
         @charHeight = font.getHeight()
         size = @inputInfo.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @beginWidthArray[index] = (font.stringWidth(@inputInfo[index]) >> 1)
+            index += 1
         end
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
@@ -71,10 +75,12 @@ class HelpPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @myFontProcessor.process(graphics)
         halfWidth = @displayInfo.getLastHalfWidth()
         graphics.setColor(@basicColor.to_i)
-        graphics.drawString(@title, halfWidth - @titleBeginWidth, @charHeight, @anchor)
+        graphics.drawString(@title, ((((halfWidth - @titleBeginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @charHeight, @anchor)
         size = @inputInfo.length
-        (0...size).each do |index|
-            graphics.drawString(@inputInfo[index], halfWidth - @beginWidthArray[index], (index + 3) * @charHeight, @anchor)
+        index = 0
+        while index < size
+            graphics.drawString(@inputInfo[index], ((((halfWidth - @beginWidthArray[index]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((((index + 3) * @charHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
+            index += 1
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

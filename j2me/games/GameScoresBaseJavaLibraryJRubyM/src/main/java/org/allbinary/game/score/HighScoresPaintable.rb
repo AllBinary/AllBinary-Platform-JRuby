@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/color/ColorChangeListener"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/Paintable"
@@ -66,32 +68,32 @@ class HighScoresPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         heading = @highScores.getHeading()
         topScoresWidth = (graphics.getFont().stringWidth(heading) >> 1)
         charHeight = @charHeight
-        graphics.drawString(heading, (width >> 1) - topScoresWidth, charHeight, @anchor)
-        graphics.drawString(@highScores.getColumnOneHeading(), 10, charHeight * 3, @anchor)
+        graphics.drawString(heading, ((((((width) >> ((1) & 31)) - topScoresWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), charHeight, @anchor)
+        graphics.drawString(@highScores.getColumnOneHeading(), 10, ((((charHeight * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
         columnTwoHeading = @highScores.getColumnTwoHeading()
         columnTwoHeadingWidth = graphics.getFont().stringWidth(columnTwoHeading)
-        graphics.drawString(columnTwoHeading, width - 10 - columnTwoHeadingWidth, charHeight * 3, @anchor)
+        graphics.drawString(columnTwoHeading, ((((width - 10 - columnTwoHeadingWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((charHeight * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
         index = 4
         largestSecondColumnWidth = columnTwoHeadingWidth
         list = @highScores.getList()
         size = list.size()
         vectorIndex = 0
         highScore = nil
-        while vectorIndex < size && charHeight * index < height - (charHeight * 2)
+        while vectorIndex < size && ((((charHeight * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < ((((height - (charHeight * 2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             highScore = list.objectArray[vectorIndex]
             nextScoreWidth = graphics.getFont().stringWidth(highScore.getScoreString())
             if nextScoreWidth > largestSecondColumnWidth
                 largestSecondColumnWidth = nextScoreWidth
             end
-            vectorIndex += 1
+            vectorIndex = ((((vectorIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         vectorIndex = 0
-        while vectorIndex < size && charHeight * index < height - (charHeight * 2)
+        while vectorIndex < size && ((((charHeight * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < ((((height - (charHeight * 2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             highScore = list.objectArray[vectorIndex]
-            graphics.drawString(highScore.getName(), 10, charHeight * index, @anchor)
-            graphics.drawString(highScore.getScoreString(), width - 10 - largestSecondColumnWidth, charHeight * index, @anchor)
-            index += 1
-            vectorIndex += 1
+            graphics.drawString(highScore.getName(), 10, ((((charHeight * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
+            graphics.drawString(highScore.getScoreString(), ((((width - 10 - largestSecondColumnWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((charHeight * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            vectorIndex = ((((vectorIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

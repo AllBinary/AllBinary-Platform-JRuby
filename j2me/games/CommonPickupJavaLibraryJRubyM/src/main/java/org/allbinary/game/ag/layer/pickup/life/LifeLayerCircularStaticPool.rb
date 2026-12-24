@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.pickup.life
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/AllBinaryLayerCircularPool"
 
 module ::Org; module Allbinary; module Game; module Ag; module Layer; module Pickup; module Life

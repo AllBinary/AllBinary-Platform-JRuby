@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.displayable.screen
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/Form"
 require "org/allbinary/game/displayable/canvas/MenuListener"
 require "org/allbinary/graphics/displayable/command/MyCommandInterface"
@@ -94,8 +96,10 @@ class CommandForm < ::Javax::Microedition::Lcdui::Form
 
     def removeAllCommands()
         size = @commandStack.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             CommandForm.superclass.java_super_method(:removeCommand, 1).bind(self).call(@commandStack.pop())
+            index += 1
         end
     end
     java_overload :removeAllCommands, 0

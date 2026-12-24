@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface"
@@ -85,7 +87,7 @@ class GenericProfileActions
 
     # throws Exception
     def save()
-        idFile = ::JavaRuntime::Io::FileOutputStream.new((GenericProfileActions::DEFAULT_PROFILE_ACTIONS_PATH).to_s + getName() + (@commonFileStrings._XML).to_s)
+        idFile = ::JavaRuntime::Io::FileOutputStream.new((GenericProfileActions::DEFAULT_PROFILE_ACTIONS_PATH).java_text + (getName()).java_text + (@commonFileStrings._XML).java_text)
         idOutData = ::JavaRuntime::Io::DataOutputStream.new(idFile)
         idOutData.writeBytes(::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(self.toXmlDoc()))
     end
@@ -93,7 +95,7 @@ class GenericProfileActions
     
 
     def getFile(name)
-        fileName = DEFAULT_PROFILE_ACTIONS_PATH + name + (@commonFileStrings._XML).to_s
+        fileName = (DEFAULT_PROFILE_ACTIONS_PATH).java_text + (name).java_text + (@commonFileStrings._XML).java_text
         return ::JavaRuntime::Io::File.new(fileName)
     end
     java_overload :getFile, 1
@@ -106,7 +108,7 @@ class GenericProfileActions
             idFile = ::JavaRuntime::Io::FileInputStream.new(file)
             self.fileInit(idFile)
         else
-            @logUtil.putF("No Profile: " + (file.getAbsolutePath()).to_s, self, "Contructor")
+            @logUtil.putF("No Profile: " + (file.getAbsolutePath()).java_text, self, "Contructor")
         end
     end
     java_overload :load, 0
@@ -118,17 +120,19 @@ class GenericProfileActions
         length = fileInputStream.read(bytes)
         data = bytes.pack("c*").force_encoding("UTF-8")
         endIndex = (data.rindex(">") || -1)
-        document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...endIndex + 1])
+        document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
         nameNodeList = document.getElementsByTagName(GenericProfileActionsData::NAME)
-        @logUtil.putF("Number Of Profiles Specified: " + (nameNodeList.getLength()).to_s, self, "Contructor")
-        (0...nameNodeList.getLength()).each do |index|
+        @logUtil.putF("Number Of Profiles Specified: " + (nameNodeList.getLength()).java_text, self, "Contructor")
+        index = 0
+        while index < nameNodeList.getLength()
             node = nameNodeList.item(index)
             nodeList = node.getChildNodes()
             if nodeList != nil
                 self.initActions(nodeList)
             else
-                raise StandardError.new((GenericProfileActionData::NAME).to_s + " Name Node Node Children")
+                raise StandardError.new((GenericProfileActionData::NAME).java_text + " Name Node Node Children")
             end
+            index += 1
         end
         @logUtil.putF("Loaded: " + (self.getHashMap().size()).to_s + " Configuration Profile Action(s)", self, "Contructor")
         self.getDefaultListModelHelper().initDefaultModelList()
@@ -138,15 +142,17 @@ class GenericProfileActions
 
     # throws Exception
     def initActions(nodeList)
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             actionNode = nodeList.item(index)
             if actionNode != nil
                 genericConfigurationProfileAction = GenericProfileAction.new(self.getGenericProfileActionsJPanel().getGenericProfileActionJPanel(), actionNode)
                 self.getHashMap().put(genericConfigurationProfileAction.getName(), genericConfigurationProfileAction)
                 self.getDefaultListModelHelper().add(genericConfigurationProfileAction.getName())
             else
-                raise StandardError.new((GenericProfileActionData::NAME).to_s + " Node Null")
+                raise StandardError.new((GenericProfileActionData::NAME).java_text + " Node Null")
             end
+            index += 1
         end
     end
     java_overload :initActions, 1
@@ -187,7 +193,7 @@ class GenericProfileActions
 
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0
@@ -199,10 +205,12 @@ class GenericProfileActions
         set = self.getHashMap().keySet()
         actionNameArray = set.toArray()
         size = actionNameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextActionName = actionNameArray[index]
             nextGenericProfileAction = self.getAction(nextActionName)
             node.appendChild(nextGenericProfileAction.toXmlNode(document))
+            index += 1
         end
         return node
     end
@@ -258,7 +266,7 @@ class GenericProfileActions
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            const_set(:DEFAULT_PROFILE_ACTIONS_PATH, (::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfiles::DEFAULT_PROFILES_PATH).to_s + "actions/")
+            const_set(:DEFAULT_PROFILE_ACTIONS_PATH, (::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfiles::DEFAULT_PROFILES_PATH).java_text + "actions/")
         rescue StandardError
             @java_static_fields_started = false
             raise

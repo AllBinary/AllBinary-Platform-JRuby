@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/ImageBaseRotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -42,7 +44,7 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation < ImageBaseRotationAnimati
         @originalImage = originalImage
         @halfWidth = (image.getWidth() >> 1)
         @halfHeight = (image.getHeight() >> 1)
-        @increment = (((((@angleInfo.getAngleIncrementInfo().getAngleIncrement())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768)
+        @increment = (((((@angleInfo.getAngleIncrementInfo().getAngleIncrement())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768)
         @imageToShow = image
         @twoImages[0] = image
         @twoImages[1] = ::Org::Allbinary::Media::Image::ImageCopyUtil.getInstance().createImage(image)
@@ -113,7 +115,7 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation < ImageBaseRotationAnimati
         @circularIndexUtil.setIndex(index)
         newFrame = @circularIndexUtil.getIndex()
         @angleInfo.adjustAngle(newFrame)
-        @matrix.setRotate(((newFrame - currentFrame)).to_f * (@increment).to_f, (@halfWidth).to_f, (@halfHeight).to_f)
+        @matrix.setRotate(((((((newFrame - currentFrame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).to_f * (@increment).to_f, (@halfWidth).to_f, (@halfHeight).to_f)
         self.updateImage()
     end
     java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/ProcessPaintable"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas
@@ -27,7 +29,7 @@ class BufferedGameCanvasPaintHelper < ::Org::Allbinary::Graphics::Paint::Process
         @offScreenImage = Array.new(MAX_IMAGES, nil)
         @previousImage = ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstance(MAX_IMAGES)
-        @drawCircularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstanceAt(MAX_IMAGES - 1, MAX_IMAGES)
+        @drawCircularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstanceAt(((((MAX_IMAGES - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), MAX_IMAGES)
         @anchor = ::Org::Allbinary::Graphics::Anchor::TOP_LEFT
     end
     

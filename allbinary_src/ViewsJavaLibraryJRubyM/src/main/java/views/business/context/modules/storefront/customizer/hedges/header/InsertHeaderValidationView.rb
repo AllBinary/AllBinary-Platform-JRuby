@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.hedges.header
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/business/context/modules/storefront/customizer/hedges/header/TopBarView"
 
@@ -35,7 +37,7 @@ class InsertHeaderValidationView < TopBarView
         jfields_views_business_context_modules_storefront_customizer_hedges_header_InsertHeaderValidationView
         multipartRequestHashMap = ::Org::Allbinary::Logic::Communication::Http::Request::MultipartRequestParams.new(self.getPageContext()).toHashMap()
         storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
-        fullPath = (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath() + storeFrontInterface.getCurrentHostNamePath()).to_s + @LOGOPATH
+        fullPath = (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (storeFrontInterface.getCurrentHostNamePath()).java_text + (@LOGOPATH).java_text
         multipartRequestHashMap.put(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Logo::LogoData.getInstance().IMAGEPATH, fullPath)
         @heading = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Hedges::Heading::HeadingValidation.new(multipartRequestHashMap)
     end

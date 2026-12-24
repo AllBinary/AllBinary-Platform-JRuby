@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.path
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module Path
 
@@ -64,7 +66,7 @@ class AbPathData
         indexOfFileExtensionDelmiter = self.getExtensionIndex(filePath)
         extension = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
         if indexOfFileExtensionDelmiter >= 0
-            extension = filePath[indexOfFileExtensionDelmiter + 1..]
+            extension = filePath[((((indexOfFileExtensionDelmiter + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         end
         return extension
     end
@@ -78,11 +80,11 @@ class AbPathData
         if endIndex < 0
             return path
         end
-        if path.length == endIndex + 1
+        if path.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             categoryName = path[0...endIndex]
             return self.getNameFromPath(categoryName)
         else
-            categoryName = path[endIndex + 1..]
+            categoryName = path[((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
             return categoryName
         end
     end
@@ -96,8 +98,8 @@ class AbPathData
         if endIndex < 0
             return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
         end
-        if path.length == endIndex + 1
-            return self.removeNameFromPath(path[0...endIndex - 1])
+        if path.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            return self.removeNameFromPath(path[0...((((endIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
         else
             pathWithoutName = path[0...endIndex]
             return pathWithoutName

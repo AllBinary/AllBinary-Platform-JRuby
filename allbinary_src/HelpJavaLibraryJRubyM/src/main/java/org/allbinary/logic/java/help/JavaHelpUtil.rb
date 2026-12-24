@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.help
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Dimension"
 # require "java/awt/event/ActionEvent"

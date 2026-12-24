@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -33,12 +35,12 @@ class ImageUnifierProperties
     
 
     def getWidth()
-        return self.getColumns().to_i * self.getImageUnifierCell().getWidth().to_i
+        return ((((self.getColumns().to_i * self.getImageUnifierCell().getWidth().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def getHeight()
-        return self.getRows().to_i * self.getImageUnifierCell().getHeight().to_i
+        return ((((self.getRows().to_i * self.getImageUnifierCell().getHeight().to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 

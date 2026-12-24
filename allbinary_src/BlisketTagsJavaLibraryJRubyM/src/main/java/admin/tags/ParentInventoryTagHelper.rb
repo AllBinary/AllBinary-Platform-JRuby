@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/tagext/Tag"
 
 module ::Admin; module Tags

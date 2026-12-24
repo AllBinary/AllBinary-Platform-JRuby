@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.view
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/configuration/event/GameInitializedListenerInterface"
 require "org/allbinary/game/midlet/DemoGameMidletEventListener"
 require "org/allbinary/midlet/MidletCompositeInterface"

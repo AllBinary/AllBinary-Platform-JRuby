@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.view.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module View; module Event
@@ -63,7 +65,7 @@ class ViewPositionEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler::
     # throws Exception
     def fireEvent(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 layerInterface = @list.objectArray[index]
                 layerInterface.onChangeEvent(eventObject)

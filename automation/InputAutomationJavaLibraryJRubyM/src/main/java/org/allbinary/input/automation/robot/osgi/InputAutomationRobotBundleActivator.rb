@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.robot.osgi
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/osgi/framework/BundleActivator"
 
 module ::Org; module Allbinary; module Input; module Automation; module Robot; module Osgi
@@ -62,7 +64,7 @@ class InputAutomationRobotBundleActivator
             end
             return inputAutomationRobotChangeListener
         else
-            @logUtil.putF("No ServiceReference: " + ::Bundle::Input::Automation::Robot::InputAutomationRobotChangeListener.java_name, self, "getInputAutomationRobotChangeListener")
+            @logUtil.putF("No ServiceReference: " + (::Bundle::Input::Automation::Robot::InputAutomationRobotChangeListener.java_name).java_text, self, "getInputAutomationRobotChangeListener")
             return nil
         end
     end
@@ -74,9 +76,11 @@ class InputAutomationRobotBundleActivator
             @logUtil.putF(@commonStrings.START, self, "addRobots")
             inputAutomationRobotChangeListener = self.getInputAutomationRobotChangeListener(context)
             if inputAutomationRobotChangeListener != nil
-                (0...self.getInputRobotInterface().length).each do |index|
+                index = 0
+                while index < self.getInputRobotInterface().length
                     inputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(self.getInputRobotInterface()[index])
                     inputAutomationRobotChangeListener.onAdd(inputAutomationRobotChangeEvent)
+                    index += 1
                 end
             end
         rescue StandardError => e
@@ -91,9 +95,11 @@ class InputAutomationRobotBundleActivator
             @logUtil.putF(@commonStrings.START, self, "removeRobots")
             inputAutomationRobotChangeListener = self.getInputAutomationRobotChangeListener(context)
             if inputAutomationRobotChangeListener != nil
-                (0...self.getInputRobotInterface().length).each do |index|
+                index = 0
+                while index < self.getInputRobotInterface().length
                     inputAutomationRobotChangeEvent = InputAutomationRobotUtil.getChangeEvent(self.getInputRobotInterface()[index])
                     inputAutomationRobotChangeListener.onRemove(inputAutomationRobotChangeEvent)
+                    index += 1
                 end
             end
         rescue StandardError => e

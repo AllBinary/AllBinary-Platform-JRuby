@@ -3,6 +3,7 @@
 # package org.allbinary.layer
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Layer
 
@@ -38,12 +39,14 @@ class LayerManager
         if had
             nextLayerInterface = nil
             size = @list.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 nextLayerInterface = @list.get(index)
                 if layerInterface.getZP() > nextLayerInterface.getZP()
                     @list.addAt(index, layerInterface)
                     return
                 end
+                index += 1
             end
             @list.add(layerInterface)
         end
@@ -54,12 +57,14 @@ class LayerManager
     def insert(layerInterface)
         nextLayerInterface = nil
         size = @list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextLayerInterface = @list.get(index)
             if layerInterface.getZP() > nextLayerInterface.getZP()
                 self.appendAt(layerInterface, index)
                 return
             end
+            index += 1
         end
         self.append(layerInterface)
     end
@@ -114,7 +119,7 @@ class LayerManager
         (@anyType).java_monitor.synchronize do
             comp = nil
             index = @list.size()
-            while (index -= 1) >= 0
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 comp = @list.objectArray[index]
                 if comp != nil && comp.isVisible()
                     comp.paint(g)

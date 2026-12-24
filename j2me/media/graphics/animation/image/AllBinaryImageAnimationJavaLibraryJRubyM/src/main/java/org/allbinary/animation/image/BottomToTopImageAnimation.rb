@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/ImageSegmentAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -58,14 +60,14 @@ class BottomToTopImageAnimation < ImageSegmentAnimation
     
 
     def update()
-        @startHeight = self.getDrawHeight() * self.getFrame() / self.getSize()
+        @startHeight = (self.getDrawHeight() * self.getFrame()).java_div(self.getSize())
         @currentHeight = self.getDrawHeight() - @startHeight
     end
     java_overload :update, 0
     
 
     def paintXY(graphics, x, y)
-        graphics.drawRegion(self.getImage(), self.getStartX(), @startHeight, self.getDrawWidth(), @currentHeight, ::Javax::Microedition::Lcdui::Game::Sprite::TRANS_NONE, x, y + @startHeight, @anchor)
+        graphics.drawRegion(self.getImage(), self.getStartX(), @startHeight, self.getDrawWidth(), @currentHeight, ::Javax::Microedition::Lcdui::Game::Sprite::TRANS_NONE, x, ((((y + @startHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end

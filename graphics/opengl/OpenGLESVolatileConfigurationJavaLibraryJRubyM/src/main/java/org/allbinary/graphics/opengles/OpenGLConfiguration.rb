@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.opengles
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles
 
@@ -56,13 +58,13 @@ class OpenGLConfiguration
                 if !(features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL))
                     @logUtil.putF("Turning on OpenGL", self, @commonStrings.INIT)
                     features.addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-                    @logUtil.putF("Using OpenGL Type Feature: " + (self.getType()).to_s, self, @commonStrings.INIT)
+                    @logUtil.putF("Using OpenGL Type Feature: " + (self.getType()).java_text, self, @commonStrings.INIT)
                     features.addDefault(self.getType())
-                    @logUtil.putF("Using OpenGL ImageColor Feature: " + (self.getImageColor()).to_s, self, @commonStrings.INIT)
+                    @logUtil.putF("Using OpenGL ImageColor Feature: " + (self.getImageColor()).java_text, self, @commonStrings.INIT)
                     features.addDefault(self.getImageColor())
-                    @logUtil.putF("Using OpenGL Color Feature: " + (self.getColor()).to_s, self, @commonStrings.INIT)
+                    @logUtil.putF("Using OpenGL Color Feature: " + (self.getColor()).java_text, self, @commonStrings.INIT)
                     features.addDefault(self.getColor())
-                    @logUtil.putF("Using OpenGL Version Selector Feature: " + (self.getVersionSelector()).to_s, self, @commonStrings.INIT)
+                    @logUtil.putF("Using OpenGL Version Selector Feature: " + (self.getVersionSelector()).java_text, self, @commonStrings.INIT)
                     features.addDefault(self.getVersionSelector())
                 end
             else

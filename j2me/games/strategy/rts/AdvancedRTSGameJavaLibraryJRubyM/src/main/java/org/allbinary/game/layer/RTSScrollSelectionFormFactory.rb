@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer
 
@@ -26,7 +28,7 @@ class RTSScrollSelectionFormFactory
         touchButtonLocationHelper = ::Org::Allbinary::Input::Motion::Button::TouchButtonLocationHelper.new()
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         menuX = ::Org::Allbinary::Input::Motion::Button::CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()
-        width = displayInfo.getLastWidth() - (menuX * 2)
+        width = displayInfo.getLastWidth() - (((((menuX * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         menuRectangle = ::Org::Allbinary::Graphics::Rectangle.new(::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(menuX, 16), width, ::Org::Allbinary::Input::Motion::Button::CommonButtons.getInstance().STANDARD_BUTTON_SIZE)
         return ::Org::Allbinary::Graphics::Form::MultipleScrollSelectionHorizontalForm.createForm(formLabel, items, menuRectangle, ::Org::Allbinary::Graphics::Form::FormTypeFactory.getInstance().HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE)
     end

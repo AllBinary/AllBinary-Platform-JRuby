@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -337,7 +339,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
     def toString()
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
         image = @animationInterfaceFactoryInterface.getImage()
-        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(super.to_s).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(((image.getWidth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(commonSeps.SPACE).appendint(((image.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s
+        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(super.to_s).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(((image.getWidth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(commonSeps.SPACE).appendint(((image.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s
     end
     java_overload :toString, 0
     alias_method :to_s, :toString

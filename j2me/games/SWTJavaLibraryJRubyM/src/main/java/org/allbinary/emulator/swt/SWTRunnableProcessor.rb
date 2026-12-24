@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.emulator.swt
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/emulator/swt/SWTProcessor"
 
 module ::Org; module Allbinary; module Emulator; module Swt

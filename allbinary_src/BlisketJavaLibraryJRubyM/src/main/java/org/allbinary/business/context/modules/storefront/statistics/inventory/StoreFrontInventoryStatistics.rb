@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefront.statistics.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatisticsInterface"
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefront; module Statistics; module Inventory
@@ -35,13 +37,15 @@ class StoreFrontInventoryStatistics
         inventoryEntityInterface = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntityFactory.getInstance().getInventoryEntityInstance()
         itemVector = inventoryEntityInterface.getItems(storeFrontInterface)
         size = itemVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             itemInterface = itemVector.get(index)
             numberInStock = (itemInterface.getNumber()).to_s.to_i
-            @totalNumberOfItems = @totalNumberOfItems + numberInStock
+            @totalNumberOfItems = ((jw = (@totalNumberOfItems + numberInStock)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
             itemPriceMoney = itemInterface.getPrice()
             itemPriceMoney.multiply(numberInStock)
             @totalInventorySaleValueMoney.add(itemPriceMoney.to_s)
+            index += 1
         end
     end
     

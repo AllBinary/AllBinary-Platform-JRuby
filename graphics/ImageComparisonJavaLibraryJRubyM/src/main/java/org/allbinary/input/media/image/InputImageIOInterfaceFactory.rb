@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Media; module Image
 
@@ -33,7 +35,7 @@ class InputImageIOInterfaceFactory
         elsif imageType == InputImageType::MOTION
             return ::Org::Allbinary::Media::Image::Comparison::Motion::MotionRectanglesImageInputOutput.new()
         else
-            raise StandardError.new("No ImageIOInterface for: " + imageType.to_s)
+            raise StandardError.new("No ImageIOInterface for: " + (imageType.to_s).java_text)
         end
     end
 end

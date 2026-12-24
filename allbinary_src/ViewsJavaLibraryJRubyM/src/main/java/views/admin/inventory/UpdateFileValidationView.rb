@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/admin/inventory/InventoryItemView"
 
@@ -41,7 +43,7 @@ class UpdateFileValidationView < InventoryItemView
             command = self.getRequestHashMap().get(::Org::Allbinary::Globals::GLOBALS2::ADMINCOMMAND)
             if command == nil || (command <=> UPDATEPRODUCT) != 0
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                    @logUtil.putF("Invalid AdminCommand=" + command, self, @commonStrings.IS_VALID)
+                    @logUtil.putF("Invalid AdminCommand=" + (command).java_text, self, @commonStrings.IS_VALID)
                 end
                 return false
             end
@@ -60,7 +62,7 @@ class UpdateFileValidationView < InventoryItemView
             categoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(fullCategory)
             if !(categoryFile.isDirectory())
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                    @logUtil.putF("Category Does Not Exist: " + fullCategory, self, @commonStrings.IS_VALID)
+                    @logUtil.putF("Category Does Not Exist: " + (fullCategory).java_text, self, @commonStrings.IS_VALID)
                 end
                 return false
             end
@@ -109,9 +111,9 @@ class UpdateFileValidationView < InventoryItemView
         end
         stringBuffer.append(::Org::Allbinary::Business::User::Commerce::Inventory::Item::BasicItemValidation.new(@itemInterface).validationInfo())
         storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
-        fullCategory = ::Org::Allbinary::Globals::URLGLOBALS.getWebappPath() + storeFrontInterface.getCurrentHostNamePath() + @itemInterface.getCategory()
+        fullCategory = (::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (storeFrontInterface.getCurrentHostNamePath()).java_text + (@itemInterface.getCategory()).java_text
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Category: " + fullCategory, self, "validationInfo()")
+            @logUtil.putF("Category: " + (fullCategory).java_text, self, "validationInfo()")
         end
         begin
             if ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(@itemInterface.getId()) == nil
@@ -148,7 +150,7 @@ class UpdateFileValidationView < InventoryItemView
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
                     stringBuffer.append(">")
-                    stringBuffer.appendint(((fileData.MAXIMAGEFILESIZE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(fileData.MAXIMAGEFILESIZE)
                     @logUtil.putF(stringBuffer.to_s, self, @commonStrings.IS_VALID)
                 end
                 return false
@@ -174,16 +176,16 @@ class UpdateFileValidationView < InventoryItemView
                 if size < fileData.MAXIMAGEFILESIZE
                     if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN))
                         stringBuffer.append("FileName must be >")
-                        stringBuffer.appendint(((fileData.MINLEN).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                        stringBuffer.appendint(fileData.MINLEN)
                         stringBuffer.append("and <")
-                        stringBuffer.appendint(((fileData.MAXLEN).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                        stringBuffer.appendint(fileData.MAXLEN)
                         stringBuffer.append("<br />")
                     end
                 else
                     stringBuffer.append("Image File Is Not The Right Size. ")
-                    stringBuffer.appendint(((fileData.MINIMAGEFILESIZE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(fileData.MINIMAGEFILESIZE)
                     stringBuffer.append("< > ")
-                    stringBuffer.appendint(((fileData.MAXIMAGEFILESIZE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(fileData.MAXIMAGEFILESIZE)
                     stringBuffer.append("<br />")
                 end
             end

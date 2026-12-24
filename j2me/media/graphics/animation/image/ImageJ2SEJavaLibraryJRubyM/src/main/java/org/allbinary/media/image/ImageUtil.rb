@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/GraphicsConfiguration"
 # require "java/awt/GraphicsDevice"
@@ -63,11 +65,13 @@ class ImageUtil
         size = bufferedImageArray.length
         scaledBufferedImageArray = Array.new(size, nil)
         bufferedImage = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             bufferedImage = bufferedImageArray[index]
-            newWidth = (((bufferedImage.getWidth() * percent / 100)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            newHeight = (((bufferedImage.getHeight() * percent / 100)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            newWidth = ((((bufferedImage.getWidth() * percent).java_div(100))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+            newHeight = ((((bufferedImage.getHeight() * percent).java_div(100))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
             scaledBufferedImageArray[index] = self.createBufferedImage(bufferedImage, newWidth, newHeight, scale)
+            index += 1
         end
         return scaledBufferedImageArray
     end
@@ -78,11 +82,13 @@ class ImageUtil
         size = bufferedImageArray.length
         scaledBufferedImageArray = Array.new(size, nil)
         bufferedImage = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             bufferedImage = bufferedImageArray[index]
-            newWidth = (((bufferedImage.getWidth() * percent)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            newHeight = (((bufferedImage.getHeight() * percent)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            newWidth = (((bufferedImage.getWidth() * percent)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+            newHeight = (((bufferedImage.getHeight() * percent)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
             scaledBufferedImageArray[index] = self.createBufferedImage(bufferedImage, newWidth, newHeight, scale)
+            index += 1
         end
         return scaledBufferedImageArray
     end
@@ -92,8 +98,10 @@ class ImageUtil
     def createBufferedImage3(bufferedImageArray, width, height, scale)
         size = bufferedImageArray.length
         scaledBufferedImageArray = Array.new(size, nil)
-        (0...size).each do |index|
+        index = 0
+        while index < size
             scaledBufferedImageArray[index] = self.createBufferedImage(bufferedImageArray[index], width, height, scale)
+            index += 1
         end
         return scaledBufferedImageArray
     end
@@ -146,12 +154,12 @@ class ImageUtil
         d_newHeight = (newHeight).to_f
         widthRatio = d_newWidth / width
         heightRatio = d_newHeight / height
-        dx2 = (((newWidth).to_f - width)).to_i
-        dy2 = (((newHeight).to_f - height)).to_i
-        dx = dx2 / 2
-        dy = dy2 / 2
-        dx4 = dx2 / 4
-        dy4 = dy2 / 4
+        dx2 = (((newWidth).to_f - width)).java_d2i
+        dy2 = (((newHeight).to_f - height)).java_d2i
+        dx = (dx2).java_div(2)
+        dy = (dy2).java_div(2)
+        dx4 = (dx2).java_div(4)
+        dy4 = (dy2).java_div(4)
         newBufferedImage = BufferedImage.new(newWidth, newHeight, BufferedImage::TYPE_INT_ARGB_PRE)
         graphics = newBufferedImage.createGraphics()
         graphics.drawImage(bufferedImage, dx4, dy4, nil)
@@ -189,11 +197,11 @@ class ImageUtil
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(" BufferedImage -")
         stringBuffer.append(commonLabels.WIDTH_LABEL)
-        stringBuffer.appendint(((bufferedImage.getWidth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((bufferedImage.getWidth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(((bufferedImage.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((bufferedImage.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         stringBuffer.append(" Type: ")
-        stringBuffer.appendint(((bufferedImage.getType()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((bufferedImage.getType()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         return stringBuffer.to_s
     end
 

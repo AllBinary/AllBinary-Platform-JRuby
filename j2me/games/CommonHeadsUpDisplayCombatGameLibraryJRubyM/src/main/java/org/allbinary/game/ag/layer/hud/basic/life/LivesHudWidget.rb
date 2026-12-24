@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic.life
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 require "org/allbinary/graphics/paint/PaintableInterface"
 
@@ -35,7 +37,7 @@ class LivesHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         super(location, direction, 2, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().WHITE)
         jfields_org_allbinary_game_ag_layer_hud_basic_life_LivesHudWidget
         @lifeInterface = lifeInterface
-        size = ((self.getLifeInterface().getMaxlives()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        size = ((self.getLifeInterface().getMaxlives()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         @xArray = (Array.new(size, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         @animationInterface = animationInterface
         @updateMaxWidth = @lifeInterface.getMaxlives() * 16
@@ -45,9 +47,11 @@ class LivesHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
 
     def updateMeasurement(graphics)
         LivesHudWidget.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
-        maxLives = ((self.getLifeInterface().getMaxlives()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        (0...maxLives).each do |index|
-            @xArray[index] = self.getX() + (index * 16)
+        maxLives = ((self.getLifeInterface().getMaxlives()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        index = 0
+        while index < maxLives
+            @xArray[index] = self.getX() + (((((index * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            index += 1
         end
     end
     java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
@@ -69,8 +73,8 @@ class LivesHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
 
     def paint(graphics)
         @myFontProcessor.process(graphics)
-        index = ((self.getLifeInterface().get()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        while (index -= 1) >= 0
+        index = ((self.getLifeInterface().get()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterface.paintXY(graphics, @xArray[index], self.getY())
         end
     end

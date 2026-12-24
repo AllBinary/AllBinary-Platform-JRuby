@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.drop
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Drop
 
@@ -43,8 +45,10 @@ class DropCellPositionHistory
     
 
     def addAll(list, layerInterface)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             self.add(list.get(index), layerInterface)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -82,10 +86,12 @@ class DropCellPositionHistory
     
 
     def anyCellPositionWithDrop(list)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if self.isCellPositionWithDrop(list.get(index))
                 return true
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return false
     end
@@ -93,11 +99,13 @@ class DropCellPositionHistory
 
     def getCellPositionWithDrop(list)
         cellPosition = nil
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             cellPosition = list.get(index)
             if self.isCellPositionWithDrop(cellPosition)
                 return cellPosition
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return @cellPositionFactory.NONE
     end

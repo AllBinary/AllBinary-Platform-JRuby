@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.item
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Inventory; module Item
@@ -44,11 +46,13 @@ class ItemView
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         nameArray = keySet.toArray()
         size = nameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             name = nameArray[index]
             value = hashMap.get(name)
             value = stringUtil.getNonNull(value)
             node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, name, value))
+            index += 1
         end
         shippingAddressNode = document.createElement(::Org::Allbinary::Business::User::Address::StreetAddressData::NAME)
         shippingAddressNode.appendChild(@itemInterface.getShippingAddress().toXmlNode(document))

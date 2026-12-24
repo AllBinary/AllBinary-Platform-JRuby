@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.robot
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Robot"
 # require "java/awt/GraphicsDevice"
 # require "java/awt/MouseInfo"
@@ -66,7 +68,7 @@ class InputRobot
     def mouseMoveToTarget_j3(rectangle, x, y)
         point = ::Org::Allbinary::Input::Automation::PointHelper.getCenterPoint(rectangle)
         @robot.mouseMove(point.x + x, point.y + y)
-        message = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Moved Mouse To: x: ").appendint(((point.x).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(" y: ").appendint(((point.y).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(" in the middle of: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(rectangle)).to_s
+        message = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Moved Mouse To: x: ").appendint(((point.x).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(" y: ").appendint(((point.y).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(" in the middle of: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(rectangle)).to_s
         @logUtil.putF(message, self, "moveMouseToTarget")
     end
     

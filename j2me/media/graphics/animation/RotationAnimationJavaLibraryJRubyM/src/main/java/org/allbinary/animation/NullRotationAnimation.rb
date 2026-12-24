@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 
 module ::Org; module Allbinary; module Animation
@@ -11,7 +13,7 @@ class NullRotationAnimation < RotationAnimation
     
 
     def self.createTotalAngle(angleInfo, totalAngle, animationBehavior)
-        return NullRotationAnimation.new(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance(totalAngle / angleInfo.getAngleIncrementInfo().getAngleIncrement()), animationBehavior)
+        return NullRotationAnimation.new(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance((totalAngle).java_div(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
     end
     
 

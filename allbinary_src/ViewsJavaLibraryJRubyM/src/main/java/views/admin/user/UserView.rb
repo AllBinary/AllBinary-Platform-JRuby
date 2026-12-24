@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/business/context/HttpContextView"
 
 module ::Views; module Admin; module User

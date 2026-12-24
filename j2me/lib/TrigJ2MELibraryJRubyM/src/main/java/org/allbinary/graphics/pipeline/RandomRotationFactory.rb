@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.pipeline
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Pipeline
 
@@ -45,7 +47,7 @@ class RandomRotationFactory
     
 
     def getNextRandomAngle(howMuch)
-        return @myRandomFactory.getNextInt(howMuch * 10)
+        return @myRandomFactory.getNextInt(((((howMuch * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
 
     def self.instance()

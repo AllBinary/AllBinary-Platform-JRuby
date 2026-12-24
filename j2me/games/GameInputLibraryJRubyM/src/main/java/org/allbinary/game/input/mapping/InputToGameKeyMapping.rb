@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.mapping
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/mapping/InputMapping"
 
 module ::Org; module Allbinary; module Game; module Input; module Mapping
@@ -47,8 +49,10 @@ class InputToGameKeyMapping < InputMapping
     
 
     def clear()
-        (@platformToGameKeyMapping.length - 1).step(0, -(1)) do |index|
+        index = ((((@platformToGameKeyMapping.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @platformToGameKeyMapping[index] = @gameKeyFactory.NONE
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :clear, 0
@@ -62,20 +66,24 @@ class InputToGameKeyMapping < InputMapping
     
 
     def addMapping(inputToGameKeyMapping)
-        (inputToGameKeyMapping.getMaxMappable() - 1).step(0, -(1)) do |index|
+        index = ((((inputToGameKeyMapping.getMaxMappable() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             input = inputToGameKeyMapping.getInstance(index)
             if input != @gameKeyFactory.NONE
                 self.addAll(input, inputToGameKeyMapping.getMappedInput(input))
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :addMapping, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(InputToGameKeyMapping)) end
     
 
     def addAll(input, list)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             mappedToInput = list.objectArray[index]
             self.add(input, mappedToInput)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :addAll, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
@@ -114,13 +122,15 @@ class InputToGameKeyMapping < InputMapping
     def getReverseInstance(id)
         list = ::Org::Allbinary::Util::BasicArrayListD.new()
         inputFactory = ::Org::Allbinary::Game::Input::InputFactory.getInstance()
-        (0...@platformToGameKeyMapping.length).each do |index|
+        index = 0
+        while index < @platformToGameKeyMapping.length
             if @platformToGameKeyMapping[index].getId() == id
                 input = inputFactory.getInstanceById(index)
                 if input != nil
                     list.add(input)
                 end
             end
+            index += 1
         end
         return list
     end
@@ -130,8 +140,8 @@ class InputToGameKeyMapping < InputMapping
     # throws Exception
     def initGameKey(canvas, gameKey)
         key = canvas.getKeyCode(gameKey.getId())
-        if key < 0 && -key < @negativePlatformToGameKeyMapping.length
-            @negativePlatformToGameKeyMapping[-key] = gameKey
+        if key < 0 && ((((-key) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < @negativePlatformToGameKeyMapping.length
+            @negativePlatformToGameKeyMapping[((((-key) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] = gameKey
         elsif key > 0
             if @platformToGameKeyMapping[key] == @gameKeyFactory.NONE
                 @platformToGameKeyMapping[key] = gameKey
@@ -148,7 +158,7 @@ class InputToGameKeyMapping < InputMapping
         nextKey = 0
         smallestKey = 0
         index = @mappedGameKeys.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             nextKey = canvas.getKeyCode(@mappedGameKeys[index].getId())
             if nextKey < smallestKey
                 smallestKey = nextKey
@@ -164,19 +174,19 @@ class InputToGameKeyMapping < InputMapping
             negativePlatformToGameKeyMapping = Array.new(0, nil)
             smallestKey = self.getSmallestCanvasGameKeyCode(canvas)
             if smallestKey < 0
-                smallestKey -= 1
+                smallestKey = ((((smallestKey - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if smallestKey < -256
                     smallestKey = -256
                 end
-                negativePlatformToGameKeyMapping = Array.new(-smallestKey, nil)
+                negativePlatformToGameKeyMapping = Array.new(((((-smallestKey) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
                 index = negativePlatformToGameKeyMapping.length
-                while (index -= 1) >= 0
+                while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                     negativePlatformToGameKeyMapping[index] = @gameKeyFactory.NONE
                 end
                 @negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping
             end
             index = @mappedGameKeys.length
-            while (index -= 1) >= 0
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 self.initGameKey(canvas, @mappedGameKeys[index])
             end
         rescue StandardError => t
@@ -189,8 +199,8 @@ class InputToGameKeyMapping < InputMapping
     def getInstanceForCanvas(canvas, id)
         if id >= 0 && id < @platformToGameKeyMapping.length
             return @platformToGameKeyMapping[id]
-        elsif id < 0 && -id < @negativePlatformToGameKeyMapping.length
-            return @negativePlatformToGameKeyMapping[-id]
+        elsif id < 0 && ((((-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < @negativePlatformToGameKeyMapping.length
+            return @negativePlatformToGameKeyMapping[((((-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         else
             return @gameKeyFactory.NONE
         end
@@ -201,8 +211,8 @@ class InputToGameKeyMapping < InputMapping
     def getInstance(id)
         if id >= 0 && id < @platformToGameKeyMapping.length
             return @platformToGameKeyMapping[id]
-        elsif id < 0 && -id < @negativePlatformToGameKeyMapping.length
-            return @negativePlatformToGameKeyMapping[-id]
+        elsif id < 0 && ((((-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < @negativePlatformToGameKeyMapping.length
+            return @negativePlatformToGameKeyMapping[((((-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         else
             return @gameKeyFactory.NONE
         end

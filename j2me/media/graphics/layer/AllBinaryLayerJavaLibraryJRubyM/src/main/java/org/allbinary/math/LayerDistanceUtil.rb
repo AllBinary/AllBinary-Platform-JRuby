@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module MathPackage
 
@@ -37,7 +39,7 @@ class LayerDistanceUtil
     def getDistance(layerInterface, layerInterface2)
         dx = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
         dy = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
-        return ((@mathUtil.sqrt((dx * dx) + (dy * dy))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return ((@mathUtil.sqrt((((((dx * dx) + (dy * dy)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
     
 
@@ -45,14 +47,14 @@ class LayerDistanceUtil
         dx = (layerInterface.getXP() + layerInterface.getHalfWidth()) - (layerInterface2.getXP() + layerInterface2.getHalfWidth())
         dy = (layerInterface.getYP() + layerInterface.getHalfHeight()) - (layerInterface2.getYP() + layerInterface2.getHalfHeight())
         dz = (layerInterface.getZP() + layerInterface.getHalfDepth()) - (layerInterface2.getZP() + layerInterface2.getHalfDepth())
-        return ((@mathUtil.sqrt((dx * dx) + (dy * dy) + (dz * dz))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return ((@mathUtil.sqrt((((((dx * dx) + (dy * dy) + (dz * dz)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
     
 
     def getDistanceAt(layerInterface, point)
         dx = layerInterface.getXP() - point.getX()
         dy = layerInterface.getYP() - point.getY()
-        return ((@mathUtil.sqrt((dx * dx) + (dy * dy))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return ((@mathUtil.sqrt((((((dx * dx) + (dy * dy)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
 
     def self.instance()

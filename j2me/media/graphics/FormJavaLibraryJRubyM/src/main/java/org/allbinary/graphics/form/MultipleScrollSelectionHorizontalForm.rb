@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/form/ScrollSelectionForm"
 
@@ -104,18 +106,20 @@ class MultipleScrollSelectionHorizontalForm < ScrollSelectionForm
             dx = @x
             dy = @y
             @rectPaintable.paint(graphics)
-            graphics.drawString(self.getTitle(), @x, @y - @fontHeight, 0)
+            graphics.drawString(self.getTitle(), @x, ((((@y - @fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
             item = nil
-            (start...size).each do |index|
+            index = start
+            while index < size
                 item = self.get(index)
                 if dx >= @rectangle.getMaxX()
                     if @logged
                     else
                         @logged = true
-                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("painting beyond maxx: ").appendint(((@rectangle.getMaxX()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @canvasStrings.PAINT)
+                        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("painting beyond maxx: ").appendint(((@rectangle.getMaxX()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s, self, @canvasStrings.PAINT)
                     end
                 end
                 dx = @multipleScrollSelectionHorizontalFormTypeItemIndexPaintable.paint(graphics, index, item, dx, dy)
+                index += 1
             end
         rescue StandardError => e
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@commonStrings.EXCEPTION, self, @canvasStrings.PAINT)

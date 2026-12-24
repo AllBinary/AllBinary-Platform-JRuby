@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.template.objectConfig
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/customizer/template/objectConfig/NoTemplateTransformInfoObjectConfig"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Customizer; module Template; module ObjectConfig
@@ -59,7 +61,7 @@ class InsertTemplateCustomizerTransformInfoObjectConfig < NoTemplateTransformInf
     # throws Exception
     def set(aParentViewName)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Setting: " + aParentViewName, self, "set()")
+            @logUtil.putF("Setting: " + (aParentViewName).java_text, self, "set()")
         end
         document = self.toXmlDoc()
         parentComponentsNodeList = document.getElementsByTagName(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance().NAME)

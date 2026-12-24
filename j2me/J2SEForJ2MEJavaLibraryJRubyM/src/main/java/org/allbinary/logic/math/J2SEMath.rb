@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
 
@@ -26,7 +28,7 @@ class J2SEMath
     
 
     def round(value)
-        return (value).round
+        return (value).java_round_i
     end
     
 

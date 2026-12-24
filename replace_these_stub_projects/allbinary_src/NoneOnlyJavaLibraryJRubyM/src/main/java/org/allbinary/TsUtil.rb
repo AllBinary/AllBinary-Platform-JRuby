@@ -15,6 +15,7 @@
 # package org.allbinary
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary
 
@@ -84,7 +85,7 @@ class TsUtil
     
 
     def gc()
-        GC.start
+        GC.start(full_mark: false, immediate_sweep: false)
     end
 
     def self.instance()

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.advertisement.areas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/advertisement/areas/AdvertisementAreasEntityInterface"
 
@@ -59,11 +61,13 @@ class AdvertisementAreasEntity < ::Org::Allbinary::Logic::Communication::Sql::Ab
         hashMapVector = AdvertisementAreasEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = hashMapVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             hashMap = hashMapVector.get(index)
             if hashMap != nil
                 vector.add(::Org::Allbinary::Business::Advertisement::Area::AdvertisementArea.new(hashMap))
             end
+            index += 1
         end
         return vector
     end

@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/CommandListener"
 require "org/allbinary/midlet/ProgressMidlet"
 
@@ -501,7 +502,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
     def startGameCanvasRunnableInterface()
         threadFactoryUtil = ::Org::Allbinary::ThreadPackage::ThreadFactoryUtil.getInstance()
         @thread = threadFactoryUtil.getInstanceGameCanvasRunnable(@allbinaryGameCanvasRunnableInterface)
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Thread Priority: ").appendint(((@thread.getPriority()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, "startGameCanvasRunnableInterface")
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Thread Priority: ").appendint(((@thread.getPriority()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s, self, "startGameCanvasRunnableInterface")
         @allbinaryGameCanvasRunnableInterface.setThread(@thread)
         threadFactoryUtil.start(@thread)
     end

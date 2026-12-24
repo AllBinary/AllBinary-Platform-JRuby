@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io
 
@@ -40,7 +42,7 @@ class LineReader
             @idFile.read(bytes)
             @string = bytes.pack("c*").force_encoding("UTF-8")
         rescue StandardError => e
-            @logUtil.put("File: " + fileName, self, "LineReader", e)
+            @logUtil.put("File: " + (fileName).java_text, self, "LineReader", e)
             begin
             end
         end
@@ -71,7 +73,7 @@ class LineReader
                 raise StandardError.new("next() should have been called first")
             end
             temp = @string[@index...nextIndex]
-            @index = nextIndex + 1
+            @index = ((((nextIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return temp
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "next", e)

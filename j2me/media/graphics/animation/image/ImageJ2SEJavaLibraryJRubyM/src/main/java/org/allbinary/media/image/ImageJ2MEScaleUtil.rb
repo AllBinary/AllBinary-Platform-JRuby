@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -33,7 +35,7 @@ class ImageJ2MEScaleUtil
     def scaleArray(images, width, height)
         scaledImages = Array.new(images.length, nil)
         index = images.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             scaledImages[index] = self.scale(images[index], width, height)
         end
         return scaledImages
@@ -46,19 +48,19 @@ class ImageJ2MEScaleUtil
         sourceHeight = image.getHeight()
         originalData = (Array.new(image.getWidth() * image.getHeight(), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         image.getRGB(originalData, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight())
-        scaledData = (Array.new(width * height, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-        heightRatioFactor = (8 * sourceHeight) / height
-        widthRatioFactor = (8 * sourceWidth) / width
-        scaledIndex = scaledData.length - 1
+        scaledData = (Array.new(((((width * height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
+        heightRatioFactor = ((((((8 * sourceHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_idiv(height)
+        widthRatioFactor = ((((((8 * sourceWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_idiv(width)
+        scaledIndex = ((((scaledData.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         dx = 0
         dy = 0
         index = height
-        while (index -= 1) >= 0
-            dy = (index * heightRatioFactor) >> 3
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
+            dy = ((((((index * heightRatioFactor) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((3) & 31)
             index2 = width
-            while (index2 -= 1) >= 0
-                dx = (index2 * widthRatioFactor) >> 3
-                scaledData[((scaledIndex -= 1) + 1)] = originalData[(sourceWidth * dy) + dx]
+            while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
+                dx = ((((((index2 * widthRatioFactor) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((3) & 31)
+                scaledData[(jp = scaledIndex; scaledIndex = ((((scaledIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = originalData[(sourceWidth * dy) + dx]
             end
         end
         scaledImage = ::Javax::Microedition::Lcdui::Image.createRGBImage(scaledData, width, height, true)

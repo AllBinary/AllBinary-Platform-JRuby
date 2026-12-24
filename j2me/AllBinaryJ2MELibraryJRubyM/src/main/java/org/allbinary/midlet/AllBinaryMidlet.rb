@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.midlet
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/CommandListener"
 require "javax/microedition/midlet/MIDlet"
 
@@ -55,6 +57,9 @@ class AllBinaryMidlet < ::Javax::Microedition::Midlet::MIDlet
         title = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
         if newDisplay != ::Javax::Microedition::Lcdui::NullCanvas::NULL_CANVAS
             title = newDisplay.getTitle()
+            if title == nil
+                title = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
+            end
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@SETTING_).append(title).append(@_DISPLAY_).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(newDisplay)).to_s, self, @SET_DISPLAY)
         end
         display = self.getDisplay()

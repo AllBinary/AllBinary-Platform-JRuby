@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/form/RTSFormInput"
 
 module ::Org; module Allbinary; module Game; module Input; module Form
@@ -58,7 +60,7 @@ class TechRTSFormInput < RTSFormInput
             cost = rtsInterface.getUpgradeCost()
             capital = rtsPlayerLayerInterface.getCapital()
             stringMaker.delete(0, stringMaker.length())
-            @logUtil.putF(stringMaker.appendint(cost).append("<=").appendint(((capital.getTotalMoney()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, commonStrings.PROCESS)
+            @logUtil.putF(stringMaker.appendint(cost).append("<=").appendint(((capital.getTotalMoney()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s, self, commonStrings.PROCESS)
             if cost <= capital.getTotalMoney()
                 rtsPlayerLayerInterface.add(::Org::Allbinary::Media::Audio::BuildingSound.getInstance())
                 capital.removeMoney(cost)

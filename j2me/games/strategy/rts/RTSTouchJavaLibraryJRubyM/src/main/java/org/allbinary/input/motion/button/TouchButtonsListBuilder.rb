@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/motion/button/BaseTouchInput"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
@@ -35,9 +37,11 @@ class TouchButtonsListBuilder < BaseTouchInput
     def addList(list)
         size = @baseTouchInputList.size()
         baseTouchInput = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             baseTouchInput = @baseTouchInputList.get(index)
             list.addAllList(baseTouchInput.getList())
+            index += 1
         end
     end
     java_overload :addList, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end

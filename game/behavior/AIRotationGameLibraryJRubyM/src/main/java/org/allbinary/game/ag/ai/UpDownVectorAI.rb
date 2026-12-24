@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
@@ -44,12 +46,12 @@ class UpDownVectorAI < ::Org::Allbinary::Game::Ai::BasicAI
             basicDecimal = @velocityInterface.getVelocityYBasicDecimalP()
             basicDecimal.setint(0)
             basicDecimal.addint(y)
-            @index += 1
+            @index = ((((@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         elsif @index < 10
             basicDecimal = @velocityInterface.getVelocityYBasicDecimalP()
             basicDecimal.setint(0)
             basicDecimal.subtractint(y)
-            @index += 1
+            @index = ((((@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         else
             @index = 0
             self.processAI(allBinaryLayerManager)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.pathfinding
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Pathfinding
@@ -47,10 +49,12 @@ class StaticPathGenerator
         size = pathList.size()
         basicGeographicMapCellPosition = nil
         geographicMapCellPosition = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             basicGeographicMapCellPosition = pathList.get(index)
             geographicMapCellPosition = geographicMapCellPositionFactory.getAt(basicGeographicMapCellPosition.getColumn(), basicGeographicMapCellPosition.getRow())
             list.add(geographicMapCellPosition)
+            index += 1
         end
         return list
     end
@@ -68,13 +72,15 @@ class StaticPathGenerator
                 list = ::Org::Allbinary::Util::BasicArrayListD.new()
                 smallIntegerSingletonFactory = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance()
                 geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-                id = ::Org::Allbinary::Media::Graphics::Geography::Map::PathData.getInstance().OFFSET + mapIdInteger.to_i
+                id = ((((::Org::Allbinary::Media::Graphics::Geography::Map::PathData.getInstance().OFFSET + mapIdInteger.to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 basicList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id))
                 size = basicList.size()
                 pathList = nil
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     pathList = self.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, basicList.get(index))
                     list.add(pathList)
+                    index += 1
                 end
                 pathCacheFactory.add(mapIdInteger, list)
                 pathCacheFactory.remove(smallIntegerSingletonFactory.getAt(id))

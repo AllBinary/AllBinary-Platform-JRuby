@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/BaseCircularPool"
 
 module ::Org; module Allbinary; module Graphics
@@ -26,8 +28,10 @@ class GPointCircularPool < ::Org::Allbinary::Logic::Util::Cache::BaseCircularPoo
         super()
         @circularIndexUtil = ::Org::Allbinary::Util::CircularIndexUtil.createInstance(size)
         @OBJECT_ARRAY = Array.new(size, nil)
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @OBJECT_ARRAY[index] = CustomGPoint.getInstance3(0, 0)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 end

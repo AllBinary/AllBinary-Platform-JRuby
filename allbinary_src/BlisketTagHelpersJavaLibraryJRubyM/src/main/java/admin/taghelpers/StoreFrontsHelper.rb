@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/BasicTable"
 
@@ -118,11 +120,13 @@ class StoreFrontsHelper < BasicTable
             storeSelect = ::Org::Allbinary::Logic::Visual::Dhtml::Html::Select::HtmlSelect.new(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, @commonPhoneStrings.ONE, ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().SELECTSTORENAME, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             storeSelect.addAttribute(CLASS, TEXT)
             size = storeNamesVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 storeName = storeNamesVector.get(index)
                 storeSelect.addOption(storeName)
+                index += 1
             end
-            success += (storeSelect).to_s
+            success += (storeSelect).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "generateSelect()")
             end

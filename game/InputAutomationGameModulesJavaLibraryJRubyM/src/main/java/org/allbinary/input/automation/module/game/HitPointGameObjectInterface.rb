@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.game
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/module/game/MeteredGameObjectInterface"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Game

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/http/HttpServletResponse"
 # require "javax/servlet/jsp/PageContext"
@@ -73,7 +75,7 @@ class InventoryHelper < ::Admin::Taghelpers::TagHelper
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "viewSummary()", e)
             end
-            return error + "<br>" + "Exception: " + (e).to_s + "<br>"
+            return (error).java_text + "<br>" + "Exception: " + (e).java_text + "<br>"
         end
     end
     java_overload :viewSummary, 0
@@ -97,7 +99,7 @@ class InventoryHelper < ::Admin::Taghelpers::TagHelper
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "searchSingleDynamicPage()", e)
             end
-            return error + "<br>" + "Exception: " + (e).to_s + "<br>"
+            return (error).java_text + "<br>" + "Exception: " + (e).java_text + "<br>"
         end
     end
     java_overload :search, 0

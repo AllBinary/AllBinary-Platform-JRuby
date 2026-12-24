@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.java.vm.stats
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Java; module Vm; module Stats
 
@@ -29,17 +31,17 @@ class JvmStatisticsData
         @java_static_fields_started = true
         const_set(:JVM_STATISTICS, "JVM_STATISTICS_")
         begin
-            const_set(:NAME, (JvmStatisticsData::JVM_STATISTICS).to_s + "NAME")
-            const_set(:TOTAL_MEMORY_BYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "TOTAL_MEMORY_BYTES")
-            const_set(:TOTAL_MEMORY_KILOBYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "TOTAL_MEMORY_KILOBYTES")
-            const_set(:TOTAL_MEMORY_MEGABYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "TOTAL_MEMORY_MEGABYTES")
-            const_set(:FREE_MEMORY_BYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "FREE_MEMORY_BYTES")
-            const_set(:FREE_MEMORY_KILOBYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "FREE_MEMORY_KILOBYTES")
-            const_set(:FREE_MEMORY_MEGABYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "FREE_MEMORY_MEGABYTES")
-            const_set(:MAX_MEMORY_BYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "MAX_MEMORY_BYTES")
-            const_set(:MAX_MEMORY_KILOBYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "MAX_MEMORY_KILOBYTES")
-            const_set(:MAX_MEMORY_MEGABYTES, (JvmStatisticsData::JVM_STATISTICS).to_s + "MAX_MEMORY_MEGABYTES")
-            const_set(:NUMBER_OF_THREADS, (JvmStatisticsData::JVM_STATISTICS).to_s + "NUMBER_OF_THREADS")
+            const_set(:NAME, (JvmStatisticsData::JVM_STATISTICS).java_text + "NAME")
+            const_set(:TOTAL_MEMORY_BYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "TOTAL_MEMORY_BYTES")
+            const_set(:TOTAL_MEMORY_KILOBYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "TOTAL_MEMORY_KILOBYTES")
+            const_set(:TOTAL_MEMORY_MEGABYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "TOTAL_MEMORY_MEGABYTES")
+            const_set(:FREE_MEMORY_BYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "FREE_MEMORY_BYTES")
+            const_set(:FREE_MEMORY_KILOBYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "FREE_MEMORY_KILOBYTES")
+            const_set(:FREE_MEMORY_MEGABYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "FREE_MEMORY_MEGABYTES")
+            const_set(:MAX_MEMORY_BYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "MAX_MEMORY_BYTES")
+            const_set(:MAX_MEMORY_KILOBYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "MAX_MEMORY_KILOBYTES")
+            const_set(:MAX_MEMORY_MEGABYTES, (JvmStatisticsData::JVM_STATISTICS).java_text + "MAX_MEMORY_MEGABYTES")
+            const_set(:NUMBER_OF_THREADS, (JvmStatisticsData::JVM_STATISTICS).java_text + "NUMBER_OF_THREADS")
         rescue StandardError
             @java_static_fields_started = false
             raise

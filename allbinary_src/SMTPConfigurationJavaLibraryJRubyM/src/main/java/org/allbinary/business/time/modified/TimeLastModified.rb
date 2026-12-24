@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.time.modified
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/time/Time"
 
 module ::Org; module Allbinary; module Business; module TimePackage; module Modified
@@ -35,7 +37,7 @@ class TimeLastModified < ::Org::Allbinary::Business::TimePackage::Time
     
 
     def jnew_org_allbinary_business_time_modified_TimeLastModified_1_1(time)
-        TimeLastModified.superclass.instance_method(:initialize).bind(self).call(Integer(time))
+        TimeLastModified.superclass.instance_method(:initialize).bind(self).call(Integer(time, 10))
     end
     
 

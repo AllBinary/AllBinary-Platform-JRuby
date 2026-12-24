@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.basket
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/generic/basket/BasketView"
 

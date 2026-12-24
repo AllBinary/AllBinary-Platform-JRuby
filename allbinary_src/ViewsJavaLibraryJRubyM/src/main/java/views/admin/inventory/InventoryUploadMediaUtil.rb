@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Admin; module Inventory
 
@@ -48,7 +50,7 @@ class InventoryUploadMediaUtil
     # throws Exception
     def saveFiles(byteArray, fileName, mediaData)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-            @logUtil.putF("Start FileName: " + fileName, self, "saveFiles()")
+            @logUtil.putF("Start FileName: " + (fileName).java_text, self, "saveFiles()")
         end
         if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(fileName)
             raise StandardError.new("Image File Name Was Null")
@@ -70,7 +72,7 @@ class InventoryUploadMediaUtil
         stringBuffer.append(mediaData.getName())
         originalImageFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(stringBuffer.to_s)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-            @logUtil.putF("Saving Original Image: " + (originalImageFile).to_s, self, "saveFiles()")
+            @logUtil.putF("Saving Original Image: " + (originalImageFile).java_text, self, "saveFiles()")
         end
         originalImageFile.createNewFile()
         fileUtil.write(::JavaRuntime::Io::ByteArrayInputStream.new(byteArray), originalImageFile)
@@ -100,7 +102,7 @@ class InventoryUploadMediaUtil
             end
             if isMediaResizable
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-                    @logUtil.putF("Saving Small Image: " + (@itemInterface.getSmallImage()).to_s, self, "saveFiles()")
+                    @logUtil.putF("Saving Small Image: " + (@itemInterface.getSmallImage()).java_text, self, "saveFiles()")
                 end
                 @mediaUtil.saveImageFile(originalImageFile, @itemInterface.getSmallImage(), fullPath, mediaData, @SMALLWIDTH, @SMALLHEIGHT)
                 @mediaUtil.saveImageFile(originalImageFile, @itemInterface.getMediumImage(), fullPath, mediaData, @MEDIUMWIDTH, @MEDIUMHEIGHT)
@@ -119,7 +121,7 @@ class InventoryUploadMediaUtil
                 end
                 if isConvertable
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-                        @logUtil.putF("Saving Small Image: " + (@itemInterface.getSmallImage()).to_s, self, "saveFiles()")
+                        @logUtil.putF("Saving Small Image: " + (@itemInterface.getSmallImage()).java_text, self, "saveFiles()")
                     end
                     @mediaUtil.saveImageFile(originalImageFile, @itemInterface.getSmallImage(), fullPath, defaultMediaData, @SMALLWIDTH, @SMALLHEIGHT)
                     @mediaUtil.saveImageFile(originalImageFile, @itemInterface.getMediumImage(), fullPath, defaultMediaData, @MEDIUMWIDTH, @MEDIUMHEIGHT)

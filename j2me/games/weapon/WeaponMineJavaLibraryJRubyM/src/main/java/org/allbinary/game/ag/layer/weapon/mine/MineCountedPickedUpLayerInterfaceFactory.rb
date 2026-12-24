@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.weapon.mine
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory"
 
 module ::Org; module Allbinary; module Game; module Ag; module Layer; module Weapon; module Mine
@@ -57,7 +59,7 @@ class MineCountedPickedUpLayerInterfaceFactory < ::Org::Allbinary::Game::Layer::
         sourceLayerInterface = hashtable.get(@smallIntegerSingletonFactory.getAt(0))
         angle = hashtable.get(@smallIntegerSingletonFactory.getAt(1))
         scoreableInterface = sourceLayerInterface
-        return @weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, ((angle.to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), 0, @weaponProperties, scoreableInterface)
+        return @weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, angle.to_i, 0, @weaponProperties, scoreableInterface)
     end
     java_overload :getNextInstance, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 

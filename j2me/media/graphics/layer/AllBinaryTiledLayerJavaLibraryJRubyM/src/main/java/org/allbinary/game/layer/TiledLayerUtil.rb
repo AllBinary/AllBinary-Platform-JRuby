@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer
 
@@ -28,7 +30,7 @@ class TiledLayerUtil
     def keepOnBorderdMapX(terrainTiledLayer, x, width, mapBorderBufferWidth)
         newX = x
         maxRight = terrainTiledLayer.getWidth() - width - mapBorderBufferWidth
-        if x + width > maxRight
+        if ((((x + width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > maxRight
             newX = maxRight
         end
         if x < mapBorderBufferWidth
@@ -41,7 +43,7 @@ class TiledLayerUtil
     def keepOnBorderdMapY(terrainTiledLayer, y, height, mapBorderBufferHeight)
         newY = y
         maxBottom = terrainTiledLayer.getHeight() - height - mapBorderBufferHeight
-        if y + height > maxBottom
+        if ((((y + height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > maxBottom
             newY = maxBottom
         end
         if y < mapBorderBufferHeight

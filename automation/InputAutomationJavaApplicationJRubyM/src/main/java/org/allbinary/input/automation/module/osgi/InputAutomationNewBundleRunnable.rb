@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileFilter"
 # require "java/net/URL"
 # require "java/util/Set"
@@ -72,11 +73,13 @@ class InputAutomationNewBundleRunnable
         list = self.findNewModules()
         size = list.size()
         bundle = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             bundle = self.install(list.get(index))
             if bundle != nil
                 bundle.start(MODULES_START_LEVEL)
             end
+            index += 1
         end
     end
     java_overload :updateModules, 0
@@ -87,10 +90,11 @@ class InputAutomationNewBundleRunnable
         @logUtil.putF(@commonStrings.START, self, "getAllJarSymbolicNameHashMap")
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         jarFileBasicArrayList = self.getJarModuleFileBasicArrayList()
-        @logUtil.putF("Jar Module Files: " + (jarFileBasicArrayList).to_s, self, "getAllJarSymbolicNameHashMap")
+        @logUtil.putF("Jar Module Files: " + (jarFileBasicArrayList).java_text, self, "getAllJarSymbolicNameHashMap")
         size = jarFileBasicArrayList.size()
         file = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             file = jarFileBasicArrayList.get(index)
             if !(file.isDirectory())
                 fileInputStream = ::JavaRuntime::Io::FileInputStream.new(file)
@@ -100,10 +104,11 @@ class InputAutomationNewBundleRunnable
                 else
                     symbolicName = manifest.getMainAttributes().getValue(::Org::Osgi::Framework::Constants::BUNDLE_SYMBOLICNAME)
                     if symbolicName != nil
-                        hashMap.put(symbolicName, URL.new(FILE + file.getAbsolutePath()))
+                        hashMap.put(symbolicName, URL.new((FILE).java_text + (file.getAbsolutePath()).java_text))
                     end
                 end
             end
+            index += 1
         end
         return hashMap
     end
@@ -117,10 +122,10 @@ class InputAutomationNewBundleRunnable
             baseJarPath = baseJarPath[FILE.length()..]
         end
         jarFileFilter = ::Org::Allbinary::Logic::Io::FilePackage::Filter::BasicFileFilterUtil.getInstance(".jar")
-        path = baseJarPath + (INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH).to_s
-        @logUtil.putF("Path: " + path, self, "getJarModuleFileBasicArrayList")
+        path = (baseJarPath).java_text + (INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH).java_text
+        @logUtil.putF("Path: " + (path).java_text, self, "getJarModuleFileBasicArrayList")
         file = ::JavaRuntime::Io::File.new(path)
-        @logUtil.putF("File: " + (file.getAbsolutePath()).to_s + " isDirectory: " + (file.isDirectory()).to_s, self, "getJarModuleFileBasicArrayList")
+        @logUtil.putF("File: " + (file.getAbsolutePath()).java_text + " isDirectory: " + (file.isDirectory()).java_text, self, "getJarModuleFileBasicArrayList")
         return ::Org::Allbinary::Logic::Io::FilePackage::Directory::SubDirectory.getInstance().search(jarFileFilter, ::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFile(file))
     end
     java_overload :getJarModuleFileBasicArrayList, 0
@@ -132,11 +137,13 @@ class InputAutomationNewBundleRunnable
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         bundleContext = ::Bundle::Input::Automation::InputAutomationBundleActivator.getBundleContext()
         bundleArray = bundleContext.getBundles()
-        if bundleArray != nil
+        if !(bundleArray).equal?(nil)
             @logUtil.putF("bundleArray: " + (bundleArray.length).to_s, self, "getInputAutomationModuleServices")
-            (0...bundleArray.length).each do |index|
+            index = 0
+            while index < bundleArray.length
                 bundle = bundleArray[index]
                 vector.add(bundle.getSymbolicName())
+                index += 1
             end
         end
         return vector
@@ -146,15 +153,17 @@ class InputAutomationNewBundleRunnable
 
     # throws Exception
     def isInstalled(symbolicName)
-        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).to_s + symbolicName, self, "isInstalled")
+        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (symbolicName).java_text, self, "isInstalled")
         list = self.getInstalledJarSymbolicNameBasicArrayList()
         size = list.size()
         nextSymbolicName = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextSymbolicName = list.get(index)
             if (nextSymbolicName <=> symbolicName) == 0
                 return true
             end
+            index += 1
         end
         return false
     end
@@ -166,15 +175,17 @@ class InputAutomationNewBundleRunnable
         @logUtil.putF(@commonStrings.START, self, "findNewModules")
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         hashMap = self.getAllJarSymbolicNameHashMap()
-        @logUtil.putF("All: " + (hashMap).to_s, self, "findNewModules")
+        @logUtil.putF("All: " + (hashMap).java_text, self, "findNewModules")
         set = hashMap.keySet()
         symbolicNameArray = set.toArray()
         size = symbolicNameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             symbolicName = symbolicNameArray[index]
             if !(self.isInstalled(symbolicName))
                 vector.add(hashMap.get(symbolicName))
             end
+            index += 1
         end
         return vector
     end
@@ -183,7 +194,7 @@ class InputAutomationNewBundleRunnable
 
     # throws Exception
     def install(url)
-        @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START + url, self, "install")
+        @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (url).java_text, self, "install")
         bundleContext = ::Bundle::Input::Automation::InputAutomationBundleActivator.getBundleContext()
         return bundleContext.installBundle(url.to_s)
     end
@@ -197,7 +208,7 @@ class InputAutomationNewBundleRunnable
             timeHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(1000)
             while self.isRunning()
                 timeHelper.setStartTimeTNT()
-                @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+                @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
                 self.updateModules()
                 break
             end

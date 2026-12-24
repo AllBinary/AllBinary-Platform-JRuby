@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.money.payment
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/money/payment/PaymentEntityInterface"
 
@@ -77,12 +79,14 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             keyAndValue.put(::Org::Allbinary::Business::User::UserData::USERNAME, userName)
             paymentList = PaymentEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keyAndValue)
             size = paymentList.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 paymentHashMap = paymentList.get(index)
                 payment = ::Org::Allbinary::Business::User::Commerce::Money::Payment::Payment.new(paymentHashMap)
                 if payment != nil
                     paymentVector.add(payment)
                 end
+                index += 1
             end
             return paymentVector
         rescue StandardError => e

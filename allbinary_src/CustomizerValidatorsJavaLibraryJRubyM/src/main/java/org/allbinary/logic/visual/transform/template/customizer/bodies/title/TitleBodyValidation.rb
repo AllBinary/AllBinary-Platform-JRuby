@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.bodies.title
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/Validation"
 
@@ -63,7 +65,8 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
             @logUtil.putF(@commonStrings.CONSTRUCTOR, self, "Constructor(document)")
         end
         nodeList = document.getElementsByTagName(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().NAME)
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             aBodyNode = nodeList.item(index)
             aBodyValueNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(::Org::Allbinary::DataPackage::Tree::Dom::DomData::VALUE, aBodyNode.getChildNodes())
             @body = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(aBodyValueNode)
@@ -74,6 +77,7 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
                     @logUtil.putF("To Many Body Nodes", self, @commonStrings.CONSTRUCTOR)
                 end
             end
+            index += 1
         end
     end
     
@@ -127,9 +131,9 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             begin
                 stringBuffer.append("Error: Data submitted is < ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().MIN).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().MIN)
                 stringBuffer.append(" or > ")
-                stringBuffer.appendint(((::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(::Org::Allbinary::Logic::Communication::Sql::AbSqlData::MAXBLOB)
             end
             return stringBuffer.to_s
         rescue StandardError => e
@@ -157,7 +161,7 @@ class TitleBodyValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::V
     # throws Exception
     def toXmlNode(document)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Title Body: " + @body, self, "toXmlNode(document)")
+            @logUtil.putF("Title Body: " + (@body).java_text, self, "toXmlNode(document)")
         end
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().NAME, @body)
         node.appendChild(@titleValidation.toXmlNode(document))

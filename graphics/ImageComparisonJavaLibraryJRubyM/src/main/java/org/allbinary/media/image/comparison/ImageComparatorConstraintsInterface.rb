@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 # require "java/awt/Color"
 # require "java/awt/image/BufferedImage"

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.robot
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/GraphicsDevice"
 # require "java/awt/GraphicsEnvironment"
 # require "java/util/Collection"
@@ -48,10 +50,12 @@ class InputRobotFactory
             graphenv = GraphicsEnvironment.getLocalGraphicsEnvironment()
             screens = graphenv.getScreenDevices()
             inputRobotInterface = nil
-            (0...screens.length).each do |i|
+            i = 0
+            while i < screens.length
                 inputRobotInterface = InputRobot.new(screens[i])
-                @logUtil.putF("Adding Robot: " + inputRobotInterface.getName(), self, "getRobots")
+                @logUtil.putF("Adding Robot: " + (inputRobotInterface.getName()).java_text, self, "getRobots")
                 self.get().put(inputRobotInterface.getName(), inputRobotInterface)
+                i += 1
             end
             @logUtil.putF("Number Of Robots: " + (@hashtable.size()).to_s, self, "getRobots")
         rescue StandardError => e
@@ -67,7 +71,7 @@ class InputRobotFactory
 
     # throws Exception
     def add(inputRobotInterface)
-        @logUtil.putF("Adding InputRobotInterface: " + inputRobotInterface.getName(), self, "add")
+        @logUtil.putF("Adding InputRobotInterface: " + (inputRobotInterface.getName()).java_text, self, "add")
         self.get().put(inputRobotInterface.getName(), inputRobotInterface)
         helpSet = inputRobotInterface.getHelpSet()
         if @helpSetListenerInterface != nil
@@ -77,7 +81,7 @@ class InputRobotFactory
                     @helpSetListenerInterface.helpSetAdded(helpSetEvent)
                 end
             else
-                @logUtil.putF("Null HelpSet For: " + inputRobotInterface.getName(), self, "add")
+                @logUtil.putF("Null HelpSet For: " + (inputRobotInterface.getName()).java_text, self, "add")
             end
         else
             @logUtil.putF("No HelpSet Listener", self, "add")
@@ -91,9 +95,11 @@ class InputRobotFactory
         @logUtil.putF("Loading Libraries", self, "loadLibraries")
         nameArray = set.toArray()
         size = nameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             inputRobotInterface = InputRobotFactory.getInstance().get(nameArray[index])
             InputRobotFactory.loadLibrary(inputRobotInterface)
+            index += 1
         end
     end
     
@@ -113,7 +119,7 @@ class InputRobotFactory
     def self.loadLibrary(inputRobotInterface)
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         if ::Org::Allbinary::Logic::Java::AnyType::InterfaceUtil.isImplemented(::Org::Allbinary::Logic::System::Loader::SecuredNativeLibraryInterface, inputRobotInterface)
-            logUtil.putF("Loading Library: " + inputRobotInterface.getName(), "InputRobotFactory", "loadLibraries")
+            logUtil.putF("Loading Library: " + (inputRobotInterface.getName()).java_text, "InputRobotFactory", "loadLibraries")
             securedNativeLibraryInterface = inputRobotInterface
             securedNativeLibraryInterface.load()
         end
@@ -127,13 +133,15 @@ class InputRobotFactory
         inputRobotInterface = nil
         inputRobotArray = set.toArray()
         size = inputRobotArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             inputRobotInterface = self.get(inputRobotArray[index])
             if ::Org::Allbinary::Logic::Java::AnyType::InterfaceUtil.isImplemented(::Org::Allbinary::Logic::System::Loader::SecuredNativeLibraryInterface, inputRobotInterface)
-                @logUtil.putF("Unloading Library: " + inputRobotInterface.getName(), self, "unloadLibraries")
+                @logUtil.putF("Unloading Library: " + (inputRobotInterface.getName()).java_text, self, "unloadLibraries")
                 securedNativeLibraryInterface = inputRobotInterface
                 securedNativeLibraryInterface.unload()
             end
+            index += 1
         end
     end
     
@@ -145,7 +153,7 @@ class InputRobotFactory
     
 
     def get_j1(name)
-        @logUtil.putF("Getting Robot: " + name, self, "getRobots")
+        @logUtil.putF("Getting Robot: " + (name).java_text, self, "getRobots")
         return @hashtable.get(name)
     end
 

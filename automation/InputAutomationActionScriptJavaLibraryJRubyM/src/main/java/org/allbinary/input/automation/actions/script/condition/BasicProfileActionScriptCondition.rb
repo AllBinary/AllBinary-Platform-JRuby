@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/ActionEvent"
 # require "javax/swing/JMenu"
 # require "javax/swing/JMenuItem"
@@ -48,7 +50,8 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         jfields_org_allbinary_input_automation_actions_script_condition_BasicProfileActionScriptCondition
         self.init()
         nodeList = node.getChildNodes()
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             actionItemNode = nodeList.item(index)
             if actionItemNode.getNodeType() == ::Org::W3c::Dom::Node::ELEMENT_NODE
                 if actionItemNode.getNodeName().compareTo(GenericProfileActionScriptConditionData::NAME) == 0
@@ -59,6 +62,7 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
                     self.addProcessor(::Org::Allbinary::Input::Automation::ModulePackage::Actions::Script::Condition::Processors::Output::ProfileActionScriptOutputFactory.getInstance(actionItemNode))
                 end
             end
+            index += 1
         end
     end
     
@@ -66,13 +70,15 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
     # throws Exception
     def addProcessorNodes(node)
         nodeList = node.getChildNodes()
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             processorActionItemNode = nodeList.item(index)
             if processorActionItemNode.getNodeName().compareTo(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::Input::GenericProfileActionScriptInputData::NAME) == 0
                 self.addProcessor(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::Input::ProfileActionScriptInputFactory.getInstance(processorActionItemNode))
             elsif processorActionItemNode.getNodeName().compareTo(::Org::Allbinary::Input::Automation::ModulePackage::Actions::Script::Condition::Processors::Output::GenericProfileActionScriptOutputData::NAME) == 0
                 self.addProcessor(::Org::Allbinary::Input::Automation::ModulePackage::Actions::Script::Condition::Processors::Output::ProfileActionScriptOutputFactory.getInstance(processorActionItemNode))
             end
+            index += 1
         end
     end
     java_overload :addProcessorNodes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
@@ -174,15 +180,19 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         node = document.createElement(GenericProfileActionScriptConditionData::NAME)
         profileActionConditionInterfaceVector = self.getProfileActionConditionInterfaceVector()
         size = profileActionConditionInterfaceVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             profileActionConditionInterface = profileActionConditionInterfaceVector.get(index)
             node.appendChild(profileActionConditionInterface.toXmlNode(document))
+            index += 1
         end
         profileActionProcessorInterfaceVector = self.getProfileActionProcessorInterfaceVector()
         size2 = profileActionProcessorInterfaceVector.size()
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             profileActionProcessorInterface = profileActionProcessorInterfaceVector.get(index)
             node.appendChild(profileActionProcessorInterface.toXmlNode(document))
+            index += 1
         end
         return node
     end
@@ -260,11 +270,13 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
     def shouldProcess(frame)
         profileActionConditionInterfaceVector = self.getProfileActionConditionInterfaceVector()
         size = profileActionConditionInterfaceVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             profileActionScriptConditionInterface = profileActionConditionInterfaceVector.get(index)
             if !(profileActionScriptConditionInterface.shouldProcess(frame))
                 return false
             end
+            index += 1
         end
         return true
     end
@@ -276,9 +288,11 @@ class BasicProfileActionScriptCondition < ::Org::Allbinary::Input::Automation::A
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Start - Processing ").appendint(self.getProfileActionProcessorInterfaceVector().size()).append(" inputs").to_s, self, @commonStrings.PROCESS)
         profileActionProcessorInterfaceVector = self.getProfileActionProcessorInterfaceVector()
         size = profileActionProcessorInterfaceVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             profileActionScriptProcessorInterface = profileActionProcessorInterfaceVector.get(index)
             profileActionScriptProcessorInterface.process(frame)
+            index += 1
         end
     end
     java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end

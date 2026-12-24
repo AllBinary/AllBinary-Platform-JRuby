@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic.level
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 require "org/allbinary/graphics/paint/PaintableInterface"
 
@@ -78,14 +80,14 @@ class LevelHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     
 
     def nextLevel()
-        @level += 1
+        @level = ((((@level + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.update()
     end
     java_overload :nextLevel, 0
     
 
     def previousLevel()
-        @level -= 1
+        @level = ((((@level - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if @level < 0
             @level = 0
         end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic.configuration.profile
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic; module Configuration; module Profile
 
@@ -46,14 +48,16 @@ class GenericProfile
         self.setName(::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(node))
         @vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         nodeList = node.getChildNodes()
-        @logUtil.putF("Name: " + self.getName() + " Child Nodes: " + (nodeList.getLength()).to_s, self, "Contructor")
-        (0...nodeList.getLength()).each do |index|
+        @logUtil.putF("Name: " + (self.getName()).java_text + " Child Nodes: " + (nodeList.getLength()).java_text, self, "Contructor")
+        index = 0
+        while index < nodeList.getLength()
             profileNode = nodeList.item(index)
             if profileNode.getNodeName().compareTo(GenericProfileDataWorkerData::NAME) == 0
                 genericProfileDataWorkerType = GenericProfileDataWorkerType.getInstance(profileNode)
-                @logUtil.putF("Adding GenericProfileDataWorkerType: " + genericProfileDataWorkerType.to_s, self, "Contructor")
+                @logUtil.putF("Adding GenericProfileDataWorkerType: " + (genericProfileDataWorkerType.to_s).java_text, self, "Contructor")
                 @vector.add(genericProfileDataWorkerType)
             end
+            index += 1
         end
     end
     
@@ -86,9 +90,11 @@ class GenericProfile
     def toXmlNode(document)
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createTextNode(document, GenericProfileData::NAME, @name)
         size = @vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             genericProfileDataWorkerType = @vector.get(index)
             node.appendChild(genericProfileDataWorkerType.toXmlNode(document))
+            index += 1
         end
         return node
     end

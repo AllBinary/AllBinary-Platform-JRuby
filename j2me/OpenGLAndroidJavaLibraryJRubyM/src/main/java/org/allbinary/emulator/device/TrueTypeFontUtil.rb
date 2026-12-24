@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.emulator.device
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/emulator/device/TrueTypeFontUtilBase"
 
 module ::Org; module Allbinary; module Emulator; module Device
@@ -46,7 +48,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         begin
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             file = ::Org::Allbinary::DataPackage::Resource::ResourceUtil.getInstance().getContext().getFilesDir()
-            path = file.getAbsolutePath() + ::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance().FONT_ATLAS
+            path = (file.getAbsolutePath()).java_text + (::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance().FONT_ATLAS).java_text
             @logUtil.putF(path, self, commonStrings.CONSTRUCTOR)
             fos = ::JavaRuntime::Io::FileOutputStream.new(path)
             bitmap = (@fontImage.openGLBitmap.getImage()).getBitmap()
@@ -61,60 +63,62 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
 
     def getFontBitmapGL(gl, filename, cellSize, basicColor)
         if @fontImage == ::Org::Allbinary::Image::Opengles::OpenGLESImage::NULL_OPENGL_IMAGE
-            cellsPerRow2 = @CELLS_PER_ROW * 2
-            cellsPerRow3 = @CELLS_PER_ROW * 3
-            cellsPerRow4 = @CELLS_PER_ROW * 4
-            cellsPerRow5 = @CELLS_PER_ROW * 5
-            cellsPerRow6 = @CELLS_PER_ROW * 6
-            cellsPerRow7 = @CELLS_PER_ROW * 7
+            cellsPerRow2 = ((((@CELLS_PER_ROW * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow3 = ((((@CELLS_PER_ROW * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow4 = ((((@CELLS_PER_ROW * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow5 = ((((@CELLS_PER_ROW * 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow6 = ((((@CELLS_PER_ROW * 6) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            cellsPerRow7 = ((((@CELLS_PER_ROW * 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             typeface = ::Android::Graphics::Typeface::DEFAULT
-            textureSize = self.getAsTextureSize(@CELLS_PER_ROW * cellSize)
+            textureSize = self.getAsTextureSize(((((@CELLS_PER_ROW * cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             bitmap = ::Android::Graphics::Bitmap.createBitmap(textureSize, textureSize, ::Android::Graphics::Bitmap::Config.ARGB_8888)
             canvas = ::Android::Graphics::Canvas.new(bitmap)
             paint = ::Android::Graphics::Paint.new()
             paint.setTypeface(typeface)
             paint.setTextSize((@realFontSize).to_f)
-            paint.setAlpha(((basicColor.alpha).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            paint.setAlpha(basicColor.alpha)
             paint.setColor(basicColor.to_i)
             biggestHeight = 0
             bounds = ::Android::Graphics::Rect.new()
             x = 0
             y = 0
-            (0...@size).each do |index|
+            index = 0
+            while index < @size
                 @characterArray[0] = @pattern.charAt(index)
                 paint.getTextBounds(@characterArray, 0, 1, bounds)
                 @_characterWidth[index] = bounds.right
                 if bounds.bottom - bounds.top > biggestHeight
                     biggestHeight = bounds.bottom - bounds.top
                 end
-                x = (index % @CELLS_PER_ROW) * cellSize
-                x += (cellSize >> 1)
-                x -= (@_characterWidth[index] >> 1)
+                x = ((((((index).java_rem(@CELLS_PER_ROW)) * cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                x = ((((x + ((cellSize) >> ((1) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                x = ((((x - ((@_characterWidth[index]) >> ((1) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 y = 0
                 if index >= @CELLS_PER_ROW
-                    y += cellSize
+                    y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if index >= cellsPerRow2
-                    y += cellSize
+                    y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if index >= cellsPerRow3
-                    y += cellSize
+                    y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if index >= cellsPerRow4
-                    y += cellSize
+                    y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if index >= cellsPerRow5
-                    y += cellSize
+                    y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if index >= cellsPerRow6
-                    y += cellSize
+                    y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
                 if index >= cellsPerRow7
-                    y += cellSize
+                    y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
-                y += cellSize
-                y -= (cellSize >> 2)
+                y = ((((y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                y = ((((y - ((cellSize) >> ((2) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 canvas.drawText(@characterArray, 0, 1, (x).to_f - 3.0, (y).to_f - 6.0, paint)
+                index += 1
             end
             canvas.save()
             image = ::Org::Microemu::Android::Device::AndroidImmutableImage.create(bitmap)
@@ -134,7 +138,8 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         paint.setTextSize((fontSize).to_f)
         paint.setARGB(255, 255, 255, 255)
         bounds = ::Android::Graphics::Rect.new()
-        (0...@size).each do |index|
+        index = 0
+        while index < @size
             @characterArray[0] = @pattern.charAt(index)
             paint.getTextBounds(@characterArray, 0, 1, bounds)
             if index < @lastCapIndex
@@ -174,8 +179,9 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
                     @_characterWidth[index] = bounds.right
                 end
             end
+            index += 1
         end
-        @_characterWidth[0] = (fontSize >> 1) - 2
+        @_characterWidth[0] = ((((((fontSize) >> ((1) & 31)) - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return @_characterWidth
     end
     java_overload :getFontWidths, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end

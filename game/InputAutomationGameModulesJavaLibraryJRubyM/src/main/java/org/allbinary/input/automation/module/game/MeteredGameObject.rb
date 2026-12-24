@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.game
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 require "org/allbinary/input/automation/module/game/MeteredGameObjectInterface"
 
@@ -44,10 +46,12 @@ class MeteredGameObject
         self.setMinX(minX)
         self.setMaxX(maxX)
         self.setY(y)
-        self.setSize(maxX - minX)
-        (0...bufferedImage.length).each do |index|
+        self.setSize(((((maxX - minX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        index = 0
+        while index < bufferedImage.length
             nominator = GraphicsAnalysisUtil.getNominator(bufferedImage[index], self.getMinX(), self.getMaxX(), self.getY())
-            self.getRatios()[index] = nominator / self.getSize()
+            self.getRatios()[index] = nominator / (self.getSize()).to_f
+            index += 1
         end
         if self.getRatios()[bufferedImage.length - 1].to_f > 0.93
             self.setGood(true)
@@ -97,11 +101,13 @@ class MeteredGameObject
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(@RATIOS_LABEL)
-        (0...self.getRatios().length).each do |index|
+        index = 0
+        while index < self.getRatios().length
             stringBuffer.append(self.getRatios()[index].to_s)
-            if index < self.getRatios().length - 1
+            if index < ((((self.getRatios().length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 stringBuffer.append(commonSeps.COMMA_SEP)
             end
+            index += 1
         end
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(@IS_GOOD_LABEL)

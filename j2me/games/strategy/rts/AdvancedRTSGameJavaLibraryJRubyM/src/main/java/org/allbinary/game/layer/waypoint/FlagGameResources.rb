@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.waypoint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/resources/BasicGameResources"
 
 module ::Org; module Allbinary; module Game; module Layer; module Waypoint
@@ -74,7 +76,7 @@ class FlagGameResources < ::Org::Allbinary::Game::Layer::Resources::BasicGameRes
         const_set(:BUILD, "_build")
         const_set(:DESTROY, "_destroy")
         begin
-            const_set(:ICON_BUILD, "_icon" + (BUILD).to_s)
+            const_set(:ICON_BUILD, "_icon" + (BUILD).java_text)
         rescue StandardError
             @java_static_fields_started = false
             raise

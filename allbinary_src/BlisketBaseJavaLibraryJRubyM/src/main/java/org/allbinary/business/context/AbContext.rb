@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Org; module Allbinary; module Business; module Context
@@ -32,7 +34,7 @@ class AbContext
     def initialize(propertiesHashMap, pageContext)
         jfields_org_allbinary_business_context_AbContext
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + propertiesHashMap.to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Properties HashMap: " + (propertiesHashMap.to_s).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         @propertiesHashMap = propertiesHashMap
         @pageContext = pageContext

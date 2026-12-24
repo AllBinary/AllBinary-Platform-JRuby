@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer.bodies.generic.title
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/business/context/modules/storefront/customizer/bodies/generic/title/TitleBodyCustomizerView"
 
@@ -34,7 +36,7 @@ class NewTitleBodyValidationView < TitleBodyCustomizerView
         super(transformInfoInterface)
         jfields_views_business_context_modules_storefront_customizer_bodies_generic_title_NewTitleBodyValidationView
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "NewTitleBodyValidationView()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "NewTitleBodyValidationView()")
         end
         @titleBody = ::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::Title::TitleBodyValidation.new()
     end
@@ -50,7 +52,7 @@ class NewTitleBodyValidationView < TitleBodyCustomizerView
     def isValid()
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("View Name: " + self.getTransformInfoInterface().getName(), self, @commonStrings.IS_VALID)
+                @logUtil.putF("View Name: " + (self.getTransformInfoInterface().getName()).java_text, self, @commonStrings.IS_VALID)
             end
             begin
                 ::Views::Business::Context::Modules::Storefront::Customizer::CustomizerUtil.getInstance().insert(self.getTransformInfoInterface(), @titleBody)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file.directory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileFilter"
 require "org/allbinary/logic/util/visitor/VisitorInterface"
 
@@ -40,7 +42,7 @@ class DirectoryFileVisitor
         index = 1
         aFile = file.getParentFile()
         while ((aFile = aFile.getParentFile())) != nil
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if file.isDirectory() && index < 5
             return true

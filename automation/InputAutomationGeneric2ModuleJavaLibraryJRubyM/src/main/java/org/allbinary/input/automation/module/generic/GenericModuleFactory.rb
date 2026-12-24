@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/module/AbstractInputAutomationFactory"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic
@@ -42,7 +43,7 @@ class GenericModuleFactory < ::Org::Allbinary::Input::Automation::ModulePackage:
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            const_set(:NAME, "Generic" + (::Org::Allbinary::Input::Automation::ModulePackage::InputAutomationModuleData::MODULE_NAME_END).to_s)
+            const_set(:NAME, "Generic" + (::Org::Allbinary::Input::Automation::ModulePackage::InputAutomationModuleData::MODULE_NAME_END).java_text)
         rescue StandardError
             @java_static_fields_started = false
             raise

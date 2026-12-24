@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactoryBase"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info; module ObjectConfig
@@ -65,7 +67,7 @@ class TransformInfoObjectConfigAndManipulatorFactory < TransformInfoObjectConfig
         rescue StandardError => e
             error = "Failed To Get Instance: "
             if transformInfoInterface != nil
-                error = error + transformInfoInterface.getName()
+                error = (error).java_text + (transformInfoInterface.getName()).java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), @commonStrings.GET_INSTANCE, e)
@@ -87,7 +89,7 @@ class TransformInfoObjectConfigAndManipulatorFactory < TransformInfoObjectConfig
         rescue StandardError => e
             error = "Failed To Get Instance: "
             if transformInfoInterface != nil
-                error = error + transformInfoInterface.getName()
+                error = (error).java_text + (transformInfoInterface.getName()).java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e)

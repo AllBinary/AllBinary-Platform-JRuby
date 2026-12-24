@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/generic/inventory/InventorySearch"
 
 module ::Views; module Generic; module Inventory

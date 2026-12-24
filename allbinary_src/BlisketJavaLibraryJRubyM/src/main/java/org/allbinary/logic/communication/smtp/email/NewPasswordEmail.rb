@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.email
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module EmailPackage
 
@@ -50,8 +52,8 @@ class NewPasswordEmail
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
                 @logUtil.putF("notifyStoreAdmin", self, "notifyStoreAdmin")
             end
-            emailSubject = "New Password For User: " + (@userInterface.getUserName()).to_s
-            emailBody = "New Password: " + @newPassword
+            emailSubject = "New Password For User: " + (@userInterface.getUserName()).java_text
+            emailBody = "New Password: " + (@newPassword).java_text
             basicEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::AdminEmailInfo.new(emailSubject, emailBody)
             emailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::EmailInfo.new(basicEmailInfo)
             adminUserEmailEventHandler = ::Org::Allbinary::Logic::Communication::Smtp::Event::Handler::Factory::AdminUserEmailEventHandlerSingletons.getInstance().getInstance(@abeClientInformation, ::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventNameData::NEWPASSWORD)
@@ -71,7 +73,7 @@ class NewPasswordEmail
                 @logUtil.putF("Email User", self, "notifyUser()")
             end
             subject = "New Password"
-            body = "New Password: " + @newPassword
+            body = "New Password: " + (@newPassword).java_text
             basicEmailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::AdminEmailInfo.new(subject, body)
             emailInfo = ::Org::Allbinary::Logic::Communication::Smtp::Info::EmailInfo.new(basicEmailInfo)
             userEmailEventHandler = ::Org::Allbinary::Logic::Communication::Smtp::Event::Handler::Factory::UserEmailEventHandlerSingletons.getInstance().getInstance(@abeClientInformation, ::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventNameData::NEWPASSWORD, @userInterface)

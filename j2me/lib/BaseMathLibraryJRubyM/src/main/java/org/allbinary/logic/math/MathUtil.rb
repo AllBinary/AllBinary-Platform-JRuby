@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
@@ -26,8 +28,8 @@ class MathUtil
     def getTotalDigits(digits)
         total = 0
         while digits > 0
-            digits = digits / 10
-            total += 1
+            digits = (digits).java_div(10)
+            total = ((((total + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return total
     end
@@ -37,13 +39,12 @@ class MathUtil
         if value <= 1
             return value
         end
-        accumulated = value >> 1
-        result = (accumulated + (value / accumulated)) >> 1
-        loop do
+        accumulated = (value) >> ((1) & 31)
+        result = ((((((accumulated + ((value).java_idiv(accumulated))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((1) & 31)
+        begin
             accumulated = result
-            result = (accumulated + (value / accumulated)) >> 1
-            break unless accumulated > result
-        end
+            result = ((((((accumulated + ((value).java_idiv(accumulated))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((1) & 31)
+        end while accumulated > result
         return accumulated
     end
     
@@ -56,20 +57,22 @@ class MathUtil
             return -1.0
         end
         result = (x).to_f
-        (0...@ACCURACY).each do |index|
+        index = 0
+        while index < @ACCURACY
             result = (result + ((x).to_f / result)) / 2.0
+            index += 1
         end
         return result
     end
     
 
     def abs(value)
-        return ((value < 0) ? -value : value)
+        return ((value < 0) ? ((((-value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) : value)
     end
     
 
     def abslong(value)
-        return ((value < 0) ? -value : value)
+        return ((value < 0) ? ((jw = (-value)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808) : value)
     end
     
 

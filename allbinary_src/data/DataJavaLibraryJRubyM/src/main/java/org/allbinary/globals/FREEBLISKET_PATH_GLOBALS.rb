@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.globals
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Globals
 
@@ -23,11 +25,11 @@ class FREEBLISKET_PATH_GLOBALS
     def jfields_org_allbinary_globals_FREEBLISKET_PATH_GLOBALS
         @INSTALLPATH = nil unless instance_variable_defined?(:@INSTALLPATH)
         @XSLPATH = nil unless instance_variable_defined?(:@XSLPATH)
-        @TEMPLATEPATH = "template" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s
-        @STYLEPATH = @TEMPLATEPATH + "style" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s
-        @THEMEPATH = @STYLEPATH + "theme" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s
-        @DBINITPATH = (PATH_GLOBALS.getInstance().INIT_PATH).to_s + "db" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s
-        @LINEDATAPATH = (PATH_GLOBALS.getInstance().INIT_PATH).to_s + "lineData" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s
+        @TEMPLATEPATH = "template" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text
+        @STYLEPATH = (@TEMPLATEPATH).java_text + "style" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text
+        @THEMEPATH = (@STYLEPATH).java_text + "theme" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text
+        @DBINITPATH = (PATH_GLOBALS.getInstance().INIT_PATH).java_text + "db" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text
+        @LINEDATAPATH = (PATH_GLOBALS.getInstance().INIT_PATH).java_text + "lineData" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text
         @CONFIGURATIONPATH = nil unless instance_variable_defined?(:@CONFIGURATIONPATH)
         @USERCONFIGURATIONPATH = nil unless instance_variable_defined?(:@USERCONFIGURATIONPATH)
         @CONTEXTCONFIGURATIONPATH = nil unless instance_variable_defined?(:@CONTEXTCONFIGURATIONPATH)

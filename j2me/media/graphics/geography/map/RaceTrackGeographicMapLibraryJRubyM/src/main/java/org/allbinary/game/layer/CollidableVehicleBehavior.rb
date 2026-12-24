@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -64,20 +66,20 @@ class CollidableVehicleBehavior < ::Org::Allbinary::Game::Layer::Special::Collid
         impactVelocityX = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()
         impactVelocityY = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled()
         if impactVelocityX != 0
-            @halfImpactVelocityX = (impactVelocityX >> 1)
+            @halfImpactVelocityX = ((impactVelocityX) >> ((1) & 63))
             ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(@halfImpactVelocityX)
             vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(@halfImpactVelocityX)
         else
         end
         if impactVelocityY != 0
-            @halfImpactVelocityY = (impactVelocityY >> 1)
+            @halfImpactVelocityY = ((impactVelocityY) >> ((1) & 63))
             ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().addlong(@halfImpactVelocityY)
             vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(@halfImpactVelocityY)
         else
         end
         self.collideFriction(ownerVehicleLayerInterface)
         self.collideFriction(vehiclePropertiesCompositeInterface)
-        @totalImpactVelocity = impactVelocityX + impactVelocityY
+        @totalImpactVelocity = ((jw = (impactVelocityX + impactVelocityY)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     java_overload :collideVehicle, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(VehiclePropertiesCompositeInterface)) end
     

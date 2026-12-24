@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.inventory.item
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityInterface"
 
@@ -72,13 +74,14 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     # throws Exception
     def getItems(storeFrontInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-            @logUtil.putF("Getting Items For: " + storeFrontInterface.getName(), self, "getItems")
+            @logUtil.putF("Getting Items For: " + (storeFrontInterface.getName()).java_text, self, "getItems")
         end
         itemVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         keysAndValues = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         itemHashMapVector = InventoryEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
         size = itemHashMapVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             itemHashMap = itemHashMapVector.get(i)
             if itemHashMap != nil
                 category = itemHashMap.get(@basicItemData.CATEGORY)
@@ -86,6 +89,7 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
                     itemVector.add(::Org::Allbinary::Business::User::Commerce::Inventory::Item::BasicItem.new(itemHashMap))
                 end
             end
+            i += 1
         end
         return itemVector
     end

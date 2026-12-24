@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/TagHelper"
@@ -54,7 +56,7 @@ class OrderItemsRequestHelper < TagHelper
             if newStatus == nil
                 newStatus = @status
             end
-            success = "Status successfully set to: " + newStatus
+            success = "Status successfully set to: " + (newStatus).java_text
             ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderItemsEntityFactory.getInstance().setStatus(@id, @groupId, newStatus)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "setOrderStatus(newStatus)")
@@ -72,7 +74,7 @@ class OrderItemsRequestHelper < TagHelper
 
     def setOrderStatus_j0()
         begin
-            success = "Status successfully set to: " + @status
+            success = "Status successfully set to: " + (@status).java_text
             ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderItemsEntityFactory.getInstance().setStatus(@id, @groupId, @status)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "setOrderStatus(newStatus)")

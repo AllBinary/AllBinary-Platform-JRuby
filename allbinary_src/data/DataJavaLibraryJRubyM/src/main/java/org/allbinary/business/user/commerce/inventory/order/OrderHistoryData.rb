@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.order
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Inventory; module Order
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.physics.velocity
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/physics/velocity/BasicVelocityInterface"
 
 module ::Org; module Allbinary; module Game; module Physics; module Velocity
@@ -114,21 +116,21 @@ class BasicVelocityProperties
     
 
     def setVelocity(magnitude, angle, otherAngle)
-        self.setVelocityi(magnitude, ((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), ((otherAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        self.setVelocityi(magnitude, ((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }), ((otherAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
     end
     java_overload :setVelocity, 3
     
 
     def addVelocity(magnitude, angle, otherAngle)
-        self.addVelocityi(magnitude, ((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), ((otherAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        self.addVelocityi(magnitude, ((angle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }), ((otherAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
     end
     java_overload :addVelocity, 3
     
 
     def setVelocityi(magnitude, angle, otherAngle)
-        xVector = (@axisMathVectorUtil.calculateX(magnitude, angle) / @velocityXBasicDecimal.getScaledFactorValue())
-        yVector = (@axisMathVectorUtil.calculateY(magnitude, angle) / @velocityYBasicDecimal.getScaledFactorValue())
-        zVector = (@axisMathVectorUtil.calculateZ(magnitude, otherAngle) / @velocityZBasicDecimal.getScaledFactorValue())
+        xVector = ((@axisMathVectorUtil.calculateX(magnitude, angle)).java_div(@velocityXBasicDecimal.getScaledFactorValue()))
+        yVector = ((@axisMathVectorUtil.calculateY(magnitude, angle)).java_div(@velocityYBasicDecimal.getScaledFactorValue()))
+        zVector = ((@axisMathVectorUtil.calculateZ(magnitude, otherAngle)).java_div(@velocityZBasicDecimal.getScaledFactorValue()))
         @velocityXBasicDecimal.setlong(xVector)
         @velocityYBasicDecimal.setlong(yVector)
         @velocityZBasicDecimal.setlong(zVector)
@@ -137,9 +139,9 @@ class BasicVelocityProperties
     
 
     def addVelocityi(magnitude, angle, otherAngle)
-        xVector = (@axisMathVectorUtil.calculateX(magnitude, angle) / @velocityXBasicDecimal.getScaledFactorValue())
-        yVector = (@axisMathVectorUtil.calculateY(magnitude, angle) / @velocityYBasicDecimal.getScaledFactorValue())
-        zVector = (@axisMathVectorUtil.calculateZ(magnitude, otherAngle) / @velocityZBasicDecimal.getScaledFactorValue())
+        xVector = ((@axisMathVectorUtil.calculateX(magnitude, angle)).java_div(@velocityXBasicDecimal.getScaledFactorValue()))
+        yVector = ((@axisMathVectorUtil.calculateY(magnitude, angle)).java_div(@velocityYBasicDecimal.getScaledFactorValue()))
+        zVector = ((@axisMathVectorUtil.calculateZ(magnitude, otherAngle)).java_div(@velocityZBasicDecimal.getScaledFactorValue()))
         @velocityXBasicDecimal.addlong(xVector)
         @velocityYBasicDecimal.addlong(yVector)
         @velocityZBasicDecimal.addlong(zVector)

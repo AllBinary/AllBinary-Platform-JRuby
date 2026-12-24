@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase"
 
 module ::Org; module Allbinary; module Game; module Media; module Graphics; module Geography; module Map; module Racetrack
@@ -50,10 +52,12 @@ class BasePathFinderGraphVisitor < ::Org::Allbinary::Media::Graphics::Geography:
     # throws Exception
     def fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
         startPathFindingNode = nil
-        (startPathFindingNodeList.size() - 1).step(0, -(1)) do |index|
+        index = ((((startPathFindingNodeList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             startPathFindingNode = startPathFindingNodeList.get(index)
             pathList.remove(startPathFindingNode.geographicMapCellPosition)
             pathList.addAt(0, startPathFindingNode.geographicMapCellPosition)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fixPath, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end

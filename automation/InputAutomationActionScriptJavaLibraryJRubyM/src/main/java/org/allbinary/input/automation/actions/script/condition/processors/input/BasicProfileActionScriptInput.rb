@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/input/automation/actions/script/condition/processors/BasicProfileActionScriptProcessor"
 require "org/allbinary/input/automation/actions/script/condition/processors/input/ProfileActionScriptInputInterface"
@@ -44,7 +46,7 @@ class BasicProfileActionScriptInput < ::Org::Allbinary::Input::Automation::Actio
     def jnew_org_allbinary_input_automation_actions_script_condition_processors_input_BasicProfileActionScriptInput_2(label, node)
         BasicProfileActionScriptInput.superclass.instance_method(:initialize).bind(self).call(label, node)
         jfields_org_allbinary_input_automation_actions_script_condition_processors_input_BasicProfileActionScriptInput
-        @logUtil.putF((@commonStrings.START).to_s + label, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF((@commonStrings.START).java_text + (label).java_text, self, @commonStrings.CONSTRUCTOR)
         actionNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(GenericProfileActionScriptInputData::TYPE, node.getChildNodes())
         inputTypeString = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(actionNode)
         timeNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData::DELAY, node.getChildNodes())
@@ -61,7 +63,7 @@ class BasicProfileActionScriptInput < ::Org::Allbinary::Input::Automation::Actio
     def jnew_org_allbinary_input_automation_actions_script_condition_processors_input_BasicProfileActionScriptInput_1(label)
         BasicProfileActionScriptInput.superclass.instance_method(:initialize).bind(self).call(label)
         jfields_org_allbinary_input_automation_actions_script_condition_processors_input_BasicProfileActionScriptInput
-        @logUtil.putF((@commonStrings.START).to_s + label, self, @commonStrings.CONSTRUCTOR)
+        @logUtil.putF((@commonStrings.START).java_text + (label).java_text, self, @commonStrings.CONSTRUCTOR)
         inputRobotFactory = ::Org::Allbinary::Input::Automation::Robot::InputRobotFactory.getInstance()
         hashtable = inputRobotFactory.get()
         set = hashtable.keySet()
@@ -87,7 +89,7 @@ class BasicProfileActionScriptInput < ::Org::Allbinary::Input::Automation::Actio
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         hashMap.put(GenericProfileActionScriptInputData::TYPE, self.getInputRobotInterface().getName())
         hashMap.put(GenericProfileActionScriptInputData::DELAY, (self.getTime()).to_s)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :BasicProfileActionScriptInput_toHashMap, 0

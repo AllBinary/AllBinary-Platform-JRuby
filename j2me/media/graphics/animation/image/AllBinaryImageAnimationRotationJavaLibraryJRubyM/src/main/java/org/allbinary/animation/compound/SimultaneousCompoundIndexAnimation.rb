@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.compound
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 
 module ::Org; module Allbinary; module Animation; module Compound
@@ -36,7 +38,7 @@ class SimultaneousCompoundIndexAnimation < ::Org::Allbinary::Animation::IndexedA
 
     def setFrame(frameIndex)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].setFrame(frameIndex)
         end
     end
@@ -64,7 +66,7 @@ class SimultaneousCompoundIndexAnimation < ::Org::Allbinary::Animation::IndexedA
 
     def previousFrame()
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].previousFrame()
         end
     end
@@ -74,7 +76,7 @@ class SimultaneousCompoundIndexAnimation < ::Org::Allbinary::Animation::IndexedA
     # throws Exception
     def nextFrame()
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].nextFrame()
         end
     end
@@ -94,7 +96,7 @@ class SimultaneousCompoundIndexAnimation < ::Org::Allbinary::Animation::IndexedA
 
     def paintXY(graphics, x, y)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].paintXY(graphics, x, y)
         end
     end
@@ -103,7 +105,7 @@ class SimultaneousCompoundIndexAnimation < ::Org::Allbinary::Animation::IndexedA
 
     def paintThreedXYZ(graphics, x, y, z)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z)
         end
     end
@@ -113,7 +115,7 @@ class SimultaneousCompoundIndexAnimation < ::Org::Allbinary::Animation::IndexedA
     # throws Exception
     def set(gl)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].set(gl)
         end
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.text
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 require "org/allbinary/game/input/event/RawKeyEventListener"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"

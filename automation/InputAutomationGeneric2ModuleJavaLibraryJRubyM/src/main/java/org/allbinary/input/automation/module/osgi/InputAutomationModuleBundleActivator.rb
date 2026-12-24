@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.osgi
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/osgi/framework/BundleActivator"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Osgi
@@ -55,7 +57,7 @@ class InputAutomationModuleBundleActivator
             end
             return inputAutomationConfigurationModuleChangeListener
         else
-            @logUtil.putF("No ServiceReference: " + ::Bundle::Input::Automation::ModulePackage::Configuration::InputAutomationConfigurationModuleChangeListener.java_name, self, "addModules")
+            @logUtil.putF("No ServiceReference: " + (::Bundle::Input::Automation::ModulePackage::Configuration::InputAutomationConfigurationModuleChangeListener.java_name).java_text, self, "addModules")
             return nil
         end
     end
@@ -67,9 +69,11 @@ class InputAutomationModuleBundleActivator
             @logUtil.putF(@commonStrings.START, self, "addModules")
             inputAutomationConfigurationModuleChangeListener = self.getInputAutomationConfigurationModuleChangeListener(context)
             if inputAutomationConfigurationModuleChangeListener != nil
-                (0...self.getInputAutomationModuleInterface().length).each do |index|
+                index = 0
+                while index < self.getInputAutomationModuleInterface().length
                     inputAutomationConfigurationModuleChangeEvent = ::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationUtil.getChangeEvent(self.getInputAutomationModuleInterface()[index])
                     inputAutomationConfigurationModuleChangeListener.onAdd(inputAutomationConfigurationModuleChangeEvent)
+                    index += 1
                 end
             end
         rescue StandardError => e
@@ -91,9 +95,11 @@ class InputAutomationModuleBundleActivator
             @logUtil.putF(@commonStrings.START, self, "removeModules")
             inputAutomationConfigurationModuleChangeListener = self.getInputAutomationConfigurationModuleChangeListener(context)
             if inputAutomationConfigurationModuleChangeListener != nil
-                (0...self.getInputAutomationModuleInterface().length).each do |index|
+                index = 0
+                while index < self.getInputAutomationModuleInterface().length
                     inputAutomationConfigurationModuleChangeEvent = ::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationUtil.getChangeEvent(self.getInputAutomationModuleInterface()[index])
                     inputAutomationConfigurationModuleChangeListener.onRemove(inputAutomationConfigurationModuleChangeEvent)
+                    index += 1
                 end
             end
         rescue StandardError => e

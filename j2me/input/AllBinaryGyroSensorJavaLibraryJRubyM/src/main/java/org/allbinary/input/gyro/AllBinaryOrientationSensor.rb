@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.gyro
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/AllBinarySensor"
 
 module ::Org; module Allbinary; module Input; module Gyro

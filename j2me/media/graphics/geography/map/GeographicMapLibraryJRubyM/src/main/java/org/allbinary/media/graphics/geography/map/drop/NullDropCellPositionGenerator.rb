@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.drop
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Drop

@@ -6,6 +6,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/io/IOException"
 # require "javax/imageio/IIOImage"
@@ -44,7 +46,7 @@ class ImagePersistanceUtil
             fileOutputStream.flush()
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(fileOutputStream)
         end
-        @logUtil.putF("Wrote Image: " + (file.getAbsolutePath()).to_s, self, @commonStrings.SAVE)
+        @logUtil.putF("Wrote Image: " + (file.getAbsolutePath()).java_text, self, @commonStrings.SAVE)
     end
     
 
@@ -69,7 +71,7 @@ class ImagePersistanceUtil
             iwp.setCompressionMode(ImageWriteParam::MODE_EXPLICIT)
             iwp.setCompressionQuality(0.95)
             writer.write(nil, IIOImage.new(bufferedImage, nil, nil), iwp)
-            @logUtil.putF("Wrote Image: " + (file.getAbsolutePath()).to_s, self, @commonStrings.SAVE)
+            @logUtil.putF("Wrote Image: " + (file.getAbsolutePath()).java_text, self, @commonStrings.SAVE)
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.SAVE, e)
         ensure

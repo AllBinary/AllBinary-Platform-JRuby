@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison
@@ -32,14 +34,17 @@ class ChangedPixelsUtil
         bufferedImageCacheables = Array.new(2, nil)
         bufferedImageInfo = ::Org::Allbinary::Media::Image::Cache::BufferedImageInfoFactory.getInstance(imageComparisonInfo.imageWidth, imageComparisonInfo.imageHeight, originalBufferedImage.getType())
         poolInterface = ::Org::Allbinary::Media::Image::Cache::BufferedImagePoolSingleton.getInstance()
-        (0...bufferedImageCacheables.length).each do |index|
+        index = 0
+        while index < bufferedImageCacheables.length
             bufferedImageCacheable = poolInterface.remove(bufferedImageInfo)
             bufferedImageCacheables[index] = bufferedImageCacheable
             bufferedImageCacheables[index].getBufferedImage().setRGB(START_X, START_Y, bufferedImageInfo.getWidth(), bufferedImageInfo.getHeight(), CLEAR_INT_ARRAY, OFFSET, SCAN_SIZE)
+            index += 1
         end
         vector = imageComparisonInfo.getNonMatchingPixelVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             pixelDelta = vector.get(index)
             if pixelDelta.getColorDelta() == nil
                 print("ColorDelta")
@@ -47,6 +52,7 @@ class ChangedPixelsUtil
             end
             bufferedImageCacheables[0].getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb1())
             bufferedImageCacheables[1].getBufferedImage().setRGB(pixelDelta.getPoint().getX(), pixelDelta.getPoint().getY(), pixelDelta.getColorDelta().getRgb2())
+            index += 1
         end
         return bufferedImageCacheables
     end

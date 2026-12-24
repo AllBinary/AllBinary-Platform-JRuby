@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.time
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module TimePackage
 
@@ -60,7 +62,7 @@ class TimeUtil
         time = @@jfields_org_allbinary_time_TimeUtil_calendar.getTimeInMillis()
         self.setExpirationCalendar(@@jfields_org_allbinary_time_TimeUtil_calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
         timeDelta = @@jfields_org_allbinary_time_TimeUtil_calendar.getTimeInMillis()
-        return timeDelta - time
+        return ((jw = (timeDelta - time)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
 
     def self.instance()

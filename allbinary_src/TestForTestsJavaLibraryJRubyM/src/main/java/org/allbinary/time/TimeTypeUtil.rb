@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.time
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/TimeZone"
 
 module ::Org; module Allbinary; module TimePackage

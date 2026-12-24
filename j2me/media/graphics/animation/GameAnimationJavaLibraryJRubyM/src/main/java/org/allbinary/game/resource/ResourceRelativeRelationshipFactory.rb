@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.resource
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Resource

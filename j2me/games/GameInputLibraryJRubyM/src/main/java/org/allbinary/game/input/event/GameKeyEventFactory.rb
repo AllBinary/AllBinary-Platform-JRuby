@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.event
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
 
@@ -46,9 +48,9 @@ class GameKeyEventFactory
         nullUtil = ::Org::Allbinary::Logic::NullUtil.getInstance()
         size = ::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX
         index = @MAX_SOURCES
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             index2 = size
-            while (index2 -= 1) >= 0
+            while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 @ARRAY[index][index2] = GameKeyEvent.createEvent(nullUtil.NULL_OBJECT, index, index2)
             end
         end

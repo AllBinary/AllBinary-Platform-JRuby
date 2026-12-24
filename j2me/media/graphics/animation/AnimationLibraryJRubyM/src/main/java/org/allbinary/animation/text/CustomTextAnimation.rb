@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.text
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/text/TextAnimation"
 require "org/allbinary/animation/text/TextInterface"
 
@@ -57,7 +59,7 @@ class CustomTextAnimation < TextAnimation
             raise RuntimeError.new()
         end
         @hasChanged = true
-        @font = ::Javax::Microedition::Lcdui::Font.getFont(::Javax::Microedition::Lcdui::Font::FACE_SYSTEM, ::Javax::Microedition::Lcdui::Font::STYLE_PLAIN, (((@fontSize).to_f * scaleX)).to_i)
+        @font = ::Javax::Microedition::Lcdui::Font.getFont(::Javax::Microedition::Lcdui::Font::FACE_SYSTEM, ::Javax::Microedition::Lcdui::Font::STYLE_PLAIN, (((@fontSize).to_f * scaleX)).java_d2i)
     end
     java_overload :setScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     

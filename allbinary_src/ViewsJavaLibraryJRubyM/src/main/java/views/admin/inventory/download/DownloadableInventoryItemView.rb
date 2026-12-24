@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.inventory.download
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/logic/communication/http/request/RequestMapInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
@@ -108,7 +110,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
-        @logUtil.putF("FileName: " + fileName, self, "processFile()")
+        @logUtil.putF("FileName: " + (fileName).java_text, self, "processFile()")
         file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(stringBuffer.to_s)
         @logUtil.putF(file.getPath(), self, "processFiles()")
         file.createNewFile()
@@ -125,7 +127,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(fullPath)
         stringBuffer.append(fileName)
-        @logUtil.putF("FileName: " + fileName, self, "unzip()")
+        @logUtil.putF("FileName: " + (fileName).java_text, self, "unzip()")
         file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(stringBuffer.to_s)
         @logUtil.putF(file.getPath(), self, "unzip()")
         ::Org::Allbinary::Logic::Io::FilePackage::Zip::ZipFileUtil.getInstance().unzip(fullPath, file, fileName)

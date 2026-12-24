@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -34,7 +36,7 @@ class ImageRotationUtil
             htmlImage = image
             canvasImage = htmlImage.getImage()
             canvasSurface = htmlImage.getCanvasSurface(canvasImage)
-            canvasSurface.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
+            canvasSurface.translate((originalImage.getWidth()).java_div(2), (originalImage.getHeight()).java_div(2))
             image2 = self.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
             self.drawImage(originalImage, image, canvasSurface)
             return image2
@@ -46,9 +48,9 @@ class ImageRotationUtil
 
     def rotateImageCanvasSurfaceClear(originalImage, image, canvasSurface, totalAngle)
         if image.isMutable()
-            canvasSurface.translate(-originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
+            canvasSurface.translate((-originalImage.getWidth()).java_div(2), (-originalImage.getHeight()).java_div(2))
             canvasSurface.clear()
-            canvasSurface.translate(originalImage.getWidth() / 2, originalImage.getHeight() / 2)
+            canvasSurface.translate((originalImage.getWidth()).java_div(2), (originalImage.getHeight()).java_div(2))
             return self.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
         else
             return nil
@@ -58,7 +60,7 @@ class ImageRotationUtil
 
     def rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
         if image.isMutable()
-            canvasSurface.rotate((((totalAngle) * Math::PI / 180)).to_f)
+            canvasSurface.rotate(((totalAngle) * Math::PI / 180))
             return image
         else
             return nil
@@ -75,7 +77,7 @@ class ImageRotationUtil
             originalHTMLImage = originalImage
             originalPlayNImage = originalHTMLImage.getImage()
         end
-        canvasSurface.drawImage(originalPlayNImage, -originalImage.getWidth() / 2, -originalImage.getHeight() / 2)
+        canvasSurface.drawImage(originalPlayNImage, (-originalImage.getWidth()).java_div(2), (-originalImage.getHeight()).java_div(2))
     end
     
 
@@ -125,10 +127,8 @@ module ::Org; module Microemu; module Device; module Playn; autoload :PlaynImmut
 module ::Org; module Microemu; module Device; module Playn; autoload :PlaynMutableImage, "org/microemu/device/playn/PlaynMutableImage" unless const_defined?(:PlaynMutableImage, false); end; end; end; end
 module ::Playn; module Core; autoload :CanvasImage, "playn/core/CanvasImage" unless const_defined?(:CanvasImage, false); end; end
 module ::Playn; module Core; autoload :CanvasSurface, "playn/core/CanvasSurface" unless const_defined?(:CanvasSurface, false); end; end
+module ::Playn; module Core; autoload :CoreImage, "playn/core/CoreImage" unless const_defined?(:CoreImage, false); end; end
 autoload :ImageCreationUtil, "org/allbinary/media/image/ImageCreationUtil" unless const_defined?(:ImageCreationUtil, false)
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
 
 begin
     ImageRotationUtil.java_static_fields

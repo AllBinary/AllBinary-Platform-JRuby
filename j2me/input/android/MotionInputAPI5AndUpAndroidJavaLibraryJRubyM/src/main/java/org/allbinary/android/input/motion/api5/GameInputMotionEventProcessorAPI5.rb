@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.motion.api5
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion; module Api5
@@ -44,8 +46,10 @@ class GameInputMotionEventProcessorAPI5 < ::Org::Allbinary::Android::Input::Moti
         size = GameInputMotionInfoAPI5.getInstance().MAX_POINTERS
         @motionRecognizerArray = Array.new(size, nil)
         @TOTAL_MINUS_ONE = size
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @motionRecognizerArray[index] = ::Org::Allbinary::Input::Motion::AllMotionRecognizer.new()
+            index += 1
         end
     end
     
@@ -53,7 +57,7 @@ class GameInputMotionEventProcessorAPI5 < ::Org::Allbinary::Android::Input::Moti
     def isValid(pointerId)
         if pointerId > @TOTAL_MINUS_ONE
             message = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "
-            ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(message + (pointerId).to_s, self)
+            ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log((message).java_text + (pointerId).to_s, self)
             return false
         else
             return true
@@ -70,38 +74,44 @@ class GameInputMotionEventProcessorAPI5 < ::Org::Allbinary::Android::Input::Moti
                 total = motionEvent.getPointerCount()
             else
                 message = "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): "
-                ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(message + (motionEvent.getPointerCount()).to_s, self)
+                ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log((message).java_text + (motionEvent.getPointerCount()).java_text, self)
             end
-            totalMinusOne = total - 1
+            totalMinusOne = ((((total - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if action == ::Android::View::MotionEvent::ACTION_DOWN
-                (totalMinusOne).step(0, -(1)) do |pointerIndex|
+                pointerIndex = totalMinusOne
+                while pointerIndex >= 0
                     pointerId = motionEvent.getPointerId(pointerIndex)
                     if self.isValid(pointerId)
                         scalableListener = @displayInfo.getScalableListener()
-                        x = ((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                        y = ((((motionEvent.getY(pointerIndex) - @displayInfo.getTop()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        x = (((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+                        y = (((((motionEvent.getY(pointerIndex) - @displayInfo.getTop())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                         @motionRecognizerArray[pointerId].processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     end
+                    pointerIndex = ((((pointerIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             elsif action == ::Android::View::MotionEvent::ACTION_UP || action == ::Android::View::MotionEvent::ACTION_CANCEL
-                (totalMinusOne).step(0, -(1)) do |pointerIndex|
+                pointerIndex = totalMinusOne
+                while pointerIndex >= 0
                     pointerId = motionEvent.getPointerId(pointerIndex)
                     if self.isValid(pointerId)
                         scalableListener = @displayInfo.getScalableListener()
-                        x = ((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                        y = ((((motionEvent.getY(pointerIndex) - @displayInfo.getTop()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        x = (((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+                        y = (((((motionEvent.getY(pointerIndex) - @displayInfo.getTop())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                         @motionRecognizerArray[pointerId].processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     end
+                    pointerIndex = ((((pointerIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             elsif action == ::Android::View::MotionEvent::ACTION_MOVE
-                (totalMinusOne).step(0, -(1)) do |pointerIndex|
+                pointerIndex = totalMinusOne
+                while pointerIndex >= 0
                     pointerId = motionEvent.getPointerId(pointerIndex)
                     if self.isValid(pointerId)
                         scalableListener = @displayInfo.getScalableListener()
-                        x = ((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-                        y = ((((motionEvent.getY(pointerIndex) - @displayInfo.getTop()) / scalableListener.getRatio(@displayInfo.getRatio()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                        x = (((((motionEvent.getX(pointerIndex) - @displayInfo.getLeft())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+                        y = (((((motionEvent.getY(pointerIndex) - @displayInfo.getTop())).java_div(scalableListener.getRatio(@displayInfo.getRatio())))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                         @motionRecognizerArray[pointerId].processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0)
                     end
+                    pointerIndex = ((((pointerIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             end
         rescue StandardError => e

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.string.regex.replace
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage; module Regex; module Replace
 
@@ -75,7 +77,8 @@ class Replace
         values = nil
         keyArray = @j2seUtil.getHashMapAsArray(@hashMap)
         size = keyArray.length
-        (0...size).each do |index2|
+        index2 = 0
+        while index2 < size
             keys = keyArray[index2]
             values = @hashMap.get(keys)
             foundTotal = 0
@@ -87,12 +90,12 @@ class Replace
             while index < replace.length
                 begin_ = (replace.index(keys[0], index) || -1)
                 if begin_ != -1
-                    foundTotal += 1
-                    if foundTotal % 100 == 0
-                        puts(@FOUND_KEY + (foundTotal).to_s)
+                    foundTotal = ((jw = (foundTotal + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                    if (foundTotal).remainder(100) == 0
+                        puts((@FOUND_KEY).java_text + (foundTotal).to_s)
                     end
                     nextKey = keys[0]
-                    end_ = begin_ + nextKey.length
+                    end_ = ((((begin_ + nextKey.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     newStringBuffer.delete(0, newStringBuffer.length())
                     newStringBuffer.append(replace[0...begin_])
                     newStringBuffer.append(values[0])
@@ -103,7 +106,7 @@ class Replace
                         nextSecondKey = keys[1]
                         begin2 = (replace.index(nextSecondKey, index) || -1)
                         if begin2 != -1
-                            end2 = begin2 + nextSecondKey.length
+                            end2 = ((((begin2 + nextSecondKey.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             newStringBuffer.delete(0, newStringBuffer.length())
                             newStringBuffer.append(replace[0...begin2])
                             newStringBuffer.append(values[1])
@@ -112,7 +115,7 @@ class Replace
                             replace = newStringBuffer.to_s
                         end
                     end
-                    totalNumberOfReplaces += 1
+                    totalNumberOfReplaces = ((((totalNumberOfReplaces + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if total != (-2147483648) && totalNumberOfReplaces >= total
                         break
                     end
@@ -120,6 +123,7 @@ class Replace
                     break
                 end
             end
+            index2 += 1
         end
         if totalNumberOfReplaces > 0
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().REPLACE)
@@ -137,7 +141,8 @@ class Replace
         value = nil
         keyArray = @j2seUtil.getHashMapAsArray(@hashMap)
         size = keyArray.length
-        (0...size).each do |index2|
+        index2 = 0
+        while index2 < size
             key = keyArray[index2]
             value = @hashMap.get(key)
             index = 0
@@ -145,19 +150,20 @@ class Replace
                 newStringBuffer.delete(0, newStringBuffer.length())
                 begin_ = (replace.index(key, index) || -1)
                 if begin_ != -1
-                    puts(@FOUND_KEY)
-                    end_ = (replace.index("\n", begin_ + key.length) || -1) + 1
+                    puts((@FOUND_KEY).java_text)
+                    end_ = (replace.index("\n", ((((begin_ + key.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) || -1) + 1
                     if end_ >= 0
                         newStringBuffer.append(replace[0...begin_])
                         index = newStringBuffer.length()
                         newStringBuffer.append(replace[end_...replace.length])
                         replace = newStringBuffer.to_s
-                        totalNumberOfReplaces += 1
+                        totalNumberOfReplaces = ((((totalNumberOfReplaces + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     end
                 else
                     break
                 end
             end
+            index2 += 1
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().REPLACE)
             @logUtil.putF("Total Number Of Replaces: " + (totalNumberOfReplaces).to_s, self, @ALL)
@@ -174,12 +180,12 @@ class Replace
             ::Org::Allbinary::Globals::URLGLOBALS.init(appUrlGlobals)
             testString = "\"super gun\" big tank \"goodgunriflegun"
             replace = Replace.new("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")
-            puts("Old String: " + testString)
+            puts("Old String: " + (testString).java_text)
             testString = replace.all(testString)
-            puts("New String: " + testString)
+            puts("New String: " + (testString).java_text)
             replaceCat = Replace.new("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", stringUtil.EMPTY_STRING)
             testString = replaceCat.all(testString)
-            puts("New String: " + testString)
+            puts("New String: " + (testString).java_text)
         rescue StandardError => e
         end
     end

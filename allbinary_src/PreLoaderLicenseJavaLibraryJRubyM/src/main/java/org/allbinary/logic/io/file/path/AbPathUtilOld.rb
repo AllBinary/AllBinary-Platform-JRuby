@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file.path
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Path
 
@@ -56,10 +57,10 @@ class AbPathUtilOld
         if filePath.length < MIN
             raise StandardError.new("Could not be a file path since its less that 4 characters")
         end
-        beginIndex = filePath.length - MIN
-        extension = filePath[beginIndex + 1..]
+        beginIndex = ((((filePath.length - MIN) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        extension = filePath[((((beginIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("FileExtension: " + extension, self, "getExtension()")
+            @logUtil.putF("FileExtension: " + (extension).java_text, self, "getExtension()")
         end
         return extension
     end
@@ -93,10 +94,10 @@ class AbPathUtilOld
         if filePath.length < MIN
             raise StandardError.new("Could not be a file path since its less that 4 characters")
         end
-        endIndex = filePath.length - MIN
+        endIndex = ((((filePath.length - MIN) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         pathWithoutExtension = filePath[0...endIndex]
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("FileWithoutExtension: " + pathWithoutExtension, self, "getWithoutExtension()")
+            @logUtil.putF("FileWithoutExtension: " + (pathWithoutExtension).java_text, self, "getWithoutExtension()")
         end
         return pathWithoutExtension
     end
@@ -136,7 +137,7 @@ class AbPathUtilOld
         if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(path)
             return false
         end
-        if path[path.length - 1] == @abPathData.SEPARATORCHAR
+        if path[((((path.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == @abPathData.SEPARATORCHAR
             return true
         else
             return false
@@ -146,7 +147,7 @@ class AbPathUtilOld
 
     def adjustStart(path)
         if !(self.isValidStart(path))
-            path = (@abPathData.SEPARATOR).to_s + path
+            path = (@abPathData.SEPARATOR).java_text + (path).java_text
         end
         return path
     end
@@ -154,7 +155,7 @@ class AbPathUtilOld
 
     def adjustEnd(path)
         if !(self.isValidEnd(path))
-            path = path + (@abPathData.SEPARATOR).to_s
+            path = (path).java_text + (@abPathData.SEPARATOR).java_text
         end
         return path
     end
@@ -180,11 +181,11 @@ class AbPathUtilOld
         if endIndex < 0
             return categoryPath
         end
-        if categoryPath.length == endIndex + 1
+        if categoryPath.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             categoryName = categoryPath[0...endIndex]
             return self.getNameFromPath(categoryName)
         else
-            categoryName = categoryPath[endIndex + 1..]
+            categoryName = categoryPath[((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
             return categoryName
         end
         end
@@ -201,8 +202,8 @@ class AbPathUtilOld
         if endIndex < 0
             return ::Org::Allbinary::Logic::Io::Path::AbPath.createAbPath()
         end
-        if categoryPath.length == endIndex + 1
-            return self.removeNameFromPath(categoryPath[0...endIndex - 1])
+        if categoryPath.length == ((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            return self.removeNameFromPath(categoryPath[0...((((endIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
         else
             categoryName = categoryPath[0...endIndex]
             return ::Org::Allbinary::Logic::Io::Path::AbPath.new(categoryName, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)

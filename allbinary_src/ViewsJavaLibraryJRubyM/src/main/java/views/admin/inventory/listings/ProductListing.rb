@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.inventory.listings
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "views/admin/inventory/listings/ProductListingInterface"
 
@@ -52,10 +54,12 @@ class ProductListing
         keywords = inventoryColumnUtil.getColumnWhereLike(@inventory, storeFront.getCategoryPath(), @basicItemData.KEYWORDS)
         subStoreVector = storeFront.getSubStores()
         size = subStoreVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             subStore = subStoreVector.get(index)
-            substoreKeywords = inventoryColumnUtil.getColumnWhereLike(@inventory, (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s + subStore, @basicItemData.CATEGORY)
+            substoreKeywords = inventoryColumnUtil.getColumnWhereLike(@inventory, (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text + (subStore).java_text, @basicItemData.CATEGORY)
             keywords.addAllList(substoreKeywords)
+            index += 1
         end
         uniqueTokens = ::Org::Allbinary::Logic::StringPackage::Tokens::UniqueTokens.new()
         keywordHashSet = uniqueTokens.getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
@@ -67,7 +71,7 @@ class ProductListing
     # throws Exception
     def savePage(file, data)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)
-            @logUtil.putF("Creating File: " + file, self, "generateAll()")
+            @logUtil.putF("Creating File: " + (file).java_text, self, "generateAll()")
         end
         newFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(file)
         if newFile.exists()
@@ -83,7 +87,7 @@ class ProductListing
                 @logUtil.putF("Wrote Total Bytes: " + (newFile.length()).to_s, self, "generateAll()")
             end
         else
-            raise StandardError.new("Could Not Create: " + file)
+            raise StandardError.new("Could Not Create: " + (file).java_text)
         end
     end
     java_overload :savePage, 2
@@ -103,7 +107,8 @@ class ProductListing
         abeClientInformation = ::Org::Allbinary::Logic::System::Security::Licensing::ServiceClientInformationInterfaceFactory.getInstance()
         inventorySearchUtil = ::Views::Generic::Inventory::InventorySearchUtil.getInstance()
         productListingPages = inventorySearchUtil.search(abeClientInformation, @searchRequest, vector)
-        (0...productListingPages.length).each do |index|
+        index = 0
+        while index < productListingPages.length
             if productListingPages[index] == nil
                 break
             end
@@ -114,7 +119,7 @@ class ProductListing
             if index > 0
                 indexStr = index.to_s
             end
-            keywordFilenameHashMap.put(keywordData, pageName + indexStr)
+            keywordFilenameHashMap.put(keywordData, (pageName).java_text + (indexStr).java_text)
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append(staticPath.to_s)
             stringBuffer.append(pageName)
@@ -123,9 +128,10 @@ class ProductListing
             stringBuffer.append(::Org::Allbinary::Logic::Io::InputOutputTypeData.getInstance().DEFAULT)
             file = stringBuffer.to_s
             if !(@directory.create(staticPath))
-                raise StandardError.new("Could Not Create Directory: " + (staticPath).to_s)
+                raise StandardError.new("Could Not Create Directory: " + (staticPath).java_text)
             end
             self.savePage(file, productListingPages[index])
+            index += 1
         end
     end
     java_overload :create, 4
@@ -135,7 +141,8 @@ class ProductListing
         keywordHashSet = keywordFilenameHashMap.keySet()
         keywordArray = keywordHashSet.toArray()
         size = keywordArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             insertVector = ::Org::Allbinary::Util::BasicArrayListD.new()
             keywordData = keywordArray[index]
             fileName = keywordFilenameHashMap.get(keywordData)
@@ -143,6 +150,7 @@ class ProductListing
             insertVector.add(keywordData)
             insertVector.add(fileName)
             @staticPages.insert(insertVector)
+            index += 1
         end
     end
     java_overload :addStaticPageInfoToDatabase, 2
@@ -159,7 +167,7 @@ class ProductListing
             stringBuffer.append(storeFront.getStaticPath())
             staticPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)
-                @logUtil.putF("Store Static Pages Path: " + (staticPath).to_s, self, "generateAll()")
+                @logUtil.putF("Store Static Pages Path: " + (staticPath).java_text, self, "generateAll()")
             end
             keywordHashSet = self.getHashSet(storeFront)
             keywordArray = keywordHashSet.toArray()
@@ -174,11 +182,13 @@ class ProductListing
             end
             inventorySearchUtil = ::Views::Generic::Inventory::InventorySearchUtil.getInstance()
             vector = inventorySearchUtil.getBasicItemIdColumn(@searchRequest)
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 keywordData = keywordArray[index]
                 if keywordData.length > 1
                     self.create(keywordData, keywordFilenameHashMap, vector, staticPath)
                 end
+                index += 1
             end
             self.addStaticPageInfoToDatabase(storeFront, keywordFilenameHashMap)
             stringBuffer.delete(0, stringBuffer.length())
@@ -206,11 +216,13 @@ class ProductListing
                 else
                     storeFrontVector = @storeFronts.getStoreFrontNames()
                     size = storeFrontVector.size()
-                    (0...size).each do |index|
+                    index = 0
+                    while index < size
                         storeName = storeFrontVector.get(index)
                         @searchRequest.setStoreFront(@storeFronts.getStoreFrontInterface(storeName))
                         stringBuffer.append(self.generateAll())
                         stringBuffer.append("<br />")
+                        index += 1
                     end
                 end
             else

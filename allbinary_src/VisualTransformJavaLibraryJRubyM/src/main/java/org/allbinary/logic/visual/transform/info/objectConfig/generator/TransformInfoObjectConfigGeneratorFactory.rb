@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGeneratorFactoryInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info; module ObjectConfig; module Generator
@@ -43,7 +45,7 @@ class TransformInfoObjectConfigGeneratorFactory
         type = transformInfoInterface.getObjectConfigInterface().getOutputTypeName()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-            @logUtil.putF("Generating Instance for type: " + type, self, commonStrings.GET_INSTANCE)
+            @logUtil.putF("Generating Instance for type: " + (type).java_text, self, commonStrings.GET_INSTANCE)
         end
         if type == nil || (type <=> ::Org::Allbinary::Logic::Io::InputOutputTypeData.getInstance().RESPONSE) == 0 || transformInfoInterface.isChild()
             return BasicGenerator.new()

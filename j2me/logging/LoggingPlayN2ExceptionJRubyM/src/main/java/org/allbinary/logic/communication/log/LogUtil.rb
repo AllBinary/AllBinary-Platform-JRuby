@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -59,14 +61,14 @@ class LogUtil
         end
         message = @logFormatUtil.getS(className, functionName, specialMessage)
         playN = ::Playn::Core::PlayN.getInstance()
-        playN.log().debug(@LOG_SUCCESS + message)
+        playN.log().debug((@LOG_SUCCESS).java_text + (message).java_text)
     end
     
 
     def putFS(specialMessage, className, functionName)
         message = @logFormatUtil.getS(className, functionName, specialMessage)
         playN = ::Playn::Core::PlayN.getInstance()
-        playN.log().debug(@LOG_SUCCESS + message)
+        playN.log().debug((@LOG_SUCCESS).java_text + (message).java_text)
     end
     
 
@@ -78,9 +80,9 @@ class LogUtil
         message = @logFormatUtil.get(className, functionName, specialMessage, exception)
         playN = ::Playn::Core::PlayN.getInstance()
         if exception != nil
-            playN.log().error(@LOG_SUCCESS + message, exception)
+            playN.log().error((@LOG_SUCCESS).java_text + (message).java_text, exception)
         else
-            playN.log().debug(@LOG_SUCCESS + message)
+            playN.log().debug((@LOG_SUCCESS).java_text + (message).java_text)
         end
     end
 

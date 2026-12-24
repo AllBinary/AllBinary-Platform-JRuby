@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.tools
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools
 
@@ -26,11 +28,11 @@ class MouseStrings
         @MOUSE_CLICKED = "mouseClicked"
         @MOUSE_DRAGGED = "mouseDragged"
         @MOUSE_MOVED = "mouseMoved"
-        @MOUSE_PRESSED_LABEL = "MousePressed" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).to_s
-        @MOUSE_RELEASED_LABEL = "MouseReleased" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).to_s
-        @MOUSE_CLICKED_LABEL = "MouseClicked" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).to_s
-        @MOUSE_DRAGGED_LABEL = "MouseDragged" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).to_s
-        @MOUSE_MOVED_LABEL = "MouseMoved" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).to_s
+        @MOUSE_PRESSED_LABEL = "MousePressed" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).java_text
+        @MOUSE_RELEASED_LABEL = "MouseReleased" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).java_text
+        @MOUSE_CLICKED_LABEL = "MouseClicked" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).java_text
+        @MOUSE_DRAGGED_LABEL = "MouseDragged" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).java_text
+        @MOUSE_MOVED_LABEL = "MouseMoved" + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).java_text
     end
 
     def initialize

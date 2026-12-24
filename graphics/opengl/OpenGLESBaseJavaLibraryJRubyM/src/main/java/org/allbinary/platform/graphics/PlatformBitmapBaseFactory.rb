@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.platform.graphics
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Platform; module Graphics
 

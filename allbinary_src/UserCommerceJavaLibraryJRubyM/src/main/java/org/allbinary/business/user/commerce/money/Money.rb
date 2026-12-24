@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money
 
@@ -81,7 +83,7 @@ class Money
     
 
     def add_j1_2(usDollarStr)
-        @units = @units.to_i + convertUsdToUnits(usDollarStr)
+        @units = ((jw = (@units.to_i + convertUsdToUnits(usDollarStr))) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
 
     def add(*java_overload_args)
@@ -96,17 +98,17 @@ class Money
     
 
     def subtract(usDollarStr)
-        @units = @units.to_i - convertUsdToUnits(usDollarStr)
+        @units = ((jw = (@units.to_i - convertUsdToUnits(usDollarStr))) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     
 
     def multiply_j1_1(multiplier)
-        @units = @units.to_i * multiplier.to_f.to_i
+        @units = (@units.to_i).to_f * multiplier.to_f.to_i
     end
     
 
     def multiply_j1_2(multiplier)
-        @units = @units.to_i * multiplier
+        @units = ((jw = (@units.to_i * multiplier)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
 
     def multiply(*java_overload_args)
@@ -123,8 +125,8 @@ class Money
     def convertUnitsTo(currency)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         if (currency <=> @DEFAULT_CURRENCY) == 0
-            dollar = @units.to_i / 100
-            cents = @units.to_i - (dollar * 100)
+            dollar = (@units.to_i).java_div(100)
+            cents = ((jw = (@units.to_i - (dollar * 100))) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
             stringBuffer.append(dollar.to_s)
             stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP)
             if cents < 10
@@ -147,10 +149,10 @@ class Money
             centsStr = "00"
         else
             dollarStr = String.new(usDollarStr[0...index])
-            centsStr = String.new(usDollarStr[index + 1..])
+            centsStr = String.new(usDollarStr[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..])
         end
-        localUnit = dollarStr.to_i * 100.to_i
-        localUnit += centsStr.to_i
+        localUnit = ((jw = (dollarStr.to_i * 100)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808).to_i
+        localUnit = ((jw = (localUnit + centsStr.to_i)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         return localUnit
     end
     

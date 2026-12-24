@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.android
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Android
 
@@ -21,7 +23,7 @@ class AndroidInfoFactory
     attr_accessor :version
 
     def jfields_org_allbinary_android_AndroidInfoFactory
-        @version = Integer(::Android::Os::Build::VERSION.SDK)
+        @version = Integer(::Android::Os::Build::VERSION.SDK, 10)
     end
 
     def initialize

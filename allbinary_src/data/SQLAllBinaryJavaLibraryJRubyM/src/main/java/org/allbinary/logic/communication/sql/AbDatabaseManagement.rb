@@ -6,7 +6,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.sql
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/net/InetAddress"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 
@@ -104,7 +106,7 @@ class AbDatabaseManagement < AbSqlBean
             end
             return true
         rescue StandardError => e
-            @logUtil.put(@UNABLE_TO_CREATE_USER + userName, self, @METHOD_ADD_USER, e)
+            @logUtil.put((@UNABLE_TO_CREATE_USER).java_text + (userName).java_text, self, @METHOD_ADD_USER, e)
             return false
         end
     end
@@ -120,13 +122,13 @@ class AbDatabaseManagement < AbSqlBean
 
     def addDb(db)
         begin
-            sqlStatement = (@sqlStrings.CREATE_DATABASE).to_s + db
+            sqlStatement = (@sqlStrings.CREATE_DATABASE).java_text + (db).java_text
             @sqlCommandLog.append(sqlStatement)
             @sqlCommandLog.append(@commonSeps.NEW_LINE)
             AbDatabaseManagement.superclass.java_super_method(:executeSQLStatement, 1).bind(self).call(sqlStatement)
             return true
         rescue StandardError => e
-            @logUtil.put(@UNABLE_TO_CREATE_DATABASE + db, self, @METHOD_ADD_DB, e)
+            @logUtil.put((@UNABLE_TO_CREATE_DATABASE).java_text + (db).java_text, self, @METHOD_ADD_DB, e)
             return false
         end
     end

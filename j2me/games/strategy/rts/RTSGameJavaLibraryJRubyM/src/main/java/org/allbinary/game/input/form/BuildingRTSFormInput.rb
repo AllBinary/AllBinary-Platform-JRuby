@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/form/RTSFormInput"
 
 module ::Org; module Allbinary; module Game; module Input; module Form
@@ -161,7 +163,8 @@ class BuildingRTSFormInput < RTSFormInput
             return false
         end
         geographicMapCellType = nil
-        (occupyList.size() - 1).step(0, -(1)) do |index|
+        index = ((((occupyList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             geographicMapCompositeInterface = layerManager
             geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             geographicMapCellType = geographicMapInterface.getCellTypeAt(occupyList.get(index))
@@ -173,6 +176,7 @@ class BuildingRTSFormInput < RTSFormInput
                 end
                 return false
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         cost = layerInterface.getCost()
         capital = rtsPlayerLayerInterface.getCapital()
@@ -182,7 +186,7 @@ class BuildingRTSFormInput < RTSFormInput
         stringBuffer.append(" for: $")
         stringBuffer.appendint(cost)
         stringBuffer.append(" with ")
-        stringBuffer.appendint(((capital.getTotalMoney()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        stringBuffer.appendint(((capital.getTotalMoney()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         @logUtil.putF(stringBuffer.to_s, self, "attemptBuild")
         if cost <= capital.getTotalMoney()
             layerInterface.construct(rtsPlayerLayerInterface)

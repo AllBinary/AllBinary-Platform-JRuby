@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/EventQueue"
 
 module ::Org; module Allbinary; module Image

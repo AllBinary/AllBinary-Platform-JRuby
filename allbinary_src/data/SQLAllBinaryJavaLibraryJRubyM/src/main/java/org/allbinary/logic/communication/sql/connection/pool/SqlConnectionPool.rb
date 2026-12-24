@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.sql.connection.pool
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/sql/Connection"
 # require "java/sql/DriverManager"
 # require "java/sql/SQLException"
@@ -57,7 +58,7 @@ class SqlConnectionPool
         if @connectionHashMap == nil
             @connectionHashMap = @stdUtil.createHashMap()
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL)
-                @logUtil.putF(@FIRST_NEW_CONNECTION_CREATED + url, self, @METHOD_GET)
+                @logUtil.putF((@FIRST_NEW_CONNECTION_CREATED).java_text + (url).java_text, self, @METHOD_GET)
             end
             return DriverManager.getConnection(url)
         else
@@ -81,7 +82,8 @@ class SqlConnectionPool
             else
                 stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
                 size = connectionVector.size()
-                (0...size).each do |i|
+                i = 0
+                while i < size
                     sqlConnection = connectionVector.get(i)
                     if !(sqlConnection.isClosed())
                         connectionVector.remove(sqlConnection)
@@ -92,11 +94,12 @@ class SqlConnectionPool
                             stringBuffer.append(url)
                             stringBuffer.append(@IS)
                             stringBuffer.appendint(connectionVector.size())
-                            @logUtil.putF(@NUMBER_OF_SQL_CONNECTION_VECTORS + (@connectionHashMap.size()).to_s, self, @METHOD_GET)
+                            @logUtil.putF((@NUMBER_OF_SQL_CONNECTION_VECTORS).java_text + (@connectionHashMap.size()).to_s, self, @METHOD_GET)
                             @logUtil.putF(stringBuffer.to_s, self, @METHOD_GET)
                         end
                         return sqlConnection
                     end
+                    i += 1
                 end
             end
         end
@@ -135,7 +138,7 @@ class SqlConnectionPool
                 stringBuffer.append(url)
                 stringBuffer.append(@IS)
                 stringBuffer.appendint(connectionVector.size())
-                @logUtil.putF(@NUMBER_OF_SQL_CONNECTION_VECTORS + (@connectionHashMap.size()).to_s, self, @METHOD_ADD)
+                @logUtil.putF((@NUMBER_OF_SQL_CONNECTION_VECTORS).java_text + (@connectionHashMap.size()).to_s, self, @METHOD_ADD)
                 @logUtil.putF(stringBuffer.to_s, self, @METHOD_ADD)
             end
         end

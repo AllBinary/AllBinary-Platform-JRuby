@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.scroller
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ag/ai/scroller/PacePatrolAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Scroller
@@ -47,7 +49,8 @@ class TerrainPatrolAI < PacePatrolAI
     def changeDirectionIfCliffReached()
         list = @terrainEventListener.getList()
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             terrainEvent = list.removeAt(index)
             basicTerrainInfo = terrainEvent.getBasicTerrainInfo()
             angle = basicTerrainInfo.getAngle()
@@ -58,6 +61,7 @@ class TerrainPatrolAI < PacePatrolAI
                     @isFollowLimitedByTerrain = true
                 end
             end
+            index += 1
         end
     end
     java_overload :changeDirectionIfCliffReached, 0

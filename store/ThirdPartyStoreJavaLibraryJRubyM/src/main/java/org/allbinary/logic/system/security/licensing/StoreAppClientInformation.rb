@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thirdparty/store/LongArrayIdentifierInterface"
 require "org/allbinary/logic/system/security/licensing/AbeClientInformation"
 

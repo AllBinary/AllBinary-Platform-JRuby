@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module Request
 
@@ -37,11 +39,11 @@ class NameSpaceRequestParam
         if beginIndex < 0
             raise StandardError.new("Not a NameSpaceRequest")
         end
-        packages = nameSpace[beginIndex + NameSpaceRequestParamData::NAME.length() + NameSpaceRequestParamData::SEP.length()..]
+        packages = nameSpace[((((beginIndex + NameSpaceRequestParamData::NAME.length() + NameSpaceRequestParamData::SEP.length()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         sepTokenizer = ::Org::Allbinary::Logic::StringPackage::Tokens::Tokenizer.new(NameSpaceRequestParamData::SEP)
         nameSpaceWithPropertiesVector = sepTokenizer.getTokensFromString(packages, ::Org::Allbinary::Util::BasicArrayListD.new())
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("\nSep Tokens: " + nameSpaceWithPropertiesVector.to_s, self, "NameSpaceRequestParam()")
+            @logUtil.putF("\nSep Tokens: " + (nameSpaceWithPropertiesVector.to_s).java_text, self, "NameSpaceRequestParam()")
         end
         nameSpaceAndPropertiesTokenizer = ::Org::Allbinary::Logic::StringPackage::Tokens::Tokenizer.new(NameSpaceRequestParamData::PROPERTIES)
         packageIndex = 0
@@ -49,11 +51,11 @@ class NameSpaceRequestParam
         index = 0
         size = nameSpaceWithPropertiesVector.size()
         while index < size
-            nameSpaceWithProperties = nameSpaceWithPropertiesVector.get(((index += 1) - 1))
+            nameSpaceWithProperties = nameSpaceWithPropertiesVector.get((jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
             list.clear()
             nameSpaceAndPropertiesVector = nameSpaceAndPropertiesTokenizer.getTokensFromString(nameSpaceWithProperties, list)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                @logUtil.putF("\nPackageName and PackageName Properties Tokens: " + nameSpaceAndPropertiesVector.to_s, self, "NameSpaceRequestParam()")
+                @logUtil.putF("\nPackageName and PackageName Properties Tokens: " + (nameSpaceAndPropertiesVector.to_s).java_text, self, "NameSpaceRequestParam()")
             end
             if nameSpaceAndPropertiesVector.size() > 0
                 packageName = nameSpaceAndPropertiesVector.get(0)
@@ -66,18 +68,18 @@ class NameSpaceRequestParam
                     packagePropertiesHashMap = self.generatePackagePropertiesHashMap(properties)
                     @nameSpacePropertiesHashMap.put((packageIndex).to_s, packagePropertiesHashMap)
                 end
-                packageIndex += 1
+                packageIndex = ((((packageIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("NameSpace: " + @nameSpaceVector.to_s, self, "NameSpaceRequestParam()")
+            @logUtil.putF("NameSpace: " + (@nameSpaceVector.to_s).java_text, self, "NameSpaceRequestParam()")
         end
     end
     
 
     def getPackages()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("NameSpace: " + @nameSpaceVector.to_s, self, "getPackages()")
+            @logUtil.putF("NameSpace: " + (@nameSpaceVector.to_s).java_text, self, "getPackages()")
         end
         return @nameSpaceVector
     end
@@ -89,7 +91,7 @@ class NameSpaceRequestParam
             packagePropertiesHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("Package Properties: " + packagePropertiesHashMap.to_s, self, "getPackagesProperties()")
+            @logUtil.putF("Package Properties: " + (packagePropertiesHashMap.to_s).java_text, self, "getPackagesProperties()")
         end
         return packagePropertiesHashMap
     end
@@ -97,7 +99,7 @@ class NameSpaceRequestParam
 
     def getValue()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-            @logUtil.putF("\nValue: " + @value, self, "getValue()")
+            @logUtil.putF("\nValue: " + (@value).java_text, self, "getValue()")
         end
         return @value
     end
@@ -118,11 +120,11 @@ class NameSpaceRequestParam
             propertyNameValueVector = propertyTokenizer.getTokensFromString(property, list)
             index2 = 0
             while index2 < propertyNameValueVector.size()
-                propertyName = propertyNameValueVector.get(((index2 += 1) - 1))
+                propertyName = propertyNameValueVector.get((jp = index2; index2 = ((((index2 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
                 if propertyNameValueVector.size() > 1
-                    propertyValue = propertyNameValueVector.get(((index2 += 1) - 1))
+                    propertyValue = propertyNameValueVector.get((jp = index2; index2 = ((((index2 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
-                        @logUtil.putF("\nProperty Name: " + propertyName + "\nProperty Value: " + propertyValue, self, "generatePackagePropertiesHashMap()")
+                        @logUtil.putF("\nProperty Name: " + (propertyName).java_text + "\nProperty Value: " + (propertyValue).java_text, self, "generatePackagePropertiesHashMap()")
                     end
                     packagePropertiesHashMap.put(propertyName, propertyValue)
                 else

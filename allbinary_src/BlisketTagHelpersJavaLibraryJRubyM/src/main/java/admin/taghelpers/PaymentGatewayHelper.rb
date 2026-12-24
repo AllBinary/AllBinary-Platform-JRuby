@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/BasicTable"
@@ -58,13 +60,13 @@ class PaymentGatewayHelper < BasicTable
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "insert()")
             end
-            return success + "<br/>"
+            return (success).java_text + "<br/>"
         rescue StandardError => e
             error = "Failed to add"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "add()", e)
             end
-            return error + "<br>" + "Exception: " + (e).to_s + "<br>"
+            return (error).java_text + "<br>" + "Exception: " + (e).java_text + "<br>"
         end
     end
     java_overload :insert, 0
@@ -87,13 +89,13 @@ class PaymentGatewayHelper < BasicTable
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "update()")
             end
-            return success + "<br/>"
+            return (success).java_text + "<br/>"
         rescue StandardError => e
             error = "Failed to update payment gateway information"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "update()", e)
             end
-            return error + "<br/>" + "Exception: " + (e).to_s + "<br/>"
+            return (error).java_text + "<br/>" + "Exception: " + (e).java_text + "<br/>"
         end
     end
     java_overload :update, 0
@@ -115,13 +117,13 @@ class PaymentGatewayHelper < BasicTable
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "delete()")
             end
-            return success + "<br/>"
+            return (success).java_text + "<br/>"
         rescue StandardError => e
             error = "Failed to remove payment gateway from table"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "remove()", e)
             end
-            return error + "<br/>" + "Exception: " + (e).to_s + "<br>"
+            return (error).java_text + "<br/>" + "Exception: " + (e).java_text + "<br>"
         end
     end
     java_overload :delete, 0

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package servlet.request
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/PrintWriter"
 # require "java/io/IOException"
 # require "java/net"
@@ -63,12 +65,12 @@ class RequestHandler < HttpServlet
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SERVLETERROR)
                 @logUtil.put("Servlet LicensingException", self, "processRequest()", e)
             end
-            response.sendRedirect(@abcs.globals.URLGLOBALS.LICENSEERRORPAGE)
+            response.sendRedirect(::Abcs::Globals::URLGLOBALS::LICENSEERRORPAGE)
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SERVLETERROR)
                 @logUtil.put("Servlet Exception", self, "processRequest()", e)
             end
-            response.sendRedirect(@abcs.globals.URLGLOBALS.ERRORPAGE)
+            response.sendRedirect(::Abcs::Globals::URLGLOBALS::ERRORPAGE)
         end
     end
     java_overload :processRequest, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
@@ -100,6 +102,7 @@ module ::Org; module Allbinary; module Logic; module ControlPackage; module Work
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Workflow; autoload :RequestWorkFlowFactory, "org/allbinary/logic/control/workflow/RequestWorkFlowFactory" unless const_defined?(:RequestWorkFlowFactory, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypeFactory, "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory" unless const_defined?(:LogConfigTypeFactory, false); end; end; end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Communication; module Log; module Config; module Type; autoload :LogConfigTypes, "org/allbinary/logic/communication/log/config/type/LogConfigTypes" unless const_defined?(:LogConfigTypes, false); end; end; end; end; end; end; end
+module ::Abcs; module Globals; autoload :URLGLOBALS, "abcs/globals/URLGLOBALS" unless const_defined?(:URLGLOBALS, false); end; end
 
 end; end
 

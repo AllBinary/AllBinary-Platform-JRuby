@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/swing/DefaultComboBoxModel"
 
@@ -32,8 +34,10 @@ class InputAutomationTypeDefaultComboBoxModelFactory
         set = ::Org::Allbinary::Input::Automation::Robot::InputRobotFactory.getInstance().get().keySet()
         nameArray = set.toArray()
         size = nameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             defaultComboBoxModel.addElement(nameArray[index])
+            index += 1
         end
         return defaultComboBoxModel
     end

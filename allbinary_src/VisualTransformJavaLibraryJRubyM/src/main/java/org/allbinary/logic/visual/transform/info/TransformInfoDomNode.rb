@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info
 
@@ -49,7 +51,7 @@ class TransformInfoDomNode
     def jnew_org_allbinary_logic_visual_transform_info_TransformInfoDomNode_1_1(node)
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoDomNode
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + (node.getNodeName()).to_s, self, "TransformInfoDomNode(Node node)")
+            @logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + (node.getNodeName()).java_text, self, "TransformInfoDomNode(Node node)")
         end
         transformInfoData = TransformInfoData.getInstance()
         attributes = node.getAttributes()
@@ -62,7 +64,7 @@ class TransformInfoDomNode
                 stringBuffer.append("Constructing Complete TransformInfo Node For: ")
                 stringBuffer.append(name)
                 stringBuffer.append(" with ")
-                stringBuffer.appendint(((nodeList.getLength()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(((nodeList.getLength()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
                 stringBuffer.append(" children")
                 @logUtil.putF(stringBuffer.to_s, self, "TransformInfoObjectConfigComponent(Node node)")
             end
@@ -81,7 +83,7 @@ class TransformInfoDomNode
                 stringBuffer.append("Constructing Partial TransformInfo Node For: ")
                 stringBuffer.append(name)
                 stringBuffer.append(" with ")
-                stringBuffer.appendint(((nodeList.getLength()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(((nodeList.getLength()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
                 stringBuffer.append(" children")
                 @logUtil.putF(stringBuffer.to_s, self, "TransformInfoObjectConfigComponent(Node node)")
             end
@@ -134,7 +136,7 @@ class TransformInfoDomNode
         stringBuffer.append("\"/>")
         key = stringBuffer.to_s
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Component Key: " + key, self, "getReplaceKey()")
+            @logUtil.putF("Component Key: " + (key).java_text, self, "getReplaceKey()")
         end
         return key
     end

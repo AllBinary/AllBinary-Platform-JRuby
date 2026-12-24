@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
@@ -38,12 +40,12 @@ class GeographicMapCellPositionFactory < GeographicMapCellPositionBaseFactory
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         geographicMapCellPositionFactoryCanBeNull = @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable.get(allBinaryTiledLayer.getDataId())
         if geographicMapCellPositionFactoryCanBeNull == nil
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(((allBinaryTiledLayer.getDataId().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, commonStrings.GET_INSTANCE)
+            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(allBinaryTiledLayer.getDataId().to_i).to_s, self, commonStrings.GET_INSTANCE)
             geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory.new(geographicMapInterface)
             @@jfields_org_allbinary_media_graphics_geography_map_GeographicMapCellPositionFactory_hashtable.put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull)
             return geographicMapCellPositionFactoryCanBeNull
         else
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(((allBinaryTiledLayer.getDataId().to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, commonStrings.GET_INSTANCE)
+            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(allBinaryTiledLayer.getDataId().to_i).to_s, self, commonStrings.GET_INSTANCE)
             return geographicMapCellPositionFactoryCanBeNull
         end
     end

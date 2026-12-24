@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.combat.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas"
 
 module ::Org; module Allbinary; module Game; module Combat; module Canvas
@@ -63,7 +65,7 @@ class CombatGameCanvas < ::Org::Allbinary::Game::Displayable::Canvas::AllBinaryG
     def processPlayingGame()
         CombatGameCanvas.superclass.java_super_method(:processPlayingGame, 0).bind(self).call()
         index = CombatGameCanvas.basicLayerProcessor.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             CombatGameCanvas.basicLayerProcessor[index].process(@gameLayerManager)
         end
     end
@@ -74,7 +76,7 @@ class CombatGameCanvas < ::Org::Allbinary::Game::Displayable::Canvas::AllBinaryG
     def cleanupGame()
         CombatGameCanvas.superclass.java_super_method(:cleanupGame, 0).bind(self).call()
         index = CombatGameCanvas.basicLayerProcessor.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             CombatGameCanvas.basicLayerProcessor[index].getList().clear()
         end
         ::Org::Allbinary::Game::Layer::Identification::GroupLayerManagerListener.getInstance().clear()

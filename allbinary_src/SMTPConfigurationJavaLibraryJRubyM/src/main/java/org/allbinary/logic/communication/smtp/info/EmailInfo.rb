@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.info
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Info
 
@@ -79,7 +81,7 @@ class EmailInfo
     
 
     def toString()
-        return "Email Info: \n " + self.getBasicEmailInfo().to_s
+        return "Email Info: \n " + (self.getBasicEmailInfo().to_s).java_text
     end
     alias_method :to_s, :toString
 end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.special
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/special/SpecialAnimation"
 
 module ::Org; module Allbinary; module Animation; module Special
@@ -62,14 +64,14 @@ class TitleAnimation < SpecialAnimation
 
     def nextFrame()
         currentTime = @systemWrapper.currentTimeMillis()
-        totalTimeElapsed = currentTime - @lastFrameStartTime
+        totalTimeElapsed = ((jw = (currentTime - @lastFrameStartTime)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         indexedAnimationBehavior = self.getAnimationBehavior()
         if totalTimeElapsed > indexedAnimationBehavior.frameDelayTime
             self.previousFrame()
             @lastFrameStartTime = currentTime
         end
         if @animationInterfaceArray[0].getFrame() == 0
-            indexedAnimationBehavior.loopIndex += 1
+            indexedAnimationBehavior.loopIndex = ((((indexedAnimationBehavior.loopIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :nextFrame, 0
@@ -110,15 +112,17 @@ class TitleAnimation < SpecialAnimation
     
 
     def setFrame(frame)
-        (0...@sizeP).each do |index|
+        index = 0
+        while index < @sizeP
             @animationInterfaceArray[index].setFrame(frame)
+            index += 1
         end
     end
     java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setLastFrame()
-        self.setFrame(self.getSize() - 1)
+        self.setFrame(((((self.getSize() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :setLastFrame, 0
     
@@ -132,8 +136,10 @@ class TitleAnimation < SpecialAnimation
     
 
     def previousFrame()
-        (0...@sizeP).each do |index|
+        index = 0
+        while index < @sizeP
             @animationInterfaceArray[index].previousFrame()
+            index += 1
         end
     end
     java_overload :previousFrame, 0
@@ -149,17 +155,19 @@ class TitleAnimation < SpecialAnimation
     def paintXY(graphics, ax, ay)
         x = 0
         if @widthP != (-2147483648)
-            x = ((@displayInfoSingleton.getLastWidth() - @widthP) / 2)
+            x = (((@displayInfoSingleton.getLastWidth() - @widthP)).java_div(2))
         end
         deltaX = 0
         deltaY = 0
-        (0...@sizeP).each do |index|
-            deltaX = @dxArray[index] + x
-            deltaY = @dyArray[index] + @y
+        index = 0
+        while index < @sizeP
+            deltaX = ((((@dxArray[index] + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            deltaY = ((((@dyArray[index] + @y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if @basicColorArray[index] != @CLEAR_COLOR
                 @basicSetColorUtil.setBasicColorP(graphics, @basicColorArray[index])
             end
             @animationInterfaceArray[index].paintXY(graphics, deltaX, deltaY)
+            index += 1
         end
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end

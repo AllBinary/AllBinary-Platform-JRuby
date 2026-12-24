@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request.session
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/http/HttpSession"
 # require "javax/servlet/jsp/PageContext"

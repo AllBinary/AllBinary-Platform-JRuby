@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form.item
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/form/item/ABTextItem"
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item
@@ -39,7 +41,7 @@ class SelectableTextItem < ABTextItem
         if stringComponent != nil
             graphics.setColor(stringComponent.getForegroundBasicColor().to_i)
         end
-        graphics.drawString(self.getLabel(), x + 2, y, 0)
+        graphics.drawString(self.getLabel(), ((((x + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, 0)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end

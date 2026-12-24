@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp
@@ -44,12 +46,14 @@ class EmailsNotUsed
             end
             node = document.createElement(EmailData::NAME)
             size = @emailInfoVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 email = @emailInfoVector.get(index)
                 emailNode = email.toXmlNode(document)
                 if emailNode != nil
                     node.appendChild(emailNode)
                 end
+                index += 1
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PAYMENT)
                 @logUtil.putF(@commonStrings.END_, self, "toXmlNode()")

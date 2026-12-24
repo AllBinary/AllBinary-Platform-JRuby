@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Generic
 
@@ -36,12 +38,14 @@ class CaptureWorkerUtil
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         logUtil.putF(commonStrings.START, "CaptureWorkerUtil", "processProfileActionConditions")
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             profileActionConditionInterface = vector.get(index)
             if profileActionConditionInterface.shouldProcess(frame)
                 profileActionConditionInterface.process(frame)
             else
             end
+            index += 1
         end
     end
 end

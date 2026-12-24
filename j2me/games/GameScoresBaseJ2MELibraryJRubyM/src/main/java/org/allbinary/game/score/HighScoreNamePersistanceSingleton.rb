@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Score
 
@@ -48,9 +50,11 @@ class HighScoreNamePersistanceSingleton
     # throws Exception
     def deleteAll(abeClientInformation, gameInfo)
         size = @nameBasicArrayList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             integer = @nameBasicArrayList.objectArray[index]
             self.delete(abeClientInformation, gameInfo, integer.to_i)
+            index += 1
         end
         self.clear()
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/mail/Address"
 # require "javax/mail/Authenticator"
 # require "javax/mail/Message"
@@ -126,8 +128,10 @@ class Email
         @msg.setRecipients(Message::RecipientType.BCC, addresses_bcc)
         @msg.setSubject(subject)
         mimeMultipart = MimeMultipart.new()
-        (0...mimeBodyParts.length).each do |i|
+        i = 0
+        while i < mimeBodyParts.length
             mimeMultipart.addBodyPart(mimeBodyParts[i])
+            i += 1
         end
         @msg.setContent(mimeMultipart)
     end
@@ -147,7 +151,7 @@ class Email
 
     def getDebugInfo()
         if @isDebug
-            return "More Logging Before This To Standard Out: " + (String.new(@bs.to_s)).to_s
+            return "More Logging Before This To Standard Out: " + (String.new(@bs.to_s)).java_text
         else
             return "Debugging Is Off"
         end
@@ -157,7 +161,7 @@ class Email
 
     # throws Exception
     def log()
-        return "\nHashMap: " + self.toHashMap().to_s
+        return "\nHashMap: " + (self.toHashMap().to_s).java_text
     end
     java_overload :log, 0
     
@@ -168,35 +172,45 @@ class Email
             hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             hashMap.put(EmailData::SERVER, @properties.get(SMTP_HOST))
             addresses = @msg.getFrom()
-            if addresses != nil
-                (0...addresses.length).each do |index|
+            if !(addresses).equal?(nil)
+                index = 0
+                while index < addresses.length
                     hashMap.put(EmailData::FROM, addresses[index].to_s)
+                    index += 1
                 end
             end
             addresses = @msg.getRecipients(Message::RecipientType.TO)
-            if addresses != nil
-                (0...addresses.length).each do |index|
+            if !(addresses).equal?(nil)
+                index = 0
+                while index < addresses.length
                     hashMap.put(EmailData::TO, addresses[index].to_s)
+                    index += 1
                 end
             end
             addresses = @msg.getRecipients(Message::RecipientType.CC)
-            if addresses != nil
-                (0...addresses.length).each do |index|
+            if !(addresses).equal?(nil)
+                index = 0
+                while index < addresses.length
                     hashMap.put(EmailData::CC, addresses[index].to_s)
+                    index += 1
                 end
             end
             addresses = @msg.getRecipients(Message::RecipientType.BCC)
-            if addresses != nil
-                (0...addresses.length).each do |index|
+            if !(addresses).equal?(nil)
+                index = 0
+                while index < addresses.length
                     hashMap.put(EmailData::BCC, addresses[index].to_s)
+                    index += 1
                 end
             end
             hashMap.put(EmailData::SUBJECT, @msg.getSubject())
             mimeMultipart = @msg.getContent()
             if mimeMultipart != nil
-                (0...mimeMultipart.getCount()).each do |index|
+                index = 0
+                while index < mimeMultipart.getCount()
                     content = mimeMultipart.getBodyPart(index).getContent()
                     hashMap.put(EmailData::CONTENT, content)
+                    index += 1
                 end
             end
             return hashMap

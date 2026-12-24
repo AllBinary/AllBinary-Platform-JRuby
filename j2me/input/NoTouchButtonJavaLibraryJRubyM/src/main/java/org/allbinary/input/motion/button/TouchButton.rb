@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/Paintable"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
@@ -62,7 +64,7 @@ class TouchButton < ::Org::Allbinary::Graphics::Paint::Paintable
             x = @rawRectangle.getWidth() * @cellPosition.getColumn()
             y = @rawRectangle.getHeight() * @cellPosition.getRow()
             pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
-            @rectangle = ::Org::Allbinary::Graphics::Rectangle.new(pointFactory.createXY(x + @xBorder, y + @yBorder), @rawRectangle.getWidth(), @rawRectangle.getHeight())
+            @rectangle = ::Org::Allbinary::Graphics::Rectangle.new(pointFactory.createXY(((((x + @xBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @yBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), @rawRectangle.getWidth(), @rawRectangle.getHeight())
             point = @rectangle.getPoint()
             @animationX = point.getX()
             @animationY = point.getY()

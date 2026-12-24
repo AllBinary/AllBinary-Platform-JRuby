@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
 module ::Views; module Generic; module User

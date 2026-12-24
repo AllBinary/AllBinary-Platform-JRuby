@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 require "org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient"
 
@@ -40,14 +42,14 @@ class XmlRpcRemoteLogClient < ::Org::Allbinary::Logic::Communication::Xmlrpc::Xm
             param = ::Org::Allbinary::Util::BasicArrayListD.new()
             serverUrl = getClientInfo().getLicenseServer(self.getServer())
             index = (serverUrl.rindex("/") || -1)
-            serverUrl = serverUrl[0...index + 1] + "logservssl.php"
+            serverUrl = serverUrl[0...((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] + "logservssl.php"
             xmlRpcClient = ::Org::Apache::Xmlrpc::XmlRpcClient.new(serverUrl)
             self.setClient(xmlRpcClient)
             xmlRpcClient.setBasicAuthentication(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             hashtable = anyType
             param.add(hashtable)
             result = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, @noCrypt)
-            puts((::Org::Allbinary::StringPackage::CommonLabels.getInstance().RESULT_ + ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE).to_s + result.to_s)
+            puts((::Org::Allbinary::StringPackage::CommonLabels.getInstance().RESULT_).java_text + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE).java_text + (result.to_s).java_text)
             return result
         rescue IOError => e
             puts("IOException Trying Other Servers")

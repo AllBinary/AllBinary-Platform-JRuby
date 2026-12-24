@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java
 
@@ -22,8 +24,10 @@ class PrimitiveArrayToString
 
     def self.toString(floats)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (0...floats.length).each do |index|
+        index = 0
+        while index < floats.length
             stringBuffer.appendfloat(floats[index])
+            index += 1
         end
         return stringBuffer.to_s
     end

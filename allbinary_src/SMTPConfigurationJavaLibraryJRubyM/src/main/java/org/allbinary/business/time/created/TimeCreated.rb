@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.time.created
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/time/Time"
 
 module ::Org; module Allbinary; module Business; module TimePackage; module Created
@@ -35,7 +37,7 @@ class TimeCreated < ::Org::Allbinary::Business::TimePackage::Time
     
 
     def jnew_org_allbinary_business_time_created_TimeCreated_1_1(time)
-        TimeCreated.superclass.instance_method(:initialize).bind(self).call(Integer(time))
+        TimeCreated.superclass.instance_method(:initialize).bind(self).call(Integer(time, 10))
     end
     
 

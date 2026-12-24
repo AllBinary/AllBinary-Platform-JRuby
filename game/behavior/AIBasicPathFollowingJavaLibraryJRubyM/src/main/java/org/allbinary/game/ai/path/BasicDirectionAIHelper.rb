@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ai.path
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ai; module Path
 
@@ -37,7 +39,7 @@ class BasicDirectionAIHelper
         keyDirection = -1
         directionAngle = @angleInfo.getAngleIncrementInfo().getFrameAngle(frame)
         angle = @angleInfo.getAngle()
-        degrees = (directionAngle - angle).abs
+        degrees = (((((directionAngle - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).abs
         if degrees < 180
             if angle > directionAngle
                 keyDirection = ::Javax::Microedition::Lcdui::Canvas::LEFT
@@ -56,7 +58,7 @@ class BasicDirectionAIHelper
     
 
     def getAIKeyPressed(frame)
-        angle = ((((@angleInfo.getAngleIncrementInfo().getFrameAngle(frame.to_i)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768)
+        angle = ((((@angleInfo.getAngleIncrementInfo().getFrameAngle(frame.to_i)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768)
         if @angleInfo.getAngle() != angle
             return self.turnAI(frame.to_i)
         else

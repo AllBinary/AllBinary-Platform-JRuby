@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.string
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -26,24 +28,26 @@ class StringMaker
     def append(string)
         string = "null" if string.nil?
         stringLength = string.length
-        self.ensureCapacity(@currentLength + stringLength)
+        self.ensureCapacity(((((@currentLength + stringLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         @charArray[@currentLength, (stringLength) - (0)] = string[0...stringLength].chars
-        @currentLength += stringLength
+        @currentLength = ((((@currentLength + stringLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return self
     end
     
 
     def appendchar(c)
-        self.ensureCapacity(@currentLength + 1)
-        @charArray[((@currentLength += 1) - 1)] = c
+        self.ensureCapacity(((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = c
         return self
     end
     
 
     def appendCharArray(charArray, start, end_)
-        self.ensureCapacity(@currentLength + (end_ - start))
-        (start...end_).each do |index|
-            @charArray[((@currentLength += 1) - 1)] = charArray[index]
+        self.ensureCapacity(((((@currentLength + (end_ - start)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        index = start
+        while index < end_
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = charArray[index]
+            index += 1
         end
         return self
     end
@@ -74,25 +78,25 @@ class StringMaker
     
 
     def appendfloat(f)
-        self.append((f).to_s)
+        self.append((f).java_float_text)
         return self
     end
     
 
     def appendboolean(bool)
         if bool
-            self.ensureCapacity(@currentLength + 4)
-            @charArray[((@currentLength += 1) - 1)] = "t"
-            @charArray[((@currentLength += 1) - 1)] = "r"
-            @charArray[((@currentLength += 1) - 1)] = "u"
-            @charArray[((@currentLength += 1) - 1)] = "e"
+            self.ensureCapacity(((((@currentLength + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "t"
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "r"
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "u"
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "e"
         else
-            self.ensureCapacity(@currentLength + 5)
-            @charArray[((@currentLength += 1) - 1)] = "f"
-            @charArray[((@currentLength += 1) - 1)] = "a"
-            @charArray[((@currentLength += 1) - 1)] = "l"
-            @charArray[((@currentLength += 1) - 1)] = "s"
-            @charArray[((@currentLength += 1) - 1)] = "e"
+            self.ensureCapacity(((((@currentLength + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "f"
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "a"
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "l"
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "s"
+            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "e"
         end
         return self
     end
@@ -101,7 +105,7 @@ class StringMaker
     def ensureCapacity(minSize)
         oldCapacity = @charArray.length
         if minSize > oldCapacity
-            newCapacity = oldCapacity * 3
+            newCapacity = ((((oldCapacity * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if newCapacity < minSize
                 newCapacity = minSize
             end
@@ -119,7 +123,7 @@ class StringMaker
     
 
     def delete(start, end_)
-        @currentLength -= (end_ - start)
+        @currentLength = ((((@currentLength - (end_ - start)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return self
     end
     

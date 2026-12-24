@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.advertisement
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Advertisement
 
@@ -62,7 +64,7 @@ class Advertisements
 
     def stopAllPage()
         index = @pageList.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             advertisementProcessorInterface = @pageList.objectArray[index]
             advertisementProcessorInterface.stop()
         end
@@ -78,7 +80,7 @@ class Advertisements
 
     def startAll()
         index = @bannerList.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             advertisementProcessorInterface = @bannerList.objectArray[index]
             advertisementProcessorInterface.start()
         end
@@ -87,7 +89,7 @@ class Advertisements
 
     def stopAllBanner()
         index = @bannerList.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             advertisementProcessorInterface = @bannerList.objectArray[index]
             advertisementProcessorInterface.stop()
         end

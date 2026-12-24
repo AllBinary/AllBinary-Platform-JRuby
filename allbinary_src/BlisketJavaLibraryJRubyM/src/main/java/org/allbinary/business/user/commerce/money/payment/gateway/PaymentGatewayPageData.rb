@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment.gateway
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment; module Gateway
 
@@ -35,7 +37,7 @@ class PaymentGatewayPageData
 
     def initialize(location, paymentMethod)
         jfields_org_allbinary_business_user_commerce_money_payment_gateway_PaymentGatewayPageData
-        paymentMethodString = (NAME).to_s + paymentMethod
+        paymentMethodString = (NAME).java_text + (paymentMethod).java_text
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append(location)
         stringBuffer.append("MakePayment")
@@ -90,8 +92,8 @@ class PaymentGatewayPageData
         const_set(:FORWARDMAKEPAYMENT, "MakePayment.jsp")
         begin
             const_set(:NAME, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-            const_set(:PAYMENTOPTIONS, "PaymentOptions" + (EXTENSION).to_s)
-            const_set(:STARTCHECKOUT, "StartCheckout" + (EXTENSION).to_s)
+            const_set(:PAYMENTOPTIONS, "PaymentOptions" + (EXTENSION).java_text)
+            const_set(:STARTCHECKOUT, "StartCheckout" + (EXTENSION).java_text)
         rescue StandardError
             @java_static_fields_started = false
             raise

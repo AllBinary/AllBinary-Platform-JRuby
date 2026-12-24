@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -52,11 +54,11 @@ class ImageCompleteUtil
         if !(image.isReady())
             image.init(image.getImage())
             if !(image.isReady())
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Waiting for Not Ready Image: " + image.getName(), self, @ISREADY)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Waiting for Not Ready Image: " + (image.getName()).java_text, self, @ISREADY)
             end
         end
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@COMPLETE + image.getName(), self, commonStrings.SUCCESS)
+        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@COMPLETE).java_text + (image.getName()).java_text, self, commonStrings.SUCCESS)
         return true
     end
     
@@ -106,8 +108,7 @@ module ::Org; module Allbinary; module Logic; module Communication; module Log; 
 module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
 module ::Org; module Allbinary; module TimePackage; autoload :TimeDelayHelper, "org/allbinary/time/TimeDelayHelper" unless const_defined?(:TimeDelayHelper, false); end; end; end
 module ::Org; module Microemu; module Device; module Playn; autoload :PlaynImage, "org/microemu/device/playn/PlaynImage" unless const_defined?(:PlaynImage, false); end; end; end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
+module ::Playn; module Core; autoload :CoreImage, "playn/core/CoreImage" unless const_defined?(:CoreImage, false); end; end
 
 begin
     ImageCompleteUtil.java_static_fields

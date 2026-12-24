@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Admin; module Taghelpers
 
@@ -37,10 +39,10 @@ class AuthenticationHelperUtil
     # throws Exception
     def isAuthorized(authenticationHelper, filePath)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
-            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).to_s + filePath, self, "isAuthorized()")
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START).java_text + (filePath).java_text, self, "isAuthorized()")
         end
         endIndex = ::Org::Allbinary::Logic::Communication::Http::Request::HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath)
-        fullPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + filePath[0...endIndex], ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        fullPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + filePath[0...endIndex], ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         downloadFilePermissions = ::Org::Allbinary::Logic::Communication::Http::FilePackage::Upload::HttpFilePermissions.new(fullPath)
         userRoles = downloadFilePermissions.getUserRoles()
         userRole = authenticationHelper.getRole()
@@ -52,7 +54,7 @@ class AuthenticationHelperUtil
             return true
         else
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Not Authorized: " + basicUserRole.to_s, self, "isAuthorized()")
+                @logUtil.putF("Not Authorized: " + (basicUserRole.to_s).java_text, self, "isAuthorized()")
             end
             return false
         end

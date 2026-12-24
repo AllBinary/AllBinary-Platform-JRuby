@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.properties
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Business; module Category; module Properties

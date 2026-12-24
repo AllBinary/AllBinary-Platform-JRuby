@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/image/opengles/OpenGLESImage"
 
 module ::Org; module Allbinary; module Image; module Opengles
@@ -66,7 +68,7 @@ class OpenGLESGL11ExtImage < OpenGLESImage
         gl.glEnable(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_2D)
         gl.glBindTexture(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_2D, @openGLESImageProperties.textureID)
         gl11Ext = gl
-        gl11Ext.glDrawTexfOES((x).to_f, ((@a - y)).to_f, (z).to_f, (self.getWidth()).to_f, (self.getHeight()).to_f)
+        gl11Ext.glDrawTexfOES((x).to_f, ((((((@a - y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).to_f, (z).to_f, (self.getWidth()).to_f, (self.getHeight()).to_f)
         gl.glDisable(::Javax::Microedition::Khronos::Opengles::GL10::GL_TEXTURE_2D)
     end
     java_overload :draw, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end

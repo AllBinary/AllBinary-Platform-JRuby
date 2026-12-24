@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
@@ -36,15 +38,15 @@ class ScrollOverAtHalfAI < ::Org::Allbinary::Game::Ai::BasicAI
         halfHeight = ownerLayerInterface.getHalfHeight()
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         if x > displayInfo.getLastWidth() - halfWidth
-            ownerLayerInterface.setPosition(halfWidth + 1, y, ownerLayerInterface.getZP())
+            ownerLayerInterface.setPosition(((((halfWidth + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, ownerLayerInterface.getZP())
         end
         if y > displayInfo.getLastHeight() - halfHeight
-            ownerLayerInterface.setPosition(x, halfHeight + 1, ownerLayerInterface.getZP())
+            ownerLayerInterface.setPosition(x, ((((halfHeight + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ownerLayerInterface.getZP())
         end
-        if x < -halfWidth
+        if x < ((((-halfWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             ownerLayerInterface.setPosition(displayInfo.getLastWidth() - halfWidth, y, ownerLayerInterface.getZP())
         end
-        if y < -halfHeight
+        if y < ((((-halfHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - halfHeight, ownerLayerInterface.getZP())
         end
     end

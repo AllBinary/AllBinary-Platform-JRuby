@@ -15,6 +15,7 @@
 # package org.allbinary.thread
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module ThreadPackage
 
@@ -50,10 +51,12 @@ class ThreadPool
             @isAlive = true
             @taskQueue = ::Org::Allbinary::Util::BasicArrayListD.new()
             pooledThread = nil
-            (0...@numThreads).each do |i|
+            i = 0
+            while i < @numThreads
                 pooledThread = PooledThread.new(self)
                 pooledThread.setPriority(@priority)
                 pooledThread.start()
+                i += 1
             end
         end
     end
@@ -74,12 +77,14 @@ class ThreadPool
                 size = @taskQueue.size()
                 runnable = nil
                 lowerPriorityRunnable = @threadObjectUtil.NULL_PRIORITY_RUNNABLE
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     runnable = @taskQueue.get(index)
                     if runnable.getPriority() > task.getPriority()
                         lowerPriorityRunnable = runnable
                         break
                     end
+                    index += 1
                 end
                 if lowerPriorityRunnable == @threadObjectUtil.NULL_PRIORITY_RUNNABLE
                     @taskQueue.add(task)
@@ -184,7 +189,7 @@ class ThreadPool
     
 
     def createName()
-        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@poolName).append(ROOT_NAME).appendint(((@threadID += 1) - 1)).to_s
+        return ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@poolName).append(ROOT_NAME).appendint((jp = @threadID; @threadID = ((((@threadID + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)).to_s
     end
 
     def self.java_static_fields

@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.time
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module TimePackage
 
@@ -40,17 +42,26 @@ class TimeTypeTest
     
 
     def isNight_returnsTrue_for_hours_less_than_6()
-        "/* Otherwise - statement - ForEachStmt */"
+        ([0, 1, 2, 3, 4, 5]).java_for_each do |h|
+            util = TestableTimeTypeUtil.new(h)
+            ::Org::Junit::Jupiter::Api::Assertions.assertTrue(util.isNight(), "Expected night for hour=" + (h).to_s)
+        end
     end
     
 
     def isNight_returnsTrue_for_hours_greater_than_18()
-        "/* Otherwise - statement - ForEachStmt */"
+        ([19, 20, 21, 22, 23]).java_for_each do |h|
+            util = TestableTimeTypeUtil.new(h)
+            ::Org::Junit::Jupiter::Api::Assertions.assertTrue(util.isNight(), "Expected night for hour=" + (h).to_s)
+        end
     end
     
 
     def isNight_returnsFalse_for_boundary_hours_6_and_18()
-        "/* Otherwise - statement - ForEachStmt */"
+        ([6, 18]).java_for_each do |h|
+            util = TestableTimeTypeUtil.new(h)
+            ::Org::Junit::Jupiter::Api::Assertions.assertFalse(util.isNight(), "Expected day for boundary hour=" + (h).to_s)
+        end
     end
     
 
@@ -64,14 +75,23 @@ class TimeTypeTest
 
     def getHourOfDay_long_converts_epoch_to_local_hour()
         util = TimeTypeUtil.new()
-        "/* Otherwise - statement - ForEachStmt */"
+        ([0, 6, 12, 18, 23]).java_for_each do |h|
+            millis = TimeTypeTest.millisForHourLocal(h)
+            ::Org::Junit::Jupiter::Api::Assertions.assertEquals(h, util.getHourOfDay(millis), "Hour mismatch for h=" + (h).to_s)
+        end
     end
     
 
     def isNight_long_expected_ranges()
         util = TimeTypeUtil.new()
-        "/* Otherwise - statement - ForEachStmt */"
-        "/* Otherwise - statement - ForEachStmt */"
+        ([0, 1, 2, 3, 4, 5, 19, 20, 21, 22, 23]).java_for_each do |h|
+            millis = TimeTypeTest.millisForHourLocal(h)
+            ::Org::Junit::Jupiter::Api::Assertions.assertTrue(util.isNight(millis), "Expected night for hour=" + (h).to_s)
+        end
+        ([6, 7, 12, 18]).java_for_each do |h|
+            millis = TimeTypeTest.millisForHourLocal(h)
+            ::Org::Junit::Jupiter::Api::Assertions.assertFalse(util.isNight(millis), "Expected day for hour=" + (h).to_s)
+        end
     end
     
 
@@ -86,7 +106,11 @@ class TimeTypeTest
 
     def boundaries_day_for_long_based_api()
         util = TimeTypeUtil.new()
-        "/* Otherwise - statement - ForEachStmt */"
+        ([6, 18]).java_for_each do |h|
+            millis = TimeTypeTest.millisForHourLocal(h)
+            ::Org::Junit::Jupiter::Api::Assertions.assertFalse(util.isNight(millis))
+            ::Org::Junit::Jupiter::Api::Assertions.assertEquals(util.DAY, util.getNightOrDay(millis))
+        end
     end
     
 

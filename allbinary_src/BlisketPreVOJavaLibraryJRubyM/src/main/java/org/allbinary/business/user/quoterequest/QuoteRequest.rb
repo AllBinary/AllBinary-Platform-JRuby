@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.quoterequest
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 
 module ::Org; module Allbinary; module Business; module User; module Quoterequest
@@ -53,7 +55,7 @@ class QuoteRequest
         self.setTimeFrame(request.getParameter(quoteRequestData.TIMEFRAME))
         self.setComments(request.getParameter(quoteRequestData.COMMENTS))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
-            @logUtil.putF("Created with: " + (self.toHashMap()).to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Created with: " + (self.toHashMap()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     
@@ -69,7 +71,7 @@ class QuoteRequest
         self.setTimeFrame(hashMap.get(quoteRequestData.TIMEFRAME))
         self.setComments(hashMap.get(quoteRequestData.COMMENTS))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
-            @logUtil.putF("Created with: " + (self.toHashMap()).to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Created with: " + (self.toHashMap()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     

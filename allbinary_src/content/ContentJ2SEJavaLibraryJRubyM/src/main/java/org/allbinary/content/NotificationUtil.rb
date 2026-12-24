@@ -15,6 +15,7 @@
 # package org.allbinary.content
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Content
 

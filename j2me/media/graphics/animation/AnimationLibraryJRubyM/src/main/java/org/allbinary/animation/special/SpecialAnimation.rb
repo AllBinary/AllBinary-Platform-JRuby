@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.special
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 require "org/allbinary/animation/special/SpecialAnimationInterface"
 
@@ -36,7 +38,7 @@ class SpecialAnimation < ::Org::Allbinary::Animation::IndexedAnimation
 
     def nextFrame()
         indexedAnimationBehavior = (@animationBehaviorP)
-        indexedAnimationBehavior.loopIndex += 1
+        indexedAnimationBehavior.loopIndex = ((((indexedAnimationBehavior.loopIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :nextFrame, 0
     

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Actions; module Script; module Condition; module Processors; module Output
 
@@ -34,14 +36,16 @@ class ImageActionScriptOutputProcessor
     def self.process(imageActionScriptOutputInterface, frame)
         logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        logUtil.putF("Start - Processing at: " + imageActionScriptOutputInterface.to_s, "ImageActionScriptOutputProcessor", commonStrings.PROCESS)
+        logUtil.putF("Start - Processing at: " + (imageActionScriptOutputInterface.to_s).java_text, "ImageActionScriptOutputProcessor", commonStrings.PROCESS)
         imageTypes = imageActionScriptOutputInterface.getImageTypes()
         vector = imageTypes.getVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             imageType = vector.get(index)
             imageIOInterface = ::Org::Allbinary::Input::Media::Image::InputImageIOInterfaceFactory.getInstance(imageType)
             imageIOInterface.save(frame)
+            index += 1
         end
     end
 end

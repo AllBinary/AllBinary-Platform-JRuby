@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.html.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/dhtml/html/input/HtmlLengthInput"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html; module Input

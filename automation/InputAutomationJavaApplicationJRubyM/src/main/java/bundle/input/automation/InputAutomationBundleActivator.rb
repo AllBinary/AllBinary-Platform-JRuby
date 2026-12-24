@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package bundle.input.automation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/osgi/framework/BundleActivator"
 require "bundle/input/automation/InputAutomationBundleActivatorListenerInterface"
 

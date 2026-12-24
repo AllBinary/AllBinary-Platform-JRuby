@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.canvas
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Canvas
 
@@ -22,7 +24,7 @@ class GameGlobalsFactory
 
     def jfields_org_allbinary_canvas_GameGlobalsFactory
         @newCanvas = true
-        @newDisplaybleTime = (((-2147483648)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        @newDisplaybleTime = (-2147483648)
         @point = ::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO
     end
 

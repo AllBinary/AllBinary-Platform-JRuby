@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io
 
@@ -66,10 +68,10 @@ class SmallDelete
             endIndex = (@string.index(end_) || -1)
             if endIndex > beginIndex && beginIndex >= 0 && endIndex >= 0 && beginIndex < 50 && endIndex < 425
                 newStart = @string[0...beginIndex]
-                text = @string[endIndex + end_.length...@string.length]
+                text = @string[((((endIndex + end_.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...@string.length]
                 idFile = ::JavaRuntime::Io::FileOutputStream.new(@fileName)
                 idOutData = ::JavaRuntime::Io::DataOutputStream.new(idFile)
-                idOutData.writeBytes(newStart + newText + text)
+                idOutData.writeBytes((newStart).java_text + (newText).java_text + (text).java_text)
                 return true
             end
             return false

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.sql
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/sql/Connection"
 # require "java/sql/ResultSet"
 # require "java/sql/SQLException"
@@ -76,7 +78,7 @@ class AbSqlBasic
             return rset
         rescue SQLException => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@FAILED_SQL_STATEMENT + statement, self, @METHOD_EXECUTED_SQL_STATEMENT, e)
+                @logUtil.put((@FAILED_SQL_STATEMENT).java_text + (statement).java_text, self, @METHOD_EXECUTED_SQL_STATEMENT, e)
             end
             @conn.close()
             @conn = nil
@@ -87,16 +89,16 @@ class AbSqlBasic
 
     def create(databaseName)
         begin
-            self.executeSQLStatement((@sqlStrings.CREATE_DATABASE).to_s + databaseName)
+            self.executeSQLStatement((@sqlStrings.CREATE_DATABASE).java_text + (databaseName).java_text)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF(@DATABASE_CREATED_LABEL + databaseName, self, @METHOD_CREATE)
+                @logUtil.putF((@DATABASE_CREATED_LABEL).java_text + (databaseName).java_text, self, @METHOD_CREATE)
             end
-            return databaseName + (@sqlStrings.CREATE_RETURN).to_s
+            return (databaseName).java_text + (@sqlStrings.CREATE_RETURN).java_text
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                @logUtil.put(@DATABASE_CREATION_FAILED_LABEL + databaseName, self, @METHOD_CREATE, e)
+                @logUtil.put((@DATABASE_CREATION_FAILED_LABEL).java_text + (databaseName).java_text, self, @METHOD_CREATE, e)
             end
-            return @DATABASE_CREATION_FAILED_LABEL + databaseName
+            return (@DATABASE_CREATION_FAILED_LABEL).java_text + (databaseName).java_text
         end
     end
     
@@ -111,12 +113,12 @@ class AbSqlBasic
             begin
                 ::JavaRuntime::Lang::JavaThread.currentThread().sleep(2000)
                 if @connectAttemptCounter < 10
-                    @connectAttemptCounter += 1
+                    @connectAttemptCounter = ((((@connectAttemptCounter + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     self.initialize()
                 end
             rescue StandardError => e
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                    @logUtil.put(@SQL_CONNECTION_RETRY + se.message, self, @METHOD_CREATE_CONNECTION, e)
+                    @logUtil.put((@SQL_CONNECTION_RETRY).java_text + (se.message).java_text, self, @METHOD_CREATE_CONNECTION, e)
                 end
             end
         end
@@ -132,7 +134,7 @@ class AbSqlBasic
                     jdbcDriverClass.newInstance()
                 rescue StandardError => e
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
-                        @logUtil.put(@LOAD_JDBC_DRIVER_FAILED_LABEL + (self.getDatabaseConnectionInfoInterface().getJdbcDriver()).to_s, self, @METHOD_INITIALIZE, e)
+                        @logUtil.put((@LOAD_JDBC_DRIVER_FAILED_LABEL).java_text + (self.getDatabaseConnectionInfoInterface().getJdbcDriver()).java_text, self, @METHOD_INITIALIZE, e)
                     end
                 end
             end

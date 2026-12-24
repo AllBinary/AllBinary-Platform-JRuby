@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener"
 require "org/allbinary/game/input/RTSPlayerGameInput"
 
@@ -67,7 +69,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
 
     # throws Exception
     def processDraggingMotionInput(layerManager)
-        motionGestureEvent = self.getMotionGestureInputList().get(self.getMotionGestureInputList().size() - 1)
+        motionGestureEvent = self.getMotionGestureInputList().get(((((self.getMotionGestureInputList().size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         motionGestureInput = motionGestureEvent.getMotionGesture()
         rtsFormInput = self.getSelectedRtsFormInput()
         if motionGestureInput == @PRESSED
@@ -123,7 +125,8 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
         stringBuffer.appendint(rectY2)
         @logUtil.putF(stringBuffer.to_s, self, @METHOD)
         rtsLayer = nil
-        (rtsLayerList.size() - 1).step(0, -(1)) do |index|
+        index = ((((rtsLayerList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rtsLayer = rtsLayerList.get(index)
             stringBuffer.delete(0, stringBuffer.length())
             viewPosition = rtsLayer.getViewPosition()
@@ -131,15 +134,16 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
             stringBuffer.append(rtsLayer.getName())
             stringBuffer.append(@SPACE)
             stringBuffer.append(@AT)
-            stringBuffer.appendint((((viewPosition.getX() + rtsLayer.getHalfWidth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint((((viewPosition.getX() + rtsLayer.getHalfWidth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
             stringBuffer.append(@SPACE)
-            stringBuffer.appendint((((viewPosition.getY() + rtsLayer.getHalfHeight())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint((((viewPosition.getY() + rtsLayer.getHalfHeight())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
             @logUtil.putF(stringBuffer.to_s, self, @METHOD)
             if @rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer.getHalfWidth(), viewPosition.getY() + rtsLayer.getHalfHeight())
                 @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@ADDING).append(rtsLayer.getName()).to_s, self, @METHOD)
                 rtsLayer.select()
                 self.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         gameLayer = self.getSelectedBuildingPlayerGameInput().getLastSelectedRtsLayer()
         if gameLayer != ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer.getNullInstance()
@@ -156,7 +160,8 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
 
     # throws Exception
     def processSelectionBoxMotionInput(layerManager)
-        (self.getMotionGestureInputList().size() - 1).step(0, -(1)) do |index|
+        index = ((((self.getMotionGestureInputList().size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             motionGestureEvent = self.getMotionGestureInputList().get(index)
             motionGestureInput = motionGestureEvent.getMotionGesture()
             point = motionGestureEvent.getCurrentPoint()
@@ -171,6 +176,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
             else
                 @endPoint = point
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :processSelectionBoxMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
@@ -305,7 +311,7 @@ class HumanRTSPlayerGameInput < RTSPlayerGameInput
                 rectY2 = rectY1
                 rectY1 = @endPoint.getY()
             end
-            graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
+            graphics.drawRect(rectX1, rectY1, ((((rectX2 - rectX1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((rectY2 - rectY1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

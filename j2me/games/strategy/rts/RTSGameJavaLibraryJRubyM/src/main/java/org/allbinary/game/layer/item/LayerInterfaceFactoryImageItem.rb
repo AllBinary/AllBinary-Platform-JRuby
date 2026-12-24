@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.item
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/form/item/ABCustomImageItem"
 
 module ::Org; module Allbinary; module Game; module Layer; module Item
@@ -45,7 +47,7 @@ class LayerInterfaceFactoryImageItem < ::Org::Allbinary::Graphics::Form::Item::A
     def paintXY(graphics, x, y)
         LayerInterfaceFactoryImageItem.superclass.java_super_method(:paintXY, 3).bind(self).call(graphics, x, y)
         index = @animationArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationArray[index].paintXY(graphics, x, y)
         end
     end

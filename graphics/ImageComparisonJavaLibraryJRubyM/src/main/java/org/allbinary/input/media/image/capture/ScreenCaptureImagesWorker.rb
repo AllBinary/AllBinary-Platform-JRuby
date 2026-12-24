@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 require "org/allbinary/input/media/image/capture/CaptureWorkerInterface"
@@ -73,11 +74,11 @@ class ScreenCaptureImagesWorker < ::Org::Allbinary::Logic::Util::Event::Handler:
                 timeHelper.setStartTimeTNT()
                 bufferedImage = @screenScavangerRobot.getScreenAsBufferedImages()[0]
                 frame = @@index
-                @@index += 1
+                @@index = ((jw = (@@index + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                 CapturedBufferedImagesCacheSingleton.getInstance().add(::Org::Allbinary::Media::Image::Cache::BufferedImageFrameCacheable.new(bufferedImage, frame))
                 capturedImageEvent = CapturedImageWorkerResultsEvent.new(self, frame, bufferedImage)
                 fireEvent(capturedImageEvent)
-                @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+                @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
                 self.setRunning(false)
             end
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)

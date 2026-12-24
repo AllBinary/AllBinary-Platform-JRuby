@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.installer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbDatabaseManagement"
 
 module ::Org; module Allbinary; module Business; module Installer
@@ -53,35 +55,35 @@ class InitDbCrypted < ::Org::Allbinary::Logic::Communication::Sql::AbDatabaseMan
             _CUSTOMERDBUSER = @userDbInitInfo.getUserName()
             _CUSTOMERDBPASSWORD = @userDbInitInfo.getPassword()
             if !(self.addDbUser(_CUSTOMERDB, _CUSTOMERDBUSER, _CUSTOMERDBPASSWORD))
-                @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _CUSTOMERDBUSER, self, @METHOD_ADD_USERS)
+                @logUtil.putF((@UNABLE_TO_CREATE_USER).java_text + (_CUSTOMERDBUSER).java_text, self, @METHOD_ADD_USERS)
                 return false
             end
             _INVENTORYDB = @inventoryDbInitInfo.getName()
             _INVENTORYDBUSER = @inventoryDbInitInfo.getUserName()
             _INVENTORYDBPASSWORD = @inventoryDbInitInfo.getPassword()
             if !(self.addDbUser(_INVENTORYDB, _INVENTORYDBUSER, _INVENTORYDBPASSWORD))
-                @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _INVENTORYDBUSER, self, @METHOD_ADD_USERS)
+                @logUtil.putF((@UNABLE_TO_CREATE_USER).java_text + (_INVENTORYDBUSER).java_text, self, @METHOD_ADD_USERS)
                 return false
             end
             _HISTORYDB = @historyDbInitInfo.getName()
             _HISTORYDBUSER = @historyDbInitInfo.getUserName()
             _HISTORYDBPASSWORD = @historyDbInitInfo.getPassword()
             if !(self.addDbUser(_HISTORYDB, _HISTORYDBUSER, _HISTORYDBPASSWORD))
-                @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _HISTORYDBUSER, self, @METHOD_ADD_USERS)
+                @logUtil.putF((@UNABLE_TO_CREATE_USER).java_text + (_HISTORYDBUSER).java_text, self, @METHOD_ADD_USERS)
                 return false
             end
             _STATICPAGESDB = @staticpagesDbInitInfo.getName()
             _STATICPAGESDBUSER = @staticpagesDbInitInfo.getUserName()
             _STATICPAGESDBPASSWORD = @staticpagesDbInitInfo.getPassword()
             if !(self.addDbUser(_STATICPAGESDB, _STATICPAGESDBUSER, _STATICPAGESDBPASSWORD))
-                @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _STATICPAGESDBUSER, self, @METHOD_ADD_USERS)
+                @logUtil.putF((@UNABLE_TO_CREATE_USER).java_text + (_STATICPAGESDBUSER).java_text, self, @METHOD_ADD_USERS)
                 return false
             end
             _LOGDB = @logDbInitInfo.getName()
             _LOGDBUSER = @logDbInitInfo.getUserName()
             _LOGDBPASSWORD = @logDbInitInfo.getPassword()
             if !(self.addDbUser(_LOGDB, _LOGDBUSER, _LOGDBPASSWORD))
-                @logUtil.putF((@UNABLE_TO_CREATE_USER).to_s + _LOGDBUSER, self, @METHOD_ADD_USERS)
+                @logUtil.putF((@UNABLE_TO_CREATE_USER).java_text + (_LOGDBUSER).java_text, self, @METHOD_ADD_USERS)
                 return false
             end
             @logUtil.putF(@commonStrings.END_, self, @METHOD_ADD_USERS)
@@ -104,27 +106,27 @@ class InitDbCrypted < ::Org::Allbinary::Logic::Communication::Sql::AbDatabaseMan
             @logDbInitInfo = ::Org::Allbinary::Business::Init::Db::LogDbInitInfo.new()
             _CUSTOMERDB = @userDbInitInfo.getName()
             if !(self.addDb(_CUSTOMERDB))
-                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _CUSTOMERDB, self, @METHOD_ADD_DATABASES)
+                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).java_text + (_CUSTOMERDB).java_text, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _INVENTORYDB = @inventoryDbInitInfo.getName()
             if !(self.addDb(_INVENTORYDB))
-                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _INVENTORYDB, self, @METHOD_ADD_DATABASES)
+                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).java_text + (_INVENTORYDB).java_text, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _HISTORYDB = @historyDbInitInfo.getName()
             if !(self.addDb(_HISTORYDB))
-                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _HISTORYDB, self, @METHOD_ADD_DATABASES)
+                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).java_text + (_HISTORYDB).java_text, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _STATICPAGESDB = @staticpagesDbInitInfo.getName()
             if !(self.addDb(_STATICPAGESDB))
-                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _STATICPAGESDB, self, @METHOD_ADD_DATABASES)
+                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).java_text + (_STATICPAGESDB).java_text, self, @METHOD_ADD_DATABASES)
                 return false
             end
             _LOGDB = @logDbInitInfo.getName()
             if !(self.addDb(_LOGDB))
-                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).to_s + _LOGDB, self, @METHOD_ADD_DATABASES)
+                @logUtil.putF((@UNABLE_TO_CREATE_DATABASE).java_text + (_LOGDB).java_text, self, @METHOD_ADD_DATABASES)
                 return false
             end
             file = ::Org::Allbinary::Logic::Io::FilePackage::FileFactory.getInstance().getInstance(@SQL_FILE)
@@ -160,7 +162,7 @@ class InitDbCrypted < ::Org::Allbinary::Logic::Communication::Sql::AbDatabaseMan
             stringBuffer.append(::Org::Allbinary::DataPackage::Tables::Log::LogTableEntityFactory.getInstance().getLogTableEntityInstance().createTable())
             stringBuffer.append(::Org::Allbinary::DataPackage::Tables::Staticpages::StaticPagesEntityFactory.getInstance().getStaticPagesEntityInstance().createTable())
             stringBuffer.append(::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance().createTable())
-            @logUtil.putF((ADD_TABLES_RESULTS_LABEL).to_s + stringBuffer.to_s, self, @METHOD_ADD_TABLES)
+            @logUtil.putF((ADD_TABLES_RESULTS_LABEL).java_text + (stringBuffer.to_s).java_text, self, @METHOD_ADD_TABLES)
             return true
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @METHOD_ADD_TABLES, e)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.layer.hud.basic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/graphics/hud/BasicHud"
 require "org/allbinary/graphics/paint/PaintableInterface"
 
@@ -42,7 +44,7 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @prependString = prependString
         @PREPEND_STRING = prependString.chars
         @valueString = ::Org::Allbinary::Logic::MathPackage::PrimitiveLongSingleton.getInstance().NUMBER_CHAR_ARRAYS[0]
-        @primitiveLongUtil = ::Org::Allbinary::Logic::MathPackage::PrimitiveLongUtil.createPowerOfTen(max + 1)
+        @primitiveLongUtil = ::Org::Allbinary::Logic::MathPackage::PrimitiveLongUtil.createPowerOfTen(((((max + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         @max = max
         @value = 0
         if direction == 0
@@ -66,7 +68,7 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     
 
     def add(value)
-        self.set(@value + value)
+        self.set(((((@value + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :add, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
@@ -83,7 +85,7 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     
 
     def reduce(value)
-        self.set(@value - value)
+        self.set(((((@value - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :reduce, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
@@ -102,7 +104,7 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         len2 = @valueTotalDigits
         @basicSetColorUtil.setBasicColorP(graphics, self.getBasicColorP())
         graphics.drawChars(charArray, 0, len, x, y, 0)
-        graphics.drawChars(charArray2, 0, len2, x - @offset, y, 0)
+        graphics.drawChars(charArray2, 0, len2, ((((x - @offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, 0)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     

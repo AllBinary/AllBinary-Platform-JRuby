@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Audio
 
@@ -46,7 +48,8 @@ class Sounds
         indexInteger = nil
         indexString = nil
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (0...soundInterfaceArray.length).each do |i|
+        i = 0
+        while i < soundInterfaceArray.length
             soundInterface = soundInterfaceArray[i]
             if soundInterface != nil
                 indexInteger = smallIntegerSingletonFactory.getAt(i)
@@ -60,6 +63,7 @@ class Sounds
                 soundInterface.init()
                 progressCanvas.addNormalPortion(100, ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@soundStrings.INIT_SOUND).append(indexString).to_s)
             end
+            i += 1
         end
         @soundsFactoryInterface.setInitialized(true)
         @logUtil.putF(@commonStrings.END_, self, @commonStrings.INIT)
@@ -72,7 +76,8 @@ class Sounds
         soundInterfaceArray = @soundsFactoryInterface.getSoundInterfaceArray()
         progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
         player = nil
-        (0...soundInterfaceArray.length).each do |index|
+        index = 0
+        while index < soundInterfaceArray.length
             if soundInterfaceArray[index] != nil
                 player = soundInterfaceArray[index].getPlayerP()
                 if player != nil
@@ -80,6 +85,7 @@ class Sounds
                     progressCanvas.addPortion(100, @soundStrings.STOPPING_SOUND, index)
                 end
             end
+            index += 1
         end
     end
     
@@ -90,7 +96,8 @@ class Sounds
         soundInterfaceArray = @soundsFactoryInterface.getSoundInterfaceArray()
         progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
         player = nil
-        (0...soundInterfaceArray.length).each do |index|
+        index = 0
+        while index < soundInterfaceArray.length
             if soundInterfaceArray[index] != nil
                 player = soundInterfaceArray[index].getPlayerP()
                 if player != nil
@@ -98,6 +105,7 @@ class Sounds
                     progressCanvas.addPortion(100, @soundStrings.CLOSING_SOUND, index)
                 end
             end
+            index += 1
         end
     end
 end

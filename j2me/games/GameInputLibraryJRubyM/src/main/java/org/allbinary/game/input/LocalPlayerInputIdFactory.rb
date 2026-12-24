@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input
 
@@ -33,8 +35,10 @@ class LocalPlayerInputIdFactory
 
     def initialize()
         jfields_org_allbinary_game_input_LocalPlayerInputIdFactory
-        (@deviceIdToplayerId.length - 1).step(0, -(1)) do |index|
+        index = ((((@deviceIdToplayerId.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @deviceIdToplayerId[index] = -1
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -57,10 +61,12 @@ class LocalPlayerInputIdFactory
                 return playerInputId
             end
         else
-            (@totalDevicesMapped - 1).step(0, -(1)) do |index|
+            index = ((((@totalDevicesMapped - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 if @playerIdToDeviceId[index] == deviceId
                     return index
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         index = @totalDevicesMapped
@@ -71,7 +77,7 @@ class LocalPlayerInputIdFactory
         end
         @playerIdToDeviceId[index] = deviceId
         ::Org::Allbinary::Game::Input::Analog::AnalogLocationInputFactory.getInstance().addPlayer(@totalDevicesMapped)
-        @totalDevicesMapped += 1
+        @totalDevicesMapped = ((((@totalDevicesMapped + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Added DeviceId: ").appendint(deviceId).append(" at: ").appendint(index).append(" Total: ").appendint(@totalDevicesMapped).to_s, self, "getPlayerForDevice")
         return index
     end
@@ -79,10 +85,12 @@ class LocalPlayerInputIdFactory
 
     def getTotalDevicesInPlay()
         total = 0
-        (@totalDevicesMapped - 1).step(0, -(1)) do |index|
+        index = ((((@totalDevicesMapped - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if @playersInPlay[index] == true
-                total += 1
+                total = ((((total + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return total
     end

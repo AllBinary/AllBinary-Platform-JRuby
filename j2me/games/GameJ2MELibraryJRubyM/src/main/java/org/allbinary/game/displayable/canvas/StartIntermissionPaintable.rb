@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/InitUpdatePaintable"
 
@@ -73,12 +75,14 @@ class StartIntermissionPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdate
         displayInfo = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         @basicSetColorUtil.setBasicColorP3(graphics, @basicColor, @color)
         beginWidth = 0
-        (@lineYOffsetArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@lineYOffsetArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if @hasChanged
                 @lastWidth[index] = (graphics.getFont().stringWidth(@stringArray[index]) >> 1)
             end
             beginWidth = @lastWidth[index]
             graphics.drawString(@stringArray[index], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - @lineYOffsetArray[index], @anchor)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @hasChanged = false
         @fontDebugFactory.setFont(existingFont, graphics)
@@ -89,8 +93,10 @@ class StartIntermissionPaintable < ::Org::Allbinary::Graphics::Paint::InitUpdate
     def update()
         level = @gameCanvas.getLayerManager().getGameInfo().getCurrentLevel()
         @stringArray[0] = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@BEGIN_LEVEL).appendint(level).to_s
-        (@stringArray.length - 1).step(1, -(1)) do |index|
+        index = ((((@stringArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 1
             @stringArray[index] = @EMPTY_STRING
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :update, 0

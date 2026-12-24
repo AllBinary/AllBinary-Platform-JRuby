@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom.document
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; module Document
 
@@ -45,8 +47,8 @@ class DocumentToNode
                 endIndex = (documentString.index(end_, startIndex) || -1)
                 if endIndex >= 0
                     startString = documentString[0...startIndex]
-                    resultString = documentString[endIndex + 1..]
-                    return startString + resultString
+                    resultString = documentString[((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
+                    return (startString).java_text + (resultString).java_text
                 end
             end
         end

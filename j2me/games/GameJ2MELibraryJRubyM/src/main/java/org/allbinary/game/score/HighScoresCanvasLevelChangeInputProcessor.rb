@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/game/score/HighScoresCanvasInputProcessor"
 
@@ -64,7 +65,8 @@ class HighScoresCanvasLevelChangeInputProcessor < HighScoresCanvasInputProcessor
         java_monitor.synchronize do
         list = self.getGameKeyEventList()
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = list.objectArray[index]
             key = ::Org::Allbinary::Game::Input::Event::GameKeyEventUtil.getKey(anyType)
             if key == ::Javax::Microedition::Lcdui::Canvas::RIGHT
@@ -73,6 +75,7 @@ class HighScoresCanvasLevelChangeInputProcessor < HighScoresCanvasInputProcessor
                 self.getHighScoresCanvas().getGameInfo().previousGameLevel()
             end
             self.getHighScoresCanvas().executeUpdate()
+            index += 1
         end
         list.clear()
         end
@@ -84,7 +87,7 @@ class HighScoresCanvasLevelChangeInputProcessor < HighScoresCanvasInputProcessor
         @myFontProcessor.process(graphics)
         width = @displayInfoSingleton.getLastWidth()
         topScoresWidth = (graphics.getFont().stringWidth(@INSTRUCTIONS) >> 1)
-        graphics.drawString(@INSTRUCTIONS, (width >> 1) - topScoresWidth, @fontHeight * 2, @anchor)
+        graphics.drawString(@INSTRUCTIONS, ((((((width) >> ((1) & 31)) - topScoresWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@fontHeight * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end

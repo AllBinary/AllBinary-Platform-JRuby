@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/ServletRequest"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/business/user/commerce/money/payment/PaymentInterface"
@@ -310,7 +312,7 @@ class Payment
 
     def getLastFour()
         if @number.length > PaymentData::MIN && @number.length <= PaymentData::MAX
-            return @number[@number.length - 4..]
+            return @number[((((@number.length - 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         else
             return "Invalid #"
         end

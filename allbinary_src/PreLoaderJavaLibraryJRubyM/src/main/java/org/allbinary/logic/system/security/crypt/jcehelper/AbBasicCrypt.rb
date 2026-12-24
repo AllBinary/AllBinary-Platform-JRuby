@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/security/Security"
 # require "java/security/spec/KeySpec"
 # require "javax/crypto/Cipher"
@@ -70,13 +72,17 @@ class AbBasicCrypt
             @cipher.init(Cipher::ENCRYPT_MODE, @secretKey)
             ivArray = @secretKey.getEncoded()
             encrypted = @cipher.doFinal(array)
-            result = (Array.new(ivArray.length + encrypted.length, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
+            result = (Array.new(((((ivArray.length + encrypted.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("ivArray Length: " + (ivArray.length).to_s, self, "encrypt")
-            (0...ivArray.length).each do |index|
+            index = 0
+            while index < ivArray.length
                 result[index] = ivArray[index]
+                index += 1
             end
-            (0...encrypted.length).each do |index|
+            index = 0
+            while index < encrypted.length
                 result[index + ivArray.length] = encrypted[index]
+                index += 1
             end
             return result
         rescue StandardError => e
@@ -91,13 +97,17 @@ class AbBasicCrypt
         begin
             @cipher.init(Cipher::DECRYPT_MODE, @secretKey)
             ivArray = (Array.new(8, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
-            (0...8).each do |index|
+            index = 0
+            while index < 8
                 ivArray[index] = array[index]
+                index += 1
             end
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("ivArray Length: " + (ivArray.length).to_s, self, "encrypt")
-            result = (Array.new(array.length - ivArray.length, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
-            (ivArray.length...array.length).each do |index|
+            result = (Array.new(((((array.length - ivArray.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
+            index = ivArray.length
+            while index < array.length
                 result[index - ivArray.length] = array[index]
+                index += 1
             end
             decrypted = @cipher.doFinal(result)
             return result

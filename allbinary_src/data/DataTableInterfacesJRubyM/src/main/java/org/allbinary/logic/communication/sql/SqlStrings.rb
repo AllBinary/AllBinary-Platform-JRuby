@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.sql
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Sql
 
@@ -22,7 +24,7 @@ class SqlStrings
         @AND = " AND "
         @UPDATE = "UPDATE "
         @SET = " SET "
-        @SELECT_ALL_FROM = @SELECT_ALL + @FROM
+        @SELECT_ALL_FROM = (@SELECT_ALL).java_text + (@FROM).java_text
         @DELETE = "DELETE"
         @LIKE_QUOTE = " LIKE \""
         @INSERT_INTO = "INSERT INTO "

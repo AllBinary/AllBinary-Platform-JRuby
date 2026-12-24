@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/tagext/TagSupport"
 
 module ::Tags

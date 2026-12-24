@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Customizer
 
@@ -39,7 +41,7 @@ class CustomizerUtil
     # throws Exception
     def getTransformInfoInterfaceToCustomize(customizerTransformInfoInterface, transformInfoInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + customizerTransformInfoInterface.getName(), self, "getTransformInfoInterfaceToCustomize()")
+            @logUtil.putF("View Name: " + (customizerTransformInfoInterface.getName()).java_text, self, "getTransformInfoInterfaceToCustomize()")
         end
         transformInfoEntityInterface = ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance()
         viewName = transformInfoInterface.getName()
@@ -52,7 +54,7 @@ class CustomizerUtil
     # throws Exception
     def getTransformInfoObjectConfigComponentNodesToCustomize(customizerTransformInfoInterface, transformInfoInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + customizerTransformInfoInterface.getName(), self, "getTransformInfoObjectConfigComponentNodesToCustomize()")
+            @logUtil.putF("View Name: " + (customizerTransformInfoInterface.getName()).java_text, self, "getTransformInfoObjectConfigComponentNodesToCustomize()")
         end
         transformInfoEntityInterface = ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance()
         viewName = transformInfoInterface.getName()
@@ -65,7 +67,7 @@ class CustomizerUtil
     # throws Exception
     def getTransformInfoObjectConfigComponentNodes(transformInfoInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "getTransformInfoObjectConfigComponentNodes()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "getTransformInfoObjectConfigComponentNodes()")
         end
         transformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         return transformInfoObjectConfigInterface.getTransforms()
@@ -75,7 +77,7 @@ class CustomizerUtil
     # throws Exception
     def getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "getTransformInfoObjectConfigComponentNodes()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "getTransformInfoObjectConfigComponentNodes()")
         end
         transformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         return transformInfoObjectConfigInterface.getGroupTransforms()
@@ -85,7 +87,7 @@ class CustomizerUtil
     # throws Exception
     def insert(transformInfoInterface, domNodeInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "insert()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "insert()")
         end
         transformInfoEntityInterface = ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance()
         allViewsToBeModified = self.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
@@ -102,7 +104,8 @@ class CustomizerUtil
         end
         transformInfoInterface.setData(documentString)
         size = allViewsToBeModified.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             transformInfo = allViewsToBeModified.get(index)
             viewNameOfViewToBeModified = transformInfo.getName()
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
@@ -125,7 +128,7 @@ class CustomizerUtil
                 end
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                    @logUtil.putF(transformInfoInterface.getName() + " is adding data to view: " + viewNameOfViewToBeModified, self, "insert()")
+                    @logUtil.putF((transformInfoInterface.getName()).java_text + " is adding data to view: " + (viewNameOfViewToBeModified).java_text, self, "insert()")
                 end
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
                     stringBuffer.delete(0, stringBuffer.length())
@@ -138,6 +141,7 @@ class CustomizerUtil
                 end
                 self.write(specifiedTransformInfoInterface, documentString)
             end
+            index += 1
         end
     end
     
@@ -145,7 +149,7 @@ class CustomizerUtil
     # throws Exception
     def write(specifiedTransformInfoInterface, documentString)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + specifiedTransformInfoInterface.getName(), self, "write()")
+            @logUtil.putF("View Name: " + (specifiedTransformInfoInterface.getName()).java_text, self, "write()")
         end
         transformInfoEntityInterface = ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance()
         specifiedTransformInfoInterface.setData(documentString)
@@ -156,18 +160,20 @@ class CustomizerUtil
     # throws Exception
     def getViewDataForComponentsInObjectConfig(transformInfoInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("View Name: " + transformInfoInterface.getName(), self, "getViewDataForComponentsInObjectConfig()")
+            @logUtil.putF("View Name: " + (transformInfoInterface.getName()).java_text, self, "getViewDataForComponentsInObjectConfig()")
         end
         transformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         allViewsToBeModified = transformInfoObjectConfigInterface.getGroupTransforms()
         transformInfoEntityInterface = ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance()
         size = allViewsToBeModified.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextTransformInfoInterface = allViewsToBeModified.get(index)
             viewNameOfViewToBeModified = nextTransformInfoInterface.getName()
             httpTransformInfoInterface = transformInfoInterface
             specifiedTransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
             return specifiedTransformInfoInterface.getDataDocument()
+            index += 1
         end
         raise StandardError.new("No Components Specified in ObjectConfig")
     end

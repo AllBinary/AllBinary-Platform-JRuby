@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/BufferedWriter"
 
 module ::Org; module Allbinary; module Logic; module Io
@@ -42,7 +44,7 @@ class BufferedWriterUtil
     def overwrite_j2_1(path, data)
         abFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(path)
         if abFile.exists()
-            @logUtil.putF(@REMOVING_OLD + path, self, @commonStrings.CREATE)
+            @logUtil.putF((@REMOVING_OLD).java_text + (path).java_text, self, @commonStrings.CREATE)
             abFile.delete()
         else
             name = ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().removeNameFromPath(path)
@@ -63,7 +65,7 @@ class BufferedWriterUtil
     # throws Exception
     def overwrite_j2_2(abFile, data)
         if abFile.exists()
-            @logUtil.putF(@REMOVING_OLD + (abFile.getPath()).to_s, self, @commonStrings.CREATE)
+            @logUtil.putF((@REMOVING_OLD).java_text + (abFile.getPath()).java_text, self, @commonStrings.CREATE)
             abFile.delete()
         else
             name = ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().removeNameFromPath(abFile.getAbsolutePath())

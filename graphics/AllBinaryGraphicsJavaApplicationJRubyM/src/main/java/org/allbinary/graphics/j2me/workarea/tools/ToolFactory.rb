@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.tools
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools
 
@@ -40,7 +42,7 @@ class ToolFactory
 
     def setSelectedTool(tool)
         begin
-            ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus(@SELECTED_LABEL + tool)
+            ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus((@SELECTED_LABEL).java_text + (tool).java_text)
             @tool = tool
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "setSelectionTool", e)
@@ -49,10 +51,10 @@ class ToolFactory
     
 
     def getSelectedToolFactory()
-        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Tool In Use: " + @tool)
+        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Tool In Use: " + (@tool).java_text)
         if @tool != nil
             @selectedTool = GraphicItemFactory.getInstance().getInstance(@tool)
-            @logUtil.putF("New Tool: " + (@selectedTool).to_s, self, "getSelectedToolFactory")
+            @logUtil.putF("New Tool: " + (@selectedTool).java_text, self, "getSelectedToolFactory")
             return @selectedTool
         else
             return nil

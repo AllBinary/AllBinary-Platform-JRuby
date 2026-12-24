@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.components.android
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface"
 
 module ::Org; module Allbinary; module Logic; module System; module Hardware; module Components; module Android

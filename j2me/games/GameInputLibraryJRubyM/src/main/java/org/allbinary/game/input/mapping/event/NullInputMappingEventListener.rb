@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.mapping.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface"
 
 module ::Org; module Allbinary; module Game; module Input; module Mapping; module Event

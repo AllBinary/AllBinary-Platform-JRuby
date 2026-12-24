@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.thread
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thread/ABRunnable"
 require "org/allbinary/thread/BaseImageLoadingProcessor"
 

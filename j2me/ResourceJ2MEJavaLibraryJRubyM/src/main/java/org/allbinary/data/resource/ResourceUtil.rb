@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.resource
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Resource
 
@@ -52,7 +54,7 @@ class ResourceUtil
                 if inputStream == nil
                     stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
                     index = (resource.rindex("/") || -1)
-                    resourcePath = resource[index + 1..]
+                    resourcePath = resource[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
                     inputStream = resource.class.getResourceAsStream(resourcePath)
                     if inputStream == nil
                         resourcePath = resource[index..]
@@ -72,7 +74,7 @@ class ResourceUtil
                                     inputStream = resource.class.getResourceAsStream(resourcePath)
                                     if inputStream == nil
                                         stringMaker.delete(0, stringMaker.length())
-                                        resourcePath = stringMaker.append(_RES).append(_COLON).append(resource[index + 1..]).to_s
+                                        resourcePath = stringMaker.append(_RES).append(_COLON).append(resource[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]).to_s
                                         inputStream = resource.class.getResourceAsStream(resourcePath)
                                         if inputStream == nil
                                             _RESOURCE_STRING = "resource"
@@ -81,7 +83,7 @@ class ResourceUtil
                                             inputStream = resource.class.getResourceAsStream(resourcePath)
                                             if inputStream == nil
                                                 stringMaker.delete(0, stringMaker.length())
-                                                resourcePath = stringMaker.append(_RESOURCE_STRING).append(_COLON).append(resource[index + 1..]).to_s
+                                                resourcePath = stringMaker.append(_RESOURCE_STRING).append(_COLON).append(resource[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]).to_s
                                                 inputStream = resource.class.getResourceAsStream(resourcePath)
                                                 if inputStream == nil
                                                     stringMaker.delete(0, stringMaker.length())
@@ -105,7 +107,7 @@ class ResourceUtil
     def getResourceAsStreamAtStart(resource, startIndex)
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         index = (resource.index(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON) || -1)
-        resourcePath = resource[index + startIndex..]
+        resourcePath = resource[((((index + startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         inputStream = resource.class.getResourceAsStream(resourcePath)
         if inputStream != nil
             return inputStream

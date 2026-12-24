@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.gesture.observer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; module Observer
@@ -39,7 +41,7 @@ class MotionEventFactory
 
     def getInstance()
         inputFactory = ::Org::Allbinary::Game::Input::InputFactory.getInstance()
-        input = inputFactory.getInstanceById(((@@index += 1) - 1))
+        input = inputFactory.getInstanceById((jp = @@index; @@index = ((((@@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
         if input == inputFactory.NO_INPUT
             return MotionGestureEvent.new(@source, @id, ::Org::Allbinary::Input::Motion::Gesture::TouchMotionGestureFactory.getInstance().NO_MOTION)
         else

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info; module ObjectConfig
@@ -138,13 +140,15 @@ class TransformInfoObjectConfig
         objectConfigNode = @document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
         viewNodeList = objectConfigNode.getChildNodes()
         numberOfViews = viewNodeList.getLength()
-        (0...numberOfViews).each do |index|
+        index = 0
+        while index < numberOfViews
             viewNode = viewNodeList.item(index)
             viewAttributes = viewNode.getAttributes()
             attrNode = viewAttributes.getNamedItem(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME)
             if transformInfoInterface.getName().compareTo(attrNode.getValue()) == 0
                 return true
             end
+            index += 1
         end
         return false
     end
@@ -201,9 +205,11 @@ class TransformInfoObjectConfig
         viewVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         viewNodeVector = self.getNodeVector(nodeName)
         size = viewNodeVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             viewNode = viewNodeVector.get(index)
             viewVector.add(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoDomNode.new(viewNode))
+            index += 1
         end
         return viewVector
     end
@@ -214,9 +220,11 @@ class TransformInfoObjectConfig
         viewVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         viewNodeVector = self.getNodeVector(nodeName)
         size = viewNodeVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             viewNode = viewNodeVector.get(index)
             viewVector.add(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoDomNode.new(viewNode).getTransformInfoInterface())
+            index += 1
         end
         return viewVector
     end
@@ -225,7 +233,7 @@ class TransformInfoObjectConfig
     # throws Exception
     def getTransformsGroup(group)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Started: " + group, self, "getTransformsGroup()")
+            @logUtil.putF("Started: " + (group).java_text, self, "getTransformsGroup()")
         end
         viewVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         _GROUP = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance().GROUP
@@ -233,7 +241,8 @@ class TransformInfoObjectConfig
         if componentsNodeList != nil && componentsNodeList.getLength() > 0
             componentsNode = componentsNodeList.item(0)
             length = componentsNodeList.getLength()
-            (0...length).each do |index|
+            index = 0
+            while index < length
                 node = componentsNodeList.item(index)
                 attributes = node.getAttributes()
                 attrNode = attributes.getNamedItem(_GROUP)
@@ -242,6 +251,7 @@ class TransformInfoObjectConfig
                     componentsNode = node
                     break
                 end
+                index += 1
             end
             viewNodeVector = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getAllNodes(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME, componentsNode.getChildNodes())
             numberOfViews = viewNodeVector.size()
@@ -249,9 +259,11 @@ class TransformInfoObjectConfig
                 @logUtil.putF("Number Of Nodes: " + (numberOfViews).to_s, self, "getTransformsGroup()")
             end
             size = viewNodeVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 viewNode = viewNodeVector.get(index)
                 viewVector.add(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoDomNode.new(viewNode))
+                index += 1
             end
         else
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)

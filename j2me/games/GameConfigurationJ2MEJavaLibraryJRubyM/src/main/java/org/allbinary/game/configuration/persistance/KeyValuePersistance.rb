@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration.persistance
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/configuration/persistance/BasicPersitance"
 
 module ::Org; module Allbinary; module Game; module Configuration; module Persistance
@@ -59,15 +61,17 @@ class KeyValuePersistance < BasicPersitance
                 stringBuffer.delete(0, stringBuffer.length())
                 @logUtil.putF(stringBuffer.append(@persistanceStrings.LOADING_ID).appendint(id).to_s, self, @persistanceStrings.LOAD_ALL)
                 recordAsBytes = @tsUtil.getRecord(recordStore, id)
-                if recordAsBytes != nil
+                if !(recordAsBytes).equal?(nil)
                     byteArrayInputStream = ::JavaRuntime::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::JavaRuntime::Io::DataInputStream.new(byteArrayInputStream)
                     hashtable = ::Org::Allbinary::Util::ABHashtable.new()
-                    (0...size).each do |index|
+                    index = 0
+                    while index < size
                         name = inputStream.readUTF()
                         inputStream.readUTF()
                         value = inputStream.readUTF()
                         hashtable.put(name, value)
+                        index += 1
                     end
                     @valueList.add(hashtable)
                     @idList.add(smallIntegerSingletonFactory.getAt(id))
@@ -98,12 +102,14 @@ class KeyValuePersistance < BasicPersitance
             objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(hashtable)
             anyType = nil
             size = objectArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 outputStream.writeUTF(objectArray[index])
                 outputStream.writeUTF(commonSeps.EQUALS)
                 anyType = objectArray[index]
                 value = hashtable.get(anyType)
                 outputStream.writeUTF(value)
+                index += 1
             end
             tsUtil = ::Org::Allbinary::TsUtil.getInstance()
             savedGameBytes = tsUtil.getByteArray(byteArrayOutputStream.to_s)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.drop
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Drop
@@ -44,7 +46,7 @@ class AnyRandomDropCellPositionGenerator < BaseDropCellPositionGenerator
         randomRow = 0
         geographicMapCellPosition = nil
         index = total
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             randomColumn = randomFactory.getAbsoluteNextInt(tiledLayer.getColumns())
             randomRow = randomFactory.getAbsoluteNextInt(tiledLayer.getRows())
             geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt(randomColumn, randomRow)

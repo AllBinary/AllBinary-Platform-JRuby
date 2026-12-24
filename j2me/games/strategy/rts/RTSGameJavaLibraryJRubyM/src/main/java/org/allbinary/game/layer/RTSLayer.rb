@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer"
 require "org/allbinary/game/input/GameInputInterface"
 require "org/allbinary/game/input/GameKeyEventSourceInterface"
@@ -273,9 +275,9 @@ class RTSLayer < ::Org::Allbinary::Game::Multiplayer::Layer::MultiPlayerGameLaye
         if @buildFrameTimeHelper.isTimeTNT()
             @animationInterface = @buildAnimationInterface
             @verticleBuildAnimationInterface.nextFrame()
-            @hackVerticleBuild += 1
+            @hackVerticleBuild = ((((@hackVerticleBuild + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        @percentCompleteP = 100 * @hackVerticleBuild / @BUILD_VALUE
+        @percentCompleteP = (((((100 * @hackVerticleBuild) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_idiv(@BUILD_VALUE)
         self.getHudPaintable().updateInfo()
     end
     java_overload :build, 0

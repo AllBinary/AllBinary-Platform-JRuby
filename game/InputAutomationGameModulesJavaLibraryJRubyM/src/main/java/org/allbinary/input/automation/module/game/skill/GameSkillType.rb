@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.game.skill
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Game; module Skill
 
@@ -44,7 +46,7 @@ class GameSkillType
     
 
     def toString()
-        return @SPELL_GAME_SKILL_TYPE + self.getName()
+        return (@SPELL_GAME_SKILL_TYPE).java_text + (self.getName()).java_text
     end
     alias_method :to_s, :toString
 

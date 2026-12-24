@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.tools
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Graphics"
 # require "javax/swing/tree/MutableTreeNode"
@@ -136,7 +138,8 @@ class SelectionTool
         hashMap = @canvasJPanel.getGraphicItemHashMap()
         graphicItemArray = hashMap.keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = hashMap.get(graphicItemArray[index])
             if item.getName() == LinesGraphicItem.getStaticName()
                 if ::Org::Allbinary::MathPackage::RectangleCollisionPointUtil.allPointsInsideCell(xRect, yRect, xRect2, yRect2, item.getPointsInterface().getPoints(), @canvasJPanel.getXPixelsPerWorkAreaPixel(), @canvasJPanel.getYPixelsPerWorkAreaPixel())
@@ -147,6 +150,7 @@ class SelectionTool
                     item.deactivate()
                 end
             end
+            index += 1
         end
     end
     java_overload :makeSelection, 0

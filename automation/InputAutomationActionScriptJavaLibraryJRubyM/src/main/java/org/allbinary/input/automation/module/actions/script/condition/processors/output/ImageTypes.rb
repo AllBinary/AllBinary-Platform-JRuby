@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Actions; module Script; module Condition; module Processors; module Output
 
@@ -42,7 +44,8 @@ class ImageTypes
     def jnew_org_allbinary_input_automation_module_actions_script_condition_processors_output_ImageTypes_1(node)
         jfields_org_allbinary_input_automation_module_actions_script_condition_processors_output_ImageTypes
         nodeList = node.getChildNodes()
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             childNode = nodeList.item(index)
             if childNode.getNodeName().compareTo(ImageActionScriptOutputData::TYPE) == 0
                 nextImageTypeString = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
@@ -50,15 +53,18 @@ class ImageTypes
             else
                 raise StandardError.new("ImageTypes Unknown Node")
             end
+            index += 1
         end
     end
     
 
     def self.valueOf(anyType)
         imageTypes = ImageTypes.new()
-        (0...anyType.length).each do |index|
+        index = 0
+        while index < anyType.length
             imageType = ::Org::Allbinary::Input::Media::Image::InputImageType.getInstance(anyType[index])
             imageTypes.getVector().add(imageType)
+            index += 1
         end
         return imageTypes
     end
@@ -73,9 +79,11 @@ class ImageTypes
     def toXmlNode(document)
         newNode = document.createElement(ImageActionScriptOutputData::TYPES)
         size = @vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             imageType = @vector.get(index)
             newNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createTextNode(document, ImageActionScriptOutputData::TYPE, imageType.getName()))
+            index += 1
         end
         return newNode
     end
@@ -85,12 +93,14 @@ class ImageTypes
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         stringBuffer.append("ImageTypes: ")
         size = @vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             imageType = @vector.get(index)
             stringBuffer.append(imageType.getName())
-            if index < size - 1
+            if index < ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 stringBuffer.append(", ")
             end
+            index += 1
         end
         return stringBuffer.to_s
     end

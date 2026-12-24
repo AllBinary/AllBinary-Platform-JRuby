@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/ModifyTable"
 
@@ -43,14 +45,14 @@ class WorkFlowRequestHelper < ModifyTable
         begin
             stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
             ::Org::Allbinary::DataPackage::Tables::Workflow::WorkFlowEntityFactory.getInstance().create2().delete(@workFlowInterface.getName(), stringUtil.EMPTY_STRING)
-            success = "Successfully Removed the workflow with " + (::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().NAME).to_s + "= " + @workFlowInterface.getName() + " from "
+            success = "Successfully Removed the workflow with " + (::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().NAME).java_text + "= " + (@workFlowInterface.getName()).java_text + " from "
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "delete()")
             end
             return success
         rescue StandardError => e
             begin
-                error = "Failed to remove workflow with " + (::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().NAME).to_s + "= " + @workFlowInterface.getName() + " from "
+                error = "Failed to remove workflow with " + (::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().NAME).java_text + "= " + (@workFlowInterface.getName()).java_text + " from "
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                     @logUtil.put(@commonStrings.EXCEPTION, self, "delete()", e)
                 end

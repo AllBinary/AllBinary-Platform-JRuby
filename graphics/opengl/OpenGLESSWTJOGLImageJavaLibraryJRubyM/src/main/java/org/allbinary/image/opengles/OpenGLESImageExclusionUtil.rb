@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.opengles
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image; module Opengles
 
@@ -45,11 +47,13 @@ class OpenGLESImageExclusionUtil
         else
             size = @list.size()
             name = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 name = @list.get(index)
                 if imageName.start_with?(name)
                     isNormalScaling = true
                 end
+                index += 1
             end
         end
         if isNormalScaling

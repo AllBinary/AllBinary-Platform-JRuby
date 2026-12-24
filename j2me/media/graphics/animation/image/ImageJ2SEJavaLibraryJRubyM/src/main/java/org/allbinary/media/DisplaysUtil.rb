@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Dimension"
 # require "java/awt/DisplayMode"
 # require "java/awt/GraphicsDevice"
@@ -44,11 +46,13 @@ class DisplaysUtil
         rectangle = nil
         size = graphicsDeviceArray.length
         rectangleArray = Array.new(size, nil)
-        (0...size).each do |index|
+        index = 0
+        while index < size
             graphicsDevice = graphicsDeviceArray[index]
             displayMode = graphicsDevice.getDisplayMode()
             rectangle = ::Org::Allbinary::Graphics::Rectangle.new(::Org::Allbinary::Graphics::PointFactory.getInstance().ZERO_ZERO, displayMode.getWidth(), displayMode.getHeight())
             rectangleArray[index] = rectangle
+            index += 1
         end
         return rectangleArray
     end

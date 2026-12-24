@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary
 
@@ -47,7 +49,7 @@ class AndroidUtil
         @java_static_fields_started = true
         begin
             const_set(:NULL_ACTIVITY, ::Android::App::Activity.new())
-            @@jfields_org_allbinary_AndroidUtil_version = Integer(::Android::Os::Build::VERSION.SDK)
+            @@jfields_org_allbinary_AndroidUtil_version = Integer(::Android::Os::Build::VERSION.SDK, 10)
         rescue StandardError
             @java_static_fields_started = false
             raise

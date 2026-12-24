@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.control.crypt.file
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module ControlPackage; module Crypt; module FilePackage
 

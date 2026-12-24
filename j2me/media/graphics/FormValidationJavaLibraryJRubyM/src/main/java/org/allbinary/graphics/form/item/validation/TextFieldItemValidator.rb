@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form.item.validation
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidatorBase"
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item; module Validation
@@ -65,7 +67,7 @@ class TextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Validate
         if textLength > @min && textLength < @max
         else
             label = @textFieldItem.getLabel()
-            name = label[0...label.length - 2]
+            name = label[0...((((label.length - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
             if textLength < @min
                 list.add(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(name).append(" is to short").to_s)
             elsif textLength > @max

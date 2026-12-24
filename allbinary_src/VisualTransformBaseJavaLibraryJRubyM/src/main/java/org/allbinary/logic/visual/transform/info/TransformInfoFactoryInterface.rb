@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info

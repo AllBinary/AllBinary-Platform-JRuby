@@ -15,6 +15,7 @@
 # package org.allbinary.game.part.weapon
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Part; module Weapon
 

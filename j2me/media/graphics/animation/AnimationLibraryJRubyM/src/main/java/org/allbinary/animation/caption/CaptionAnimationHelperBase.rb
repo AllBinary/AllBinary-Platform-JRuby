@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.caption
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/Animation"
 
 module ::Org; module Allbinary; module Animation; module Caption

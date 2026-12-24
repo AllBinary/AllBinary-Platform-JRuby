@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http
 

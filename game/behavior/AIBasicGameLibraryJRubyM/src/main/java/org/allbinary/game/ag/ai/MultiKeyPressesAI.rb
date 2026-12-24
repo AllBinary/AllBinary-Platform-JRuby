@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ag/ai/KeyPressesAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
@@ -47,18 +49,22 @@ class MultiKeyPressesAI < KeyPressesAI
         keys = @keys
         size = keys.length
         if self.isOn()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 key = keys[index].to_i
                 if key != -1
                     gameInput.add(@gameKeyEventFactory.getInstanceForKey(self, key))
                 end
+                index += 1
             end
         else
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 key = keys[index].to_i
                 if key != -1
                     gameInput.addForRemoval(@gameKeyEventFactory.getInstanceForKey(self, key))
                 end
+                index += 1
             end
         end
     end

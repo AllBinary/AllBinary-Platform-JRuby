@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.log
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
@@ -39,9 +41,11 @@ class LogBuffer
 
     def logAll()
         size = @logEntryVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             log = @logEntryVector.get(index)
             @logUtil.putL(log)
+            index += 1
         end
     end
 end

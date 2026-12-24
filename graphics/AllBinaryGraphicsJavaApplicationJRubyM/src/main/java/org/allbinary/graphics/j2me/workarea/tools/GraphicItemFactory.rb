@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.tools
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools
 
@@ -53,9 +55,11 @@ class GraphicItemFactory
         graphicItemHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         if ::Org::Allbinary::Log::LOGGING.contains(::Org::Allbinary::Log::LOGGING::MENUEVENT)
         end
-        (0...numberOfItems).each do |index|
+        index = 0
+        while index < numberOfItems
             graphicItem = GraphicItemBuilder.getInstance(graphicItemNodeList.get(index))
             graphicItemHashMap.put(graphicItem.getTreeNode(), graphicItem)
+            index += 1
         end
         return graphicItemHashMap
     end

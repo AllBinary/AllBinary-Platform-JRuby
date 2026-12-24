@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.vector
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/color/ColorCompositeInterface"
 require "org/allbinary/animation/vector/RectangleFilledAnimation"
 
@@ -46,7 +48,7 @@ class RectangleFilledAdjustedAnimation < RectangleFilledAnimation
 
     def paintXY(graphics, x, y)
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
-        RectangleFilledAdjustedAnimation.superclass.java_super_method(:paintXY, 3).bind(self).call(graphics, x + @offsetX, y + @offsetY)
+        RectangleFilledAdjustedAnimation.superclass.java_super_method(:paintXY, 3).bind(self).call(graphics, ((((x + @offsetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @offsetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.osgi.service
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Osgi; module Service
 
@@ -45,11 +47,13 @@ class InputAutomationServiceConsumer
         @logUtil.putF("Processing " + (vector.size()).to_s + " Services", self, @commonStrings.PROCESS)
         size = vector.size()
         osgiServiceInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             osgiServiceInterface = vector.get(index)
             if !(getOsgiServiceVisitorInterface().visit(osgiServiceInterface))
-                raise StandardError.new("Unable to process service: " + (osgiServiceInterface).to_s)
+                raise StandardError.new("Unable to process service: " + (osgiServiceInterface).java_text)
             end
+            index += 1
         end
     end
     

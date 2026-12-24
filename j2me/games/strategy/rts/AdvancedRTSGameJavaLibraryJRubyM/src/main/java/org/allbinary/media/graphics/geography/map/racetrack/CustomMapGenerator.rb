@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack
@@ -47,11 +49,15 @@ class CustomMapGenerator < CustomMapGeneratorBase
     # throws Exception
     def copyMapIntoCustomMap()
         mapArray = @raceTrackGeographicMap.getRaceTrackData().getMapArray()
-        startIndex2 = mapArray[0].length - 1
-        (mapArray.length - 1).step(0, -(1)) do |index|
-            (startIndex2).step(0, -(1)) do |index2|
+        startIndex2 = ((((mapArray[0].length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        index = ((((mapArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
+            index2 = startIndex2
+            while index2 >= 0
                 @customMapArray[index][index2] = self.getCustomType(index2, index, mapArray[index][index2])
+                index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :copyMapIntoCustomMap, 0

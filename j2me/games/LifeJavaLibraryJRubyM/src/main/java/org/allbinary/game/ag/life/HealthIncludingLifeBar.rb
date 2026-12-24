@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.life
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/health/HealthListenerInterface"
 require "org/allbinary/graphics/paint/Paintable"
 
@@ -51,7 +53,7 @@ class HealthIncludingLifeBar < ::Org::Allbinary::Graphics::Paint::Paintable
     
 
     def onHealthChange()
-        @animationInterface.onHealthChange(((@healthInterface.getHealth() + (@healthInterface.getMaxHealth() * @life.get())) * @allbinaryLayer.getWidth()) / (@healthInterface.getMaxHealth() + (@healthInterface.getMaxHealth() * @life.getStartLives())))
+        @animationInterface.onHealthChange((((@healthInterface.getHealth() + (@healthInterface.getMaxHealth() * @life.get())) * @allbinaryLayer.getWidth())).java_div((@healthInterface.getMaxHealth() + (@healthInterface.getMaxHealth() * @life.getStartLives()))))
     end
     java_overload :onHealthChange, 0
     

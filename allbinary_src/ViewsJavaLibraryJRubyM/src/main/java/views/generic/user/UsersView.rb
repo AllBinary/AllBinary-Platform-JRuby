@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -40,7 +42,8 @@ class UsersView < ::Views::Business::Context::Modules::Storefront::HttpStoreComp
         begin
             usersNode = document.createElement(::Org::Allbinary::Business::User::UsersData::NAME)
             size = @userVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 userInterface = @userVector.get(index)
                 if userInterface != nil
                     node = ::Org::Allbinary::Business::User::UserDomNode.new(userInterface).toXmlNode(document)
@@ -48,6 +51,7 @@ class UsersView < ::Views::Business::Context::Modules::Storefront::HttpStoreComp
                 else
                     @logUtil.putF("UserHelper", self, "toXmlNode")
                 end
+                index += 1
             end
             return usersNode
         rescue StandardError => e

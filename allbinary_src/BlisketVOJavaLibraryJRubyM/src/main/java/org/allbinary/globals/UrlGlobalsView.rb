@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.globals
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Globals

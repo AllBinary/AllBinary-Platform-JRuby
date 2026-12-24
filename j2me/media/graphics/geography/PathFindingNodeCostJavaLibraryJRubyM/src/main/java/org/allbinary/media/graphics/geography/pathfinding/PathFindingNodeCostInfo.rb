@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.pathfinding
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Pathfinding
 
@@ -53,7 +55,7 @@ class PathFindingNodeCostInfo
 
     # throws Exception
     def setCalculatedTotalCost()
-        @totalCostP = @costFromStartP + @costToEndP
+        @totalCostP = ((jw = (@costFromStartP + @costToEndP)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         if @totalCostP > @pathFindingNodeCostInfoData.MAX_NODE_COST
             raise StandardError.new("Max Cost Exceeded")
         end
@@ -68,7 +70,7 @@ class PathFindingNodeCostInfo
     
 
     def addCostFromStart(cost)
-        @costFromStartP += cost
+        @costFromStartP = ((jw = (@costFromStartP + cost)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     java_overload :addCostFromStart, 1
     

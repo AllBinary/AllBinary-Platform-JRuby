@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.osgi.framework
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/osgi/framework/ServiceReference"
 
 module ::Org; module Osgi; module Framework

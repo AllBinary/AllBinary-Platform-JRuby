@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.osgi
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/osgi/OSGIServiceVisitorInterface"
 
 module ::Org; module Allbinary; module Input; module Automation; module ModulePackage; module Osgi
@@ -43,8 +45,10 @@ class InputAutomationModuleOSGIServiceVisitor
         begin
             inputAutomationModuleService = osgiServiceInterface
             inputAutomationModuleInterfaceArray = inputAutomationModuleService.getInputAutomationModuleInterfaceArray()
-            (0...inputAutomationModuleInterfaceArray.length).each do |index|
+            index = 0
+            while index < inputAutomationModuleInterfaceArray.length
                 ::Org::Allbinary::Input::Automation::InputAutomationJFrame.getInstance().onAdd(::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationUtil.getChangeEvent(inputAutomationModuleInterfaceArray[index]))
+                index += 1
             end
             return true
         rescue StandardError => e

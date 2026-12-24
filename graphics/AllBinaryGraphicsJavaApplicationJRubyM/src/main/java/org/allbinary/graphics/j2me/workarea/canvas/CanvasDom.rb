@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Canvas
 
@@ -85,7 +87,7 @@ class CanvasDom
                 @graphicItemHashMap = ::Org::Allbinary::Graphics::J2me::Workarea::Tools::GraphicItemFactory.getInstance().getInstance(graphicItemNodeList)
             end
         else
-            raise StandardError.new("Frame Element Not Found but Found: " + name)
+            raise StandardError.new("Frame Element Not Found but Found: " + (name).java_text)
         end
     end
     
@@ -183,13 +185,15 @@ class CanvasDom
         graphicItemNode = document.createElement(GRAPHICITEMS)
         graphicItemArray = self.getGraphicItemHashMap().keySet().toArray()
         size = graphicItemArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = @graphicItemHashMap.get(graphicItemArray[index])
             if item.getName() == ::Org::Allbinary::Graphics::J2me::Workarea::Tools::LinesGraphicItem.getStaticName()
                 if item.isValid()
                     graphicItemNode.appendChild(item.toDom(self))
                 end
             end
+            index += 1
         end
         frameNode.appendChild(graphicItemNode)
         return frameNode

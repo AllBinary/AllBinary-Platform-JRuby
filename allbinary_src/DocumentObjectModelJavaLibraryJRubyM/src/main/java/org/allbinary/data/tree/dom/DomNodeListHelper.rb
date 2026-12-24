@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom
 
@@ -23,8 +25,10 @@ class DomNodeListHelper
     def self.getVector(nodeList)
         vector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = nodeList.getLength()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             vector.add(DomNodeHelper.getTextNodeValue(nodeList.item(index)))
+            index += 1
         end
         return vector
     end

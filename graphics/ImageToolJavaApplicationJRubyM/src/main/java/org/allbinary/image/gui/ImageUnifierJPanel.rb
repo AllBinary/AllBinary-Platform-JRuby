@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.gui
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "javax/swing/DefaultListModel"
 # require "javax/swing/ImageIcon"
@@ -91,15 +93,17 @@ class ImageUnifierJPanel < JPanel
             bufferedImageArray = imageProcessorInput.getBufferedImageArray()
             @icon = Array.new(bufferedImageArray.length, nil)
             defaultListModel = DefaultListModel.new()
-            (0...bufferedImageArray.length).each do |index|
+            index = 0
+            while index < bufferedImageArray.length
                 width = bufferedImageArray[index].getWidth()
                 height = bufferedImageArray[index].getHeight()
                 newWidth = 52
                 oldRatio = width / height
-                newHeight = (((newWidth).to_f / oldRatio)).to_i
+                newHeight = (((newWidth).to_f / oldRatio)).java_d2i
                 iconBufferedImage = ::Org::Allbinary::Media::Image::ImageUtil.getInstance().createBufferedImage(bufferedImageArray[index], newWidth, newHeight, true)
                 @icon[index] = ImageIconUnique.new(iconBufferedImage, index)
                 defaultListModel.addElement(@icon[index])
+                index += 1
             end
             @imageJList.setModel(defaultListModel)
             self.updateOnPropertiesChange()
@@ -114,12 +118,14 @@ class ImageUnifierJPanel < JPanel
         begin
             bufferedImageArray = self.getImageProcessorInput().getBufferedImageArray()
             tempBufferedImageArray = Array.new(bufferedImageArray.length, nil)
-            (0...bufferedImageArray.length).each do |index|
+            index = 0
+            while index < bufferedImageArray.length
                 indexedImageIcon = @imageJList.getModel().getElementAt(index)
                 bufferedImage = ::Org::Allbinary::Media::Image::ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], @imageUnifierProperties.getImageUnifierCell().getWidth(), @imageUnifierProperties.getImageUnifierCell().getHeight(), false)
                 tempBufferedImageArray[index] = bufferedImage
+                index += 1
             end
-            totalImages = @imageUnifierProperties.getRows() * @imageUnifierProperties.getColumns()
+            totalImages = ((((@imageUnifierProperties.getRows() * @imageUnifierProperties.getColumns()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             averageRatio = @imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
             averageRatioString = averageRatio.to_s
             if averageRatioString.length > 4
@@ -143,12 +149,14 @@ class ImageUnifierJPanel < JPanel
         begin
             bufferedImageArray = self.getImageProcessorInput().getBufferedImageArray()
             tempBufferedImageArray = Array.new(bufferedImageArray.length, nil)
-            (0...bufferedImageArray.length).each do |index|
+            index = 0
+            while index < bufferedImageArray.length
                 indexedImageIcon = @imageJList.getModel().getElementAt(index)
                 bufferedImage = ::Org::Allbinary::Media::Image::ImageUtil.getInstance().createBufferedImage(bufferedImageArray[indexedImageIcon.getId()], @imageUnifierProperties.getImageUnifierCell().getWidth(), @imageUnifierProperties.getImageUnifierCell().getHeight(), false)
                 tempBufferedImageArray[index] = bufferedImage
+                index += 1
             end
-            totalImages = @imageUnifierProperties.getRows() * @imageUnifierProperties.getColumns()
+            totalImages = ((((@imageUnifierProperties.getRows() * @imageUnifierProperties.getColumns()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             averageRatio = @imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
             fudgedBufferedImageArray = @imagesRatioUtil.fudge(tempBufferedImageArray, totalImages, averageRatio)
             self.updateImage(fudgedBufferedImageArray)
@@ -183,7 +191,7 @@ class ImageUnifierJPanel < JPanel
             @imageUnifierProperties.setColumns(@columnsJTextField.getText())
             imageUnifierCell = ::Org::Allbinary::Media::Image::ImageUnifierCell.new(@cellWidthJTextField.getText(), @cellHeightJTextField.getText())
             @imageUnifierProperties.setImageUnifierCell(imageUnifierCell)
-            cellRatio = ((imageUnifierCell.getWidth()).to_f / imageUnifierCell.getHeight())
+            cellRatio = ((imageUnifierCell.getWidth()).to_f / (imageUnifierCell.getHeight()).to_f)
             cellRatioString = cellRatio.to_s
             if cellRatioString.length > 4
                 cellRatioString = cellRatioString[0...4]
@@ -424,8 +432,8 @@ class ImageUnifierJPanel < JPanel
             file = fileArray[0]
             filePath = file.getAbsolutePath()
             extensionIndex = (filePath.index(@imageStrings.PNG_EXTENSION) || -1)
-            filePath = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(filePath[0...extensionIndex]).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).appendint(((@imageUnifierProperties.getColumns()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append("_By_").appendint(((@imageUnifierProperties.getRows()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append("_Unified").append(@imageStrings.PNG_EXTENSION).to_s
-            @logUtil.putF("New File Path: " + filePath, self, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+            filePath = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(filePath[0...extensionIndex]).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).appendint(@imageUnifierProperties.getColumns()).append("_By_").appendint(@imageUnifierProperties.getRows()).append("_Unified").append(@imageStrings.PNG_EXTENSION).to_s
+            @logUtil.putF("New File Path: " + (filePath).java_text, self, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             outputFile = ::JavaRuntime::Io::File.new(filePath)
             ::Org::Allbinary::Media::Image::ImagePersistanceUtil.getInstance().saveWithBatik(::Org::Allbinary::Logic::Io::FilePackage::FileWrapperUtil.wrapFile(outputFile), @result)
         rescue StandardError => e
@@ -438,10 +446,10 @@ class ImageUnifierJPanel < JPanel
     def downJButtonActionPerformed(evt)
         index = @imageJList.getSelectedIndex()
         defaultListModel = @imageJList.getModel()
-        if index >= 0 && index + 1 < defaultListModel.size()
+        if index >= 0 && ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < defaultListModel.size()
             indexedImageIcon = defaultListModel.remove(index)
-            defaultListModel.insertElementAt(indexedImageIcon, index + 1)
-            @imageJList.setSelectedIndex(index + 1)
+            defaultListModel.insertElementAt(indexedImageIcon, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            @imageJList.setSelectedIndex(((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.updateImage()
         end
     end
@@ -453,8 +461,8 @@ class ImageUnifierJPanel < JPanel
         if index > 0
             defaultListModel = @imageJList.getModel()
             indexedImageIcon = defaultListModel.remove(index)
-            defaultListModel.insertElementAt(indexedImageIcon, index - 1)
-            @imageJList.setSelectedIndex(index - 1)
+            defaultListModel.insertElementAt(indexedImageIcon, ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            @imageJList.setSelectedIndex(((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.updateImage()
         end
     end
@@ -464,10 +472,12 @@ class ImageUnifierJPanel < JPanel
     def jButtonOrderActionPerformed(evt)
         defaultListModel = @imageJList.getModel()
         size = defaultListModel.size()
-        last = size - 1
-        (last).step(0, -(1)) do |index|
+        last = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        index = last
+        while index >= 0
             indexedImageIcon = defaultListModel.remove(last)
-            defaultListModel.insertElementAt(indexedImageIcon, last - index)
+            defaultListModel.insertElementAt(indexedImageIcon, ((((last - index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if size > 0
             @imageJList.setSelectedIndex(0)

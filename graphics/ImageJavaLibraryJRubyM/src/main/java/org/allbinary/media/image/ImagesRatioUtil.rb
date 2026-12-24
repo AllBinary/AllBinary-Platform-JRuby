@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Graphics2D"
 # require "java/awt/image/BufferedImage"
@@ -45,10 +47,12 @@ class ImagesRatioUtil
             end_ = bufferedImageArray.length
         end
         ratio = ((bufferedImageArray[0].getWidth()).to_f / bufferedImageArray[0].getHeight())
-        (1...end_).each do |index|
+        index = 1
+        while index < end_
             if ratio != ((bufferedImageArray[index].getWidth()).to_f / bufferedImageArray[index].getHeight())
                 return false
             end
+            index += 1
         end
         return true
     end
@@ -60,8 +64,10 @@ class ImagesRatioUtil
         if bufferedImageArray.length < totalImages
             end_ = bufferedImageArray.length
         end
-        (0...end_).each do |index|
+        index = 0
+        while index < end_
             ratio += ((bufferedImageArray[index].getWidth()).to_f / bufferedImageArray[index].getHeight())
+            index += 1
         end
         return (ratio / (end_).to_f)
     end
@@ -74,32 +80,36 @@ class ImagesRatioUtil
         newHeight = bufferedImage.getHeight()
         newWidth = bufferedImage.getWidth()
         if ratio > imageRatio
-            newWidth = (((bufferedImage.getHeight()).to_f * ratio)).to_i
-            point.x = (newWidth - bufferedImage.getWidth()) / 2
+            newWidth = (((bufferedImage.getHeight()).to_f * ratio)).java_d2i
+            point.x = ((newWidth - bufferedImage.getWidth())).java_div(2)
         else
-            newHeight = (((bufferedImage.getWidth()).to_f / ratio)).to_i
-            point.y = (newHeight - bufferedImage.getHeight()) / 2
+            newHeight = (((bufferedImage.getWidth()).to_f / ratio)).java_d2i
+            point.y = ((newHeight - bufferedImage.getHeight())).java_div(2)
         end
         commonLabels = ::Org::Allbinary::StringPackage::CommonLabels.getInstance()
-        @logUtil.putF((commonLabels.WIDTH_LABEL + bufferedImage.getWidth()).to_s + " newWidth: " + (newWidth).to_s + (commonLabels.HEIGHT_LABEL).to_s + (bufferedImage.getHeight()).to_s + " newHeight: " + (newHeight).to_s + " needed ratio: " + (((newWidth).to_f / (newHeight).to_f)).to_s, self, "fudge")
+        @logUtil.putF((commonLabels.WIDTH_LABEL).java_text + (bufferedImage.getWidth()).java_text + " newWidth: " + (newWidth).to_s + (commonLabels.HEIGHT_LABEL).java_text + (bufferedImage.getHeight()).java_text + " newHeight: " + (newHeight).to_s + " needed ratio: " + (((newWidth).to_f / (newHeight).to_f)).java_double_text, self, "fudge")
         newBufferedImage = @imageUtil.create(newWidth, newHeight)
         g = newBufferedImage.createGraphics()
         if point.x > 0
             firstColumnBufferedImage = bufferedImage.getSubimage(0, 0, 1, bufferedImage.getHeight())
             lastColumnBufferedImage = bufferedImage.getSubimage(bufferedImage.getWidth() - 1, 0, 1, bufferedImage.getHeight())
             @logUtil.putF("Draw some columns to fill in gap", self, "fudge")
-            (0...point.x).each do |index|
+            index = 0
+            while index < point.x
                 g.drawImage(firstColumnBufferedImage, index, 0, nil)
-                g.drawImage(lastColumnBufferedImage, newWidth - index, 0, nil)
+                g.drawImage(lastColumnBufferedImage, ((((newWidth - index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, nil)
+                index += 1
             end
         end
         if point.y > 0
             firstRowBufferedImage = bufferedImage.getSubimage(0, 0, bufferedImage.getWidth(), 1)
             lastRowBufferedImage = bufferedImage.getSubimage(0, bufferedImage.getHeight() - 1, bufferedImage.getWidth(), 1)
             @logUtil.putF("Draw some rows to fill in gap", self, "fudge")
-            (0...point.y).each do |index|
+            index = 0
+            while index < point.y
                 g.drawImage(firstRowBufferedImage, 0, index, nil)
-                g.drawImage(lastRowBufferedImage, 0, newHeight - index, nil)
+                g.drawImage(lastRowBufferedImage, 0, ((((newHeight - index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
+                index += 1
             end
         end
         g.drawImage(bufferedImage, point.x, point.y, bufferedImage.getWidth(), bufferedImage.getHeight(), nil)
@@ -114,8 +124,10 @@ class ImagesRatioUtil
             end_ = bufferedImageArray.length
         end
         fudgedBufferedImageArray = Array.new(end_, nil)
-        (0...end_).each do |index|
+        index = 0
+        while index < end_
             fudgedBufferedImageArray[index] = fudge(bufferedImageArray[index], ratio)
+            index += 1
         end
         return fudgedBufferedImageArray
     end

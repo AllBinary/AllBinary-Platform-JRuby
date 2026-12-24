@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game
 
@@ -42,7 +44,7 @@ class BasicGameInfoFactory
     
 
     def howManyLeft()
-        return @total - @currentDestroyIndex
+        return ((((@total - @currentDestroyIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
 
     def self.java_static_fields

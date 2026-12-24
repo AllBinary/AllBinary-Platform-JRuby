@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/configuration/persistance/BasicPersitance"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -59,20 +61,20 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
                 stringBuffer.delete(0, stringBuffer.length())
                 @logUtil.putF(stringBuffer.append(@persistanceStrings.LOADING_ID).appendint(id).to_s, self, @persistanceStrings.LOAD_ALL)
                 recordAsBytes = @tsUtil.getRecord(recordStore, id)
-                if recordAsBytes != nil
+                if !(recordAsBytes).equal?(nil)
                     byteArrayInputStream = ::JavaRuntime::Io::ByteArrayInputStream.new(recordAsBytes)
                     inputStream = ::JavaRuntime::Io::DataInputStream.new(byteArrayInputStream)
                     hashtable = stdUtil.createHashtable()
                     value = 0
                     while inputStream.available() > 0
                         gameActionInputIdAsString = inputStream.readUTF()
-                        value = Integer(gameActionInputIdAsString)
+                        value = Integer(gameActionInputIdAsString, 10)
                         gameActionInputId = value
                         inputStream.readUTF()
-                        value = Integer(inputStream.readUTF())
+                        value = Integer(inputStream.readUTF(), 10)
                         inputId = value
-                        gameActionInput = gameKeyFactory.getGameKey(gameActionInputId)
-                        input = inputFactory.getInstanceById(inputId)
+                        gameActionInput = gameKeyFactory.getGameKey(((((gameActionInputId) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                        input = inputFactory.getInstanceById(((((inputId) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                         if input == inputFactory.NO_INPUT || gameActionInput == nil
                             stringBuffer.delete(0, stringBuffer.length())
                             if input == inputFactory.NO_INPUT
@@ -128,17 +130,21 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
             smallIntegerSingletonFactory = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance()
             inputObjectArray = @hashtableUtil.getKeysAsArray(hashtable)
             size = inputObjectArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 gameActionInput = inputObjectArray[index]
                 list = hashtable.get(inputObjectArray[index])
-                (0...list.size()).each do |index2|
+                index2 = 0
+                while index2 < list.size()
                     gameActionInputIdAsString = smallIntegerSingletonFactory.getAt(gameActionInput.getId()).to_s
                     outputStream.writeUTF(gameActionInputIdAsString)
                     outputStream.writeUTF(commonSeps.EQUALS)
                     input = list.objectArray[index2]
                     inputIdAsString = smallIntegerSingletonFactory.getAt(input.getId()).to_s
                     outputStream.writeUTF(inputIdAsString)
+                    index2 += 1
                 end
+                index += 1
             end
             savedGameBytes = byteArrayOutputStream.toByteArray()
             recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length)

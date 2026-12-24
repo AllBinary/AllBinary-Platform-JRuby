@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform
@@ -42,18 +44,18 @@ class TransformFactory
     def getInstance_j3_1(abeClientInformation, viewName, ownerTransformInfoInterface)
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Creating Transform: " + viewName, self, @commonStrings.GET_INSTANCE)
+                @logUtil.putF("Creating Transform: " + (viewName).java_text, self, @commonStrings.GET_INSTANCE)
             end
             ownerTransformInfoHttpInterface = ownerTransformInfoInterface
             transformInfoEntity = ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance()
             transformInfoInterface = transformInfoEntity.get(viewName, ownerTransformInfoHttpInterface.getPropertiesHashMap(), ownerTransformInfoHttpInterface.getPageContext())
             if transformInfoInterface == nil
-                raise StandardError.new("No Such View In DB: " + viewName)
+                raise StandardError.new("No Such View In DB: " + (viewName).java_text)
             end
             transformInfoInterface.setChild()
             anyType = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Created Transform: " + viewName, self, @commonStrings.GET_INSTANCE)
+                @logUtil.putF("Created Transform: " + (viewName).java_text, self, @commonStrings.GET_INSTANCE)
             end
             return anyType
         rescue StandardError => e
@@ -70,7 +72,7 @@ class TransformFactory
         begin
             transformInfoData = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance()
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Creating Transform: " + (propertiesHashMap.get(transformInfoData.NAME)).to_s, self, @commonStrings.GET_INSTANCE)
+                @logUtil.putF("Creating Transform: " + (propertiesHashMap.get(transformInfoData.NAME)).java_text, self, @commonStrings.GET_INSTANCE)
             end
             transformInfoEntity = ::Org::Allbinary::DataPackage::Tables::Transform::Info::TransformInfoEntityBuilder.getInstance()
             transformInfoInterface = transformInfoEntity.get(propertiesHashMap.get(transformInfoData.NAME), propertiesHashMap, pageContext)
@@ -81,7 +83,7 @@ class TransformFactory
             end
             anyType = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Created Transform: " + (propertiesHashMap.get(transformInfoData.NAME)).to_s, self, @commonStrings.GET_INSTANCE)
+                @logUtil.putF("Created Transform: " + (propertiesHashMap.get(transformInfoData.NAME)).java_text, self, @commonStrings.GET_INSTANCE)
             end
             return anyType
         rescue StandardError => e
@@ -101,11 +103,11 @@ class TransformFactory
     def getInstance_j2(abeClientInformation, transformInfoInterface)
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Creating Transform: " + transformInfoInterface.getName(), self, "getInstance(TransformInfoInterface)")
+                @logUtil.putF("Creating Transform: " + (transformInfoInterface.getName()).java_text, self, "getInstance(TransformInfoInterface)")
             end
             anyType = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
-                @logUtil.putF("Created Transform: " + transformInfoInterface.getName(), self, "getInstance(TransformInfoInterface)")
+                @logUtil.putF("Created Transform: " + (transformInfoInterface.getName()).java_text, self, "getInstance(TransformInfoInterface)")
             end
             return anyType
         rescue StandardError => e

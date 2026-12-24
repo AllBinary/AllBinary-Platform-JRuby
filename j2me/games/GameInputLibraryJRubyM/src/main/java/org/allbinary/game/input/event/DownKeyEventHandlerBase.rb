@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
@@ -68,7 +69,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
     # throws Exception
     def fireEventI(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 playerGameInput = @list.objectArray[index]
                 playerGameInput.onDownKey(eventObject)
@@ -85,7 +86,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fireEventI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
@@ -95,7 +96,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
     def fireEventForGameKeyEvent(eventObject)
         size = @list.size()
         index = size
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 playerGameInput = @list.objectArray[index]
                 playerGameInput.onDownKeyEvent(eventObject)
@@ -112,7 +113,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :fireEventForGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameKeyEvent)) end
@@ -140,7 +141,8 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
         stringBuffer.append(TOTAL_LISTENERS)
         stringBuffer.appendint(@list.size())
         eventListenerInterface = nil
-        (0...@list.size()).each do |index|
+        index = 0
+        while index < @list.size()
             begin
                 eventListenerInterface = @list.get(index)
                 stringBuffer.append(LISTENER_LABEL)
@@ -148,6 +150,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.TOSTRING, e)
             end
+            index += 1
         end
         return stringBuffer.to_s
     end

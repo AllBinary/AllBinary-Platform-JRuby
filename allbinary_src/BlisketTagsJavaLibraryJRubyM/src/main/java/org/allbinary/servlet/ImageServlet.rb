@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.servlet
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 # require "javax/servlet/ServletException"
 # require "javax/servlet/http/HttpServlet"
@@ -43,7 +45,7 @@ class ImageServlet < HttpServlet
         begin
             BlisketServletUtil.getInstance().init(request)
             requestURI = request.getRequestURI()
-            file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + requestURI)
+            file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (requestURI).java_text)
             inputStream = ::Org::Allbinary::Logic::Io::CloudStreamUtil.getInstance().getFileLocal(file)
             outputStream = ::JavaRuntime::Io::ByteArrayOutputStream.new(8000)
             byteArray = ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().getByteArray(inputStream, outputStream, (Array.new(16384, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) })

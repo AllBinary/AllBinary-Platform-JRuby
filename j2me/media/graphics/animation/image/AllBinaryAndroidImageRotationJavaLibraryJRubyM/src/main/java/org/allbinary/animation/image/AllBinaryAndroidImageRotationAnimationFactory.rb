@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/BaseImageAnimationFactory"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -30,7 +32,7 @@ class AllBinaryAndroidImageRotationAnimationFactory < BaseImageAnimationFactory
 
     # throws Exception
     def self.createFactory(image, width, height, animationBehaviorFactory)
-        return AllBinaryAndroidImageRotationAnimationFactory.new(image, width, height, (((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768), animationBehaviorFactory, false)
+        return AllBinaryAndroidImageRotationAnimationFactory.new(image, width, height, ((((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768), animationBehaviorFactory, false)
     end
     
 
@@ -42,7 +44,7 @@ class AllBinaryAndroidImageRotationAnimationFactory < BaseImageAnimationFactory
 
     # throws Exception
     def self.createFactoryU(image, animationBehaviorFactory)
-        androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), (((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768), animationBehaviorFactory, false)
+        androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), ((((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768), animationBehaviorFactory, false)
         androidImageRotationAnimationFactory.init(-image.getWidth() >> 2, -image.getHeight() >> 2)
         return androidImageRotationAnimationFactory
     end
@@ -50,7 +52,7 @@ class AllBinaryAndroidImageRotationAnimationFactory < BaseImageAnimationFactory
 
     # throws Exception
     def self.createFactoryDXYU(image, dx, dy, animationBehaviorFactory)
-        androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), (((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768), animationBehaviorFactory, false)
+        androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), ((((((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768), animationBehaviorFactory, false)
         androidImageRotationAnimationFactory.init(dx, dy)
         return androidImageRotationAnimationFactory
     end

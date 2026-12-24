@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 require "org/allbinary/media/image/comparison/ImageComparisonResultsListener"
 
@@ -89,8 +90,8 @@ class MotionRectanglesWorker < ::Org::Allbinary::Logic::Util::Event::Handler::Ba
             ConstrainedMotionRectanglesResultsCacheSingleton.getInstance().add(MotionRectanglesResultsFrameCacheable.new(constrainedMotionRectangles, imageComparisonInfo.getFrameTwo()))
             self.fireEvent(MotionRectanglesResultsEvent.new(self, imageComparisonInfo.getFrameTwo(), constrainedMotionRectangles))
             @imageComparisonInfoVector.remove(imageComparisonResultsEvent)
-            @index += 1
-            @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+            @index = ((jw = (@index + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
             self.setRunning(false)
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)
         rescue StandardError => e

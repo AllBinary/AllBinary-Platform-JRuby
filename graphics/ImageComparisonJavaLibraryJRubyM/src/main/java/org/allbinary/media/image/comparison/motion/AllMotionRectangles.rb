@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison.motion
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 require "org/allbinary/media/image/comparison/motion/MotionRectangles"
 
@@ -33,9 +35,11 @@ class AllMotionRectangles < MotionRectangles
     def createMotionRectangles(imageComparisonInfo)
         vector = imageComparisonInfo.getNonMatchingPixelVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             pixelDelta = vector.get(index)
             self.addPixelDeltaToAMotionRectangle(pixelDelta)
+            index += 1
         end
     end
     java_overload :createMotionRectangles, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::ImageComparisonResult)) end
@@ -45,7 +49,8 @@ class AllMotionRectangles < MotionRectangles
     def addPixelDeltaToExistingMotionRectangle(pixelDelta)
         vector = self.getVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             motionRectangle = vector.get(index)
             if shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta)
                 newWidth = pixelDelta.getPoint().getX() - motionRectangle.getRectangle().x
@@ -59,6 +64,7 @@ class AllMotionRectangles < MotionRectangles
                 motionRectangle.getRectangle().setSize(newWidth, newHeight)
                 return true
             end
+            index += 1
         end
         return false
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.geological.resources
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Geological; module Resources
 
@@ -40,19 +42,19 @@ class GeologicalResource
 
     def add(value)
         max = 2147483647
-        if self.getTotal() + value > max
+        if ((((self.getTotal() + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > max
             self.setTotal(max)
         else
-            self.setTotal(self.getTotal() + value)
+            self.setTotal(((((self.getTotal() + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     
 
     def remove(value)
-        if self.getTotal() - value < 0
+        if ((((self.getTotal() - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < 0
             self.setTotal(0)
         else
-            self.setTotal(self.getTotal() - value)
+            self.setTotal(((((self.getTotal() - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     

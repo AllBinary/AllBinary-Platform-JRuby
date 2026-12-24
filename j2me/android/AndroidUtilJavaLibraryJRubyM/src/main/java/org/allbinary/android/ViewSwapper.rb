@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.android
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Android
 
@@ -37,22 +39,30 @@ class ViewSwapper
     def setMainView(id)
         viewGroup = @activity.findViewById(@rootViewId)
         if id != @currentMainViewId
-            (0...@topViewArray.length).each do |index|
+            index = 0
+            while index < @topViewArray.length
                 viewGroup.removeView(@topViewArray[index])
+                index += 1
             end
-            (0...@mainViewArray.length).each do |index|
+            index = 0
+            while index < @mainViewArray.length
                 if id != @mainViewArray[index].getId()
                     viewGroup.removeView(@mainViewArray[index])
                 end
+                index += 1
             end
-            (0...@mainViewArray.length).each do |index|
+            index = 0
+            while index < @mainViewArray.length
                 if id == @mainViewArray[index].getId()
                     viewGroup.addView(@mainViewArray[index])
                     @currentMainViewId = id
                 end
+                index += 1
             end
-            (0...@topViewArray.length).each do |index|
+            index = 0
+            while index < @topViewArray.length
                 viewGroup.addView(@topViewArray[index])
+                index += 1
             end
         end
     end

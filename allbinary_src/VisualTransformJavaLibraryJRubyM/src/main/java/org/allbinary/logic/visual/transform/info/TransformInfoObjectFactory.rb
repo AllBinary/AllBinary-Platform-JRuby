@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info
 
@@ -41,7 +43,7 @@ class TransformInfoObjectFactory
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                @logUtil.putF("Creating View: " + transformInfoInterface.getName(), self, commonStrings.GET_INSTANCE)
+                @logUtil.putF("Creating View: " + (transformInfoInterface.getName()).java_text, self, commonStrings.GET_INSTANCE)
             end
             params = Array.new(1, nil)
             classes = Array.new(1, nil)
@@ -64,7 +66,7 @@ class TransformInfoObjectFactory
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
             error = "Failed To Get Instance: "
             if transformInfoInterface != nil
-                error = error + transformInfoInterface.getName()
+                error = (error).java_text + (transformInfoInterface.getName()).java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
@@ -74,7 +76,7 @@ class TransformInfoObjectFactory
         rescue StandardError => e
             error = "Failed To Get Instance: "
             if transformInfoInterface != nil
-                error = error + transformInfoInterface.getName()
+                error = (error).java_text + (transformInfoInterface.getName()).java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()

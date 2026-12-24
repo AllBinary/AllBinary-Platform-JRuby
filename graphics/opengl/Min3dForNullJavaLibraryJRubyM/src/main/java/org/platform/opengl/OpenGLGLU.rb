@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.platform.opengl
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Platform; module Opengl
 

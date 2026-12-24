@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/color/ColorChangeListener"
 require "org/allbinary/game/paint/BasicGameDemoPaintable"
 
@@ -50,12 +52,14 @@ class GameScrollMenuPaintable < BasicGameDemoPaintable
         scrollSelectionForm.setButtonBasicColor(basicColor)
         item = nil
         stringComponent = nil
-        (scrollSelectionForm.size() - 1).step(0, -(1)) do |index|
+        index = ((((scrollSelectionForm.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             item = scrollSelectionForm.get(index)
             stringComponent = item.getLabelStringComponent()
             if stringComponent != nil
                 stringComponent.setForegroundBasicColor(basicColor)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :setColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end

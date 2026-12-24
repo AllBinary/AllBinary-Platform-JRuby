@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint.help
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Paint; module Help
 

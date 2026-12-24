@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.file.upload
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module FilePackage; module Upload
 
@@ -32,13 +34,13 @@ class HttpFilePermissions
         jfields_org_allbinary_logic_communication_http_file_upload_HttpFilePermissions
         @file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(::Org::Allbinary::Logic::Io::Path::AbPath.new(fullPath.toFileSystemString(), FileUploadData.getInstance().FILE))
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
-            @logUtil.putF("Loading Privileges: " + (fullPath.toFileSystemString()).to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Loading Privileges: " + (fullPath.toFileSystemString()).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         if self.isFile()
             @userRoles.add(::Org::Allbinary::Business::User::Role::BasicUserRoleFactory.getInstance().ADMINISTRATOR)
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEWERROR)
-            @logUtil.putF("User Roles: " + (@userRoles).to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("User Roles: " + (@userRoles).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     

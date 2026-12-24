@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.orderhistory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
@@ -124,9 +126,11 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
                 end
                 orderHistoryVector = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().getOrders(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PREPROCESSING, @fromDate, @toDate)
                 size = orderHistoryVector.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
+                    index += 1
                 end
             end
             if @shipped != nil && (@shipped <=> @ON) == 0
@@ -135,9 +139,11 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
                 end
                 orderHistoryVector = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().getOrders(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::SHIPPED, @fromDate, @toDate)
                 size = orderHistoryVector.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
+                    index += 1
                 end
             end
             if @partiallyShipped != nil && (@partiallyShipped <=> @ON) == 0
@@ -146,9 +152,11 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
                 end
                 orderHistoryVector = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().getOrders(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PARTIALLYSHIPPED, @fromDate, @toDate)
                 size = orderHistoryVector.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
+                    index += 1
                 end
             end
             if @processing != nil && (@processing <=> @ON) == 0
@@ -157,9 +165,11 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
                 end
                 orderHistoryVector = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().getOrders(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PROCESSING, @fromDate, @toDate)
                 size = orderHistoryVector.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
+                    index += 1
                 end
             end
             if @cancelled != nil && (@cancelled <=> @ON) == 0
@@ -168,9 +178,11 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
                 end
                 orderHistoryVector = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance().getOrders(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::CANCELLED, @fromDate, @toDate)
                 size = orderHistoryVector.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     orderHistory = orderHistoryVector.get(index)
                     node.appendChild(orderHistory.toXmlNode(document))
+                    index += 1
                 end
             end
             node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PREPROCESSINGNAME, ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PREPROCESSING))
@@ -202,22 +214,22 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
                     currentTime = calendar.getTimeInMillis()
                     rangeDate = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
                     if (@command <=> @VIEWORDERSINLASTHOUR) == 0
-                        oneHour = 60 * 60 * 1000
+                        oneHour = ((jw = (60 * 60 * 1000)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                         rangeDate = oneHour.to_s
                     elsif (@command <=> @VIEWORDERSINLASTDAY) == 0
-                        oneDay = 24 * 60 * 60 * 1000
+                        oneDay = ((jw = (24 * 60 * 60 * 1000)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                         rangeDate = oneDay.to_s
                     elsif (@command <=> @VIEWORDERSINLASTWEEK) == 0
-                        oneWeek = 7 * 24 * 60 * 60 * 1000
+                        oneWeek = ((jw = (7 * 24 * 60 * 60 * 1000)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                         rangeDate = oneWeek.to_s
                     elsif (@command <=> @VIEWORDERSINLAST30DAYS) == 0
-                        thirtyDays = 30 * 24 * 60 * 60 * 1000
+                        thirtyDays = ((jw = (30 * 24 * 60 * 60 * 1000)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                         rangeDate = thirtyDays.to_s
                     elsif (@command <=> @VIEWALLORDERS) == 0
                         rangeDate = currentTime.to_s
                     end
                     rangeDateLong = rangeDate.to_i
-                    @fromDate = currentTime - rangeDateLong.to_s
+                    @fromDate = ((jw = (currentTime - rangeDateLong)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808).to_s
                     time = String.new(currentTime.to_s)
                     @toDate = time
                 elsif (@dateType <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::TYPECAESAR) == 0

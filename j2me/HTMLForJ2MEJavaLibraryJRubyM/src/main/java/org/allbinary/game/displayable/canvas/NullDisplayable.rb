@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/Canvas"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas

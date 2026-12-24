@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.j2me.workarea.canvas.event
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/event/EventListenerList"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Canvas; module Event
@@ -44,7 +45,8 @@ class MyCanvasEventService
     def self.fire(evt)
         java_monitor.synchronize do
         listeners = @@listenerList.getListenerList()
-        (0...listeners.length).step(2) do |i|
+        i = 0
+        while i < listeners.length
             if listeners[i] == listeners[i + 1].class
                 if evt.getCommand().compareTo(MyCanvasEventService::DELETE) == 0
                     (listeners[i + 1]).delete(evt)
@@ -62,6 +64,7 @@ class MyCanvasEventService
                     (listeners[i + 1]).center(evt)
                 end
             end
+            i = ((((i + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         end
     end

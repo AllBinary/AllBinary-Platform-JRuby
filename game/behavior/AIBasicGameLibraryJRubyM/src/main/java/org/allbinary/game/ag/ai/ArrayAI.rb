@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
@@ -37,8 +39,10 @@ class ArrayAI < ::Org::Allbinary::Game::Ai::BasicAI
     # throws Exception
     def processAI(allBinaryLayerManager)
         size = @artificialIntelligenceInterfaceArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @artificialIntelligenceInterfaceArray[index].processAI(allBinaryLayerManager)
+            index += 1
         end
     end
     java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end

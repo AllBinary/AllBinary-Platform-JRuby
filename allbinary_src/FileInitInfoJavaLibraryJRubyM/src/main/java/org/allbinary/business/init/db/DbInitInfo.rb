@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.init.db
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/init/db/DbConnectionInfo"
 
 module ::Org; module Allbinary; module Business; module Init; module Db
@@ -49,7 +51,7 @@ class DbInitInfo < DbConnectionInfo
     def getUrl()
         url = DbInitInfo.superclass.java_super_method(:getUrl, 0).bind(self).call()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@httpData.URL_LABEL).to_s + url, self, @GET_URL)
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@httpData.URL_LABEL).java_text + (url).java_text, self, @GET_URL)
         end
         return url
     end
@@ -58,9 +60,9 @@ class DbInitInfo < DbConnectionInfo
 
     # throws Exception
     def write()
-        _PATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + @PACKAGE, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        _PATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (@PACKAGE).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         @directory.create(_PATH)
-        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + @PACKAGE, @initFileName)
+        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (@PACKAGE).java_text, @initFileName)
         begin
             newFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
             newFile.createNewFile()
@@ -86,7 +88,7 @@ class DbInitInfo < DbConnectionInfo
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("Failed Write: " + _FILEABPATH.to_s, self, "write", e)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("Failed Write: " + (_FILEABPATH.to_s).java_text, self, "write", e)
             end
         end
     end
@@ -95,7 +97,7 @@ class DbInitInfo < DbConnectionInfo
 
     # throws Exception
     def load()
-        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + @PACKAGE, @initFileName)
+        _FILEABPATH = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (@PACKAGE).java_text, @initFileName)
         begin
             file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(_FILEABPATH)
             if file.isFile()
@@ -123,12 +125,12 @@ class DbInitInfo < DbConnectionInfo
             else
                 @hasRead = false
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Not a File - Failed Loading: " + _FILEABPATH.to_s, self, @commonStrings.LOAD)
+                    ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Not a File - Failed Loading: " + (_FILEABPATH.to_s).java_text, self, @commonStrings.LOAD)
                 end
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADERERROR)
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("Failed Loading: " + _FILEABPATH.to_s, self, @commonStrings.LOAD, e)
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE("Failed Loading: " + (_FILEABPATH.to_s).java_text, self, @commonStrings.LOAD, e)
             end
         end
     end
@@ -159,7 +161,7 @@ class DbInitInfo < DbConnectionInfo
     def getName()
         self.updateIfNeeded()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Name: " + DbInitInfo.superclass.java_super_method(:getName, 0).bind(self).call(), self, "getName")
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Name: " + (DbInitInfo.superclass.java_super_method(:getName, 0).bind(self).call()).java_text, self, "getName")
         end
         return DbInitInfo.superclass.java_super_method(:getName, 0).bind(self).call()
     end
@@ -169,7 +171,7 @@ class DbInitInfo < DbConnectionInfo
     def getUserName()
         self.updateIfNeeded()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().PRELOADER)
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Name: " + (DbInitInfo.superclass.java_super_method(:getUserName, 0).bind(self).call()).to_s, self, "getUserName")
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Name: " + (DbInitInfo.superclass.java_super_method(:getUserName, 0).bind(self).call()).java_text, self, "getUserName")
         end
         return DbInitInfo.superclass.java_super_method(:getUserName, 0).bind(self).call()
     end

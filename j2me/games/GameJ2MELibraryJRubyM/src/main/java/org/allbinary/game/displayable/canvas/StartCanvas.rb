@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/RunnableCanvas"
 require "org/allbinary/graphics/displayable/event/DisplayChangeEventListener"
 require "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface"
@@ -149,8 +150,10 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         self.removeAllCommands()
         commandArray = self.getCustomCommands()
         size = commandArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             self.addCommand(commandArray[index])
+            index += 1
         end
         ::Org::Allbinary::Canvas::CustomGameMenuUtil.add(self)
         self.setCommandListener(cmdListener)
@@ -365,7 +368,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     
 
     def demoStateChange()
-        newState = @state + 1
+        newState = ((((@state + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if newState > 2
             newState = 0
         elsif newState == 2

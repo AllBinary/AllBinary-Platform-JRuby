@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.j2me.workarea.tools.event
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/event/EventListenerList"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools; module Event
@@ -44,7 +45,8 @@ class MyGraphicItemEventService
     def self.fire(evt)
         java_monitor.synchronize do
         listeners = @@listenerList.getListenerList()
-        (0...listeners.length).step(2) do |i|
+        i = 0
+        while i < listeners.length
             if listeners[i] == listeners[i + 1].class
                 if evt.getCommand().compareTo(MyGraphicItemEventService::SELECT) == 0
                     (listeners[i + 1]).highlight(evt)
@@ -58,6 +60,7 @@ class MyGraphicItemEventService
                     (listeners[i + 1]).rotate(evt)
                 end
             end
+            i = ((((i + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         end
     end

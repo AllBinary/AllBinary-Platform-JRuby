@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Css; module Property
 
@@ -27,12 +29,14 @@ class CssPropertiesValidationFactory
     # throws Exception
     def self.getInstance_j1_1(nodeList)
         propertiesVector = ::Org::Allbinary::Util::BasicArrayListD.new()
-        (0...nodeList.getLength()).each do |index|
+        index = 0
+        while index < nodeList.getLength()
             node = nodeList.item(index)
             if node.getNodeName().compareTo(CssPropertyData.getInstance().NAME) == 0
                 cssPropertyValidationInterface = CssPropertyValidationFactory.getInstance(node)
                 propertiesVector.add(cssPropertyValidationInterface)
             end
+            index += 1
         end
         return propertiesVector
     end

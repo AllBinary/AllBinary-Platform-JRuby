@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.gesture
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture
 
@@ -49,20 +51,20 @@ class TouchMotionGestureFactory
     def initialize()
         jfields_org_allbinary_input_motion_gesture_TouchMotionGestureFactory
         _MAX = ::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX
-        @LEFT = MotionGestureInput.new(_MAX - 3, "Left Touch")
-        @RIGHT = MotionGestureInput.new(_MAX - 4, "Right Touch")
-        @UP = MotionGestureInput.new(_MAX - 5, "Up Touch")
-        @DOWN = MotionGestureInput.new(_MAX - 6, "Down Touch")
-        @PRESSED = MotionGestureInput.new(_MAX - 7, "Screen Press")
-        @RELEASED = MotionGestureInput.new(_MAX - 8, "Released")
-        @DIAGONAL_DOWN_RIGHT = MotionGestureInput.new(_MAX - 9, "Diagonal Dn R")
-        @DIAGONAL_DOWN_LEFT = MotionGestureInput.new(_MAX - 10, "Diagonal Dn L")
-        @DIAGONAL_UP_RIGHT = MotionGestureInput.new(_MAX - 11, "Diagonal Up R")
-        @DIAGONAL_UP_LEFT = MotionGestureInput.new(_MAX - 12, "Diagonal Up L")
-        @SCROLL_UP = MotionGestureInput.new(_MAX - 13, "Scroll Up")
-        @SCROLL_DOWN = MotionGestureInput.new(_MAX - 14, "Scroll Down")
-        @NO_MOTION = MotionGestureInput.new(_MAX - 2, "No Motion")
-        @LAST_MOTION = MotionGestureInput.new(_MAX - 19, "Last Motion")
+        @LEFT = MotionGestureInput.new(((((_MAX - 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Touch")
+        @RIGHT = MotionGestureInput.new(((((_MAX - 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Touch")
+        @UP = MotionGestureInput.new(((((_MAX - 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Touch")
+        @DOWN = MotionGestureInput.new(((((_MAX - 6) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Touch")
+        @PRESSED = MotionGestureInput.new(((((_MAX - 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Screen Press")
+        @RELEASED = MotionGestureInput.new(((((_MAX - 8) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Released")
+        @DIAGONAL_DOWN_RIGHT = MotionGestureInput.new(((((_MAX - 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Dn R")
+        @DIAGONAL_DOWN_LEFT = MotionGestureInput.new(((((_MAX - 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Dn L")
+        @DIAGONAL_UP_RIGHT = MotionGestureInput.new(((((_MAX - 11) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Up R")
+        @DIAGONAL_UP_LEFT = MotionGestureInput.new(((((_MAX - 12) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Up L")
+        @SCROLL_UP = MotionGestureInput.new(((((_MAX - 13) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Scroll Up")
+        @SCROLL_DOWN = MotionGestureInput.new(((((_MAX - 14) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Scroll Down")
+        @NO_MOTION = MotionGestureInput.new(((((_MAX - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "No Motion")
+        @LAST_MOTION = MotionGestureInput.new(((((_MAX - 19) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Last Motion")
     end
 
     def self.instance()

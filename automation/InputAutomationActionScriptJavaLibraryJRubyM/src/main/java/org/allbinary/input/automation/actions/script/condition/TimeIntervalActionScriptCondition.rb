@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/actions/script/condition/BasicProfileActionScriptCondition"
 require "org/allbinary/input/automation/actions/script/condition/TimeIntervalActionScriptConditionInterface"
 
@@ -45,7 +47,8 @@ class TimeIntervalActionScriptCondition < BasicProfileActionScriptCondition
         actionNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(TimeIntervalActionScriptConditionData::NAME, node.getChildNodes())
         if actionNode != nil
             nodeList = actionNode.getChildNodes()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 childNode = nodeList.item(index)
                 if childNode.getNodeName().compareTo(TimeIntervalActionScriptConditionData::TIME) == 0
                     interval = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
@@ -53,6 +56,7 @@ class TimeIntervalActionScriptCondition < BasicProfileActionScriptCondition
                 else
                     raise StandardError.new("Time Interval Action Script Condition Unknown Node")
                 end
+                index += 1
             end
         else
             raise StandardError.new("Time Interval Action Script Condition Node Null")
@@ -84,7 +88,7 @@ class TimeIntervalActionScriptCondition < BasicProfileActionScriptCondition
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         hashMap.put(TimeIntervalActionScriptConditionData::TIME, (@timeHelper.delay).to_s)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0

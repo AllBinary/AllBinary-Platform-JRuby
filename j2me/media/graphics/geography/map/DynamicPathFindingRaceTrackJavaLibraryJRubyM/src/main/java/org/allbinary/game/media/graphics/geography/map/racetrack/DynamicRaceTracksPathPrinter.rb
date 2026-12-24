@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/RaceTracksPathPrinter"
 
 module ::Org; module Allbinary; module Game; module Media; module Graphics; module Geography; module Map; module Racetrack
@@ -34,11 +36,13 @@ class DynamicRaceTracksPathPrinter < ::Org::Allbinary::Media::Graphics::Geograph
 
     def printAllPaths(raceTrackGeographicMapInterfaceFactoryInterface, pathFindingInfo, size)
         begin
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 geographicMapInterface = raceTrackGeographicMapInterfaceFactoryInterface.getTrackInstance(::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(index))
                 list = ::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathGenerator.getInstance().createList(geographicMapInterface, ::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance(), pathFindingInfo, 10)
                 puts("Track " + (index).to_s)
                 self.printPaths(list)
+                index += 1
             end
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()

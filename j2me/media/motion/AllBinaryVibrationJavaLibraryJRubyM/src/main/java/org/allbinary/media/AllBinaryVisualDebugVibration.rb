@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/media/AllBinaryVibrationME"
 
@@ -57,7 +59,7 @@ class AllBinaryVisualDebugVibration < AllBinaryVibrationME
         if @timeDelayHelper.isTimeTNT()
             @timeDelayHelper.delay = 2147483647
             @myFontProcessor.process(graphics)
-            graphics.drawString(@VIBRATING, @displayInfoSingleton.getLastHalfWidth() - (@width >> 1), 0, @anchor)
+            graphics.drawString(@VIBRATING, @displayInfoSingleton.getLastHalfWidth() - ((@width) >> ((1) & 31)), 0, @anchor)
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

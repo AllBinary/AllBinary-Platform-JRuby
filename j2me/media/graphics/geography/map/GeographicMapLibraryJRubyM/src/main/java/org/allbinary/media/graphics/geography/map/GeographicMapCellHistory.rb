@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
@@ -61,7 +63,7 @@ class GeographicMapCellHistory
     
 
     def getTotalNotVisited()
-        return self.getSize() - @totalVisited
+        return ((((self.getSize() - @totalVisited) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getTotalNotVisited, 0
     
@@ -77,9 +79,11 @@ class GeographicMapCellHistory
         @list.ensureCapacity(size)
         @visitedList.ensureCapacity(size)
         geographicMapCellPosition = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             geographicMapCellPosition = list.get(index)
             self.track(geographicMapCellPosition)
+            index += 1
         end
     end
     java_overload :trackAll, 1
@@ -109,8 +113,8 @@ class GeographicMapCellHistory
     def getAfterIfNotLast(geographicMapCellPosition)
         localList = @list
         index = localList.indexOf(geographicMapCellPosition)
-        if localList.size() > index + 1
-            return localList.get(index + 1)
+        if localList.size() > ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            return localList.get(((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
         return geographicMapCellPosition
     end
@@ -122,11 +126,13 @@ class GeographicMapCellHistory
         localVisitedList = @visitedList
         size = localVisitedList.size()
         value = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             value = @visitedList.get(index)
             if value == @booleanFactory.FALSE
                 return localList.get(index)
             end
+            index += 1
         end
         return localList.get(0)
     end
@@ -137,11 +143,13 @@ class GeographicMapCellHistory
         localVisitedList = @visitedList
         size = localVisitedList.size()
         value = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             value = @visitedList.get(index)
             if value == @booleanFactory.FALSE
                 return index
             end
+            index += 1
         end
         return 0
     end
@@ -153,11 +161,13 @@ class GeographicMapCellHistory
         localList = @list
         size = pathList.size()
         geographicMapCellPosition = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             geographicMapCellPosition = pathList.get(index)
             if !(localList.contains(geographicMapCellPosition))
                 inPathButNotTrackedList.add(geographicMapCellPosition)
             end
+            index += 1
         end
         return inPathButNotTrackedList
     end
@@ -186,7 +196,7 @@ class GeographicMapCellHistory
             _TRUE = @booleanFactory.TRUE
             if value != _TRUE
                 @visitedList.set(index, _TRUE)
-                @totalVisited += 1
+                @totalVisited = ((((@totalVisited + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 return true
             end
         else
@@ -198,7 +208,7 @@ class GeographicMapCellHistory
 
     # throws Exception
     def isAllVisited()
-        if @totalVisited == self.getSize() - 1
+        if @totalVisited == ((((self.getSize() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return true
         else
             return false
@@ -221,9 +231,9 @@ class GeographicMapCellHistory
     # throws Exception
     def isPortionVisited(basicDecimal)
         size = self.getSize()
-        numberRequired = (((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) / ((basicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        numberNotVisited = self.getSize() - 1 - @totalVisited
-        if size - numberNotVisited > numberRequired
+        numberRequired = ((((((size) << ((basicDecimal.getScaledFactor()) & 31)) + 0x80000000) % 0x100000000 - 0x80000000))).java_idiv(((basicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
+        numberNotVisited = ((((self.getSize() - 1 - @totalVisited) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if ((((size - numberNotVisited) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > numberRequired
             return true
         else
             return false
@@ -237,8 +247,10 @@ class GeographicMapCellHistory
         localVisitedList = @visitedList
         localFalseBoolean = @booleanFactory.FALSE
         size = localVisitedList.size()
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             localVisitedList.set(index, localFalseBoolean)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @totalVisited = 0
     end
@@ -251,8 +263,8 @@ class GeographicMapCellHistory
         if @halfWidth == 0
             @halfWidth = (graphics.getFont().stringWidth(@MISSED_INFO) >> 1)
         end
-        height = 2 * @fontHeight
-        @animation.paintXY(graphics, x + @halfWidth, y + (height))
+        height = ((((2 * @fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @animation.paintXY(graphics, ((((x + @halfWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + (height)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :paintNotVisitedRelativeToPoint, 3
     
@@ -266,7 +278,7 @@ class GeographicMapCellHistory
             geographicMapCellPosition = nil
             isCellVisitedBoolean = nil
             index = size
-            while (index -= 1) >= 0
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 geographicMapCellPosition = @list.get(index)
                 isCellVisitedBoolean = localVisitedList.get(index)
                 if !(isCellVisitedBoolean)

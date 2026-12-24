@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/xml/transform/Source"
 # require "javax/xml/transform/TransformerException"
 # require "javax/xml/transform/URIResolver"
@@ -75,7 +77,7 @@ class StoreUriResolver
 
     def toString()
         begin
-            return (::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).to_s + "{Store Name if Any}/{import url}"
+            return (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).java_text + "{Store Name if Any}/{import url}"
         rescue StandardError => e
             return "StoreUriResolver - Does not work without webapp path should be changed"
         end

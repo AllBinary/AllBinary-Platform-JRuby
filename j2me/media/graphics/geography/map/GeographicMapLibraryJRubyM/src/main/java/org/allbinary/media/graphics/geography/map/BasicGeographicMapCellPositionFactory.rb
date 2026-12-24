@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
 
@@ -50,10 +52,14 @@ class BasicGeographicMapCellPositionFactory
         rows = self.getRows()
         width = tiledLayer.getCellWidth()
         height = tiledLayer.getCellHeight()
-        (0...columns).each do |column|
-            (0...rows).each do |row|
+        column = 0
+        while column < columns
+            row = 0
+            while row < rows
                 self.createInstance(column, row, width, height)
+                row += 1
             end
+            column += 1
         end
     end
     
@@ -65,11 +71,15 @@ class BasicGeographicMapCellPositionFactory
         rows = self.getRows()
         begin
             cellPosition = nil
-            (0...columns).each do |column|
-                (0...rows).each do |row|
+            column = 0
+            while column < columns
+                row = 0
+                while row < rows
                     cellPosition = self.getAt(column, row)
                     geographicMapCelPositionFactoryInitVisitorInterface.visit(tiledLayer, cellPosition)
+                    row += 1
                 end
+                column += 1
             end
         rescue StandardError => e
             commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.comparison.pixel
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison; module Pixel
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.analysis
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 require "org/allbinary/media/image/analysis/ColorRangeInterface"
 

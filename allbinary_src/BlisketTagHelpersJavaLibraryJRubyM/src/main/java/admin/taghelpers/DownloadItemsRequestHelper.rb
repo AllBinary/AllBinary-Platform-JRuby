@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/ModifyTable"
 
@@ -43,13 +45,13 @@ class DownloadItemsRequestHelper < ModifyTable
         begin
             vector = @downloadableItem.toVector()
             ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::Downloads::DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().insert(vector)
-            success = "Successfully inserted " + (@downloadableItem.getId()).to_s + " into downloaditems table"
+            success = "Successfully inserted " + (@downloadableItem.getId()).java_text + " into downloaditems table"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "insert()")
             end
             return success
         rescue StandardError => e
-            error = "Failed to insert " + (@downloadableItem.getId()).to_s + " into downloaditems table"
+            error = "Failed to insert " + (@downloadableItem.getId()).java_text + " into downloaditems table"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "inserts()", e)
             end
@@ -84,11 +86,11 @@ class DownloadItemsRequestHelper < ModifyTable
             values = @downloadableItem.toHashMap()
             ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::Downloads::DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().update(values)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
-                @logUtil.putF((@downloadableItem.getId() + ::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).to_s + success, self, "update()")
+                @logUtil.putF((@downloadableItem.getId()).java_text + (::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).java_text + (success).java_text, self, "update()")
             end
             return success
         rescue StandardError => e
-            error = "Failed to update: " + (@downloadableItem.getId()).to_s
+            error = "Failed to update: " + (@downloadableItem.getId()).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "update()", e)
             end

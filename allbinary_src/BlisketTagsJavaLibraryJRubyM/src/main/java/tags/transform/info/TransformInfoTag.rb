@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/ModifyTag"
 
@@ -133,7 +135,7 @@ class TransformInfoTag < ::Tags::ModifyTag
         @type = value
         self.getPropertiesHashMap().put(::Org::Allbinary::Logic::Io::OutputTypeData.getInstance().NAME, @type)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
-            @logUtil.putF("TransformInfoTag type set: " + @type, self, "setType")
+            @logUtil.putF("TransformInfoTag type set: " + (@type).java_text, self, "setType")
         end
     end
     java_overload :setType, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end

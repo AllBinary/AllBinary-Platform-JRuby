@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Hardware; module Components; module Interfaces
 

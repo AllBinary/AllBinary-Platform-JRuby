@@ -15,6 +15,7 @@
 # package org.allbinary.logic.util.queue
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Util; module QueuePackage
 
@@ -49,7 +50,7 @@ class BasicQueue
 
     def removeLast()
         java_monitor.synchronize do
-        anyType = @queueVector.get(@queueVector.size() - 1)
+        anyType = @queueVector.get(((((@queueVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         @queueVector.remove(anyType)
         return anyType
         end

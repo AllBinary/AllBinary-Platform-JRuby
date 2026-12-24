@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/mail/internet/MimeMessage"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface"

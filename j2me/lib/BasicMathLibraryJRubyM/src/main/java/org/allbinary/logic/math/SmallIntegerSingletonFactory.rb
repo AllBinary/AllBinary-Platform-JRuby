@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage
 
@@ -23,8 +25,8 @@ class SmallIntegerSingletonFactory
     def jfields_org_allbinary_logic_math_SmallIntegerSingletonFactory
         @NEGATIVE_MAX = 500
         @POSITIVE_MAX = 0x2D1
-        @INTEGER_ARRAY = Array.new(@NEGATIVE_MAX + @POSITIVE_MAX, nil)
-        @STRING_ARRAY = Array.new(@NEGATIVE_MAX + @POSITIVE_MAX, nil)
+        @INTEGER_ARRAY = Array.new(((((@NEGATIVE_MAX + @POSITIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
+        @STRING_ARRAY = Array.new(((((@NEGATIVE_MAX + @POSITIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
         @MIN = 0
         @lastMin = 0
         @lastNegativeMin = 0
@@ -72,11 +74,15 @@ class SmallIntegerSingletonFactory
     
 
     def initWithRange(value, negativeValue)
-        (value - 1).step(@lastMin, -(1)) do |index|
+        index = ((((value - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= @lastMin
             @INTEGER_ARRAY[index + @NEGATIVE_MAX] = index
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        (negativeValue - 1).step(@lastNegativeMin, -(1)) do |index|
-            @INTEGER_ARRAY[index] = -index
+        index = ((((negativeValue - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= @lastNegativeMin
+            @INTEGER_ARRAY[index] = ((((-index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if @lastMin < value
             @lastMin = value
@@ -90,11 +96,15 @@ class SmallIntegerSingletonFactory
 
     def init()
         if @lastMin < @POSITIVE_MAX || @lastNegativeMin < @NEGATIVE_MAX
-            (@POSITIVE_MAX - 1).step(@lastMin, -(1)) do |index|
+            index = ((((@POSITIVE_MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= @lastMin
                 @INTEGER_ARRAY[index + @NEGATIVE_MAX] = index
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
-            (@NEGATIVE_MAX - 1).step(@lastNegativeMin, -(1)) do |index|
-                @INTEGER_ARRAY[index] = -index
+            index = ((((@NEGATIVE_MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= @lastNegativeMin
+                @INTEGER_ARRAY[index] = ((((-index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             @lastMin = @POSITIVE_MAX
             @MIN = @lastMin
@@ -115,7 +125,7 @@ class SmallIntegerSingletonFactory
     
 
     def getAtNoThrow(index)
-        if index + @NEGATIVE_MAX > @INTEGER_ARRAY.length - 1
+        if ((((index + @NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > ((((@INTEGER_ARRAY.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return @INTEGER_ARRAY[-1 + @NEGATIVE_MAX]
         end
         return @INTEGER_ARRAY[index + @NEGATIVE_MAX]
@@ -132,7 +142,7 @@ class SmallIntegerSingletonFactory
     
 
     def getString(index)
-        i = index + @NEGATIVE_MAX
+        i = ((((index + @NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if @STRING_ARRAY[i] == nil
             @STRING_ARRAY[i] = @INTEGER_ARRAY[i].to_s
         end

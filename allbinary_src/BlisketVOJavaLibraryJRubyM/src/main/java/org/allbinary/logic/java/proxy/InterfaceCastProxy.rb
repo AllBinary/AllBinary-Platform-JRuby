@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.proxy
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "java/lang/reflect/Proxy"
 require "java/lang/reflect/InvocationHandler"

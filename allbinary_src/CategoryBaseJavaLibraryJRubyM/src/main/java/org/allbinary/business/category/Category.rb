@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/category/CategoryInterface"
 
 module ::Org; module Allbinary; module Business; module Category
@@ -94,7 +95,7 @@ class Category
 
     # throws Exception
     def getFilePath()
-        return ::Org::Allbinary::Logic::Io::Path::AbPath.new(self.getRootFilePath().to_s + self.getProperties().getPath(self.getHierarchy()).to_s, self.getProperties().getFileName())
+        return ::Org::Allbinary::Logic::Io::Path::AbPath.new((self.getRootFilePath().to_s).java_text + (self.getProperties().getPath(self.getHierarchy()).to_s).java_text, self.getProperties().getFileName())
     end
     java_overload :getFilePath, 0
     
@@ -151,7 +152,8 @@ class Category
         removalVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         bool_return = false
         size = @childCategoryVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if @CATEGORY == @typeVector.get(index)
                 anyType = @childCategoryVector.get(index)
                 currentCategoryInterface = anyType
@@ -160,6 +162,7 @@ class Category
                     bool_return = true
                 end
             end
+            index += 1
         end
         self.removal(removalVector)
         return bool_return
@@ -170,11 +173,13 @@ class Category
 
     def removal(removalVector)
         removalSize = removalVector.size()
-        (0...removalSize).each do |index|
+        index = 0
+        while index < removalSize
             anyType = removalVector.get(index)
             objectIndex = @childCategoryVector.indexOf(anyType)
             @typeVector.remove(objectIndex)
             @childCategoryVector.remove(objectIndex)
+            index += 1
         end
     end
     java_overload :removal, 1
@@ -185,7 +190,8 @@ class Category
         removalVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         bool_return = false
         size = @childCategoryVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = @childCategoryVector.get(index)
             if @PROPERTIES == @typeVector.get(index)
                 categoryPropertiesInterface = anyType
@@ -203,6 +209,7 @@ class Category
                     break
                 end
             end
+            index += 1
         end
         self.removal(removalVector)
         return bool_return
@@ -256,7 +263,8 @@ class Category
             return false
         end
         size = @childCategoryVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = @childCategoryVector.get(index)
             if @PROPERTIES == @typeVector.get(index)
                 categoryPropertiesInterface = anyType
@@ -269,6 +277,7 @@ class Category
                     return false
                 end
             end
+            index += 1
         end
         return true
         end

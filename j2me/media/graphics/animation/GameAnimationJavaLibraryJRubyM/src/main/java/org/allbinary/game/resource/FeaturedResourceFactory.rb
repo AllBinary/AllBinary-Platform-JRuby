@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.resource
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Resource
 
@@ -44,7 +46,8 @@ class FeaturedResourceFactory
     # throws Exception
     def init(level)
         size = @list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             featureInterface = @list.objectArray[index]
             isLoadingLevel = featureInterface.isLoadingLevel(level)
             isFeature = featureInterface.isFeature()
@@ -52,6 +55,7 @@ class FeaturedResourceFactory
             if isLoadingLevel && isFeature
                 featureInterface.init(level)
             end
+            index += 1
         end
         features = ::Org::Allbinary::Game::Configuration::Feature::Features.getInstance()
         graphicsFeatureFactory = ::Org::Allbinary::Game::Configuration::Feature::GraphicsFeatureFactory.getInstance()

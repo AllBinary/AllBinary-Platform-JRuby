@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/displayable/screen/CommandForm"
 
 module ::Org; module Allbinary; module Game; module Configuration
@@ -72,10 +74,12 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
         objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(hashtable)
         gameConfigurationTextInput = nil
         textField = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameConfigurationTextInput = hashtable.get(objectArray[index])
             textField = ::Javax::Microedition::Lcdui::TextField.new(gameConfigurationTextInput.getLabel(), gameConfigurationTextInput.getText(), 30, ::Javax::Microedition::Lcdui::TextField::ANY)
             @meUtil.appendItem(self, textField)
+            index += 1
         end
     end
     java_overload :addTextFields, 0
@@ -90,7 +94,8 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
         size = list.size()
         gameConfiguration = nil
         gauge = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameConfiguration = list.objectArray[index]
             stringMaker.delete(0, stringMaker.length())
             @logUtil.putF(stringMaker.append(_NAME).append(gameConfiguration.to_s).to_s, self, _METHOD_NAME)
@@ -98,6 +103,7 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
             gauge.setDefaultCommand(_GAUGE_CHANGE)
             gauge.setItemCommandListener(::Org::Allbinary::Game::Configuration::Feature::GameFeatureItemCommandListener.new(self))
             @meUtil.appendItem(self, gauge)
+            index += 1
         end
     end
     java_overload :addConfiguration, 0
@@ -117,13 +123,15 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
     def save(abeClientInformation)
         size = self.size()
         item = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = self.get(index)
             if item.is_a?(GameConfigurationGauge)
                 GameConfigurationUtil.getInstance().update(item)
             elsif item.is_a?(::Javax::Microedition::Lcdui::TextField)
                 GameConfigurationTextInput.update(item)
             end
+            index += 1
         end
         GameConfigurationUtil.getInstance().updateCompetitionValue()
         hashtable = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashtable()
@@ -136,9 +144,11 @@ class GameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Command
         keyValuePersistance.save(abeClientInformation, hashtable)
         size2 = list.size()
         integer = nil
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             integer = list.objectArray[index]
             keyValuePersistance.delete(abeClientInformation, integer.to_i)
+            index += 1
         end
     end
     java_overload :save, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end

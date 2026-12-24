@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/mail/Transport"
 require "org/allbinary/logic/util/queue/BasicQueue"
 require "org/allbinary/logic/communication/smtp/queue/EmailQueueInterface"
@@ -96,12 +97,14 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
     def processAllUnsent()
         java_monitor.synchronize do
         size = @queueVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             emailInterface = @queueVector.get(index)
             if self.send(emailInterface)
                 self.remove(emailInterface)
                 self.processAllUnsent()
             end
+            index += 1
         end
         end
     end
@@ -112,16 +115,16 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         java_monitor.synchronize do
         begin
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
-                @logUtil.putF("Sending: " + (emailInterface.log()).to_s, self, "send")
+                @logUtil.putF("Sending: " + (emailInterface.log()).java_text, self, "send")
             end
             Transport.send(emailInterface.getMimeMessage())
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
-                @logUtil.putF("Email Send Debug: " + (emailInterface.getDebugInfo()).to_s, self, "send")
+                @logUtil.putF("Email Send Debug: " + (emailInterface.getDebugInfo()).java_text, self, "send")
             end
             return true
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
-                @logUtil.put("Failed Email Send Debug: " + (emailInterface.getDebugInfo()).to_s, self, "send", e)
+                @logUtil.put("Failed Email Send Debug: " + (emailInterface.getDebugInfo()).java_text, self, "send", e)
             end
             return false
         end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.caption
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimation"
 
 module ::Org; module Allbinary; module Animation; module Caption
@@ -47,7 +49,7 @@ class CaptionIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimation
         @dy = dy
         @time = time
         @END_EVENT = ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject.new(self)
-        timePerFrame = @time / self.getSize()
+        timePerFrame = (@time).java_idiv(self.getSize())
         @timeDelayHelper = ::Org::Allbinary::TimePackage::TimeDelayHelper.new(timePerFrame)
         @player = player
         @player.start()
@@ -67,7 +69,7 @@ class CaptionIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     
 
     def isLastFrame()
-        if @movieIndexedAnimationInterface.getFrame() == self.getSize() - 1
+        if @movieIndexedAnimationInterface.getFrame() == ((((self.getSize() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return true
         else
             return false
@@ -112,15 +114,15 @@ class CaptionIndexedAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     
 
     def paintXY(graphics, x, y)
-        @animationInterface.paintXY(graphics, x + @captionDx, y + @captionDy)
-        @movieIndexedAnimationInterface.paintXY(graphics, x + @captionDx + @dx, y + @captionDy + @dy)
+        @animationInterface.paintXY(graphics, ((((x + @captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @movieIndexedAnimationInterface.paintXY(graphics, ((((x + @captionDx + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintThreedXYZ(graphics, x, y, z)
-        @animationInterface.paintThreedXYZ(graphics, x + @captionDx, y + @captionDy, z)
-        @movieIndexedAnimationInterface.paintThreedXYZ(graphics, x + @captionDx + @dx, y + @captionDy + @dy, z)
+        @animationInterface.paintThreedXYZ(graphics, ((((x + @captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+        @movieIndexedAnimationInterface.paintThreedXYZ(graphics, ((((x + @captionDx + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
     end
     java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/KeyEvent"
 # require "jsinterop/annotations/JsType"
 

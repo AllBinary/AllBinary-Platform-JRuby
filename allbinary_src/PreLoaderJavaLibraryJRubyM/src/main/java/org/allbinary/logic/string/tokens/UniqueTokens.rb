@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.string.tokens
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage; module Tokens
 
@@ -64,7 +66,8 @@ class UniqueTokens
                 keywords = stringVector.get(index)
                 tokenizer = Tokenizer.new(commonSeps.COMMA)
                 keywordVector = tokenizer.getTokensFromString(keywords, ::Org::Allbinary::Util::BasicArrayListD.new())
-                (0...keywordVector.size()).each do |forIndex|
+                forIndex = 0
+                while forIndex < keywordVector.size()
                     cleanString = keywordVector.get(forIndex)
                     cleanString = cleanString.strip
                     if (cleanString.index("-") || -1) != -1
@@ -74,15 +77,18 @@ class UniqueTokens
                     if (cleanString.index(" ") || -1) != -1
                         spaceTokenizer = Tokenizer.new(commonSeps.SPACE)
                         subKeywordVector = spaceTokenizer.getTokensFromString(cleanString, ::Org::Allbinary::Util::BasicArrayListD.new())
-                        (0...subKeywordVector.size()).each do |spaceIndex|
+                        spaceIndex = 0
+                        while spaceIndex < subKeywordVector.size()
                             subCleanString = subKeywordVector.get(spaceIndex)
                             if !(isSpecialCharacter(subCleanString)) && !(numberOnly(subCleanString))
                                 hashSet.add(subCleanString)
                             end
+                            spaceIndex += 1
                         end
                     end
+                    forIndex += 1
                 end
-                index += 1
+                index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             return hashSet
         rescue StandardError => e
@@ -93,7 +99,7 @@ class UniqueTokens
 
     def numberOnly(subCleaningString)
         begin
-            Integer(subCleaningString)
+            Integer(subCleaningString, 10)
             return true
         rescue ArgumentError => e
             return false
@@ -102,10 +108,12 @@ class UniqueTokens
     
 
     def isSpecialCharacter(subCleaningString)
-        (0...@specialCharacters.size()).each do |index|
+        index = 0
+        while index < @specialCharacters.size()
             if (subCleaningString <=> @specialCharacters.get(index)) == 0
                 return true
             end
+            index += 1
         end
         return false
     end

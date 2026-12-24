@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.sql
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 require "java/lang/JavaString"
 # require "java/sql/ResultSet"
 # require "java/sql/ResultSetMetaData"
@@ -68,9 +69,9 @@ class AbSqlTableUtil
     def getOutputStream(backupPath, tableName)
         java_monitor.synchronize do
         begin
-            fileName = tableName + @EXTENSION
+            fileName = (tableName).java_text + (@EXTENSION).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                @logUtil.putF(@SAVING + tableName, self, @METHOD_GET_OUTPUT_STREAM)
+                @logUtil.putF((@SAVING).java_text + (tableName).java_text, self, @METHOD_GET_OUTPUT_STREAM)
             end
             backupFilePath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(backupPath, fileName)
             backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(backupFilePath)
@@ -98,7 +99,7 @@ class AbSqlTableUtil
             timeLong = calendar.getTimeInMillis()
             time = timeLong.to_s
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-            fileName = tableName + @EXTENSION
+            fileName = (tableName).java_text + (@EXTENSION).java_text
             stringBuffer.append(backupPath)
             stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
             stringBuffer.append(time)
@@ -133,10 +134,10 @@ class AbSqlTableUtil
         while index < value.length
             index = (value.index(@specialCharArray[0], lastIndex) || -1)
             if index != -1
-                nextLine = value[lastIndex...index - 1]
+                nextLine = value[lastIndex...((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
                 stringBuffer.append(nextLine)
                 stringBuffer.append(@NEW_LINE)
-                lastIndex = index + 1
+                lastIndex = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             else
                 break
             end
@@ -153,11 +154,11 @@ class AbSqlTableUtil
         tableName = abSqlTable.getTableName()
         begin
             count = 0
-            sqlStatement = (@sqlStrings.SELECT_ALL_FROM).to_s + tableName
-            path = ::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH
+            sqlStatement = (@sqlStrings.SELECT_ALL_FROM).java_text + (tableName).java_text
+            path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH).java_text
             if !(::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path)))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@ERROR_CREATING + (path).to_s, self, @METHOD_BACKUP_TABLE)
+                    @logUtil.putF((@ERROR_CREATING).java_text + (path).java_text, self, @METHOD_BACKUP_TABLE)
                 end
             end
             rset = abSqlTable.executeSQLStatement(sqlStatement)
@@ -169,26 +170,28 @@ class AbSqlTableUtil
             while rset.next_()
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(_QUERY_START)
-                (1...colNum).each do |i|
+                i = 1
+                while i < colNum
                     value = rset.getString(i)
                     stringBuffer.append(self.convertNewLines(value))
                     stringBuffer.append(@sqlStrings.SINGLE_QUOTE_COMMA_SEP)
+                    i += 1
                 end
                 stringBuffer.append(rset.getString(colNum))
                 stringBuffer.append(@END)
                 sqlStatementLine = stringBuffer.to_s
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF(@APPENDING + sqlStatementLine, self, @METHOD_BACKUP_TABLE)
+                    @logUtil.putF((@APPENDING).java_text + (sqlStatementLine).java_text, self, @METHOD_BACKUP_TABLE)
                 end
                 outputStream.write(sqlStatementLine.bytes)
             end
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(outputStream)
-            return @TABLE_LABEL + tableName + @BACKUP_SUCCESS
+            return (@TABLE_LABEL).java_text + (tableName).java_text + (@BACKUP_SUCCESS).java_text
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)
                 @logUtil.put("Backup Table Failed\nSQL Statement", self, @METHOD_BACKUP_TABLE, e)
             end
-            return @TABLE_LABEL + tableName + " Backup Failed"
+            return (@TABLE_LABEL).java_text + (tableName).java_text + " Backup Failed"
         end
         end
     end
@@ -198,21 +201,21 @@ class AbSqlTableUtil
         java_monitor.synchronize do
         tableName = abSqlTable.getTableName()
         begin
-            path = ::Org::Allbinary::Globals::URLGLOBALS.getMainPath() + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH
+            path = (::Org::Allbinary::Globals::URLGLOBALS.getMainPath()).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().BACKUP_PATH).java_text
             current = portion.getCurrent().to_i
             if current == 0
                 if ::Org::Allbinary::Logic::Io::FilePackage::Directory::Directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(path))
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                        @logUtil.putF(@ERROR_CREATING + (path).to_s, self, @METHOD_RESTORE_TABLE)
+                        @logUtil.putF((@ERROR_CREATING).java_text + (path).java_text, self, @METHOD_RESTORE_TABLE)
                     end
                 end
             end
-            backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(path, tableName + @EXTENSION)
+            backupFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(path, (tableName).java_text + (@EXTENSION).java_text)
             bufferedLineReader = ::Org::Allbinary::Logic::Io::BufferedLineReader.new(backupFile)
             size = bufferedLineReader.getSize()
-            section = size / portion.getTotal().to_i + 1
-            start = section * current
-            end_ = start + section
+            section = ((jw = ((size).java_div(portion.getTotal().to_i) + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+            start = ((jw = (section * current)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+            end_ = ((jw = (start + section)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
             if end_ > size
                 end_ = size
             end

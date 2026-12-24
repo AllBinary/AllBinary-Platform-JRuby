@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/logic/visual/transform/info/TransformInfoHttp"
 require "org/allbinary/logic/visual/transform/info/TransformInfoHttpStoreInterface"
@@ -48,7 +50,7 @@ class TransformInfoHttpStore < TransformInfoHttp
         TransformInfoHttpStore.superclass.instance_method(:initialize).bind(self).call(propertiesHashMap, pageContext, true)
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + propertiesHashMap.to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Properties HashMap: " + (propertiesHashMap.to_s).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     
@@ -72,7 +74,7 @@ class TransformInfoHttpStore < TransformInfoHttp
         TransformInfoHttpStore.superclass.instance_method(:initialize).bind(self).call(propertiesHashMap, pageContext)
         jfields_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Properties HashMap: " + propertiesHashMap.to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Properties HashMap: " + (propertiesHashMap.to_s).java_text, self, @commonStrings.CONSTRUCTOR)
         end
         self.setStoreName(storeFrontInterface.getName())
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.exception
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 
 module ::Org; module Allbinary; module Logic; module Java; module ExceptionPackage
@@ -38,7 +40,9 @@ class ExceptionUtil
     
 
     def getStackTrace(e)
-        puts(e.full_message)
+        if e != nil
+            puts(e.full_message)
+        end
         return @NONE
     end
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "tags/PropertiesTag"
 
 module ::Tags
@@ -43,7 +45,7 @@ class HelperTag < PropertiesTag
     def setHelper()
         if @anyType == nil
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAG)
-                @logUtil.putF("Creating TagHelper with: \n" + self.getPropertiesHashMap().to_s, self, "doStartTag")
+                @logUtil.putF("Creating TagHelper with: \n" + (self.getPropertiesHashMap().to_s).java_text, self, "doStartTag")
             end
             @anyType = @tagHelperFactoryInterface.getInstance(self.getPropertiesHashMap(), @pageContext)
         end

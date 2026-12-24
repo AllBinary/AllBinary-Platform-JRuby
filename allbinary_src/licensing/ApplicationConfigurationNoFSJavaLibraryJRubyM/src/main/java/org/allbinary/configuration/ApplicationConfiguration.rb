@@ -2,6 +2,8 @@
 # frozen_string_literal: false
 # package org.allbinary.configuration
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Configuration
 
@@ -40,7 +42,7 @@ class ApplicationConfiguration
         self.setFullscreen(true)
         self.setProgressBarView(false)
         self.setShowTitleBar(false)
-        @logUtil.putF("Read Configuration: " + self.to_s, self, "read")
+        @logUtil.putF("Read Configuration: " + (self.to_s).java_text, self, "read")
     end
     
 

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.canvas.event
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/tree/MutableTreeNode"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Canvas; module Event

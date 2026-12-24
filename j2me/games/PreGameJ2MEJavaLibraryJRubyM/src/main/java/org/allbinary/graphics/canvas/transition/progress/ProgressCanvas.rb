@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.canvas.transition.progress
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/canvas/RunnableCanvas"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/PaintableInterface"
@@ -43,7 +45,10 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         @inProgress = false
         @IN_GAME_PROCESSOR = Class.new(::Org::Allbinary::Canvas::Processor.is_a?(Class) ? ::Org::Allbinary::Canvas::Processor : Object) do
         include(::Org::Allbinary::Canvas::Processor) unless ::Org::Allbinary::Canvas::Processor.is_a?(Class)
-        @pathFindingThreadPool = ::Org::Allbinary::ThreadPackage::PathFindingThreadPool.getInstance()
+        define_method(:initialize) do |*java_arguments|
+            super(*java_arguments)
+            @pathFindingThreadPool = ::Org::Allbinary::ThreadPackage::PathFindingThreadPool.getInstance()
+        end
         
 
         # throws Exception
@@ -65,7 +70,7 @@ class ProgressCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         super(::Javax::Microedition::Lcdui::NullCommandListener::NULL_COMMAND_LISTENER, ::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, false)
         jfields_org_allbinary_graphics_canvas_transition_progress_ProgressCanvas
         @backgroundBasicColor = backgroundBasicColor
-        @gauge = ::Org::Allbinary::Graphics::Form::Item::ABCustomGaugeItem.new(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, (@maxValue).to_i, 0, backgroundBasicColor, foregroundBasicColor)
+        @gauge = ::Org::Allbinary::Graphics::Form::Item::ABCustomGaugeItem.new(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, (@maxValue).java_d2i, 0, backgroundBasicColor, foregroundBasicColor)
     end
     
 

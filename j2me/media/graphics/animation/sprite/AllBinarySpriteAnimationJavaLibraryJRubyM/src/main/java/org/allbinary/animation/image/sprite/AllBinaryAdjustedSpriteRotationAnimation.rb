@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image; module Sprite
@@ -37,7 +39,7 @@ class AllBinaryAdjustedSpriteRotationAnimation < AllBinarySpriteRotationAnimatio
     
 
     def paintXY(g, x, y)
-        @sprite.setPosition(x + @dx, y + @dy)
+        @sprite.setPosition(((((x + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.paint(g)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end

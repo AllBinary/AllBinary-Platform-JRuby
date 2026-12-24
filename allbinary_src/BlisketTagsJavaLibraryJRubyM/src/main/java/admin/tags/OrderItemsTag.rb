@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/jsp/JspTagException"
 require "admin/tags/TableTag"
@@ -64,7 +66,7 @@ class OrderItemsTag < TableTag
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
             raise e
         rescue StandardError => e
-            error = "Failed to set Order status to: " + @status
+            error = "Failed to set Order status to: " + (@status).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "setOrderStatus()", e)
             end

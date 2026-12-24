@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.resource
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Resource
 
@@ -23,10 +25,10 @@ class ResourceLoadingLevelFactory
 
     def jfields_org_allbinary_game_resource_ResourceLoadingLevelFactory
         @LOAD_EARLY = ResourceLoadingLevel.new("Load Early", 2147483647)
-        @LOAD_TOUCH = ResourceLoadingLevel.new("Load Touch", 2147483647 - 1)
-        @LOAD_GAME = ResourceLoadingLevel.new("Load Game", 2147483647 - 2)
-        @LEVEL = ResourceLoadingLevel.new("Level", 2147483647 - 99)
-        @MAX_LEVEL = ResourceLoadingLevel.new("Max Level", 2147483647 - 100)
+        @LOAD_TOUCH = ResourceLoadingLevel.new("Load Touch", ((((2147483647 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @LOAD_GAME = ResourceLoadingLevel.new("Load Game", ((((2147483647 - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @LEVEL = ResourceLoadingLevel.new("Level", ((((2147483647 - 99) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @MAX_LEVEL = ResourceLoadingLevel.new("Max Level", ((((2147483647 - 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         @LOAD_ALL = ResourceLoadingLevel.new("Load All", -1)
         @RESOURCE_LOADING_LEVEL_ARRAY = [@LOAD_ALL, @MAX_LEVEL, @LEVEL, @LOAD_GAME, @LOAD_TOUCH, @LOAD_EARLY]
     end
@@ -42,10 +44,12 @@ class ResourceLoadingLevelFactory
     
 
     def getLevelString(level)
-        (0...@RESOURCE_LOADING_LEVEL_ARRAY.length).each do |index|
+        index = 0
+        while index < @RESOURCE_LOADING_LEVEL_ARRAY.length
             if level == @RESOURCE_LOADING_LEVEL_ARRAY[index].getLevel()
                 return @RESOURCE_LOADING_LEVEL_ARRAY[index].getName()
             end
+            index += 1
         end
         return (level).to_s
     end

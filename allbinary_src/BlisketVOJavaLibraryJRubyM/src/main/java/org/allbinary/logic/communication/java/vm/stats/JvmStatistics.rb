@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.java.vm.stats
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Java; module Vm; module Stats
 
@@ -37,12 +39,12 @@ class JvmStatistics
     
 
     def getFreeMemoryKilobytes()
-        return self.getFreeMemoryBytes() / 1024
+        return (self.getFreeMemoryBytes()).java_div(1024)
     end
     
 
     def getFreeMemoryMegabytes()
-        return self.getFreeMemoryKilobytes() / 1024
+        return (self.getFreeMemoryKilobytes()).java_div(1024)
     end
     
 
@@ -52,12 +54,12 @@ class JvmStatistics
     
 
     def getMaxMemoryKilobytes()
-        return self.getMaxMemoryBytes() / 1024
+        return (self.getMaxMemoryBytes()).java_div(1024)
     end
     
 
     def getMaxMemoryMegabytes()
-        return self.getMaxMemoryKilobytes() / 1024
+        return (self.getMaxMemoryKilobytes()).java_div(1024)
     end
     
 
@@ -67,12 +69,12 @@ class JvmStatistics
     
 
     def getTotalMemoryKilobytes()
-        return self.getTotalMemoryBytes() / 1024
+        return (self.getTotalMemoryBytes()).java_div(1024)
     end
     
 
     def getTotalMemoryMegabytes()
-        return self.getTotalMemoryKilobytes() / 1024
+        return (self.getTotalMemoryKilobytes()).java_div(1024)
     end
     
 

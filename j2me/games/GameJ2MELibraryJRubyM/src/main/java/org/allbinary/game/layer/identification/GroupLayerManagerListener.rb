@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.identification
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/event/LayerManagerEventListener"
 
 module ::Org; module Allbinary; module Game; module Layer; module Identification
@@ -43,9 +45,11 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
     def clear()
         groupList = nil
         size = @list.size()
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             groupList = @list.objectArray[index]
             groupList.clear()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :clear, 0
@@ -59,14 +63,14 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
     
 
     def getGroupSize(groupInterface)
-        id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         return self.getGroupSizeById(id)
     end
     java_overload :getGroupSize, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
     
 
     def getList(groupInterface)
-        id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         return self.getListById(id)
     end
     java_overload :getList, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
@@ -88,9 +92,10 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
     
 
     def areAllOtherGroupsEmpty(groupInterface)
-        id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         size = @list.size()
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if id != index
                 groupSize = self.getGroupSizeById(index)
                 if groupSize != 0
@@ -98,6 +103,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
                     return false
                 end
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return true
     end
@@ -109,16 +115,20 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         groupInterfaceArray = nil
         groupInterface = nil
         groupId = 0
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             groupInterfaceArray = excludeGroupList.objectArray[index]
             size2 = groupInterfaceArray.length
-            (0...size2).each do |index2|
+            index2 = 0
+            while index2 < size2
                 groupInterface = groupInterfaceArray[index2]
-                groupId = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                groupId = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                 if groupId == id
                     return true
                 end
+                index2 += 1
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return false
     end
@@ -127,13 +137,15 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
 
     def areAllOtherGroupsLessThan(excludeGroupList, maxSize)
         size = @list.size()
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             if !(self.isIdInList(index, excludeGroupList))
                 groupSize = self.getGroupSizeById(index)
                 if groupSize >= maxSize
                     return false
                 end
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return true
     end
@@ -141,7 +153,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
     
 
     def init(total)
-        while @list.size() <= total + 1
+        while @list.size() <= ((((total + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @list.add(::Org::Allbinary::Util::BasicArrayListD.new())
         end
     end
@@ -161,8 +173,9 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         size = groupInterfaceArray.length
         id = 0
         groupList = nil
-        (0...size).each do |index|
-            id = ((groupInterfaceArray[index].getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        index = 0
+        while index < size
+            id = ((groupInterfaceArray[index].getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
             groupList = @list.objectArray[id]
             if groupList == nil
                 @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("id: ").appendint(id).to_s, self, "onCreateLayerManagerEvent")
@@ -171,6 +184,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
                 groupList.add(layerInterface)
             else
             end
+            index += 1
         end
     end
     java_overload :onCreateLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
@@ -183,10 +197,12 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         size = groupInterfaceArray.length
         id = 0
         groupList = nil
-        (0...size).each do |index|
-            id = ((groupInterfaceArray[index].getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        index = 0
+        while index < size
+            id = ((groupInterfaceArray[index].getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
             groupList = @list.objectArray[id]
             groupList.remove(layerInterface)
+            index += 1
         end
     end
     java_overload :onDeleteLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
@@ -198,7 +214,8 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         _SPACE = ::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE
         _TOTAL_LABEL = ::Org::Allbinary::StringPackage::CommonLabels.getInstance().TOTAL_LABEL
         size = @list.size()
-        (size - 1).step(0, -(1)) do |index|
+        index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             groupList = @list.objectArray[index]
             stringBuffer.append(_GROUP)
             stringBuffer.appendint(index)
@@ -206,6 +223,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
             stringBuffer.append(_TOTAL_LABEL)
             stringBuffer.appendint(groupList.size())
             stringBuffer.append(_SPACE)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @logUtil.putF(stringBuffer.to_s, self, "log")
     end

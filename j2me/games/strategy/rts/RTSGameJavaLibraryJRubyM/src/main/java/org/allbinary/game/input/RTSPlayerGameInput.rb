@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/PlayerGameInput"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -116,13 +118,15 @@ class RTSPlayerGameInput < PlayerGameInput
             self.processMotionInput(layerManager)
             size = @inputList.size()
             key = 0
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 gameKeyEvent = @inputList.get(index)
                 key = gameKeyEvent.getKey()
                 self.getScrollPlayerGameInput().processInputKey(key)
                 self.getSelectedBuildingPlayerGameInput().processInputKey(key)
                 @inputProcessorArray[key].processEvent(layerManager, gameKeyEvent)
                 @removeInputProcessorArray[key].processEvent(layerManager, gameKeyEvent)
+                index += 1
             end
             if self.isIsSingleKeyProcessing()
                 self.clear()
@@ -163,7 +167,7 @@ class RTSPlayerGameInput < PlayerGameInput
             self.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition)
         else
             commonLabels = ::Org::Allbinary::StringPackage::CommonLabels.getInstance()
-            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Off Of Map -").append(commonLabels.WIDTH_LABEL).appendint(((allBinaryTiledLayer.getWidth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(commonLabels.HEIGHT_LABEL).appendint(((allBinaryTiledLayer.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, "select")
+            @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Off Of Map -").append(commonLabels.WIDTH_LABEL).appendint(((allBinaryTiledLayer.getWidth()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(commonLabels.HEIGHT_LABEL).appendint(((allBinaryTiledLayer.getHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s, self, "select")
         end
     end
     java_overload :select, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
@@ -186,11 +190,13 @@ class RTSPlayerGameInput < PlayerGameInput
         width = 0
         height = 0
         if list.size() > 0
-            (list.size() - 1).step(0, -(1)) do |index|
+            index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 rtsLayer = list.get(index)
                 width = rtsLayer.getWidth()
                 height = rtsLayer.getHeight()
                 graphics.drawRect(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height)
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         elsif geographicMapCellPosition != ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
             point = geographicMapCellPosition.getPoint()

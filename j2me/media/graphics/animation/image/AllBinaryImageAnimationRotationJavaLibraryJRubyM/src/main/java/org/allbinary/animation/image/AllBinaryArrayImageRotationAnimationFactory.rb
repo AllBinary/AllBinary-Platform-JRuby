@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/image/BaseImageAnimationFactory"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -30,7 +32,7 @@ class AllBinaryArrayImageRotationAnimationFactory < BaseImageAnimationFactory
 
     # throws Exception
     def self.createFactory(image, dx, dy)
-        arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE / ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity(), ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance())
+        arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory.new(image, image.getWidth(), image.getHeight(), (::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).java_div(::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().getGameControlFidelity()), ::Org::Allbinary::Animation::AnimationBehaviorFactory.getInstance())
         arrayImageRotationAnimationFactory.initDXY(dx, dy)
         return arrayImageRotationAnimationFactory
     end
@@ -54,7 +56,7 @@ class AllBinaryArrayImageRotationAnimationFactory < BaseImageAnimationFactory
 
     # throws Exception
     def init()
-        self.setImageArray(::Org::Allbinary::Media::Image::ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })))
+        self.setImageArray(::Org::Allbinary::Media::Image::ImageToRotationImageArrayUtil.getInstance().generate(self.getImage(), self.getAngleIncrement(), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE))
     end
     java_overload :init, 0
     
@@ -73,14 +75,16 @@ class AllBinaryArrayImageRotationAnimationFactory < BaseImageAnimationFactory
         scaledImageArray = Array.new(@imageArray.length, nil)
         size = scaledImageArray.length
         image = self.getImage()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             scaledImageArray[index] = @animationFactoryImageScaleUtil.createImage(image, image.getWidth(), image.getHeight(), @scaleProperties.scaleWidth, @scaleProperties.scaleHeight)
+            index += 1
         end
         if @animationFactoryInitializationVisitor.dx != 0 || @animationFactoryInitializationVisitor.dy != 0
             @animationFactoryImageScaleUtil.processAdjust(self)
-            return AdjustedImageArrayRotationAnimation.new(scaledImageArray, ::Org::Allbinary::MathPackage::AngleInfo.getInstance((((self.getAngleIncrement()).to_i + 32768) % 65536 - 32768)), ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), @animationFactoryInitializationVisitor.dx, @animationFactoryInitializationVisitor.dy, @animationBehaviorFactory.getOrCreateInstance())
+            return AdjustedImageArrayRotationAnimation.new(scaledImageArray, ::Org::Allbinary::MathPackage::AngleInfo.getInstance((((self.getAngleIncrement()).to_i + 32768) % 65536 - 32768)), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE, @animationFactoryInitializationVisitor.dx, @animationFactoryInitializationVisitor.dy, @animationBehaviorFactory.getOrCreateInstance())
         else
-            return ImageArrayRotationAnimation.new(scaledImageArray, ::Org::Allbinary::MathPackage::AngleInfo.getInstance((((self.getAngleIncrement()).to_i + 32768) % 65536 - 32768)), ((::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), @animationBehaviorFactory.getOrCreateInstance())
+            return ImageArrayRotationAnimation.new(scaledImageArray, ::Org::Allbinary::MathPackage::AngleInfo.getInstance((((self.getAngleIncrement()).to_i + 32768) % 65536 - 32768)), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE, @animationBehaviorFactory.getOrCreateInstance())
         end
     end
     java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end

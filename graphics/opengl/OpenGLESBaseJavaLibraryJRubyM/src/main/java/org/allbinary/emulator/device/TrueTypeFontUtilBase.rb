@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.emulator.device
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Emulator; module Device
 
@@ -53,11 +55,11 @@ class TrueTypeFontUtilBase
         @shortPattern = shortPattern
         @scale = scale
         @CELLS_PER_ROW = 16
-        @fontSize = (20 + 6) * @scale
-        @baseCharWidth = @fontSize + (6 * @scale)
-        @cellSize = @fontSize + (6 * @scale)
-        @textureSize = self.getAsTextureSize(@CELLS_PER_ROW * @cellSize)
-        @actualCellsPerRow = @textureSize / @cellSize
+        @fontSize = (((((20 + 6) * @scale) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @baseCharWidth = ((((@fontSize + (6 * @scale)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @cellSize = ((((@fontSize + (6 * @scale)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @textureSize = self.getAsTextureSize(((((@CELLS_PER_ROW * @cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @actualCellsPerRow = (@textureSize).java_idiv(@cellSize)
     end
     
 
@@ -94,7 +96,7 @@ class TrueTypeFontUtilBase
     
 
     def getYOffset()
-        return ((@scale - 1) * @cellSize)
+        return ((((((@scale - 1) * @cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
 end
 

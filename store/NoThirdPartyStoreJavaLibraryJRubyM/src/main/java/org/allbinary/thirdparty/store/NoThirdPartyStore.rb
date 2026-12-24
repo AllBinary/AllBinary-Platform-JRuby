@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.thirdparty.store
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thirdparty/store/ThirdPartyStore"
 
 module ::Org; module Allbinary; module Thirdparty; module Store

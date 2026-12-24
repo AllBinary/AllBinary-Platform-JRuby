@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.gui.dialog
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/gui/dialog/CloseJDialogListenerInterface"
 
 module ::Org; module Allbinary; module Gui; module Dialog

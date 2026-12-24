@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Displayable
 
@@ -44,7 +46,7 @@ class GameLevelDisplayChangeEventListenersFactory
         displayChangeEventHandler = ::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEventHandler.getInstance()
         displayChangeEventListener = nil
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             displayChangeEventListener = @list.objectArray[index]
             displayChangeEventHandler.removeListener(displayChangeEventListener)
         end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module.generic
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/input/automation/module/AbstractInputAutomationWorker"
 
@@ -43,14 +45,16 @@ class GenericInputAutomationWorker < ::Org::Allbinary::Input::Automation::Module
         self.setGenericProfile(genericProfile)
         vector = self.getGenericProfile().getGenericProfileDataWorkerTypeVector()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             genericProfileDataWorkerType = vector.get(index)
-            @logUtil.putF("Adding Listener: " + (genericProfileDataWorkerType).to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Adding Listener: " + (genericProfileDataWorkerType).java_text, self, @commonStrings.CONSTRUCTOR)
             if genericProfileDataWorkerType == ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfileDataWorkerType::COMPARISON
                 self.getCaptureWorker().addListenerInterface(self.getImageComparisonWorker())
             elsif genericProfileDataWorkerType == ::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfileDataWorkerType::MOTION
                 self.getImageComparisonWorker().addListenerInterface(self.getMotionRectanglesWorker())
             end
+            index += 1
         end
     end
     
@@ -71,13 +75,15 @@ class GenericInputAutomationWorker < ::Org::Allbinary::Input::Automation::Module
                 @logUtil.putF("Processing " + (set.size()).to_s + "Actions", self, @PROCESS_DATA_WORKER_RESULTS)
                 actionNameArray = set.toArray()
                 size = actionNameArray.length
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     actionNameString = actionNameArray[index]
-                    @logUtil.putF("Processing Action: " + actionNameString, self, @PROCESS_DATA_WORKER_RESULTS)
+                    @logUtil.putF("Processing Action: " + (actionNameString).java_text, self, @PROCESS_DATA_WORKER_RESULTS)
                     genericProfileAction = hashMap.get(actionNameString)
                     genericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
                     vector = genericProfileActionScript.getProfileActionConditionInterfaceVector()
                     CaptureWorkerUtil.processProfileActionConditions(vector, getFrame())
+                    index += 1
                 end
                 @lastFrame = self.getFrame()
             end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.cache
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/IndexedBasicArrayListCache"
 
 module ::Org; module Allbinary; module Logic; module Util; module Cache
@@ -39,7 +41,7 @@ class KeylessBasicArrayListCache < IndexedBasicArrayListCache
             if @index >= @list.size()
                 self.addDefault()
             end
-            list = self.getAt(((@index += 1) - 1))
+            list = self.getAt((jp = @index; @index = ((((@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
             return list
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.GET, e)
@@ -52,9 +54,11 @@ class KeylessBasicArrayListCache < IndexedBasicArrayListCache
     def clear()
         KeylessBasicArrayListCache.superclass.java_super_method(:clear, 0).bind(self).call()
         basicArrayList = nil
-        (@list.size() - 1).step(0, -(1)) do |index|
+        index = ((((@list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             basicArrayList = (@list.objectArray[index])
             basicArrayList.clear()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :clear, 0
@@ -66,10 +70,12 @@ class KeylessBasicArrayListCache < IndexedBasicArrayListCache
         stringBuffer.appendint(@list.size())
         _S_LABEL = " s: "
         basicArrayList = nil
-        (@list.size() - 1).step(0, -(1)) do |index|
+        index = ((((@list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             stringBuffer.append(_S_LABEL)
             basicArrayList = (@list.objectArray[index])
             stringBuffer.appendint(basicArrayList.size())
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringBuffer.to_s
     end

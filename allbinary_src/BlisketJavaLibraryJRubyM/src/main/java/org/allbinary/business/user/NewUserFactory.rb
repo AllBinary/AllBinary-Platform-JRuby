@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 
 module ::Org; module Allbinary; module Business; module User

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.api5
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/api1/ActivityFractureUtilAPI1"
 
 module ::Org; module Allbinary; module Android; module Api5

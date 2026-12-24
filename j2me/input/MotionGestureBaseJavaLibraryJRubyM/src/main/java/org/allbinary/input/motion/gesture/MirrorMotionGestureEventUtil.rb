@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.gesture
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture
 
@@ -48,9 +50,9 @@ class MirrorMotionGestureEventUtil
     def getNewX(x, halfWidth)
         newX = 0
         if x > halfWidth
-            newX = halfWidth - (x - halfWidth)
+            newX = ((((halfWidth - (x - halfWidth)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         else
-            newX = halfWidth + (halfWidth - x)
+            newX = ((((halfWidth + (halfWidth - x)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return newX
     end

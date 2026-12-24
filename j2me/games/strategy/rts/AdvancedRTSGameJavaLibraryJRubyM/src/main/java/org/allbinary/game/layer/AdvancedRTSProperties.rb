@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer
 
@@ -34,7 +36,7 @@ class AdvancedRTSProperties
     
 
     def self.createProperties()
-        return AdvancedRTSProperties.new(::Org::Allbinary::Animation::Transition::Shake::ShakeAnimationListenerFactory.getInstance(), ::Org::Allbinary::Media::AllBinaryVibration.getInstance(), ::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().VIBRATION.getValue().to_i * 100, WaypointBehaviorBase.new())
+        return AdvancedRTSProperties.new(::Org::Allbinary::Animation::Transition::Shake::ShakeAnimationListenerFactory.getInstance(), ::Org::Allbinary::Media::AllBinaryVibration.getInstance(), ((((::Org::Allbinary::Game::Configuration::GameConfigurationCentral.getInstance().VIBRATION.getValue().to_i * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), WaypointBehaviorBase.new())
     end
     
 

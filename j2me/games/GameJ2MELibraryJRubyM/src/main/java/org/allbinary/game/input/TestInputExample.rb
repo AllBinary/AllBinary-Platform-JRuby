@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/TestInputInterface"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -43,13 +45,13 @@ class TestInputExample
     
 
     def left()
-        @testValue += 1
+        @testValue = ((((@testValue + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :left, 0
     
 
     def right()
-        @testValue -= 1
+        @testValue = ((((@testValue - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :right, 0
     

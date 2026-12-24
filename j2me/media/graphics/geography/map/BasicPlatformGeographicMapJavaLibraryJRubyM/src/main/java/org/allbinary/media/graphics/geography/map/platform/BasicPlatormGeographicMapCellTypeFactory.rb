@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Platform
@@ -67,19 +68,19 @@ class BasicPlatormGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
         @BLOCK_CELL_TYPE = _BLOCK_CELL_TYPE
         @JUMP_THRU_CELL_TYPE = _JUMP_THRU_CELL_TYPE
         @LADDER_CELL_TYPE = _LADDER_CELL_TYPE
-        ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellType.new(@maxTileId - 1, 0)
-        ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellType.new(@maxTileId - 2, 0)
+        ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellType.new(((((@maxTileId - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellType.new(((((@maxTileId - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
     end
     
 
     def getStartType()
-        return @maxTileId - 1
+        return ((((@maxTileId - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getStartType, 0
     
 
     def getEndType()
-        return @maxTileId - 2
+        return ((((@maxTileId - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getEndType, 0
     

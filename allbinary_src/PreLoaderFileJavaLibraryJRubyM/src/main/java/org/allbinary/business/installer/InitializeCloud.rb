@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.installer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Installer
 
@@ -49,9 +51,9 @@ class InitializeCloud
                 stringBuffer.append(path.toFileSystemString())
                 stringBuffer.append(" BasicArrayList: ")
                 stringBuffer.appendint(size)
-                portion = size / total + 1
-                start = portion * current
-                end_ = start + portion
+                portion = (((((size).java_idiv(total) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                start = ((((portion * current) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                end_ = ((((start + portion) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if end_ > size
                     end_ = size
                 end
@@ -61,12 +63,14 @@ class InitializeCloud
                 stringBuffer.appendint(end_)
                 @logUtil.putF(stringBuffer.to_s, self, "initialize()")
                 nextFile = nil
-                (start...end_).each do |index|
+                index = start
+                while index < end_
                     nextFile = fileBasicArrayList.get(index)
                     if nextFile.isDirectory()
                     else
                         ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copyToCloud(nextFile, path, realPath, cloud, overwriteNewer, overwriteAll)
                     end
+                    index += 1
                 end
                 @logUtil.putF("Copied Files To Cloud", self, "initialize()")
             end

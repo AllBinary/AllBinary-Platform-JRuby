@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.unit
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/WaypointBehaviorBase"
 require "org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface"
 
@@ -62,7 +64,7 @@ class UnitWaypointBehavior < ::Org::Allbinary::Game::Layer::WaypointBehaviorBase
     
 
     def initRange(weaponRange)
-        @longWeaponRange = weaponRange / 2
+        @longWeaponRange = (weaponRange).java_div(2)
     end
     java_overload :initRange, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
@@ -98,7 +100,7 @@ class UnitWaypointBehavior < ::Org::Allbinary::Game::Layer::WaypointBehaviorBase
             if !(@targetList.contains(advancedRTSGameLayer))
                 @associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding(@associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
                 if advancedRTSGameLayer.isDestroyed()
-                    raise StandardError.new("Trying to add a dead: " + (advancedRTSGameLayer).to_s)
+                    raise StandardError.new("Trying to add a dead: " + (advancedRTSGameLayer).java_text)
                 end
                 @targetList.add(advancedRTSGameLayer)
                 @associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuildingList(@associatedAdvancedRTSGameLayer, advancedRTSGameLayer, @targetList)
@@ -119,7 +121,7 @@ class UnitWaypointBehavior < ::Org::Allbinary::Game::Layer::WaypointBehaviorBase
         if self.canInsertWaypoint(index, rtsLayer)
             @associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypoint(@associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName())
             if rtsLayer.isDestroyed()
-                raise StandardError.new("Trying to add a dead: " + (rtsLayer).to_s)
+                raise StandardError.new("Trying to add a dead: " + (rtsLayer).java_text)
             end
             @targetList.addAt(index, rtsLayer)
             @associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypointList(@associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName(), @targetList)
@@ -207,7 +209,7 @@ class UnitWaypointBehavior < ::Org::Allbinary::Game::Layer::WaypointBehaviorBase
             return true
         end
         if @repeatedToLong.isTimeTNT()
-            message = "Repeating too long: " + (self.getMovementLogicAsString()).to_s
+            message = "Repeating too long: " + (self.getMovementLogicAsString()).java_text
             ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(message, @associatedAdvancedRTSGameLayer)
         end
         return false
@@ -227,7 +229,7 @@ class UnitWaypointBehavior < ::Org::Allbinary::Game::Layer::WaypointBehaviorBase
             stringBuffer.append(" Target Range: ")
             stringBuffer.appendint(self.getCurrentTargetDistance())
             stringBuffer.append(" >= ")
-            stringBuffer.appendint(((@longWeaponRange + @currentTargetLayerInterfaceP.getHalfHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+            stringBuffer.appendint(((@longWeaponRange + @currentTargetLayerInterfaceP.getHalfHeight()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         end
         return stringBuffer.to_s
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.analysis
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image; module Analysis
 
@@ -54,7 +56,7 @@ class ImageColorRangeResults
     
 
     def addMatchingPixelsChecked()
-        @matchingPixelsChecked += 1
+        @matchingPixelsChecked = ((jw = (@matchingPixelsChecked + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     
 
@@ -64,7 +66,7 @@ class ImageColorRangeResults
     
 
     def addTotalPixelsChecked()
-        @totalPixelsChecked += 1
+        @totalPixelsChecked = ((jw = (@totalPixelsChecked + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
     
 

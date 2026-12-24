@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -90,7 +91,7 @@ class FileUtil
     def fixPath(file, path, realPath, cloud)
         beginIndex = file.getPath().indexOf(cloud) + cloud.length
         endIndex = file.getPath().indexOf(file.getName())
-        fixedPathString = (realPath.toFileSystemString()).to_s + file.getPath().substring(beginIndex, endIndex)
+        fixedPathString = (realPath.toFileSystemString()).java_text + file.getPath().substring(beginIndex, endIndex)
         fixedPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(fixedPathString, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         @directory.create(fixedPath)
         string = fixedPath.toFileSystemString()
@@ -210,7 +211,7 @@ class FileUtil
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Newer by: ")
-                    stringBuffer.appendlong(((fromFile.lastModified() - toFile.lastModified()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendlong(((fromFile.lastModified() - toFile.lastModified()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }))
                     stringBuffer.append("ms ")
                     stringBuffer.append("Copying File: ")
                     stringBuffer.append(toFile.getPath())
@@ -293,7 +294,7 @@ class FileUtil
         end
         lastIndex = (newDirectory.rindex(separatorChar) || -1)
         if lastIndex >= newDirectory.length
-            newDirectory = newDirectory[0...newDirectory.length - 1]
+            newDirectory = newDirectory[0...((((newDirectory.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
             lastIndex = (newDirectory.rindex(separatorChar) || -1)
         end
         return newDirectory[lastIndex...newDirectory.length]
@@ -304,7 +305,7 @@ class FileUtil
     def copyDirectoryPortion(fromDirectoryAbPath, toDirectoryAbPath, overwriteNewer, overwriteAll, current, total)
         file = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
         if !(file.isDirectory())
-            raise StandardError.new("Not a directory: " + (file.getPath()).to_s)
+            raise StandardError.new("Not a directory: " + (file.getPath()).java_text)
         end
         fileList = @directory.search(file, true)
         size = fileList.size()
@@ -313,9 +314,9 @@ class FileUtil
         stringBuffer.append(file.getPath())
         stringBuffer.append(" Total: ")
         stringBuffer.appendint(size)
-        portion = size / total + 1
-        start = portion * current
-        end_ = start + portion
+        portion = (((((size).java_idiv(total) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        start = ((((portion * current) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        end_ = ((((start + portion) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if end_ > size
             end_ = size
         end
@@ -327,19 +328,21 @@ class FileUtil
             @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), "copySomeFilesToDirectory()")
         end
         nextFile = nil
-        (start...end_).each do |index|
+        index = start
+        while index < end_
             nextFile = fileList.get(index)
             if nextFile.isDirectory()
             else
                 path = ::Org::Allbinary::Logic::Io::Path::AbPath.new(nextFile.getPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING).getPath()
                 beginIndex = fromDirectoryAbPath.getPath().length()
                 if path.indexOf(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()) < 0
-                    beginIndex -= ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING).getPath().length()
+                    beginIndex = ((((beginIndex - ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING).getPath().length()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
-                newPath = (toDirectoryAbPath.toFileSystemString()).to_s + path.substring(beginIndex)
+                newPath = (toDirectoryAbPath.toFileSystemString()).java_text + path.substring(beginIndex)
                 toFile = AbFile.createAbFileFromAbPath(::Org::Allbinary::Logic::Io::Path::AbPath.new(newPath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING))
                 self.copyFile(nextFile, toFile, overwriteNewer, overwriteAll)
             end
+            index += 1
         end
     end
     
@@ -356,9 +359,9 @@ class FileUtil
                 @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), "copyDirectory")
             end
             newDirectory = FileUtil.getNewDirectory(fromFile)
-            newDirectoryAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((to.getPath() + ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s + newDirectory, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+            newDirectoryAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((to.getPath()).java_text + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text + (newDirectory).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             if !(@directory.create(newDirectoryAbPath))
-                raise StandardError.new("Failed to create directory: " + (newDirectoryAbPath).to_s)
+                raise StandardError.new("Failed to create directory: " + (newDirectoryAbPath).java_text)
             end
             fileArray = FileWrapperUtil.wrapFiles(fromFile.listFiles())
             size = fileArray.length
@@ -373,7 +376,8 @@ class FileUtil
                 @logUtil.putF(stringBuffer.to_s, FileUtil.getInstance(), "copyDirectory")
             end
             file = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 file = fileArray[index]
                 if file.isFile()
                     self.copyFile(file, AbFile.createAbFilePathAndName(newDirectoryAbPath.to_s, file.getName()))
@@ -382,6 +386,7 @@ class FileUtil
                 else
                     raise StandardError.new("File Copy Error")
                 end
+                index += 1
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILEERROR)
@@ -445,12 +450,13 @@ class FileUtil
                     end
                 end
             elsif fromLocationFile.isDirectory() && toLocationFile.isDirectory()
-                if fromAbPath.toFileSystemString().charAt(fromAbPath.toFileSystemString().length() - 1) == ::File::SEPARATOR
+                if fromAbPath.toFileSystemString().charAt(((((fromAbPath.toFileSystemString().length() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) == ::File::SEPARATOR
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
                         @logUtil.putF("Copying subdirectories", FileUtil.getInstance(), _COPY)
                     end
                     fileArray = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
-                    (0...fileArray.length).each do |index|
+                    index = 0
+                    while index < fileArray.length
                         file = fileArray[index]
                         if file.isFile()
                             aFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())
@@ -460,6 +466,7 @@ class FileUtil
                         else
                             raise StandardError.new("File Copy Error")
                         end
+                        index += 1
                     end
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(@logConfigTypeFactory.FILE)
                         @logUtil.putF("Copied subdirectories", FileUtil.getInstance(), _COPY)
@@ -503,11 +510,13 @@ class FileUtil
     def shouldSkip(file, skipFiles)
         size = skipFiles.length
         skipFile = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             skipFile = skipFiles[index]
             if file.getPath().compareTo(skipFile) == 0
                 return true
             end
+            index += 1
         end
         return false
     end

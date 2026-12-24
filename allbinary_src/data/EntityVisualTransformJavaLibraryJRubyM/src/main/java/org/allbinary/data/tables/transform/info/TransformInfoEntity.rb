@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/transform/info/TransformInfoEntityInterface"
@@ -105,10 +107,12 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         objectConfigVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         objectConfigColumnVector = self.getColumnWhere(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().OBJECTCONFIG, ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, storeName)
         size = objectConfigColumnVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             objectConfigString = objectConfigColumnVector.get(i)
             objectConfigString = String.new(::Org::Allbinary::Logic::ControlPackage::Crypt::Encoder.decode(objectConfigString))
             objectConfigVector.add(@transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(@abeClientInformation, self, ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(objectConfigString)))
+            i += 1
         end
         return objectConfigVector
     end
@@ -120,9 +124,11 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         viewNameVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         columnVector = self.getColumnWhere(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME, ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, storeName)
         size = columnVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             viewNameString = columnVector.get(i)
             viewNameVector.add(viewNameString)
+            i += 1
         end
         return viewNameVector
     end

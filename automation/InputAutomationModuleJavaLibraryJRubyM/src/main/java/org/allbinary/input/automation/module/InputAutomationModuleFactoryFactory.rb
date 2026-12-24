@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/Collection"
 # require "javax/help/HelpSet"
 # require "javax/help/event/HelpSetEvent"
@@ -47,7 +49,7 @@ class InputAutomationModuleFactoryFactory
             self.add(inputAutomationModuleConfiguration)
         end
         @defaultListModelHelper.initDefaultModelList()
-        @logUtil.putF("Loaded " + (@hashMap.size()).to_s + "/" + (@defaultListModelHelper.getListModel().getSize()).to_s + " Input Automation Modules", self, "Contructor")
+        @logUtil.putF("Loaded " + (@hashMap.size()).to_s + "/" + (@defaultListModelHelper.getListModel().getSize()).java_text + " Input Automation Modules", self, "Contructor")
     end
     
 
@@ -70,10 +72,10 @@ class InputAutomationModuleFactoryFactory
 
     def getInstance(moduleName)
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        @logUtil.putF("Getting Module: " + moduleName, self, commonStrings.GET_INSTANCE)
+        @logUtil.putF("Getting Module: " + (moduleName).java_text, self, commonStrings.GET_INSTANCE)
         inputAutomationModuleFactoryInterface = @hashMap.get(moduleName)
         if inputAutomationModuleFactoryInterface == nil
-            @logUtil.putF("Module: " + moduleName + " was null", self, commonStrings.GET_INSTANCE)
+            @logUtil.putF("Module: " + (moduleName).java_text + " was null", self, commonStrings.GET_INSTANCE)
         end
         return inputAutomationModuleFactoryInterface
     end

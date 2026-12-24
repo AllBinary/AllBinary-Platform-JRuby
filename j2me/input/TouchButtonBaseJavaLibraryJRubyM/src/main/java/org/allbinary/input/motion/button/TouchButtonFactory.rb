@@ -15,6 +15,7 @@
 # package org.allbinary.input.motion.button
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 

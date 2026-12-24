@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.behavior.topview
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/behavior/topview/TopViewGameLayerBehavior"
 
 module ::Org; module Allbinary; module Game; module Behavior; module Topview
@@ -82,11 +84,13 @@ class GeographicMapTopViewLayerBehavior < TopViewGameLayerBehavior
     def hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
         size = geographicMapInterfaceArray.length
         basicTopViewGeographicMapCellTypeFactory = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory()
             if basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index])
                 return true
             end
+            index += 1
         end
         return false
     end
@@ -96,11 +100,13 @@ class GeographicMapTopViewLayerBehavior < TopViewGameLayerBehavior
     def isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray)
         size = geographicMapInterfaceArray.length
         basicTopViewGeographicMapCellTypeFactory = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory()
             if basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.isType(geographicMapCellTypeArray[index])
                 return true
             end
+            index += 1
         end
         return false
     end

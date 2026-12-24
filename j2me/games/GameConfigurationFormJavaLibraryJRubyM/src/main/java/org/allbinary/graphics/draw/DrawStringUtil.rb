@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.draw
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Draw
 
@@ -38,7 +40,7 @@ class DrawStringUtil
     def drawCenterString(graphics, string, offset, length, x, y)
         width = (graphics.getFont().substringWidth(string, offset, length) >> 1)
         begin
-            graphics.drawSubstring(string, offset, length, x - width, y, @anchor)
+            graphics.drawSubstring(string, offset, length, ((((x - width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, @anchor)
         rescue StandardError => e
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Exception: stringLength: ").appendint(string.length).append(" offset: ").appendint(offset).append(" currentLength: ").appendint(length).to_s, self, "drawCenterString")
         end
@@ -47,36 +49,38 @@ class DrawStringUtil
 
     def drawCenterStrings(graphics, stringArray, maxWidth, charHeight, x, y)
         extraLines = 0
-        (0...stringArray.length).each do |index|
+        index = 0
+        while index < stringArray.length
             string = stringArray[index]
             if string != @EMPTY_STRING
                 width = graphics.getFont().stringWidth(string)
                 minTotalLines = 1
                 if width > maxWidth
-                    minTotalLines = (width / maxWidth) + 1
+                    minTotalLines = ((((((width).java_idiv(maxWidth)) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
-                linePortion = string.length / minTotalLines
+                linePortion = (string.length).java_idiv(minTotalLines)
                 offset = 0
                 currentLength = linePortion
                 size = string.length
                 while offset < size
-                    if offset + currentLength > size
-                        currentLength = size - offset
+                    if ((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > size
+                        currentLength = ((((size - offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     end
-                    if offset + currentLength != size
-                        while currentLength > 0 && stringArray[index].charAt(offset + currentLength) != " "
-                            currentLength -= 1
+                    if ((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) != size
+                        while currentLength > 0 && stringArray[index].charAt(((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) != " "
+                            currentLength = ((((currentLength - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         end
                         if currentLength <= 4
                             currentLength = linePortion
                         end
                     end
-                    self.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + ((extraLines += 1) - 1)) * charHeight))
-                    offset = offset + currentLength
+                    self.drawCenterString(graphics, string, offset, currentLength, x, ((((y + ((index + (jp = extraLines; extraLines = ((((extraLines + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)) * charHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    offset = ((((offset + currentLength) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     currentLength = linePortion
                 end
-                extraLines -= 1
+                extraLines = ((((extraLines - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index += 1
         end
     end
 

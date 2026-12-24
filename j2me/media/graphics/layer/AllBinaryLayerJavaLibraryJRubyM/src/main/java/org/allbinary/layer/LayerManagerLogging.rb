@@ -17,6 +17,7 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/layer/LayerManagerLoggingBase"
 
 module ::Org; module Allbinary; module Layer
@@ -51,14 +52,14 @@ class LayerManagerLogging < LayerManagerLoggingBase
     # throws Exception
     def append(layerInterface)
         @stringBuilder.delete(0, @stringBuilder.length())
-        @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@APPEND_).append(layerInterface.getName()).to_s, self, @APPEND)
+        @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@APPEND_).append(layerInterface.getName()).to_s, self, @APPEND)
     end
     java_overload :append, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
     
 
     def appendAt(layerInterface, index)
         @stringBuilder.delete(0, @stringBuilder.length())
-        @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@APPEND_).append(layerInterface.getName()).append(@_AT_).appendint(index).to_s, self, @APPEND)
+        @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@APPEND_).append(layerInterface.getName()).append(@_AT_).appendint(index).to_s, self, @APPEND)
     end
     java_overload :appendAt, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) end
     
@@ -66,10 +67,10 @@ class LayerManagerLogging < LayerManagerLoggingBase
     def remove(layerInterface)
         if layerInterface == nil
             @stringBuilder.delete(0, @stringBuilder.length())
-            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@ATTEMPT_REMOVE_).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(layerInterface)).to_s, self, @REMOVE)
+            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@ATTEMPT_REMOVE_).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(layerInterface)).to_s, self, @REMOVE)
         else
             @stringBuilder.delete(0, @stringBuilder.length())
-            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@ATTEMPT_REMOVE_).append(layerInterface.getName()).to_s, self, @REMOVE)
+            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@ATTEMPT_REMOVE_).append(layerInterface.getName()).to_s, self, @REMOVE)
         end
     end
     java_overload :remove, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
@@ -78,15 +79,15 @@ class LayerManagerLogging < LayerManagerLoggingBase
     def removeResult(layerManager, layerInterface, result)
         if layerInterface == nil
             @stringBuilder.delete(0, @stringBuilder.length())
-            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@REMOVE_).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(layerInterface)).to_s, self, @REMOVE)
+            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@REMOVE_).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(layerInterface)).to_s, self, @REMOVE)
         elsif result
             if @@removeFailed
                 @stringBuilder.delete(0, @stringBuilder.length())
-                @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@REMOVE_).append(layerInterface.getName()).to_s, self, @REMOVE)
+                @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@REMOVE_).append(layerInterface.getName()).to_s, self, @REMOVE)
             end
         else
             @stringBuilder.delete(0, @stringBuilder.length())
-            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@DID_NOT_REMOVE).append(layerInterface.getName()).to_s, self, @REMOVE)
+            @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@DID_NOT_REMOVE).append(layerInterface.getName()).to_s, self, @REMOVE)
             @@removeFailed = true
         end
     end
@@ -97,12 +98,14 @@ class LayerManagerLogging < LayerManagerLoggingBase
         @stringBuilder.delete(0, @stringBuilder.length())
         size = layerManager.getSize()
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
-        @stringBuilder.append((::Org::Allbinary::TsUtil.getInstance().hashCode(layerManager)).to_s(16)).append(commonSeps.COLON_SEP)
+        @stringBuilder.append(((::Org::Allbinary::TsUtil.getInstance().hashCode(layerManager)) & 0xFFFFFFFF).to_s(16)).append(commonSeps.COLON_SEP)
         @stringBuilder.appendint(size).append(commonSeps.COLON_SEP)
         allBinaryLayer = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             allBinaryLayer = (layerManager.getLayerAt(index))
             @stringBuilder.append(allBinaryLayer.getName()).append(commonSeps.COMMA)
+            index += 1
         end
         @logUtil.putF(@stringBuilder.to_s, self, @REMOVE)
     end
@@ -111,7 +114,7 @@ class LayerManagerLogging < LayerManagerLoggingBase
 
     def clear()
         @stringBuilder.delete(0, @stringBuilder.length())
-        @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).append(@CLEAR).to_s, self, @CLEAR)
+        @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@CLEAR).to_s, self, @CLEAR)
     end
     java_overload :clear, 0
 

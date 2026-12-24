@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.midlet
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/midlet/AllBinaryMidlet"
 
 module ::Org; module Allbinary; module Midlet

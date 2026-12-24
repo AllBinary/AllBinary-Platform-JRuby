@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/AllBinaryGameLayer"
 require "org/allbinary/game/input/GameInputInterface"
 
@@ -122,10 +123,12 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
         key = 0
         gameKeyEvent = nil
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameKeyEvent = (list.objectArray[index])
             key = gameKeyEvent.getKey()
             @inputProcessorArray[key].processEvent(allbinaryLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
+            index += 1
         end
         end
     end

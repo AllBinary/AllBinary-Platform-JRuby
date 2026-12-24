@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score.displayable
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/score/HighScoresResultsListener"
 
 module ::Org; module Allbinary; module Game; module Score; module Displayable
@@ -72,11 +74,13 @@ class HighScoreUtil
         end
         highScores = nil
         highScoresAsString = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             highScores = @highScoresArray[index]
             highScores.addHighScore(@highScore)
             highScoresAsString = highScores.to_s
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Added/Adding Score: ").append(highScoresAsString).to_s, self, "saveHighScore")
+            index += 1
         end
         @highScoresHelper.setHighScoresArray(@highScoresArray)
     end

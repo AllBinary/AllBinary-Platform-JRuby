@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
 
@@ -44,11 +46,15 @@ class CellPositionsUtil
         if (columns > 1 && lastColumn > geographicMapInterface.getAllBinaryTiledLayer().getColumns()) || (rows > 1 && lastRow > geographicMapInterface.getAllBinaryTiledLayer().getRows())
             return reusableList
         end
-        (0...rows).each do |rowIndex|
-            (0...columns).each do |columnIndex|
+        rowIndex = 0
+        while rowIndex < rows
+            columnIndex = 0
+            while columnIndex < columns
                 geographicMapCellPosition = geographicMapCellPositionFactory.getAt(topRightGeographicMapCellPosition.getColumn() + columnIndex, topRightGeographicMapCellPosition.getRow() + rowIndex)
                 reusableList.add(geographicMapCellPosition)
+                columnIndex += 1
             end
+            rowIndex += 1
         end
         return reusableList
     end
@@ -57,15 +63,19 @@ class CellPositionsUtil
     # throws Exception
     def getAllSurrounding(geographicMapInterface, occupyList, reusableList)
         reusableList.clear()
-        (occupyList.size() - 1).step(0, -(1)) do |index|
+        index = ((((occupyList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             layerGeographicMapCellPosition = occupyList.get(index)
             surroundingGeographicMapCellPositionList = self.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, @reusableSingleThreadedSurroundingList)
-            (surroundingGeographicMapCellPositionList.size() - 1).step(0, -(1)) do |index2|
+            index2 = ((((surroundingGeographicMapCellPositionList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index2 >= 0
                 geographicMapCellPosition = surroundingGeographicMapCellPositionList.get(index2)
                 if !(reusableList.contains(geographicMapCellPosition)) && !(occupyList.contains(geographicMapCellPosition))
                     reusableList.add(geographicMapCellPosition)
                 end
+                index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return reusableList
     end
@@ -78,13 +88,15 @@ class CellPositionsUtil
         tiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         row = 0
         column = 0
-        (0...8).each do |index|
+        index = 0
+        while index < 8
             column = layerGeographicMapCellPosition.getColumn() + @surroundArray[index][0]
             row = layerGeographicMapCellPosition.getRow() + @surroundArray[index][1]
             if tiledLayer.isOnTileLayer(column, row)
                 geographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row)
                 reusableSurroundingList.add(geographicMapCellPosition)
             end
+            index += 1
         end
         return reusableSurroundingList
     end

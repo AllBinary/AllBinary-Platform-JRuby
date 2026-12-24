@@ -3,6 +3,7 @@
 # package org.allbinary.util
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -36,16 +37,16 @@ class BasicArrayList
             stringBuffer.appendint(@currentIndex)
             raise IndexError.new(stringBuffer.to_s)
         end
-        self.ensureCapacity(@currentIndex + 1)
-        ::JavaRuntime::Lang::System.arraycopy(@objectArray, index, @objectArray, index + 1, @currentIndex - index)
+        self.ensureCapacity(((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        ::JavaRuntime::Lang::System.arraycopy(@objectArray, index, @objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@currentIndex - index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         @objectArray[index] = element
-        @currentIndex += 1
+        @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def add(anyType)
-        self.ensureCapacity(@currentIndex + 1)
-        @objectArray[((@currentIndex += 1) - 1)] = anyType
+        self.ensureCapacity(((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @objectArray[(jp = @currentIndex; @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = anyType
         return true
     end
     
@@ -60,37 +61,41 @@ class BasicArrayList
             raise IndexError.new(stringBuffer.to_s)
         end
         oldValue = @objectArray[index]
-        numMoved = @currentIndex - index - 1
+        numMoved = ((((@currentIndex - index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if numMoved > 0
-            ::JavaRuntime::Lang::System.arraycopy(@objectArray, index + 1, @objectArray, index, numMoved)
+            ::JavaRuntime::Lang::System.arraycopy(@objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @objectArray, index, numMoved)
         end
-        @objectArray[(@currentIndex -= 1)] = nil
+        @objectArray[(@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))] = nil
         return oldValue
     end
     
 
     def remove(anyType)
         if anyType == nil
-            (0...@currentIndex).each do |index|
+            index = 0
+            while index < @currentIndex
                 if @objectArray[index] == nil
-                    numMoved = @currentIndex - index - 1
+                    numMoved = ((((@currentIndex - index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if numMoved > 0
-                        ::JavaRuntime::Lang::System.arraycopy(@objectArray, index + 1, @objectArray, index, numMoved)
+                        ::JavaRuntime::Lang::System.arraycopy(@objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @objectArray, index, numMoved)
                     end
-                    @objectArray[(@currentIndex -= 1)] = nil
+                    @objectArray[(@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))] = nil
                     return true
                 end
+                index += 1
             end
         else
-            (0...@currentIndex).each do |index|
+            index = 0
+            while index < @currentIndex
                 if anyType == @objectArray[index] || anyType.equals(@objectArray[index])
-                    numMoved = @currentIndex - index - 1
+                    numMoved = ((((@currentIndex - index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if numMoved > 0
-                        ::JavaRuntime::Lang::System.arraycopy(@objectArray, index + 1, @objectArray, index, numMoved)
+                        ::JavaRuntime::Lang::System.arraycopy(@objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @objectArray, index, numMoved)
                     end
-                    @objectArray[(@currentIndex -= 1)] = nil
+                    @objectArray[(@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))] = nil
                     return true
                 end
+                index += 1
             end
         end
         return false
@@ -100,21 +105,25 @@ class BasicArrayList
     def removeAll2(list)
         result = true
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if self.remove(list.get(index))
             else
                 result = false
             end
+            index += 1
         end
         return result
     end
     
 
     def addAll2(list)
-        self.ensureCapacity(@currentIndex + list.currentIndex)
+        self.ensureCapacity(((((@currentIndex + list.currentIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         listSize = list.currentIndex
-        (0...listSize).each do |index|
-            @objectArray[((@currentIndex += 1) - 1)] = list.objectArray[index]
+        index = 0
+        while index < listSize
+            @objectArray[(jp = @currentIndex; @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = list.objectArray[index]
+            index += 1
         end
         return true
     end
@@ -128,9 +137,9 @@ class BasicArrayList
 
     def addAll(newObjectArray)
         numSize = newObjectArray.length
-        self.ensureCapacity(@currentIndex + numSize)
+        self.ensureCapacity(((((@currentIndex + numSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         ::JavaRuntime::Lang::System.arraycopy(newObjectArray, 0, @objectArray, @currentIndex, numSize)
-        @currentIndex += numSize
+        @currentIndex = ((((@currentIndex + numSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return numSize != 0
     end
     
@@ -138,7 +147,7 @@ class BasicArrayList
     def ensureCapacity(minSize)
         oldCapacity = @objectArray.length
         if minSize > oldCapacity
-            newCapacity = ((oldCapacity * 3) >> 1) + 1
+            newCapacity = (((((((((((oldCapacity * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((1) & 31)) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if newCapacity < minSize
                 newCapacity = minSize
             end
@@ -157,16 +166,20 @@ class BasicArrayList
 
     def indexOf(anyType)
         if anyType == nil
-            (0...@currentIndex).each do |i|
+            i = 0
+            while i < @currentIndex
                 if @objectArray[i] == nil
                     return i
                 end
+                i += 1
             end
         else
-            (0...@currentIndex).each do |i|
+            i = 0
+            while i < @currentIndex
                 if anyType.equals(@objectArray[i])
                     return i
                 end
+                i += 1
             end
         end
         return -1
@@ -175,16 +188,20 @@ class BasicArrayList
 
     def lastIndexOf(anyType)
         if anyType == nil
-            (@currentIndex - 1).step(0, -(1)) do |i|
+            i = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while i >= 0
                 if @objectArray[i] == nil
                     return i
                 end
+                i = ((((i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         else
-            (@currentIndex - 1).step(0, -(1)) do |i|
+            i = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while i >= 0
                 if anyType.equals(@objectArray[i])
                     return i
                 end
+                i = ((((i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         return -1
@@ -220,8 +237,10 @@ class BasicArrayList
     
 
     def clear()
-        (0...@currentIndex).each do |i|
+        i = 0
+        while i < @currentIndex
             @objectArray[i] = nil
+            i += 1
         end
         @currentIndex = 0
     end
@@ -263,9 +282,11 @@ class BasicArrayList
         size = self.size()
         list = BasicArrayListS.new(size)
         anyType = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = @objectArray[index]
             list.add(anyType)
+            index += 1
         end
         return list
     end
@@ -274,9 +295,11 @@ class BasicArrayList
     def toString()
         _COMMA_SEP = ::Org::Allbinary::StringPackage::CommonSeps.getInstance().COMMA_SEP
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (0...@currentIndex).each do |index|
+        index = 0
+        while index < @currentIndex
             stringBuffer.append(@objectArray[index].to_s)
             stringBuffer.append(_COMMA_SEP)
+            index += 1
         end
         return stringBuffer.to_s
     end

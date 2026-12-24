@@ -15,6 +15,7 @@
 # package org.allbinary.data.tree.category
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Category
 
@@ -41,7 +42,7 @@ class CategoryPrivateTree
     def save(categoryInterface)
         java_monitor.synchronize do
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-            @logUtil.putF("Saving Category File: " + (categoryInterface.getFilePath()).to_s, self, "save()")
+            @logUtil.putF("Saving Category File: " + (categoryInterface.getFilePath()).java_text, self, "save()")
         end
         document = ::Org::Allbinary::Business::Category::CategoryComponent.new(categoryInterface).toXmlDoc()
         cryptFileWriter = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileWriter.new(::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION, ::Org::Allbinary::Business::Category::CategoryData.getInstance().ENCRYPTED_EXTENSION)
@@ -60,7 +61,7 @@ class CategoryPrivateTree
             categoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
             if categoryFile.delete()
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF("Removed: " + (categoryInterface.getFilePath()).to_s, self, "delete(CategoryInterface)")
+                    @logUtil.putF("Removed: " + (categoryInterface.getFilePath()).java_text, self, "delete(CategoryInterface)")
                 end
             end
         else

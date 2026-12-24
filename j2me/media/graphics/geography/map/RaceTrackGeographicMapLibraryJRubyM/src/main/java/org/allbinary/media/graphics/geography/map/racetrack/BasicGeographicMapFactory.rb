@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack
 
@@ -23,7 +25,7 @@ class BasicGeographicMapFactory
 
     # throws Exception
     def getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory)
-        return ::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap.new(::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(raceTrackInfo.getId().to_i + 100 + 1), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData), ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().CLEAR_COLOR, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPositionBaseFactory.new(), geographicMapCellTypeFactory)
+        return ::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap.new(::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(((((raceTrackInfo.getId().to_i + 100 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface.getMiniInstance(raceTrackData), ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().CLEAR_COLOR, ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPositionBaseFactory.new(), geographicMapCellTypeFactory)
     end
 end
 

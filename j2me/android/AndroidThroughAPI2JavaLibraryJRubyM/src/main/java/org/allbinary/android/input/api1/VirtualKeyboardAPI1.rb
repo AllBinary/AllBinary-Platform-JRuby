@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.api1
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/input/VirtualKeyboard"
 require "org/allbinary/input/event/VirtualKeyboardEventListenerInterface"
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.media.image.capture
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 require "org/allbinary/media/image/io/ImageIOInterface"
 
@@ -37,7 +39,7 @@ class CapturedImageInputOutput
     def save_j1(frame)
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         capturedBufferedImageCacheable = ((CapturedBufferedImagesCacheSingleton.getInstance()).get(frame))
-        @logUtil.putF(("Saving: " + capturedBufferedImageCacheable.to_s), self, commonStrings.SAVE)
+        @logUtil.putF(("Saving: " + (capturedBufferedImageCacheable.to_s).java_text), self, commonStrings.SAVE)
         self.save(capturedBufferedImageCacheable.getBufferedImage(), frame)
     end
     
@@ -50,7 +52,7 @@ class CapturedImageInputOutput
         filePathStringBuffer.append(::Org::Allbinary::Logic::Java::Number::LongUtil.fillIn(frame.to_s))
         filePathStringBuffer.append(::Org::Allbinary::Logic::Visual::Media::MediaDataFactory.getInstance().JPG.getExtension())
         filePath = filePathStringBuffer.to_s
-        @logUtil.putF(("Image File Path: " + filePath + imageUtil.toString(bufferedImage)), self, commonStrings.SAVE)
+        @logUtil.putF(("Image File Path: " + (filePath).java_text + (imageUtil.toString(bufferedImage)).java_text), self, commonStrings.SAVE)
         imagePersistanceUtil = ::Org::Allbinary::Media::Image::ImagePersistanceUtil.getInstance()
         imagePersistanceUtil.saveWithImageIO(filePath, bufferedImage)
     end

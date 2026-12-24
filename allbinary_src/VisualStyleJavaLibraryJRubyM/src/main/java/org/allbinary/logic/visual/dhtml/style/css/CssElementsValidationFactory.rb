@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.css
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Css
 
@@ -30,10 +32,12 @@ class CssElementsValidationFactory
         size = cssElementStyleNodeList.size()
         cssElementStyleNode = nil
         cssValidationInterface = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             cssElementStyleNode = cssElementStyleNodeList.get(index)
             cssValidationInterface = CssElementValidationFactory.getInstance(cssElementStyleNode)
             styles.add(cssValidationInterface)
+            index += 1
         end
         return styles
     end

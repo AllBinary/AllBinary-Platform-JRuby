@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.topview
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Topview
 
@@ -41,7 +43,8 @@ class BasicTopViewGeographicMapCellType
         typeArray = (Array.new(size, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         typeAsInteger = nil
         type = 0
-        (0...size).each do |index|
+        index = 0
+        while index < size
             typeAsInteger = (types.get(index))
             type = typeAsInteger.to_i
             if ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[type] == nil
@@ -49,6 +52,7 @@ class BasicTopViewGeographicMapCellType
             else
             end
             typeArray[index] = type
+            index += 1
         end
         @name = name
         @cost = cost
@@ -63,10 +67,12 @@ class BasicTopViewGeographicMapCellType
 
     def hasType(type)
         size = @types.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if @types[index] == type
                 return true
             end
+            index += 1
         end
         return false
     end
@@ -80,8 +86,10 @@ class BasicTopViewGeographicMapCellType
     def toString()
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = @types.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             stringMaker.appendint(@types[index]).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COMMA)
+            index += 1
         end
         return stringMaker.to_s
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.caption
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/Animation"
 
 module ::Org; module Allbinary; module Animation; module Caption
@@ -51,15 +53,15 @@ class CaptionAnimation < ::Org::Allbinary::Animation::Animation
     
 
     def paintXY(graphics, x, y)
-        @animationInterface.paintXY(graphics, x + @captionDx, y + @captionDy)
-        @overlayAnimationInterface.paintXY(graphics, x + @captionDx + @dx, y + @captionDy + @dy)
+        @animationInterface.paintXY(graphics, ((((x + @captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @overlayAnimationInterface.paintXY(graphics, ((((x + @captionDx + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintThreedXYZ(graphics, x, y, z)
-        @animationInterface.paintThreedXYZ(graphics, x + @captionDx, y + @captionDy, z)
-        @overlayAnimationInterface.paintThreedXYZ(graphics, x + @captionDx + @dx, y + @captionDy + @dy, z)
+        @animationInterface.paintThreedXYZ(graphics, ((((x + @captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+        @overlayAnimationInterface.paintThreedXYZ(graphics, ((((x + @captionDx + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @captionDy + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
     end
     java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end

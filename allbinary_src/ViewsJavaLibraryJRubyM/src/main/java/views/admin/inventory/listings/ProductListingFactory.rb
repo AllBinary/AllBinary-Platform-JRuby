@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package views.admin.inventory.listings
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Admin; module Inventory; module Listings
 

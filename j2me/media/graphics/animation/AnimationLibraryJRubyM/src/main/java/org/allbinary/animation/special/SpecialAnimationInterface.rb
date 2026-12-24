@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.special
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/IndexedAnimationInterface"
 
 module ::Org; module Allbinary; module Animation; module Special

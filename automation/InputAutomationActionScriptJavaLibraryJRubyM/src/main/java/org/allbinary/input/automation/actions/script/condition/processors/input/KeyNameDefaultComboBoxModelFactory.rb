@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition.processors.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/event/KeyEvent"
 # require "javax/swing/DefaultComboBoxModel"
 
@@ -29,9 +31,11 @@ class KeyNameDefaultComboBoxModelFactory
     def self.getInstance()
         defaultComboBoxModel = DefaultComboBoxModel.new()
         keyArray = ::Org::Allbinary::Input::KeySingletonFactory.getArray()
-        (0...keyArray.length).each do |index|
+        index = 0
+        while index < keyArray.length
             keyAsString = KeyEvent.getKeyText(keyArray[index])
             defaultComboBoxModel.addElement(keyAsString)
+            index += 1
         end
         return defaultComboBoxModel
     end

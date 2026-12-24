@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.tax
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Tax
 
@@ -54,7 +56,8 @@ class TaxFactory
         data = ::Org::Allbinary::Logic::ControlPackage::Crypt::FilePackage::CryptFileReader.new(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.ENCRYPTED_EXTENSION).get(abPath)
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data)
         taxNameNodeList = document.getElementsByTagName(::Org::Allbinary::Business::User::Commerce::Money::Tax::Components::TaxData::NAME)
-        (0...taxNameNodeList.getLength()).each do |index|
+        index = 0
+        while index < taxNameNodeList.getLength()
             node = taxNameNodeList.item(index)
             nodeList = node.getChildNodes()
             if nodeList != nil
@@ -72,6 +75,7 @@ class TaxFactory
                     @logUtil.putF("Tax Name Node Node Children", self, @commonStrings.GET_INSTANCE)
                 end
             end
+            index += 1
         end
         return ::Org::Allbinary::Business::User::Commerce::Money::Tax::Modules::SimpleStateTaxModule.new()
     end

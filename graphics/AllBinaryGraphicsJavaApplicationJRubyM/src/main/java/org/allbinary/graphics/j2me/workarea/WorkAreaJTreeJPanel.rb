@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/JTree"
 # require "javax/swing/tree/DefaultMutableTreeNode"
 # require "javax/swing/tree/MutableTreeNode"
@@ -85,9 +87,11 @@ class WorkAreaJTreeJPanel < JPanel
 
     def getNode_j1_1(treePathArray)
         basicArrayList = ::Org::Allbinary::Util::BasicArrayListD.new()
-        if treePathArray != nil
-            (0...treePathArray.length).each do |index|
+        if !(treePathArray).equal?(nil)
+            index = 0
+            while index < treePathArray.length
                 basicArrayList.add(self.getNode(treePathArray[index]))
+                index += 1
             end
         end
         return basicArrayList
@@ -97,7 +101,7 @@ class WorkAreaJTreeJPanel < JPanel
     def getNode_j1_2(treePath)
         if treePath != nil
             obj = treePath.getPath()
-            if obj != nil
+            if !(obj).equal?(nil)
                 node = obj[obj.length - 1]
                 return node
             end
@@ -122,9 +126,11 @@ class WorkAreaJTreeJPanel < JPanel
     def deselectAll()
         size = @highlightedBasicArrayList.size()
         @logUtil.putF("size: " + (size).to_s, self, "deselectAll")
-        (0...size).each do |index|
+        index = 0
+        while index < size
             node = @highlightedBasicArrayList.get(index)
             ::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventService.fire(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEvent.new(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventSource.new(::Org::Allbinary::Graphics::J2me::Workarea::Tools::Event::MyGraphicItemEventService::DESELECT, node)))
+            index += 1
         end
         @highlightedBasicArrayList.clear()
     end
@@ -336,24 +342,28 @@ class WorkAreaJTreeJPanel < JPanel
             list = self.getNode(selectedTreePathArray)
             if list.size() > 0
                 if (evt.getModifiers() & evt.BUTTON3_MASK) == evt.BUTTON3_MASK
-                    (0...selectedTreePathArray.length).each do |index|
+                    index = 0
+                    while index < selectedTreePathArray.length
                         defaultMutableTreeNode = list.get(index)
                         if defaultMutableTreeNode.getUserObject().is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasTreeLabel)
                             @itemJPopupMenu.show(self, evt.getX(), evt.getY())
                         else
                             @itemJPopupMenu.show(self, evt.getX(), evt.getY())
                         end
+                        index += 1
                     end
                 end
                 if (evt.getModifiers() & evt.BUTTON1_MASK) == evt.BUTTON1_MASK
                     self.deselectAll()
-                    (0...selectedTreePathArray.length).each do |index|
+                    index = 0
+                    while index < selectedTreePathArray.length
                         defaultMutableTreeNode = list.get(index)
                         if defaultMutableTreeNode.getUserObject().is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasTreeLabel)
                             ::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventService.fire(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent.new(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventSource.new(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventService::SELECT, defaultMutableTreeNode)))
                         else
                             self.selectGraphicItem(defaultMutableTreeNode)
                         end
+                        index += 1
                     end
                 end
             end
@@ -387,12 +397,14 @@ class WorkAreaJTreeJPanel < JPanel
     def deleteJMenuItemMousePressed(evt)
         begin
             selectedTreePathArray = @workAreaJTree.getSelectionPaths()
-            (0...selectedTreePathArray.length).each do |index|
+            index = 0
+            while index < selectedTreePathArray.length
                 treePath = selectedTreePathArray[index]
                 self.remove(treePath)
                 self.updateTree()
                 self.expand()
                 self.repaint()
+                index += 1
             end
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "deleteJMenuItemMousePressed", e)

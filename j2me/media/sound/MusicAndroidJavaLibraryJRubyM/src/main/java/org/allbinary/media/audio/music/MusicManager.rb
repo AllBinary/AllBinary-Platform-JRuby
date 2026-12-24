@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio.music
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Audio; module Music
 
@@ -33,7 +35,7 @@ class MusicManager
 
     def initialize(musicServiceClass, songList)
         jfields_org_allbinary_media_audio_music_MusicManager
-        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@commonStateStrings.CONTEXT + @resourceUtil.getContext(), self, @commonStrings.CONSTRUCTOR)
+        ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put((@commonStateStrings.CONTEXT).java_text + (@resourceUtil.getContext()).java_text, self, @commonStrings.CONSTRUCTOR)
         @musicServiceClass = musicServiceClass
         @currentIntent = ::Android::Content::Intent.new(@resourceUtil.getContext(), musicServiceClass)
         @songList = songList
@@ -75,9 +77,9 @@ class MusicManager
 
     def show()
         index = @songList.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             sound = @songList.get(index)
-            duration = ((sound.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            duration = ((sound.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@PLAY).append(sound.getResource()).append(@FOR).appendlong(duration).to_s, self, @commonStrings.PROCESS)
         end
     end
@@ -92,9 +94,9 @@ class MusicManager
                 @currentSongSound = @nextSongSound
                 @nextSongSound = ::Org::Allbinary::Media::Audio::NoSound.getInstance()
             end
-            duration = ((@currentSongSound.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            duration = ((@currentSongSound.getDuration()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@PLAY).append(@currentSongSound.getResource()).append(@FOR).appendlong(duration).to_s, self, @commonStrings.PROCESS)
-            @timeDelayHelper.delay = duration
+            @timeDelayHelper.delay = ((((duration) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @currentIntent.putExtra(@musicStrings.SONG_EXTRA, @resourceUtil.getResourceId(@currentSongSound.getResource()).to_i)
             @currentIntent.putExtra(@musicStrings.LEFT_VOLUME, @leftVolume)
             @currentIntent.putExtra(@musicStrings.RIGHT_VOLUME, @rightVolume)
@@ -104,7 +106,7 @@ class MusicManager
             if @currentSongSound != nil
                 resource = @currentSongSound.getResource()
             end
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@commonStrings.EXCEPTION_LABEL).to_s + resource, self, @commonStrings.PROCESS, e)
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE((@commonStrings.EXCEPTION_LABEL).java_text + (resource).java_text, self, @commonStrings.PROCESS, e)
         end
     end
     

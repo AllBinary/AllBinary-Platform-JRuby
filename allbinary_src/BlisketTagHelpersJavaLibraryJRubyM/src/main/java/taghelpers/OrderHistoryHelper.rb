@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/TagHelper"
@@ -66,21 +68,21 @@ class OrderHistoryHelper < ::Admin::Taghelpers::TagHelper
 
     def setOrderStatus()
         begin
-            success = "Status successfully set to: " + @status
+            success = "Status successfully set to: " + (@status).java_text
             orderReviewInterface = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryFactory.getInstance(@id)
             status = orderReviewInterface.getStatus()
             if (status <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::CANCELLED) == 0
-                return "Order " + @id + " Already Cancelled<br/>"
+                return "Order " + (@id).java_text + " Already Cancelled<br/>"
             elsif (status <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::SHIPPED) == 0
-                return "Order " + @id + " Already Shipped. You can't cancel a shipped order.<br/>"
+                return "Order " + (@id).java_text + " Already Shipped. You can't cancel a shipped order.<br/>"
             elsif (status <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PREPROCESSING) == 0
-                return "Order " + @id + " has been cancelled.<br/>"
+                return "Order " + (@id).java_text + " has been cancelled.<br/>"
             elsif (status <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PARTIALLYSHIPPED) == 0
-                return "Order " + @id + " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"
+                return "Order " + (@id).java_text + " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"
             elsif (status <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::PROCESSING) == 0
                 orderHistoryEntityInterface = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Order::OrderHistoryEntityFactory.getInstance()
                 orderHistoryEntityInterface.setStatus(@id, @newStatus)
-                return "Order " + @id + " has been cancelled.<br/>"
+                return "Order " + (@id).java_text + " has been cancelled.<br/>"
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "setOrderStatus()")
@@ -91,7 +93,7 @@ class OrderHistoryHelper < ::Admin::Taghelpers::TagHelper
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "setOrderStatus()", e)
             end
-            return error + "<br/>" + "Exception: " + (e).to_s + "<br/>"
+            return (error).java_text + "<br/>" + "Exception: " + (e).java_text + "<br/>"
         end
     end
     java_overload :setOrderStatus, 0

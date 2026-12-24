@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.util.cache
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/PoolInterface"
 
 module ::Org; module Allbinary; module Logic; module Util; module Cache
@@ -59,8 +61,10 @@ class AbstractArrayListPool
 
     # throws Exception
     def addArray(cacheableInterfaces)
-        (0...cacheableInterfaces.length).each do |index|
+        index = 0
+        while index < cacheableInterfaces.length
             @buffers.add(cacheableInterfaces[index])
+            index += 1
         end
     end
     java_overload :addArray, 1

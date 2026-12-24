@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.properties
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/category/properties/CategoryPropertiesInterface"
 
 module ::Org; module Allbinary; module Business; module Category; module Properties
@@ -90,7 +92,7 @@ class CategoryProperties
         pathStringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         list = ::Org::Allbinary::Util::BasicArrayListD.new()
         nextParentCategoryInterface = categoryHierarchyInterface.getParent()
-        if self != nextParentCategoryInterface.getProperties()
+        if !(self).equal?(nextParentCategoryInterface.getProperties())
             depthIndex = 0
             while nextParentCategoryInterface != nil
                 if nextParentCategoryInterface.getProperties().isRealRoot()
@@ -106,7 +108,7 @@ class CategoryProperties
                     break
                 end
                 nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy().getParent()
-                depthIndex += 1
+                depthIndex = ((((depthIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if depthIndex > MAXDEPTH
                     raise StandardError.new("Probably Major Error")
                 end
@@ -115,12 +117,14 @@ class CategoryProperties
         pathStringBuffer.delete(0, pathStringBuffer.length())
         pathStringBuffer.append(abPathData.SEPARATOR).append(self.getValue())
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             pathStringBuffer.append(list.get(index))
+            index += 1
         end
         pathStringBuffer.append(abPathData.SEPARATOR)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
-            @logUtil.putF("path = " + pathStringBuffer.to_s, self, "getPath")
+            @logUtil.putF("path = " + (pathStringBuffer.to_s).java_text, self, "getPath")
         end
         return ::Org::Allbinary::Logic::Io::Path::AbPath.new(pathStringBuffer.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
     end
@@ -128,7 +132,7 @@ class CategoryProperties
     
 
     def getFileName()
-        return self.getValue() + ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP + ::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION
+        return (self.getValue()).java_text + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP).java_text + (::Org::Allbinary::Business::Category::CategoryData.getInstance().UNCRYPTED_EXTENSION).java_text
     end
     java_overload :getFileName, 0
     

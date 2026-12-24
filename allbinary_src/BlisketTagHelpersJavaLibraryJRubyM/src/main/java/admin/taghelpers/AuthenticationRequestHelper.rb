@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/TagHelper"
@@ -66,7 +67,7 @@ class AuthenticationRequestHelper < TagHelper
         if @weblisketSession != nil && @weblisketSession.getId() != nil
             startIndex = @weblisketSession.getId().length()
             if startIndex >= 8
-                return @weblisketSession.getId().substring(startIndex - 8)
+                return @weblisketSession.getId().substring(((((startIndex - 8) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             else
                 raise StandardError.new("Error Generating New Password")
             end
@@ -82,7 +83,7 @@ class AuthenticationRequestHelper < TagHelper
             userName = @request.getParameter(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionData::REMOVABLEUSERNAME)
             email = @request.getParameter(::Org::Allbinary::Business::User::UserData::MAINEMAIL)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
-                @logUtil.putF("Generating New Password For: " + userName, self, "newPassword()")
+                @logUtil.putF("Generating New Password For: " + (userName).java_text, self, "newPassword()")
             end
             userEntityInterface = ::Org::Allbinary::DataPackage::Tables::User::UserEntityFactory.getInstance()
             userInterface = userEntityInterface.getUser(userName)
@@ -100,7 +101,7 @@ class AuthenticationRequestHelper < TagHelper
             ::Org::Allbinary::DataPackage::Tables::User::UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
             ::Org::Allbinary::Logic::Communication::Smtp::EmailPackage::NewPasswordEmail.new(@abeClientInformation, userInterface, newPassword).process()
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
-                @logUtil.putF("Generated New Password For: " + userName, self, "newPassword()")
+                @logUtil.putF("Generated New Password For: " + (userName).java_text, self, "newPassword()")
             end
             return true
         rescue StandardError => e
@@ -120,7 +121,7 @@ class AuthenticationRequestHelper < TagHelper
             newPassword = @request.getParameter(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionData::REMOVABLENEWPASSWORD)
             newReenteredPassword = @request.getParameter(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionData::REMOVABLEREENTERNEWPASSWORD)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
-                @logUtil.putF("Changing Password For User: " + userName, self, "changePassword()")
+                @logUtil.putF("Changing Password For User: " + (userName).java_text, self, "changePassword()")
             end
             password = ::Org::Allbinary::Business::User::Password::Password.new(newPassword)
             if !(password.isValid())
@@ -168,13 +169,14 @@ class AuthenticationRequestHelper < TagHelper
             userInterface = userEntityInterface.getUser(userName)
             if userInterface.getRole() == nil
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
-                    @logUtil.putF("Role is null: " + (userInterface.getRole()).to_s + " Valid Roles: " + roles.to_s, self, "isRoleValid()")
+                    @logUtil.putF("Role is null: " + (userInterface.getRole()).java_text + " Valid Roles: " + (roles.to_s).java_text, self, "isRoleValid()")
                 end
                 return false
             end
             basicUserRoleArray = roles.toArray()
             size = basicUserRoleArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 nextRole = basicUserRoleArray[index]
                 if userInterface.getRole().getBasicUserRole().equals(nextRole)
                     userInterface.validateSession(@weblisketSession)
@@ -182,6 +184,7 @@ class AuthenticationRequestHelper < TagHelper
                     @request.removeAttribute(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionData::REMOVABLEPASSWORD)
                     return true
                 end
+                index += 1
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPER)
                 stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()

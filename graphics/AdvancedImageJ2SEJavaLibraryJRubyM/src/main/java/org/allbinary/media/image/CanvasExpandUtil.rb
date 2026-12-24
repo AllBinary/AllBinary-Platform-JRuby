@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -43,10 +45,12 @@ class CanvasExpandUtil
         subBufferedImageArray = Array.new(bufferedImageArray.length, nil)
         size = bufferedImageArray.length
         bufferedImage = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             bufferedImage = bufferedImageArray[index]
             subBufferedImageArray[index] = imageUtil.createBufferedImage(bufferedImage, bufferedImage.getWidth() + increaseX, bufferedImage.getHeight() + increaseY, false)
             visitor.visit(subBufferedImageArray[index], @stringUtil.EMPTY_STRING, index)
+            index += 1
         end
     end
 

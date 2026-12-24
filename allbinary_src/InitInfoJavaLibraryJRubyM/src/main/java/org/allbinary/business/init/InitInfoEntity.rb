@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.init
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/init/InitSql"
 
 module ::Org; module Allbinary; module Business; module Init
@@ -131,7 +133,7 @@ class InitInfoEntity < InitSql
 
     def createTable()
         if InitInfoEntity.superclass.java_super_method(:createTable, 1).bind(self).call(@tableData)
-            return @tableName + @CREATED_SUCCESS
+            return (@tableName).java_text + (@CREATED_SUCCESS).java_text
         else
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append(@FAILED_TO_CREATE)

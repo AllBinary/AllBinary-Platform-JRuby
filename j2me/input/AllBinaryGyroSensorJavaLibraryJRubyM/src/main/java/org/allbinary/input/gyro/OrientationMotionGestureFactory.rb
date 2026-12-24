@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.gyro
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Gyro
 
@@ -41,12 +43,12 @@ class OrientationMotionGestureFactory
     def initialize()
         jfields_org_allbinary_input_gyro_OrientationMotionGestureFactory
         _MAX = ::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX
-        @LEFT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(_MAX - 20, "Left Orient")
-        @RIGHT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(_MAX - 21, "Right Orient")
-        @UP = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(_MAX - 22, "Up Orient")
-        @DOWN = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(_MAX - 23, "Down Orient")
-        @ROLL_LEFT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(_MAX - 24, "Roll Left")
-        @ROLL_RIGHT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(_MAX - 25, "Roll Right")
+        @LEFT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(((((_MAX - 20) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Orient")
+        @RIGHT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(((((_MAX - 21) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Orient")
+        @UP = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(((((_MAX - 22) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Orient")
+        @DOWN = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(((((_MAX - 23) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Orient")
+        @ROLL_LEFT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(((((_MAX - 24) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Roll Left")
+        @ROLL_RIGHT = ::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput.new(((((_MAX - 25) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Roll Right")
     end
 
     def self.instance()

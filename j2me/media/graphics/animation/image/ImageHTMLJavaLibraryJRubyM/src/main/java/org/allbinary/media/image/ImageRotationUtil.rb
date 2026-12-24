@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -44,9 +46,9 @@ class ImageRotationUtil
             htmlImage = image
             canvasImage = htmlImage.getImage()
             canvasSurface = htmlImage.getCanvasSurface(canvasImage)
-            canvasSurface.translate(originalPlayNImage.width() / 2, originalPlayNImage.height() / 2)
-            canvasSurface.rotate((((rotationInDegrees) * Math::PI / 180)).to_f)
-            canvasSurface.drawImage(originalPlayNImage, -originalPlayNImage.width() / 2, -originalPlayNImage.height() / 2)
+            canvasSurface.translate((originalPlayNImage.width()).java_div(2), (originalPlayNImage.height()).java_div(2))
+            canvasSurface.rotate(((rotationInDegrees) * Math::PI / 180))
+            canvasSurface.drawImage(originalPlayNImage, (-originalPlayNImage.width()).java_div(2), (-originalPlayNImage.height()).java_div(2))
             return image
         else
             raise StandardError.new("Not Mutable")
@@ -89,10 +91,8 @@ module ::Org; module Microemu; module Device; module Playn; autoload :PlaynImmut
 module ::Org; module Microemu; module Device; module Playn; autoload :PlaynMutableImage, "org/microemu/device/playn/PlaynMutableImage" unless const_defined?(:PlaynMutableImage, false); end; end; end; end
 module ::Playn; module Core; autoload :CanvasImage, "playn/core/CanvasImage" unless const_defined?(:CanvasImage, false); end; end
 module ::Playn; module Core; autoload :CanvasSurface, "playn/core/CanvasSurface" unless const_defined?(:CanvasSurface, false); end; end
+module ::Playn; module Core; autoload :CoreImage, "playn/core/CoreImage" unless const_defined?(:CoreImage, false); end; end
 autoload :ImageCreationUtil, "org/allbinary/media/image/ImageCreationUtil" unless const_defined?(:ImageCreationUtil, false)
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
-module ::Playn; module Core; autoload :Image, "playn/core/Image" unless const_defined?(:Image, false); end; end
 
 begin
     ImageRotationUtil.java_static_fields

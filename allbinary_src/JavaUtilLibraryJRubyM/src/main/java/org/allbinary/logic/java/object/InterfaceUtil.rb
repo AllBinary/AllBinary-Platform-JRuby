@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.anyType
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module AnyType
 
@@ -31,21 +33,25 @@ class InterfaceUtil
         stringBuffer.append(lineBreak)
         stringBuffer.append("Interfaces: ")
         stringBuffer.append(lineBreak)
-        (0...interfaces.length).each do |index|
+        index = 0
+        while index < interfaces.length
             stringBuffer.append("Interface: ")
             stringBuffer.append(interfaces[index].getName())
             stringBuffer.append(lineBreak)
+            index += 1
         end
         return stringBuffer.to_s
     end
     
 
     def self.getClass(interfaceName, interfaces)
-        if interfaceName != nil && interfaces != nil && interfaces.length > 0
-            (0...interfaces.length).each do |index|
+        if interfaceName != nil && !(interfaces).equal?(nil) && interfaces.length > 0
+            index = 0
+            while index < interfaces.length
                 if interfaces[index].getName().indexOf(interfaceName) >= 0
                     return interfaces[index]
                 end
+                index += 1
             end
         end
         return nil
@@ -54,10 +60,12 @@ class InterfaceUtil
 
     def self.isImplemented_j2_1(clazz, anyType)
         classes = anyType.class.getInterfaces()
-        (0...classes.length).each do |index|
+        index = 0
+        while index < classes.length
             if clazz.java_name.compareTo(classes[index].getName()) == 0
                 return true
             end
+            index += 1
         end
         return false
     end
@@ -65,10 +73,12 @@ class InterfaceUtil
 
     def self.isImplemented_j2_2(className, anyType)
         classes = anyType.class.getInterfaces()
-        (0...classes.length).each do |index|
+        index = 0
+        while index < classes.length
             if classes[index].getName().indexOf(className) == 0
                 return true
             end
+            index += 1
         end
         return false
     end
@@ -88,12 +98,14 @@ class InterfaceUtil
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         classes = anyType.class.getInterfaces()
         stringBuffer.append("isImplementedView: \n")
-        (0...classes.length).each do |index|
+        index = 0
+        while index < classes.length
             stringBuffer.append(clazz.java_name)
             stringBuffer.append(" should be = ")
             stringBuffer.append(classes[index].getName())
             stringBuffer.append(classes[index].getName())
             stringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
+            index += 1
         end
         return stringBuffer.to_s
     end

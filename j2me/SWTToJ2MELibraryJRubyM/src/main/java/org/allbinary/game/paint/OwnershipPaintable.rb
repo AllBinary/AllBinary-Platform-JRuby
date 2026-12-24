@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/Paintable"
 
@@ -76,7 +78,7 @@ class OwnershipPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         graphics.setColor(@color)
         halfWidth = @displayInfo.getLastHalfWidth()
         height = @displayInfo.getLastHeight()
-        graphics.drawString(@COPYRIGHT, halfWidth - @beginWidth, height - @COPYRIGHT_Y, @anchor)
+        graphics.drawString(@COPYRIGHT, ((((halfWidth - @beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((height - @COPYRIGHT_Y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end

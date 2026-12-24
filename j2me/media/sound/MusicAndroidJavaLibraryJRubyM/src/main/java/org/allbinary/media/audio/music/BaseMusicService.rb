@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.audio.music
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "android/app/Service"
 require "org/allbinary/thread/ARunnable"
 
@@ -136,7 +138,7 @@ class BaseMusicService < ::Android::App::Service
         musicStrings = MusicStrings.getInstance()
         if intent != nil
             command = intent.getIntExtra(@commonStateStrings.ON_START_COMMAND, -1)
-            @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().COMMAND_LABEL + command, self, @commonStateStrings.ON_START_COMMAND)
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().COMMAND_LABEL).java_text + (command).to_s, self, @commonStateStrings.ON_START_COMMAND)
             if command == 1
                 self.pause()
                 return
@@ -152,7 +154,7 @@ class BaseMusicService < ::Android::App::Service
             raise RuntimeError.new("Started service without intent")
         end
         if @songId != -1
-            GC.start
+            GC.start(full_mark: false, immediate_sweep: false)
             if @player != ::Org::Allbinary::Android::NullAndroidCanvas::NULL_MEDIA_PLAYER && @player.isPlaying()
                 player = @player
                 @logUtil.putF(@ALREADY_PLAYING, self, @commonStateStrings.ON_START_COMMAND)

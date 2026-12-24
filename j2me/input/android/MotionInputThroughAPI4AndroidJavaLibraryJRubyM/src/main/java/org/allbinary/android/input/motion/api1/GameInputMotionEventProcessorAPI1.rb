@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.android.input.motion.api1
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor"
 
 module ::Org; module Allbinary; module Android; module Input; module Motion; module Api1
@@ -44,8 +46,8 @@ class GameInputMotionEventProcessorAPI1 < ::Org::Allbinary::Android::Input::Moti
 
     def process(motionEvent)
         begin
-            x = ((motionEvent.getX()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-            y = ((motionEvent.getY()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+            x = ((motionEvent.getX()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+            y = ((motionEvent.getY()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
             action = motionEvent.getAction()
             if action == ::Android::View::MotionEvent::ACTION_DOWN
                 @motionRecognizer.processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0)

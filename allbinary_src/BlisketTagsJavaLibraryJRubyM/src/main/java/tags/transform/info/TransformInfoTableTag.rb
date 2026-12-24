@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.transform.info
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "admin/tags/TableTag"
 
 module ::Tags; module Transform; module Info

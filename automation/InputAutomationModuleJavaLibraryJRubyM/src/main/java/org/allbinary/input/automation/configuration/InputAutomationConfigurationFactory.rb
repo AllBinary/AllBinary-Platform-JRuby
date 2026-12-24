@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.configuration
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/util/List"
 # require "javax/xml/bind/JAXBContext"
 # require "javax/xml/bind/JAXBElement"
@@ -55,13 +57,15 @@ class InputAutomationConfigurationFactory
             root = unmarshaller.unmarshal(StreamSource.new(::JavaRuntime::Io::FileInputStream.new(file)), InputAutomationConfiguration)
             @inputAutomationConfiguration = root.getValue()
             inputAutomationModuleConfigurationList = @inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
-            logUtil.putF("isInstalled: " + (@inputAutomationConfiguration.isInstalled()).to_s + " inputAutomationModuleConfigurationList: " + (inputAutomationModuleConfigurationList).to_s, _INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
+            logUtil.putF("isInstalled: " + (@inputAutomationConfiguration.isInstalled()).java_text + " inputAutomationModuleConfigurationList: " + (inputAutomationModuleConfigurationList).java_text, _INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)
             if inputAutomationModuleConfigurationList != nil
                 size = inputAutomationModuleConfigurationList.size()
                 inputAutomationModuleConfiguration = nil
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList.get(index)
                     inputAutomationModuleConfiguration.init(abeClientInformation)
+                    index += 1
                 end
             end
             logUtil.putF("LoadedConfiguration", _INPUT_AUTOMATION_CONFIGURATION, commonStrings.INIT)

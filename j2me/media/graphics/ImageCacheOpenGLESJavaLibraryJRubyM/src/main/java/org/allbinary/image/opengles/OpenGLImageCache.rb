@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/image/ImageCache"
 
 module ::Org; module Allbinary; module Image; module Opengles
@@ -50,11 +51,13 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
     def update(gl)
         @gl = gl
         (@lock).java_monitor.synchronize do
-            (@list.size() - 1).step(0, -(1)) do |index|
+            index = ((((@list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 openGLESImage = (@list.objectArray[index])
                 if openGLESImage != OpenGLESImage::NULL_OPENGL_IMAGE
                     openGLESImage.set(gl)
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
     end
@@ -67,8 +70,8 @@ class OpenGLImageCache < ::Org::Allbinary::Image::ImageCache
         if height > width
             textureSize = height
         end
-        while (textureSize % 4) != 0
-            textureSize += 1
+        while ((textureSize).remainder(4)) != 0
+            textureSize = ((((textureSize + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         width = textureSize
         height = textureSize

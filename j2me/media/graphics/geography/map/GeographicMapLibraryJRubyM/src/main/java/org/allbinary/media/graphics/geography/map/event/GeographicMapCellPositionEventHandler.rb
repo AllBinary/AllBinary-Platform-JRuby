@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Event
@@ -64,7 +65,7 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
     # throws Exception
     def fireEvent(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 miniMapLayer = @list.get(index)
                 miniMapLayer.onGeographicMapCellPositionEvent(eventObject)
@@ -82,7 +83,7 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
         java_monitor.synchronize do
         list = @eventListenerInterfaceList
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 miniMapLayer = @list.get(index)
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)
@@ -93,7 +94,8 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
         eventListenerInterface = nil
         geographicMapCellPositionEventListenerInterface = nil
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             begin
                 eventListenerInterface = list.get(index)
                 geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
@@ -101,6 +103,7 @@ class GeographicMapCellPositionEventHandler < ::Org::Allbinary::Logic::Util::Eve
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
             end
+            index += 1
         end
         end
     end

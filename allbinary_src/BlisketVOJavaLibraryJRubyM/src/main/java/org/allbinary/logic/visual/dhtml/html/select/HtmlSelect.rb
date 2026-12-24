@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.html.select
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/dhtml/html/HtmlTag"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html; module Select
@@ -98,14 +100,16 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         result = stringUtil.EMPTY_STRING
         optionsArray = @options.toArray()
         optionsSize = optionsArray.length
-        (0...optionsSize).each do |i|
+        i = 0
+        while i < optionsSize
             value = optionsArray[i]
             if value != nil && value.compareTo(stringUtil.EMPTY_STRING) != 0
-                result += (@STARTOPTION).to_s
-                result += (@END).to_s
-                result += (value).to_s
-                result += (@ENDOPTION).to_s
+                result += (@STARTOPTION).java_text
+                result += (@END).java_text
+                result += (value).java_text
+                result += (@ENDOPTION).java_text
             end
+            i += 1
         end
         return result
     end
@@ -118,30 +122,32 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         attributeKeys = @otherAttributes.keySet().toArray()
         attributeSize = attributeKeys.length
         result = @before
-        result += (@STARTSELECT).to_s
-        result += (@NAME).to_s
-        result += (@name).to_s
-        result += ("\" ").to_s
-        result += (@SIZE).to_s
-        result += (@size).to_s
-        result += ("\" ").to_s
-        (0...attributeSize).each do |i|
+        result += (@STARTSELECT).java_text
+        result += (@NAME).java_text
+        result += (@name).java_text
+        result += ("\" ").java_text
+        result += (@SIZE).java_text
+        result += (@size).java_text
+        result += ("\" ").java_text
+        i = 0
+        while i < attributeSize
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && value.compareTo(stringUtil.EMPTY_STRING) != 0
-                result += (key).to_s
-                result += ("=\"").to_s
-                result += (value).to_s
-                result += ("\" ").to_s
+                result += (key).java_text
+                result += ("=\"").java_text
+                result += (value).java_text
+                result += ("\" ").java_text
             end
+            i += 1
         end
         if self.isMultiple()
-            result += (" " + @multiple + " ").to_s
+            result += (" " + (@multiple).java_text + " ").java_text
         end
-        result += (@END).to_s
-        result += (self.getOptions()).to_s
-        result += (@ENDSELECT).to_s
-        result += (@after).to_s
+        result += (@END).java_text
+        result += (self.getOptions()).java_text
+        result += (@ENDSELECT).java_text
+        result += (@after).java_text
         return result
     end
     java_overload :toString, 0

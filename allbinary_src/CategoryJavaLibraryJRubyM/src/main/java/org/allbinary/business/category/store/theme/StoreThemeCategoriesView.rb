@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.store.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Business; module Category; module Store; module Theme
@@ -39,10 +41,12 @@ class StoreThemeCategoriesView
         node = StoreThemeCategoryView.new(@categoryInterface).toXmlNode(document)
         childArray = @categoryInterface.getChildNodes().toArray()
         size = childArray.length
-        (0...size).each do |i|
+        i = 0
+        while i < size
             childCategoryInterface = childArray[i]
             childCategoryNode = StoreThemeCategoriesView.new(childCategoryInterface).toXmlNode(document)
             node.appendChild(childCategoryNode)
+            i += 1
         end
         return node
     end

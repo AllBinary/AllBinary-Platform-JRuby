@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/input/event/DownGameKeyEventHandlerBase"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
@@ -54,8 +55,10 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
 
     def removeAllListeners()
         DownGameKeyEventHandler.superclass.java_super_method(:removeAllListeners, 0).bind(self).call()
-        (@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[index].removeAllListeners()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :removeAllListeners, 0
@@ -63,8 +66,10 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
 
     def removeListenerSingleThreaded(eventListenerInterface)
         DownGameKeyEventHandler.superclass.java_super_method(:removeListenerSingleThreaded, 1).bind(self).call(eventListenerInterface)
-        (@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :removeListenerSingleThreaded, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
@@ -73,8 +78,10 @@ class DownGameKeyEventHandler < DownGameKeyEventHandlerBase
     def removeListener(eventListenerInterface)
         java_monitor.synchronize do
         DownGameKeyEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
-        (@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @@jfields_org_allbinary_game_input_event_DownGameKeyEventHandler_instanceArray[index].removeListener(eventListenerInterface)
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         end
     end

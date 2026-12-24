@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/PlayerOwnedRTSLayers"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -150,7 +152,7 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
     
 
     def getTotalBuildings()
-        return @baseList.size() + @garrisonList.size() + @houseList.size() + @labList.size() + @factoryList.size()
+        return ((((@baseList.size() + @garrisonList.size() + @houseList.size() + @labList.size() + @factoryList.size()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getTotalBuildings, 0
     

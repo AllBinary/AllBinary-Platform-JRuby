@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.gui
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"
@@ -126,16 +128,20 @@ class SpriteSplitterImageJPanel < JPanel
         @jLabel1 = JLabel.new()
         @totalFramesJComboBox = JComboBox.new()
         size = 70
-        animationStringArray2 = Array.new(size - 1, nil)
-        (1...size).each do |index|
+        animationStringArray2 = Array.new(((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
+        index = 1
+        while index < size
             animationStringArray2[index - 1] = (index).to_s
+            index += 1
         end
         @totalFramesJComboBox.setModel(DefaultComboBoxModel.new(animationStringArray2))
         @jLabel2 = JLabel.new()
         @totalAnimationsJComboBox = JComboBox.new()
-        animationStringArray = Array.new(size - 1, nil)
-        (1...size).each do |index|
+        animationStringArray = Array.new(((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
+        index = 1
+        while index < size
             animationStringArray[index - 1] = (index).to_s
+            index += 1
         end
         @totalAnimationsJComboBox.setModel(DefaultComboBoxModel.new(animationStringArray))
         @jLabel3 = JLabel.new()

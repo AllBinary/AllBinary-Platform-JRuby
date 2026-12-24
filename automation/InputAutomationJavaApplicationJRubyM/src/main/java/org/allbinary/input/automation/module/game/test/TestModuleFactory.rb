@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/swing/JPanel"
 require "org/allbinary/input/automation/module/AbstractInputAutomationFactory"
 
@@ -59,7 +60,7 @@ class TestModuleFactory < ::Org::Allbinary::Input::Automation::ModulePackage::Ab
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            const_set(:NAME, "Test New Game" + (::Org::Allbinary::Input::Automation::ModulePackage::InputAutomationModuleData::MODULE_NAME_END).to_s)
+            const_set(:NAME, "Test New Game" + (::Org::Allbinary::Input::Automation::ModulePackage::InputAutomationModuleData::MODULE_NAME_END).java_text)
         rescue StandardError
             @java_static_fields_started = false
             raise

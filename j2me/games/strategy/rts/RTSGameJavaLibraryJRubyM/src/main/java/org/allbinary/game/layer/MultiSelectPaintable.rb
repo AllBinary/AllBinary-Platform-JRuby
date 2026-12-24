@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/SelectionHudPaintable"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -52,20 +54,24 @@ class MultiSelectPaintable < SelectionHudPaintable
         self.clear()
         size = list.size()
         @totalCharArray = self.getPrimitiveLongUtil().getCharArray(size)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rtsLayer = list.get(index)
             if !(@rootNameList.contains(rtsLayer.getRootName()))
                 @rootNameList.add(rtsLayer.getRootName())
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         _COMMA_SEP = ::Org::Allbinary::StringPackage::CommonSeps.getInstance().COMMA_SEP
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        (@rootNameList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@rootNameList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             rootName = @rootNameList.get(index)
             stringBuffer.append(rootName)
             if index != 0
                 stringBuffer.append(_COMMA_SEP)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @rootNamesString = stringBuffer.to_s
     end
@@ -83,7 +89,7 @@ class MultiSelectPaintable < SelectionHudPaintable
         graphics.drawRect(self.getX(), @y, self.getWidth(), self.getHeight())
         graphics.setColor(self.getColor())
         graphics.drawString(@TOTAL, @textX, @y, 0)
-        graphics.drawChars(@totalCharArray, 0, self.getPrimitiveLongUtil().getCurrentTotalDigits(), @textX + @totalWidth, @y, 0)
+        graphics.drawChars(@totalCharArray, 0, self.getPrimitiveLongUtil().getCurrentTotalDigits(), ((((@textX + @totalWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @y, 0)
         graphics.drawString(@rootNamesString, @textX, @textLine2Y, 0)
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.servlet.file
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 # require "javax/servlet/ServletException"
 # require "javax/servlet/http/HttpServlet"
@@ -93,9 +95,9 @@ class UploadFileServlet < HttpServlet
             if fileItem != nil && fileItem.getSize() > 1
                 @fileName = ::Org::Allbinary::Logic::Communication::Http::Request::HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
                 if filePath.end_with?("/") || filePath.end_with?("\\")
-                    filePath = filePath + @fileName
+                    filePath = (filePath).java_text + (@fileName).java_text
                 end
-                file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).to_s + filePath)
+                file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (filePath).java_text)
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
                     stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
                     stringBuffer.append("Uploaded File: ")

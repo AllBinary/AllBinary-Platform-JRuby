@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image.sprite
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Image; module Sprite
@@ -29,7 +31,7 @@ class HackRotationSpriteIndexedAnimation < ::Org::Allbinary::Animation::Rotation
     
 
     def initialize(sprite, image, angleInfo, animationBehavior)
-        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance(360 / angleInfo.getAngleIncrementInfo().getAngleIncrement()), animationBehavior)
+        super(angleInfo, ::Org::Allbinary::Util::CircularIndexUtil.createInstance((360).java_div(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
         jfields_org_allbinary_animation_image_sprite_HackRotationSpriteIndexedAnimation
         @sprite = sprite
         @image = image

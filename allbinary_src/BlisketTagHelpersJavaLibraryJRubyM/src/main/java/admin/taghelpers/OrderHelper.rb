@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 require "admin/taghelpers/TagHelper"
@@ -106,7 +108,7 @@ class OrderHelper < TagHelper
             order.setStoreName(@storeFrontInterface.getName())
             result = ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderProcessorUtil.getInstance().process(@weblisketSession.getUserName(), order)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
-                @logUtil.putF("Successfully Processed Order: " + result, self, "processOrder()")
+                @logUtil.putF("Successfully Processed Order: " + (result).java_text, self, "processOrder()")
             end
             return result
         rescue StandardError => e

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package dynamic
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Dynamic
 

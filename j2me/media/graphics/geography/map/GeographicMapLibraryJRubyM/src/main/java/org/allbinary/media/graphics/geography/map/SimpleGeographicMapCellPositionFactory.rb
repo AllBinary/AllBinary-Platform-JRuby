@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map

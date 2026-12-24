@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.tactical
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Tactical
@@ -53,7 +55,8 @@ class BasicRandomAI < ::Org::Allbinary::Game::Ai::BasicAI
                 @i_random = @myRandomFactory.getAbsoluteNextInt(@inputProbability.getMax())
                 size = @keyArray.length
                 likelyhoodIntegerKeyArray = nil
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     key = @keyArray[index]
                     likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key]
                     if likelyhoodIntegerArray.length >= key && likelyhoodIntegerKeyArray[0] != nil
@@ -62,6 +65,7 @@ class BasicRandomAI < ::Org::Allbinary::Game::Ai::BasicAI
                             break
                         end
                     end
+                    index += 1
                 end
             end
             @visitor.visit(self)

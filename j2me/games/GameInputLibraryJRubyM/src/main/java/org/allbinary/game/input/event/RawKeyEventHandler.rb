@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.event
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
 
@@ -45,9 +47,11 @@ class RawKeyEventHandler
     def addListeners(vector)
         eventListenerInterface = nil
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             eventListenerInterface = vector.get(index)
             self.addListener(eventListenerInterface)
+            index += 1
         end
     end
     
@@ -88,7 +92,7 @@ class RawKeyEventHandler
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 @logUtil.put(commonStrings.EXCEPTION, self, ::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().FIRE_EVENT, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -119,7 +123,7 @@ class RawKeyEventHandler
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
                 @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringBuffer.to_s
     end

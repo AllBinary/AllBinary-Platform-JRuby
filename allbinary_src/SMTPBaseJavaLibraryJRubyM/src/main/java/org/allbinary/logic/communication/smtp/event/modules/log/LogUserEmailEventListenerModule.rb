@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.smtp.event.modules.log
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/smtp/event/UserEmailEventListenerInterface"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; module Modules; module Log
@@ -36,7 +38,7 @@ class LogUserEmailEventListenerModule
     # throws Exception
     def onEmailSendRequest(userEmailInfoEvent)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().EMAILLOGGING)
-            message = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + userEmailInfoEvent.to_s
+            message = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + (userEmailInfoEvent.to_s).java_text
             @logUtil.putF(message, self, "onEmailSendRequest")
         end
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.part.weapon
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/part/PartInterface"
 require "org/allbinary/game/part/weapon/SalvoInterface"
 

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.image
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/special/SpecialAnimationInterface"
 require "org/allbinary/animation/image/ImageArrayAnimation"
 
@@ -62,7 +64,7 @@ class ImageArraySpecialAnimation < ImageArrayAnimation
             if @timeDelayHelper.isTime(::Org::Allbinary::TimePackage::GameTickTimeDelayHelperFactory.getInstance().startTime)
                 self.previousFrame()
                 if self.getFrame() == 0
-                    @loopCount += 1
+                    @loopCount = ((((@loopCount + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
             end
         end

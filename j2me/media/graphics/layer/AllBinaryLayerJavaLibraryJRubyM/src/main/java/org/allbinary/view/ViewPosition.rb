@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.view
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/view/ViewPositionBase"
 
 module ::Org; module Allbinary; module View
@@ -69,7 +71,7 @@ class ViewPosition < ViewPositionBase
     
 
     def getZ2()
-        return (((self.getZ() + @allbinaryLayer.getDepth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        return (((self.getZ() + @allbinaryLayer.getDepth())).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
     java_overload :getZ2, 0
     

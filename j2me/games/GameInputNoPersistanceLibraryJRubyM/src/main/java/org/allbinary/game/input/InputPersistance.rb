@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/configuration/persistance/BasicPersitance"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -64,12 +66,16 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
         input = nil
         inputObjectArray = @hashtableUtil.getKeysAsArray(hashtable)
         size = inputObjectArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameActionInput = inputObjectArray[index]
             list = hashtable.get(inputObjectArray[index])
-            (0...list.size()).each do |index2|
+            index2 = 0
+            while index2 < list.size()
                 input = list.get(index2)
+                index2 += 1
             end
+            index += 1
         end
         recordStore.closeRecordStore()
     end

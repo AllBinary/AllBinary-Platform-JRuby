@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.inventory.basket
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "java/io/Serializable"
 # require "java/util/Set"
 require "org/allbinary/business/user/commerce/inventory/basket/BasketInterface"
@@ -41,7 +43,7 @@ class Basket
             oldNumStr = String.new(@items.get(id))
             oldNumInt = (oldNumStr).to_s
             numInt = (num).to_s
-            newNumInt = oldNumInt.to_i + numInt.to_i
+            newNumInt = ((((oldNumInt.to_i + numInt.to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             @items.put(id, newNumInt.to_s)
         else
             @items.put(id, num)
@@ -75,11 +77,13 @@ class Basket
             weightFloat = nil
             itemArray = items.toArray()
             size = itemArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 product = String.new(itemArray[index])
                 weightFloat = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntity.new().getWeight(product)
                 weightFloat = getNumberOf(product).to_f * weightFloat.to_f
                 totalWeight.add(weightFloat.to_s)
+                index += 1
             end
         end
         return totalWeight.to_s
@@ -123,12 +127,14 @@ class Basket
             inventoryEntity = inventoryEntityFactory.getInventoryEntityInstance()
             itemArray = items.toArray()
             size = itemArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 product = String.new(itemArray[index])
                 itemInterface = inventoryEntity.getItem(product)
                 productTotal = itemInterface.getPrice()
                 productTotal.multiply(getNumberOf(product).to_i)
                 subTotal.add(productTotal.to_s)
+                index += 1
             end
         end
         return subTotal

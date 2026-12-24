@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.combat.destroy.event
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Combat; module Destroy; module Event

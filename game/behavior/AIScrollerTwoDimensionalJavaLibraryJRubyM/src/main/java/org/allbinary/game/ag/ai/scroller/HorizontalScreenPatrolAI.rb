@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.scroller
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Scroller
@@ -68,7 +70,7 @@ class HorizontalScreenPatrolAI < ::Org::Allbinary::Game::Ai::BasicAI
                     @firedIndex = 0
                     @firingX = (-2147483648)
                 end
-                @firedIndex += 1
+                @firedIndex = ((((@firedIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
     end

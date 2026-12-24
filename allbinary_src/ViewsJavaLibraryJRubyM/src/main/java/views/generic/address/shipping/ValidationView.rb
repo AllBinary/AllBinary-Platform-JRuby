@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.generic.address.shipping
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/generic/address/shipping/ShippingAddressesView"
 
@@ -36,11 +38,13 @@ class ValidationView < ShippingAddressesView
             return false
         end
         size = @streetAddressList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             streetAddress = @streetAddressList.get(index)
             if streetAddress.isValid() == false
                 @streetAddressList.remove(streetAddress)
             end
+            index += 1
         end
         if @streetAddressList.size() < 1
             return false

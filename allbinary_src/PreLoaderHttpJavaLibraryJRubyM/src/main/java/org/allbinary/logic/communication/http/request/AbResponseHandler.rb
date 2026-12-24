@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http.request
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/RequestDispatcher"
 # require "javax/servlet/ServletException"
 # require "javax/servlet/http/HttpServletRequest"
@@ -115,7 +117,7 @@ class AbResponseHandler
             begin
                 requestDispatcher.forward(request, response)
             rescue StandardError => e
-                pageContext.getOut().print("Error: " + page)
+                pageContext.getOut().print("Error: " + (page).java_text)
             end
         end
     end

@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Graphics2D"
 # require "java/awt/BasicStroke"
@@ -74,15 +75,17 @@ class LinesGraphicItem
         @active = false
         lineNodes = ::Org::Allbinary::Dom::DomHelper.getInstance().getWithoutTextNodes(linesNode.getChildNodes())
         numberOfLines = lineNodes.size()
-        (0...numberOfLines).each do |index|
+        index = 0
+        while index < numberOfLines
             lineNode = lineNodes.get(index)
             pointNodes = ::Org::Allbinary::Dom::DomHelper.getInstance().getWithoutTextNodes(lineNode.getChildNodes())
             pointOneNode = ::Org::Allbinary::Dom::DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTONE, pointNodes)
             self.addPoint(pointOneNode.getChildNodes())
-            if index == numberOfLines - 1
+            if index == ((((numberOfLines - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 pointTwoNode = ::Org::Allbinary::Dom::DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTTWO, pointNodes)
                 self.addPoint(pointTwoNode.getChildNodes())
             end
+            index += 1
         end
         if numberOfLines == 0
             raise StandardError.new("Lines node does not contain a line")
@@ -92,8 +95,8 @@ class LinesGraphicItem
 
     # throws Exception
     def init()
-        @treeNode = DefaultMutableTreeNode.new(PointsDomUtil.getInstance().LINES + @@item)
-        @@item += 1
+        @treeNode = DefaultMutableTreeNode.new((PointsDomUtil.getInstance().LINES).java_text + (@@item).to_s)
+        @@item = ((((@@item + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @points.init()
         @pointTreeNodeVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         @fulcrumPoint = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(0, 0)
@@ -103,7 +106,7 @@ class LinesGraphicItem
 
     # throws Exception
     def translate(x, y)
-        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Translating: " + (@points.getPoints()).to_s)
+        ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Translating: " + (@points.getPoints()).java_text)
         basicGraphicsPipeline = ::Org::Allbinary::Graphics::Pipeline::BasicGraphicsPipeline.new(@points.getPoints())
         basicGraphicsPipeline.translate(x, y)
         @points = Points.new()
@@ -180,7 +183,7 @@ class LinesGraphicItem
         @points.getPoints().add(point)
         @logUtil.putF(point.to_s, self, "addPoint")
         @pointTreeNodeVector.add(DefaultMutableTreeNode.new(point.to_s))
-        @treeNode.add(@pointTreeNodeVector.get(@pointTreeNodeVector.size() - 1))
+        @treeNode.add(@pointTreeNodeVector.get(((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         end
     end
 
@@ -201,7 +204,7 @@ class LinesGraphicItem
         if @points.getSize() > 0
             lastPoint = @points.getSize() - 1
             point = @points.getPoints().removeAt(lastPoint)
-            index = @pointTreeNodeVector.size() - 1
+            index = ((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index > 0
                 @treeNode.remove(@pointTreeNodeVector.get(index))
                 @pointTreeNodeVector.remove(index)
@@ -234,13 +237,15 @@ class LinesGraphicItem
     # throws Exception
     def duplicatePoints(list)
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             point = list.get(index)
             if point != nil
                 @points.getPoints().add(::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(point.getX(), point.getY()))
                 @pointTreeNodeVector.add(DefaultMutableTreeNode.new(point.to_s))
-                @treeNode.add(@pointTreeNodeVector.get(@pointTreeNodeVector.size() - 1))
+                @treeNode.add(@pointTreeNodeVector.get(((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             end
+            index += 1
         end
     end
     java_overload :duplicatePoints, 1
@@ -285,10 +290,12 @@ class LinesGraphicItem
             if size > 0
                 firstPoint = tempPointVector.get(0)
             end
-            (1...size).each do |index|
+            index = 1
+            while index < size
                 secondPoint = tempPointVector.get(index)
-                graphics.drawLine((firstPoint.getX() * x) - (x / 4), (firstPoint.getY() * y) - (y / 4), (secondPoint.getX() * x) - (x / 4), (secondPoint.getY() * y) - (y / 4))
+                graphics.drawLine((firstPoint.getX() * x) - ((x).java_div(4)), (firstPoint.getY() * y) - ((y).java_div(4)), (secondPoint.getX() * x) - ((x).java_div(4)), (secondPoint.getY() * y) - ((y).java_div(4)))
                 firstPoint = secondPoint
+                index += 1
             end
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "mouseMoved", e)
@@ -338,8 +345,8 @@ class LinesGraphicItem
         begin
             mousePoint = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
             if (mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK
-                point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
-                ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Line Point Added: " + point.to_s)
+                point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY((mousePoint.getX()).java_div(x), (mousePoint.getY()).java_div(y))
+                ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Line Point Added: " + (point.to_s).java_text)
                 self.addPoint(point)
             elsif (mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK
                 ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Line Point Removed")
@@ -381,7 +388,7 @@ class LinesGraphicItem
     def mouseMoved(mouseEvent, x, y)
         begin
             mousePoint = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
-            point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
+            point = ::Org::Allbinary::Graphics::PointFactory.getInstance().createXY((mousePoint.getX()).java_div(x), (mousePoint.getY()).java_div(y))
             @currentMousePoint = point
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, "mouseMoved", e)

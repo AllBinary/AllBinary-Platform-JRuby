@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags.admin.payment.gateways
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/StoreValidationTransformTag"
 
@@ -36,7 +38,7 @@ class ViewUnusedTag < ::Tags::StoreValidationTransformTag
                     self.setName("Validation User View")
                     self.setObjectFile("views.admin.payment.gateways.SelectNewValidationView")
                 else
-                    raise StandardError.new("No Such View Command: " + (self.getCommand()).to_s)
+                    raise StandardError.new("No Such View Command: " + (self.getCommand()).java_text)
                 end
                 return ViewUnusedTag.superclass.java_super_method(:doStartTag, 0).bind(self).call()
             end

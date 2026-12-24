@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.advertisement.search.website
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/advertisement/search/website/AdvertisementWebsiteInterface"
 
 module ::Org; module Allbinary; module Business; module Advertisement; module Search; module Website

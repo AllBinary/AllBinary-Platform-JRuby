@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.byteutil
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module Byteutil
 
@@ -37,7 +39,7 @@ class ByteUtil
         while index < size
             currentByte = array[index]
             bytes[index] = ((((currentByte ^ mask)).to_i + 128) % 256 - 128)
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return bytes
     end
@@ -49,7 +51,7 @@ class ByteUtil
         index = 0
         while index < size
             bytes[index] = (((~array[index]).to_i + 128) % 256 - 128)
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return bytes
     end
@@ -91,10 +93,12 @@ class ByteUtil
         else
         end
         size = newByteArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if newByteArray[index] != oldByteArray[index]
                 return false
             end
+            index += 1
         end
         return true
     end
@@ -111,11 +115,13 @@ class ByteUtil
         end
         stats[1] = 0
         size = newSize
-        (0...size).each do |index|
+        index = 0
+        while index < size
             if newByteArray[index] != oldByteArray[index]
                 return false
             end
-            stats[1] += 1
+            stats[1] = ((((stats[1] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
         return true
     end

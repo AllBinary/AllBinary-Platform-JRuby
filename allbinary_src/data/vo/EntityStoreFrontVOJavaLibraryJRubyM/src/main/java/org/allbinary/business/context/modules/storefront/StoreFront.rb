@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefront
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 require "org/allbinary/business/context/modules/storefront/StoreFrontInterface"
 
@@ -147,7 +149,7 @@ class StoreFront
             return @EMPTY_STRING
         else
             if self.isColumn(path)
-                return (hashMap.get(path)).to_s + append
+                return (hashMap.get(path)).java_text + (append).java_text
             else
                 return path
             end
@@ -170,7 +172,7 @@ class StoreFront
         @testHostName = storeHashMap.get(storeFrontData.TESTHOSTNAME)
         @testHostNamePath = self.createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
         @imagePath = self.createPath(RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
-        @staticPath = self.createPath(" Products" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s, storeFrontData.STATICPATH, storeHashMap)
+        @staticPath = self.createPath(" Products" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text, storeFrontData.STATICPATH, storeHashMap)
         @categoryPath = self.createPath(RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
         @inventoryControl = storeHashMap.get(storeFrontData.INVENTORYCONTROL)
         @subStores = storeHashMap.get(storeFrontData.SUBSTORES)
@@ -413,7 +415,7 @@ class StoreFront
     
 
     def getTestHtmlPath()
-        return ::Org::Allbinary::Globals::URLGLOBALS.getTestHtmlPath() + self.getCurrentHostNamePath()
+        return (::Org::Allbinary::Globals::URLGLOBALS.getTestHtmlPath()).java_text + (self.getCurrentHostNamePath()).java_text
     end
     java_overload :getTestHtmlPath, 0
     
@@ -812,14 +814,14 @@ class StoreFront
 
     # throws Exception
     def createDirectories()
-        storeAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        storeAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (self.getCurrentHomeHostNamePath()).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         if !(@directory.create(storeAbPath))
             return false
         end
-        if !(@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(storeAbPath + self.getCategoryPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)))
+        if !(@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new((storeAbPath).java_text + (self.getCategoryPath()).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)))
             return false
         end
-        if !(@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new(storeAbPath + self.getStaticPath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)))
+        if !(@directory.create(::Org::Allbinary::Logic::Io::Path::AbPath.new((storeAbPath).java_text + (self.getStaticPath()).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)))
             return false
         end
         return true
@@ -854,27 +856,27 @@ class StoreFront
             toDirectoryAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             if current == 0
                 if !(@directory.create(toDirectoryAbPath))
-                    raise StandardError.new("Unable to create store view directory: " + toDirectoryAbPath.to_s)
+                    raise StandardError.new("Unable to create store view directory: " + (toDirectoryAbPath.to_s).java_text)
                 end
             end
-            viewTotal = (total * 85) / 100
-            installTotal = (total * 93) / 100
+            viewTotal = ((((((total * 85) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_div(100)
+            installTotal = ((((((total * 93) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_div(100)
             if current < viewTotal
                 file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
                 if file.isDirectory()
-                    halfViewTotal = viewTotal / 2
+                    halfViewTotal = (viewTotal).java_div(2)
                     if current < halfViewTotal
                         self.installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
                     elsif current < viewTotal
-                        self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current - halfViewTotal, viewTotal - halfViewTotal)
+                        self.installViews(fromDirectoryAbPath, toDirectoryAbPath, ((((current - halfViewTotal) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((viewTotal - halfViewTotal) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     end
                 else
                     self.installViews(fromDirectoryAbPath, toDirectoryAbPath, current, viewTotal)
                 end
             elsif current < installTotal
-                self.installResources(fromDirectoryAbPath, current - viewTotal, installTotal - viewTotal)
+                self.installResources(fromDirectoryAbPath, ((((current - viewTotal) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((installTotal - viewTotal) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             else
-                self.installMedia(fromDirectoryAbPath, current - installTotal, total - installTotal)
+                self.installMedia(fromDirectoryAbPath, ((((current - installTotal) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((total - installTotal) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             end
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
@@ -921,7 +923,7 @@ class StoreFront
         stringBuffer.append("images")
         stringBuffer.append(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
         viewStoreImagesDirectoryAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(stringBuffer.to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
-        storeAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath() + self.getCurrentHomeHostNamePath(), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+        storeAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).java_text + (self.getCurrentHomeHostNamePath()).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().copyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, true, false, current, total)
     end
     java_overload :installMedia, 3
@@ -1024,7 +1026,7 @@ class StoreFront
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            const_set(:RESOURCES, " Resources" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).to_s)
+            const_set(:RESOURCES, " Resources" + (::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR).java_text)
         rescue StandardError
             @java_static_fields_started = false
             raise

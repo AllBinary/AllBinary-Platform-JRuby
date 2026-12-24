@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.health
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/health/HealthBarAnimation"
 
 module ::Org; module Allbinary; module Game; module Health
@@ -45,7 +47,7 @@ class HealthBarThreedAnimation < HealthBarAnimation
         colorBufferList = @rectangle.getVertices().getColor4BufferList()
         size = colorBufferList.size()
         index = size
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             colorBufferList.set(index, @basicColor)
         end
     end
@@ -55,20 +57,24 @@ class HealthBarThreedAnimation < HealthBarAnimation
     def updateSize()
         number3dBufferList = @rectangle.getVertices().getPointsOnFacesNumber3dBufferList()
         width = @x2
-        height = @thickness * 2
+        height = ((((@thickness * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         segsH = 1
         segsW = 1
         row = 0
         col = 0
-        w = (width / segsW).to_f
-        h = (height / segsH).to_f
+        w = ((width).java_idiv(segsW)).to_f
+        h = ((height).java_idiv(segsH)).to_f
         width5 = (width).to_f / 2.0
         height5 = (height).to_f / 2.0
         index = 0
-        (0..segsH).each do |row|
-            (0..segsW).each do |col|
-                number3dBufferList.set(((index += 1) - 1), (col).to_f * w - width5, (row).to_f * h - height5, 0.0)
+        row = 0
+        while row <= segsH
+            col = 0
+            while col <= segsW
+                number3dBufferList.set((jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp), (col).to_f * w - width5, (row).to_f * h - height5, 0.0)
+                col = ((((col + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            row = ((((row + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :updateSize, 0

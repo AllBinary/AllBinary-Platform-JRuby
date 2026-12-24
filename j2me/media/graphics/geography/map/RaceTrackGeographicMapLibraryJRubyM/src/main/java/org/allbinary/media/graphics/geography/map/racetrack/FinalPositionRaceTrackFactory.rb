@@ -15,6 +15,7 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack
 
@@ -27,7 +28,7 @@ class FinalPositionRaceTrackFactory
 
     def self.getInstance()
         java_monitor.synchronize do
-        return ((@@index += 1) - 1)
+        return (jp = @@index; @@index = ((((@@index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)
         end
     end
     

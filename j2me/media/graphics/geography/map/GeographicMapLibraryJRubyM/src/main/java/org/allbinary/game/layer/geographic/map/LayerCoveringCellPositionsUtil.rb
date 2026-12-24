@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.geographic.map
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Geographic; module Map
 
@@ -44,8 +46,8 @@ class LayerCoveringCellPositionsUtil
     # throws Exception
     def getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
         reusableList.clear()
-        columns = layerInterface.getWidth() / geographicMapInterface.getAllBinaryTiledLayer().getCellWidth()
-        rows = layerInterface.getHeight() / geographicMapInterface.getAllBinaryTiledLayer().getCellHeight()
+        columns = (layerInterface.getWidth()).java_div(geographicMapInterface.getAllBinaryTiledLayer().getCellWidth())
+        rows = (layerInterface.getHeight()).java_div(geographicMapInterface.getAllBinaryTiledLayer().getCellHeight())
         if columns == 0
             columns = 1
         end

@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/category/CategoryLoaderInterface"
 require "org/allbinary/data/tree/category/CategoryModifierTree"
 
@@ -155,12 +156,14 @@ class CategoryLoader < CategoryModifierTree
         java_monitor.synchronize do
         begin
             if categoryNodeList != nil
-                (0...categoryNodeList.getLength()).each do |index|
+                index = 0
+                while index < categoryNodeList.getLength()
                     categoryNode = categoryNodeList.item(index)
                     if categoryNode != nil && categoryNode.getNodeName().compareTo(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME) == 0
                         categoryInterface = @categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
                         parentCategoryInterface.addChild(categoryInterface)
                     end
+                    index += 1
                 end
             end
             return parentCategoryInterface
@@ -191,12 +194,14 @@ class CategoryLoader < CategoryModifierTree
         java_monitor.synchronize do
         begin
             if categoryNodeList != nil
-                (0...categoryNodeList.getLength()).each do |index|
+                index = 0
+                while index < categoryNodeList.getLength()
                     categoryNode = categoryNodeList.item(index)
                     if categoryNode != nil && categoryNode.getNodeName().compareTo(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME) == 0
                         categoryPropertiesInterface = ::Org::Allbinary::Business::Category::Properties::CategoryProperties.new(categoryNode)
                         loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
                     end
+                    index += 1
                 end
             end
             return loadedCategoryInterface

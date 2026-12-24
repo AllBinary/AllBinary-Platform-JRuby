@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 require "org/allbinary/data/generator/IdGeneratorInterface"
 
@@ -68,7 +69,7 @@ class UniqueIdGenerator
         java_monitor.synchronize do
         begin
             idLong = @idGeneratorEntity.get(@name)
-            newValue = (idLong.to_i + 1).to_s
+            newValue = (((jw = (idLong.to_i + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)).to_s
             @idGeneratorEntity.update(@name, newValue)
             return idLong.to_s
         rescue StandardError => e

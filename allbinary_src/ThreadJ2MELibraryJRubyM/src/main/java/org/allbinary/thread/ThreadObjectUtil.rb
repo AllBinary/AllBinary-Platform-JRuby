@@ -3,6 +3,7 @@
 # package org.allbinary.thread
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module ThreadPackage
 

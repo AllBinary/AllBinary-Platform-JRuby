@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/StringWriter"
 # require "javax/xml/parsers/DocumentBuilderFactory"
 # require "javax/xml/transform/OutputKeys"
@@ -60,8 +61,11 @@ class XmlDocumentHelper
     # throws TransformerConfigurationException
     def createTransformer_j2(indent, ignoreDeclaration)
         booleanFactory = ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance()
-        transformerFactory = TransformerFactory.newInstance()
-        transformerFactory.setAttribute(@INDENT_NUMBER, indent)
+        transformerFactory = ::Org::Allbinary::DataPackage::Tree::Dom::XslHelper.getInstance().newTransformerFactory()
+        begin
+            transformerFactory.setAttribute(@INDENT_NUMBER, indent)
+        rescue ArgumentError => e
+        end
         transformer = transformerFactory.newTransformer()
         transformer.setOutputProperty(OutputKeys::ENCODING, ::Org::Allbinary::Logic::Java::Characters::CharacterSetData.getInstance().UTF_8)
         transformer.setOutputProperty(OutputKeys::OMIT_XML_DECLARATION, (ignoreDeclaration ? booleanFactory.YES : booleanFactory.NO))
@@ -110,7 +114,7 @@ class XmlDocumentHelper
             domSource = DOMSource.new(document)
             byteArrayOutputStream = ::JavaRuntime::Io::ByteArrayOutputStream.new()
             streamResult = StreamResult.new(byteArrayOutputStream)
-            copyTransformerFactory = TransformerFactory.newInstance()
+            copyTransformerFactory = ::Org::Allbinary::DataPackage::Tree::Dom::XslHelper.getInstance().newTransformerFactory()
             copyTransformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
             return byteArrayOutputStream.to_s
@@ -156,6 +160,7 @@ module ::JavaRuntime; module Io; autoload :Writer, "java/io/Writer" unless const
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Java; module Bool; autoload :BooleanFactory, "org/allbinary/logic/java/bool/BooleanFactory" unless const_defined?(:BooleanFactory, false); end; end; end; end; end
 module ::Org; module Allbinary; module Logic; module Java; module Characters; autoload :CharacterSetData, "org/allbinary/logic/java/characters/CharacterSetData" unless const_defined?(:CharacterSetData, false); end; end; end; end; end
+module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; autoload :XslHelper, "org/allbinary/data/tree/dom/XslHelper" unless const_defined?(:XslHelper, false); end; end; end; end; end
 module ::Org; module W3c; module Dom; autoload :Document, "org/w3c/dom/Document" unless const_defined?(:Document, false); end; end; end
 module ::Org; module Xml; module Sax; autoload :InputSource, "org/xml/sax/InputSource" unless const_defined?(:InputSource, false); end; end; end
 

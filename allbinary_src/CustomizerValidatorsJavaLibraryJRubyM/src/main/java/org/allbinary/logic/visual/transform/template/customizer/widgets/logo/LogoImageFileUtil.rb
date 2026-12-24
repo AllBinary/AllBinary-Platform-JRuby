@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Template; module Customizer; module Widgets; module Logo
 
@@ -42,7 +44,7 @@ class LogoImageFileUtil
         if !(@directory.create(@imageFileAbPath))
             raise StandardError.new("Unable to save file to non creatable directory")
         end
-        originalImageFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(@imageFileAbPath.to_s + @fileName)
+        originalImageFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile((@imageFileAbPath.to_s).java_text + (@fileName).java_text)
         originalImageFile.createNewFile()
         ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().write(::JavaRuntime::Io::ByteArrayInputStream.new(fileItem.get()), originalImageFile)
     end

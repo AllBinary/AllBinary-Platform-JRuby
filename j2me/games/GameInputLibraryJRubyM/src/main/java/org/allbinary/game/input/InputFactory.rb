@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input
 
@@ -42,8 +44,10 @@ class InputFactory
     def initialize()
         jfields_org_allbinary_game_input_InputFactory
         size = @inputIntegerArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @inputIntegerArray[index] = @NO_INPUT
+            index += 1
         end
     end
     
@@ -55,7 +59,7 @@ class InputFactory
 
     def getInstanceById(id)
         if id < 0
-            id = -id
+            id = ((((-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if id > @inputIntegerArray.length
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Warning id: ").appendint(id).to_s, self, @commonStrings.GET_INSTANCE)

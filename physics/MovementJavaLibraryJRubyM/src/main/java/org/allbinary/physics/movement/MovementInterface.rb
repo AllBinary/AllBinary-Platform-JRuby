@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.physics.movement
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Physics; module Movement
 

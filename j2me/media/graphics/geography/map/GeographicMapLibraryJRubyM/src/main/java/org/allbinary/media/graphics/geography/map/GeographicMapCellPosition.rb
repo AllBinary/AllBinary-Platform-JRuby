@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/CellPosition"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
@@ -35,7 +37,7 @@ class GeographicMapCellPosition < ::Org::Allbinary::Graphics::CellPosition
         y = self.getRow() * height
         pointFactory = ::Org::Allbinary::Graphics::PointFactory.getInstance()
         @point = pointFactory.createXY(x, y)
-        @midPoint = pointFactory.createXY(x + (width >> 1), y + (height >> 1))
+        @midPoint = pointFactory.createXY(((((x + ((width) >> ((1) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + ((height) >> ((1) & 31))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
     
 

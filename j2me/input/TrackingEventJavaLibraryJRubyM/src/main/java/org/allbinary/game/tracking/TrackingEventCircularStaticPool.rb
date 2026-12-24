@@ -15,6 +15,7 @@
 # package org.allbinary.game.tracking
 
 require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Tracking
 

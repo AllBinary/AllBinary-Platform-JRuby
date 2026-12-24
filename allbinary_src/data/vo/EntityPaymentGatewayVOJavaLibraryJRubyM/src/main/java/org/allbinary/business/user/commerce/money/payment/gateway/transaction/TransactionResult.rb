@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/user/commerce/money/payment/gateway/transaction/TransactionResultInterface"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment; module Gateway; module Transaction
@@ -113,7 +115,8 @@ class TransactionResult
         keyVector = self.getAllPossibleKeys()
         valueVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = keyVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             key = keyVector.get(i)
             if @keyValuePairs.containsKey(key)
                 valueVector.add(@keyValuePairs.get(key))
@@ -121,6 +124,7 @@ class TransactionResult
                 stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
                 valueVector.add(stringUtil.EMPTY_STRING)
             end
+            i += 1
         end
         return valueVector
     end

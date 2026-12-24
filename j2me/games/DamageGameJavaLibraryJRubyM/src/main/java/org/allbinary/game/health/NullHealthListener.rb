@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.health
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/health/HealthListenerInterface"
 
 module ::Org; module Allbinary; module Game; module Health

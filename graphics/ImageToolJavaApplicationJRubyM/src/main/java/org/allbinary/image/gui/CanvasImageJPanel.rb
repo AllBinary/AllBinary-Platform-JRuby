@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image.gui
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"
@@ -83,7 +85,7 @@ class CanvasImageJPanel < JPanel
                     widthReduction = (java_outer_self.widthReductionTextField.getText()).to_s
                     heightReduction = (java_outer_self.heightReductionTextField.getText()).to_s
                     if leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0
-                        canvasTrimUtil.process(java_outer_self.getImageProcessorInput(), -leftReduction, -topReduction, -widthReduction, -heightReduction, java_outer_self)
+                        canvasTrimUtil.process(java_outer_self.getImageProcessorInput(), ((((-leftReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-topReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-widthReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-heightReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), java_outer_self)
                     else
                         canvasExpandUtil.process(java_outer_self.getImageProcessorInput(), leftReduction, topReduction, java_outer_self)
                     end

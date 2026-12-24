@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image.io
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "javax/imageio/IIOImage"
 require "org/allbinary/logic/util/cache/CacheableInterface"

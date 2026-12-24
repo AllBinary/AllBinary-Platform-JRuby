@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
@@ -68,7 +69,7 @@ class DownGameKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handle
     # throws Exception
     def fireEvent(eventObject)
         index = @list.size()
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             begin
                 playerGameInput = @list.objectArray[index]
                 playerGameInput.onDownGameKeyEvent(eventObject)
@@ -105,7 +106,7 @@ class DownGameKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handle
             rescue StandardError => e
                 @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.TOSTRING, e)
             end
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return stringBuffer.to_s
     end

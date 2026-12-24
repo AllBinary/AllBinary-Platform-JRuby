@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai.scroller
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/ai/BasicAI"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai; module Scroller
@@ -49,7 +51,7 @@ class BasePatrolAI < ::Org::Allbinary::Game::Ai::BasicAI
     def updateTotalDistance()
         velocityInterfaceCompositeInterface = self.getOwnerLayerInterface()
         velocityProperties = velocityInterfaceCompositeInterface.getVelocityProperties()
-        @xTotalDistance += velocityProperties.getVelocityXBasicDecimalP().getScaled()
+        @xTotalDistance = ((((@xTotalDistance + velocityProperties.getVelocityXBasicDecimalP().getScaled()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :updateTotalDistance, 0
     

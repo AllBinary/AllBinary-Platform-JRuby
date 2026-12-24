@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.help
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/net/URL"
 # require "javax/help/HelpSet"
 
@@ -36,11 +38,13 @@ class JavaHelpSetNotifier
         url = helpSet.getHelpSetURL()
         size = @@vector.size()
         urlArray = @@vector.toArray()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             nextURL = urlArray[i]
             if (url.to_s <=> nextURL.to_s) == 0
                 isNotified = true
             end
+            i += 1
         end
         @@vector.add(url)
         return isNotified

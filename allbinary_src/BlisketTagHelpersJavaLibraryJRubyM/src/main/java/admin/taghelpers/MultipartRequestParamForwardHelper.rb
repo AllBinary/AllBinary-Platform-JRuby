@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Admin; module Taghelpers
@@ -68,7 +70,8 @@ class MultipartRequestParamForwardHelper
         hashMap = @requestMapInterface.getRequestHashMap()
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = @paramVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             key = @paramVector.get(index)
             value = hashMap.get(key)
             if index != 0
@@ -79,6 +82,7 @@ class MultipartRequestParamForwardHelper
             stringBuffer.append(key)
             stringBuffer.append(_EQUALS)
             stringBuffer.append(value)
+            index += 1
         end
         return stringBuffer.to_s
     end

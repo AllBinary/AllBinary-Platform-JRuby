@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Pathfinding
@@ -48,13 +49,17 @@ class PathFinder < GeographicPathFinderBase
         node = nil
         sizeX = @costArray.length
         sizeY = @costArray[0].length
-        (0...sizeX).each do |column|
-            (0...sizeY).each do |row|
+        column = 0
+        while column < sizeX
+            row = 0
+            while row < sizeY
                 geographicMapCellType = geographicMapInterface.getCellTypeAt(basicGeographicMapCellPositionFactory.getAt(column, row))
                 raceTrackGeographicMapCellType = geographicMapCellType
-                node = PathFindingNodeCost.new(::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt(column, row), PathFindingNodeCostInfo.new(((raceTrackGeographicMapCellType.getTravelCost()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), -1))
+                node = PathFindingNodeCost.new(::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt(column, row), PathFindingNodeCostInfo.new(((raceTrackGeographicMapCellType.getTravelCost()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }), -1))
                 @costArray[column][row] = node
+                row += 1
             end
+            column += 1
         end
     end
     java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
@@ -75,7 +80,7 @@ class PathFinder < GeographicPathFinderBase
     # throws Exception
     def searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
         if multipassState.step == 0
-            multipassState.step += 1
+            multipassState.step = ((((multipassState.step + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         elsif multipassState.step == 1
             self.searchStart(startPathFindingNodeList.get(0), endPathFindingNodeList.get(0), multipassState)
         elsif multipassState.step == 2
@@ -128,13 +133,17 @@ class PathFinder < GeographicPathFinderBase
         targetRow = target.getRow()
         sizeX = @costArray.length
         sizeY = @costArray[0].length
-        (0...sizeX).each do |column|
-            (0...sizeY).each do |row|
-                discoveryCalculation = ((@mathUtil.abs(column - targetColumn)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + @mathUtil.abs(row - targetRow)
+        column = 0
+        while column < sizeX
+            row = 0
+            while row < sizeY
+                discoveryCalculation = ((@mathUtil.abs(((((column - targetColumn) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }) + @mathUtil.abs(((((row - targetRow) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 node = @costArray[column][row]
                 node.pathFindingNodeCostInfoP.totalCostP = 0
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
+                row += 1
             end
+            column += 1
         end
         startNode = @costArray[start.getColumn()][start.getRow()]
         @openPriorityQueue.add(startNode)
@@ -143,7 +152,7 @@ class PathFinder < GeographicPathFinderBase
         allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         targetNode = @costArray[target.getColumn()][target.getRow()]
         current = nil
-        loop do
+        begin
             current = @openPriorityQueue.poll()
             @closedSet.add(current)
             if current.equals(targetNode)
@@ -152,15 +161,17 @@ class PathFinder < GeographicPathFinderBase
             neighbor = nil
             neighborInfo = nil
             calculatedCost = 0
-            (current.geographicMapCellPosition.getColumn() - 1...current.geographicMapCellPosition.getColumn() + 2).each do |column|
-                (current.geographicMapCellPosition.getRow() - 1...current.geographicMapCellPosition.getRow() + 2).each do |row|
+            column = current.geographicMapCellPosition.getColumn() - 1
+            while column < current.geographicMapCellPosition.getColumn() + 2
+                row = current.geographicMapCellPosition.getRow() - 1
+                while row < current.geographicMapCellPosition.getRow() + 2
                     if column > 0 && row > 0 && column < allBinaryTiledLayer.getColumns() && row < allBinaryTiledLayer.getRows() && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))
                         neighbor = @costArray[column][row]
                         if @closedSet.contains(neighbor)
-                            next
+                            row += 1; next
                         end
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
+                        calculatedCost = ((jw = (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                         if calculatedCost < neighborInfo.totalCostP || !(@openPriorityQueue.contains(neighbor))
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
@@ -171,10 +182,11 @@ class PathFinder < GeographicPathFinderBase
                             end
                         end
                     end
+                    row += 1
                 end
+                column += 1
             end
-            break unless !(@openPriorityQueue.isEmpty())
-        end
+        end while !(@openPriorityQueue.isEmpty())
         raise RuntimeError.new()
     end
     java_overload :findPath, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
@@ -190,17 +202,21 @@ class PathFinder < GeographicPathFinderBase
         targetRow = target.getRow()
         sizeX = @costArray.length
         sizeY = @costArray[0].length
-        (0...sizeX).each do |column|
-            (0...sizeY).each do |row|
-                discoveryCalculation = ((@mathUtil.abs(column - targetColumn)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + @mathUtil.abs(row - targetRow)
+        column = 0
+        while column < sizeX
+            row = 0
+            while row < sizeY
+                discoveryCalculation = ((@mathUtil.abs(((((column - targetColumn) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l }) + @mathUtil.abs(((((row - targetRow) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 node = @costArray[column][row]
                 node.pathFindingNodeCostInfoP.totalCostP = 0
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
+                row += 1
             end
+            column += 1
         end
         startNode = @costArray[start.getColumn()][start.getRow()]
         @openPriorityQueue.add(startNode)
-        multipassState.step += 1
+        multipassState.step = ((((multipassState.step + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :findPathStart, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(MultipassState)) end
     
@@ -213,7 +229,7 @@ class PathFinder < GeographicPathFinderBase
         targetNode = @costArray[target.getColumn()][target.getRow()]
         current = nil
         total = 0
-        loop do
+        begin
             current = @openPriorityQueue.poll()
             @closedSet.add(current)
             if current.equals(targetNode)
@@ -222,15 +238,17 @@ class PathFinder < GeographicPathFinderBase
             neighbor = nil
             neighborInfo = nil
             calculatedCost = 0
-            (current.geographicMapCellPosition.getColumn() - 1...current.geographicMapCellPosition.getColumn() + 2).each do |column|
-                (current.geographicMapCellPosition.getRow() - 1...current.geographicMapCellPosition.getRow() + 2).each do |row|
+            column = current.geographicMapCellPosition.getColumn() - 1
+            while column < current.geographicMapCellPosition.getColumn() + 2
+                row = current.geographicMapCellPosition.getRow() - 1
+                while row < current.geographicMapCellPosition.getRow() + 2
                     if column > 0 && row > 0 && column < allBinaryTiledLayer.getColumns() && row < allBinaryTiledLayer.getRows() && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))
                         neighbor = @costArray[column][row]
                         if @closedSet.contains(neighbor)
-                            next
+                            row += 1; next
                         end
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
+                        calculatedCost = ((jw = (neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                         if calculatedCost < neighborInfo.totalCostP || !(@openPriorityQueue.contains(neighbor))
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
@@ -241,14 +259,15 @@ class PathFinder < GeographicPathFinderBase
                             end
                         end
                     end
+                    row += 1
                 end
+                column += 1
             end
-            total += 1
+            total = ((((total + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if total > 10
                 return @basicArrayListUtil.getImmutableInstance()
             end
-            break unless !(@openPriorityQueue.isEmpty())
-        end
+        end while !(@openPriorityQueue.isEmpty())
         raise RuntimeError.new()
     end
     java_overload :findPathEnd, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(MultipassState)) end

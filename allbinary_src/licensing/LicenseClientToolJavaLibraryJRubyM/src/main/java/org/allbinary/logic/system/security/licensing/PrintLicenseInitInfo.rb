@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
 
@@ -21,7 +23,7 @@ class PrintLicenseInitInfo
     
 
     def initialize(options)
-        ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo::PATH + ::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH)
+        ::Org::Allbinary::Business::Init::LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo::PATH).java_text + (::Org::Allbinary::Globals::PATH_GLOBALS.getInstance().INIT_PATH).java_text)
     end
     
 
@@ -31,7 +33,7 @@ class PrintLicenseInitInfo
         if ::Org::Allbinary::Logic::Io::FilePackage::FileFactory.getInstance().isFile(licenseInitInfoUtil.getFilePath())
             return licenseInitInfoUtil.read()
         else
-            puts("No Licence File at: " + (licenseInitInfoUtil.getFilePath()).to_s)
+            puts("No Licence File at: " + (licenseInitInfoUtil.getFilePath()).java_text)
             return ::Org::Allbinary::Business::Init::LicenseInitInfo.new()
         end
     end
@@ -40,14 +42,16 @@ class PrintLicenseInitInfo
     def printInitInfo()
         begin
             licenseInitInfo = self.getLicenseInitInfo()
-            puts("License ID: " + (licenseInitInfo.getLicenseId()).to_s)
+            puts("License ID: " + (licenseInitInfo.getLicenseId()).java_text)
             list = licenseInitInfo.getServerList()
             size = list.size()
-            (0...size).each do |index|
-                puts("Lic Serv: " + (list.get(index)).to_s)
+            index = 0
+            while index < size
+                puts("Lic Serv: " + (list.get(index)).java_text)
+                index += 1
             end
         rescue StandardError => e
-            print("Error: " + (e).to_s)
+            print("Error: " + (e).java_text)
             puts(e.full_message)
         end
     end

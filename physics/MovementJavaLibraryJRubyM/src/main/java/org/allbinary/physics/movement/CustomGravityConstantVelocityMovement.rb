@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.physics.movement
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/physics/movement/BasicConstantVelocityMovement"
 
 module ::Org; module Allbinary; module Physics; module Movement
@@ -29,7 +31,7 @@ class CustomGravityConstantVelocityMovement < BasicConstantVelocityMovement
     
 
     def initialize(speedBasicDecimal, customGravity)
-        super(speedBasicDecimal, ::Org::Allbinary::Game::Physics::Velocity::VelocityProperties.new(((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), ((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })))
+        super(speedBasicDecimal, ::Org::Allbinary::Game::Physics::Velocity::VelocityProperties.new(((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }), ((speedBasicDecimal.getUnscaled()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })))
         jfields_org_allbinary_physics_movement_CustomGravityConstantVelocityMovement
         @customGravity = customGravity
     end

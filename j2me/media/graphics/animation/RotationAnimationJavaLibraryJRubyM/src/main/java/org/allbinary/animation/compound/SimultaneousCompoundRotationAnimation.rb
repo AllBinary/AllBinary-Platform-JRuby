@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.compound
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/RotationAnimation"
 
 module ::Org; module Allbinary; module Animation; module Compound
@@ -36,7 +38,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def setFrame(frameIndex)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].setFrame(frameIndex)
         end
     end
@@ -64,7 +66,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def previousFrame()
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].previousFrame()
         end
     end
@@ -74,7 +76,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
     # throws Exception
     def nextFrame()
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].nextFrame()
         end
     end
@@ -83,7 +85,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def previousRotation()
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].previousRotation()
         end
     end
@@ -92,7 +94,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def nextRotation()
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].nextRotation()
         end
     end
@@ -112,7 +114,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def paintXY(graphics, x, y)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].paintXY(graphics, x, y)
         end
     end
@@ -121,7 +123,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def paintThreedXYZ(graphics, x, y, z)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z)
         end
     end
@@ -130,7 +132,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def setFrameByDirection(direction)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].setFrameByDirection(direction)
         end
     end
@@ -139,7 +141,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def setFrameToAngle(angle)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].setFrameToAngle(angle)
         end
     end
@@ -154,7 +156,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def adjustFrame(angle)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].adjustFrame(angle)
         end
     end
@@ -182,7 +184,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
     # throws Exception
     def set(gl)
         index = @animationInterfaceArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             @animationInterfaceArray[index].set(gl)
         end
     end

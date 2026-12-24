@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/JspTagException"
@@ -113,17 +115,17 @@ class ModifyTag < HelperTag
                 if self.getCommand().compareTo(commonStrings.INSERT) == 0
                     output = self.insert()
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                        @pageContext.getOut().print(output + "<br />")
+                        @pageContext.getOut().print((output).java_text + "<br />")
                     end
                 elsif self.getCommand().compareTo(commonStrings.DELETE) == 0
                     output = self.delete()
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                        @pageContext.getOut().print(output + "<br />")
+                        @pageContext.getOut().print((output).java_text + "<br />")
                     end
                 elsif self.getCommand().compareTo(commonStrings.UPDATE) == 0
                     output = self.update()
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)
-                        @pageContext.getOut().print(output + "<br />")
+                        @pageContext.getOut().print((output).java_text + "<br />")
                     end
                 end
             end

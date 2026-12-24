@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math.permutations
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module MathPackage; module Permutations
 
@@ -38,21 +40,21 @@ class OrderedIntArrayPermutationUtil
 
     def getNext(data)
         length = data.length
-        i = length - 1
+        i = ((((length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while data[i - 1] >= data[i]
-            i = i - 1
+            i = ((((i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         j = length
         while data[j - 1] <= data[i - 1]
-            j = j - 1
+            j = ((((j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        self.swap(data, i - 1, j - 1)
-        i += 1
+        self.swap(data, ((((i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        i = ((((i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         j = length
         while i < j
-            self.swap(data, i - 1, j - 1)
-            i += 1
-            j -= 1
+            self.swap(data, ((((i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            i = ((((i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            j = ((((j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     
@@ -67,8 +69,10 @@ class OrderedIntArrayPermutationUtil
     def factorial(dataLength)
         temp = 1
         if dataLength > 1
-            (1..dataLength).each do |i|
-                temp *= i
+            i = 1
+            while i <= dataLength
+                temp = ((jw = (temp * i)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
+                i = ((((i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         return temp
@@ -77,25 +81,29 @@ class OrderedIntArrayPermutationUtil
 
     def generate(data, visitor)
         iterations = self.factorial(data.length)
-        print(@TOTAL_ITERATIONS_TABLE)
-        puts(iterations)
-        (0...iterations - 1).each do |count|
+        print((@TOTAL_ITERATIONS_TABLE).java_text)
+        puts((iterations).to_s)
+        count = 0
+        while count < ((jw = (iterations - 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
             self.getNext(data)
             visitor.visit(self)
+            count += 1
         end
-        puts(@FINISHED)
+        puts((@FINISHED).java_text)
     end
     
 
     def self.main(args)
         _TOTAL = 3
         data = (Array.new(_TOTAL, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
-        (0..._TOTAL).each do |i|
+        i = 0
+        while i < _TOTAL
             data[i] = i
+            i += 1
         end
         permutationVisitor = IntPermutationVisitor.new(data)
         _ORIGINAL_DATA_LABEL = "Original Data: "
-        print(_ORIGINAL_DATA_LABEL)
+        print((_ORIGINAL_DATA_LABEL).java_text)
         permutationVisitor.print(data, ::Org::Allbinary::Logic::StringPackage::StringMaker.new())
         OrderedIntArrayPermutationUtil.getInstance().generate(data, permutationVisitor)
     end

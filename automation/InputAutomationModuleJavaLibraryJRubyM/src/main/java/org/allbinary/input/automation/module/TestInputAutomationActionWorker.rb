@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 require "org/allbinary/input/automation/module/AbstractInputAutomationWorker"
 
@@ -51,12 +53,14 @@ class TestInputAutomationActionWorker < AbstractInputAutomationWorker
         set = hashtable.keySet()
         inputTypeNameArray = set.toArray()
         size = inputTypeNameArray.length
-        (0...size).each do |index|
+        index = 0
+        while index < size
             inputTypeNameString = inputTypeNameArray[index]
             robot = hashtable.get(inputTypeNameString)
             if @sleep > 0
                 sleep((@sleep) / 1000.0)
             end
+            index += 1
         end
     end
     java_overload :process, 0

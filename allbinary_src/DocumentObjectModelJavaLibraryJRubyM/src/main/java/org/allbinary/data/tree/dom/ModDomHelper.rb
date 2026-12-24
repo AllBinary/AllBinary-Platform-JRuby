@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tree.dom
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom
@@ -89,7 +91,8 @@ class ModDomHelper
         keySet = hashMap.keySet()
         keyArray = keySet.toArray()
         size = keyArray.length
-        (0...size).each do |i|
+        i = 0
+        while i < size
             objectKey = keyArray[i]
             name = objectKey
             anyType = hashMap.get(objectKey)
@@ -102,8 +105,9 @@ class ModDomHelper
             elsif anyType.is_a?(::JavaRuntime::Util::HashMap)
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, hashMap))
             else
-                raise StandardError.new("HashMap value is the wrong instance and is: " + (::Org::Allbinary::Logic::Java::AnyType::Clazz::ClassUtil.viewAll(anyType, ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)).to_s)
+                raise StandardError.new("HashMap value is the wrong instance and is: " + (::Org::Allbinary::Logic::Java::AnyType::Clazz::ClassUtil.viewAll(anyType, ::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)).java_text)
             end
+            i += 1
         end
         return node
     end
@@ -114,9 +118,11 @@ class ModDomHelper
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         node = document.createElement(rootNodeName)
         size = valueVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             value = stringUtil.getNonNull(valueVector.get(i))
             node.appendChild(ModDomHelper.createNameValueNodes(document, duplicateNodeName, value))
+            i += 1
         end
         return node
     end
@@ -144,9 +150,11 @@ class ModDomHelper
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         node = document.createElement(rootNodeName)
         size = valueVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             value = stringUtil.getNonNull(valueVector.get(index))
             node.appendChild(ModDomHelper.createNameValueIndexNodes(document, duplicateNodeName, index, value))
+            index += 1
         end
         return node
     end
@@ -175,11 +183,13 @@ class ModDomHelper
         keySet = hashMap.keySet()
         keyArray = keySet.toArray()
         size = keyArray.length
-        (0...size).each do |i|
+        i = 0
+        while i < size
             name = keyArray[i]
             anyType = hashMap.get(name)
             value = stringUtil.getNonNull(anyType)
             node.appendChild(ModDomHelper.createTextNode(document, name, value))
+            i += 1
         end
         return node
     end

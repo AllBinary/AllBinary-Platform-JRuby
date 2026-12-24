@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.os.android
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os; module Android
 
@@ -49,7 +51,7 @@ class AndroidOperatingSystemFactory
                 if ::Org::Allbinary::Logic::System::Os::OperatingSystems.getInstance().isUnknownSpecificOSAllowed()
                     _GenericOperatingSystem = AndroidOS.new()
                 else
-                    raise StandardError.new("Specific Android OS Not Supported: " + osName)
+                    raise StandardError.new("Specific Android OS Not Supported: " + (osName).java_text)
                 end
             end
             return _GenericOperatingSystem

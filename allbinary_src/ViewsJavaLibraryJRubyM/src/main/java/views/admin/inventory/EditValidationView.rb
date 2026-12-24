@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.inventory
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/admin/inventory/InventoryItemView"
 
@@ -56,7 +58,7 @@ class EditValidationView < InventoryItemView
         if @itemInterface == nil
             return false
         end
-        downloadable = Integer(@itemInterface.getDownloads())
+        downloadable = Integer(@itemInterface.getDownloads(), 10)
         if downloadable != 0
             downloadItemsEntity = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::Downloads::DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
             @downloadableItemVector = downloadItemsEntity.getForItem(@itemInterface.getId())

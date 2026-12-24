@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info
 
@@ -43,7 +45,7 @@ class TransformInfoPropertiesFactory
         attrNode = attributes.getNamedItem(transformInfoData.NAME)
         name = attrNode.getValue()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).to_s + " View Name: " + name, self, "toTransformInfoPropertiesHashMap()")
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().NEXT).java_text + " View Name: " + (name).java_text, self, "toTransformInfoPropertiesHashMap()")
         end
         labelNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList)
         label = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodesValue(labelNode)

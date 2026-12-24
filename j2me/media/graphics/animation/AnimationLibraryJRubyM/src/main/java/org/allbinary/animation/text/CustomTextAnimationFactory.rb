@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.text
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/AnimationInterfaceFactoryInterface"
 
 module ::Org; module Allbinary; module Animation; module Text
@@ -48,7 +50,7 @@ class CustomTextAnimationFactory
         jfields_org_allbinary_animation_text_CustomTextAnimationFactory
         @scaleProperties = ::Org::Allbinary::Media::ScaleProperties.new()
         @text = text
-        @scaleProperties.scaleHeight = fontSize - (fontSize / 4)
+        @scaleProperties.scaleHeight = ((((fontSize - ((fontSize).java_div(4))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @initScaleHeight = @scaleProperties.scaleHeight
         @animationBehaviorFactory = animationBehaviorFactory
         @font = ::Javax::Microedition::Lcdui::Font.getFont(::Javax::Microedition::Lcdui::Font::FACE_SYSTEM, ::Javax::Microedition::Lcdui::Font::STYLE_PLAIN, @initScaleHeight)

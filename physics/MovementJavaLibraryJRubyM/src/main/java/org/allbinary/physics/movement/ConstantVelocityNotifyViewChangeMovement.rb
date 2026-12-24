@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.physics.movement
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/physics/movement/Movement"
 
 module ::Org; module Allbinary; module Physics; module Movement
@@ -47,9 +49,9 @@ class ConstantVelocityNotifyViewChangeMovement < Movement
 
     def moveOutsideRadius(layer, radius, angle, otherAngle)
         scaleFactorValue = @speedBasicDecimal.getScaledFactorValue()
-        xVector = (((@axisMathVectorUtil.calculateX(radius, angle) / scaleFactorValue)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        yVector = (((@axisMathVectorUtil.calculateY(radius, angle) / scaleFactorValue)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
-        zVector = (((@axisMathVectorUtil.calculateZ(radius, otherAngle) / scaleFactorValue)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        xVector = ((((@axisMathVectorUtil.calculateX(radius, angle)).java_div(scaleFactorValue))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        yVector = ((((@axisMathVectorUtil.calculateY(radius, angle)).java_div(scaleFactorValue))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
+        zVector = ((((@axisMathVectorUtil.calculateZ(radius, otherAngle)).java_div(scaleFactorValue))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         layer.moveDXYZ(xVector, yVector, zVector)
     end
     java_overload :moveOutsideRadius, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module MathPackage
 
@@ -21,7 +23,7 @@ class AngleIncrementInfoFactory
     attr_accessor :angleIncrementInfo
 
     def jfields_org_allbinary_math_AngleIncrementInfoFactory
-        @angleIncrementInfo = Array.new(((AngleFactory.getInstance().TOTAL_ANGLE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }), nil)
+        @angleIncrementInfo = Array.new(AngleFactory.getInstance().TOTAL_ANGLE, nil)
     end
 
     def initialize
@@ -35,7 +37,7 @@ class AngleIncrementInfoFactory
     
 
     def getAt(angleIncrement)
-        halfAngleIncrement = (angleIncrement >> 1)
+        halfAngleIncrement = ((angleIncrement) >> ((1) & 31))
         angleIncrementInfo = nil
         angleIncrementInfoCanBeNull = @angleIncrementInfo[halfAngleIncrement]
         if angleIncrementInfoCanBeNull == nil

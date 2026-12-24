@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package min3d.core
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Min3d; module Core
 

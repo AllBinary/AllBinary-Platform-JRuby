@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/io/IOException"
 
@@ -43,10 +45,12 @@ class CanvasTrimUtil
         subBufferedImageArray = Array.new(bufferedImageArray.length, nil)
         size = bufferedImageArray.length
         bufferedImage = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             bufferedImage = bufferedImageArray[index]
             subBufferedImageArray[index] = bufferedImage.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, bufferedImage.getWidth() - cutCanvasFromLeftReduction - cutCanvasFromRightReduction, bufferedImage.getHeight() - cutCanvasFromTopReduction - cutCanvasFromBottomReduction)
             visitor.visit(subBufferedImageArray[index], @stringUtil.EMPTY_STRING, index)
+            index += 1
         end
     end
 

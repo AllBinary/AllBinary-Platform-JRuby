@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.gui.dialog
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/EventQueue"
 # require "java/awt/Frame"
 # require "java/awt/event/ActionEvent"

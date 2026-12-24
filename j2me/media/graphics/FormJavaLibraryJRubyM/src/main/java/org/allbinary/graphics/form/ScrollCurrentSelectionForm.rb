@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/form/ScrollSelectionForm"
 
@@ -72,7 +74,7 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
     
 
     def processTempHorizontalForm()
-        @dx = @x - 30 + (@rectangle.getWidth() >> 1)
+        @dx = ((((@x - 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + (@rectangle.getWidth() >> 1)
         @dy = @y
     end
     java_overload :processTempHorizontalForm, 0
@@ -82,11 +84,13 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
         size = self.size()
         totalWidth = 0
         item = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item = self.get(index)
-            totalWidth += item.getMinimumWidth() + @border
+            totalWidth = ((((totalWidth + item.getMinimumWidth() + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
-        @dx = @x + (@rectangle.getWidth() >> 1) - (totalWidth >> 1)
+        @dx = @x + (@rectangle.getWidth() >> 1) - ((totalWidth) >> ((1) & 31))
         @dy = @y + (@rectangle.getHeight() >> 1)
         if @moveForSmallScreen
             maxTitleHeight = 175
@@ -102,16 +106,18 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
         totalHeight = 0
         size = self.size()
         item2 = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             item2 = self.get(index)
             if @maxWidth < item2.getMinimumWidth()
                 @maxWidth = item2.getMinimumWidth()
             end
-            totalHeight += item2.getMinimumHeight() + @border
+            totalHeight = ((((totalHeight + item2.getMinimumHeight() + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            index += 1
         end
-        @dx = ((@rectangle.getWidth() - @maxWidth) / 2)
+        @dx = (((@rectangle.getWidth() - @maxWidth)).java_div(2))
         if self.size() > 0
-            @dy = @y + ((@rectangle.getHeight() - totalHeight) / 2)
+            @dy = @y + (((@rectangle.getHeight() - totalHeight)).java_div(2))
             if @moveForSmallScreen
                 maxTitleHeight = 175
                 if @dy < maxTitleHeight
@@ -138,7 +144,7 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
     
 
     def getXVerticalForm(index, item, dx, dy)
-        return self.getDiffX(item) + @halfBorder
+        return ((((self.getDiffX(item) + @halfBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getXVerticalForm, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
@@ -170,15 +176,16 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
             size = self.size()
             formTypeFactory = FormTypeFactory.getInstance()
             item = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 item = self.get(index)
                 diffX = @preItemIndexDx.getDx(index, item, @dx, @dy)
                 if index == self.getSelectedIndex()
-                    delta = self.paintItem(graphics, index, item, deltaX + diffX, deltaY)
-                    @paintable.paint(graphics, index, deltaX + diffX, deltaY)
+                    delta = self.paintItem(graphics, index, item, ((((deltaX + diffX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
+                    @paintable.paint(graphics, index, ((((deltaX + diffX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
                 else
-                    delta = self.paintUnselectedItem(graphics, index, item, deltaX + diffX, deltaY)
-                    @paintable.paint(graphics, index, deltaX + diffX, deltaY)
+                    delta = self.paintUnselectedItem(graphics, index, item, ((((deltaX + diffX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
+                    @paintable.paint(graphics, index, ((((deltaX + diffX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), deltaY)
                 end
                 if @formType == formTypeFactory.TEMP_HORIZONTAL_FORM
                 elsif @formType == formTypeFactory.HORIZONTAL_FORM
@@ -188,6 +195,7 @@ class ScrollCurrentSelectionForm < ScrollSelectionForm
                 else
                     raise StandardError.new(formTypeFactory.UNK)
                 end
+                index += 1
             end
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @canvasStrings.PAINT, e)

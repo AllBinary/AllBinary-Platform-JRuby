@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary
 
@@ -48,7 +50,7 @@ class DisposalUtil
 
     def disposeResource(resource)
         if !(resource.isDisposed())
-            puts(@commonStrings.CLOSE)
+            puts((@commonStrings.CLOSE).java_text)
             resource.dispose()
         end
     end

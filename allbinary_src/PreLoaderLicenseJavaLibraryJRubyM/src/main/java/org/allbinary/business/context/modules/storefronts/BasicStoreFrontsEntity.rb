@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.context.modules.storefronts
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/init/InitSql"
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefronts
@@ -41,10 +43,10 @@ class BasicStoreFrontsEntity < ::Org::Allbinary::Business::Init::InitSql
         keysAndValues.put(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, name)
         storeHashMap = BasicStoreFrontsEntity.superclass.java_super_method(:getRow, 1).bind(self).call(keysAndValues)
         if storeHashMap == nil
-            raise StandardError.new("No Such Store: " + name)
+            raise StandardError.new("No Such Store: " + (name).java_text)
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
-            @logUtil.putF("StoreFront: " + storeHashMap.to_s, self, "getStore()")
+            @logUtil.putF("StoreFront: " + (storeHashMap.to_s).java_text, self, "getStore()")
         end
         return BasicStoreFront.new(storeHashMap)
     end

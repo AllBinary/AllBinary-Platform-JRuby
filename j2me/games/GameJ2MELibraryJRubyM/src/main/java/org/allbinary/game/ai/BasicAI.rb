@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/ai/ArtificialIntelligence"
 require "org/allbinary/game/input/GameKeyEventSourceInterface"
 

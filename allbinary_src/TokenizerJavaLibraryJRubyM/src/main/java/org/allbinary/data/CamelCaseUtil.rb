@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage
 
@@ -43,10 +45,12 @@ class CamelCaseUtil
         tokenizer.getTokensFromString(string, list)
         size = list.size()
         word = nil
-        (0...size).each do |i|
+        i = 0
+        while i < size
             word = list.get(i)
             word = (stringValidationUtil.isEmpty(word) ? word : ::Org::Allbinary::Logic::StringPackage::StringMaker.new().appendchar((word[0]).upcase).append(word[1..].downcase).to_s)
             stringBuilder.append(word)
+            i += 1
         end
         return stringBuilder.to_s
     end

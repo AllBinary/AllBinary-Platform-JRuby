@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.commerce.money.payment.types
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment; module Types
 
@@ -48,13 +50,15 @@ class BasicPaymentTypeUtil
     # throws Exception
     def get(paymentTypeString)
         size = @paymentTypeVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             paymentType = @paymentTypeVector.get(i)
             if paymentType.getName().compareTo(paymentTypeString) == 0
                 return paymentType
             end
+            i += 1
         end
-        raise StandardError.new("Unknown PaymentType: " + paymentTypeString)
+        raise StandardError.new("Unknown PaymentType: " + (paymentTypeString).java_text)
     end
     
 
@@ -66,11 +70,13 @@ class BasicPaymentTypeUtil
     def difference(a_PaymentTypeVector)
         diff = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = @paymentTypeVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             paymentType = @paymentTypeVector.get(i)
             if !(a_PaymentTypeVector.contains(paymentType))
                 diff.add(paymentType)
             end
+            i += 1
         end
         return diff
     end

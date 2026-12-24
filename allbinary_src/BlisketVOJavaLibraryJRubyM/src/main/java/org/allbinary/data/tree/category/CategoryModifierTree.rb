@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/category/CategoryModifierTreeInterface"
 require "org/allbinary/data/tree/category/CategoryPrivateTree"
 
@@ -49,7 +50,7 @@ class CategoryModifierTree < CategoryPrivateTree
             end
             if parentCategoryInterface.isValid()
                 parentCategoryInterface.addChild(newChildCategoryInterface)
-                directoryToBeCreatedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(newChildCategoryInterface.getRootFilePath().to_s + newChildCategoryInterface.getPath().to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+                directoryToBeCreatedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((newChildCategoryInterface.getRootFilePath().to_s).java_text + (newChildCategoryInterface.getPath().to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
                 @directory.create(directoryToBeCreatedAbPath)
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().CATEGORY)
                     @logUtil.putF("Saving", self, "insert()")
@@ -74,7 +75,7 @@ class CategoryModifierTree < CategoryPrivateTree
         begin
             if parentCategoryInterface.isValid()
                 parentCategoryInterface.addChild(existingChildCategoryInterface)
-                directoryToBeDeletedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(existingChildCategoryInterface.getRootFilePath().to_s + existingChildCategoryInterface.getPath().to_s, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
+                directoryToBeDeletedAbPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new((existingChildCategoryInterface.getRootFilePath().to_s).java_text + (existingChildCategoryInterface.getPath().to_s).java_text, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
                 self.delete(existingChildCategoryInterface)
                 parentCategoryInterface.removeChild(existingChildCategoryInterface)
                 self.save(parentCategoryInterface)

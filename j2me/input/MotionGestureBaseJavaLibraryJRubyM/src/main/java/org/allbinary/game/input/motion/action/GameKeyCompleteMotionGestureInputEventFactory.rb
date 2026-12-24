@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input.motion.action
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Motion; module Action
 
@@ -42,9 +44,11 @@ class GameKeyCompleteMotionGestureInputEventFactory
 
     def updateAll()
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).appendint(@eventList.size()).to_s, self, "updateAll")
-        (@eventList.size() - 1).step(0, -(1)) do |index|
+        index = ((((@eventList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             gameKeyCompleteMotionGestureInputEvent = @eventList.objectArray[index]
             gameKeyCompleteMotionGestureInputEvent.update()
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
 

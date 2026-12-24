@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -32,11 +34,13 @@ class ImageToRotationImageArrayUtil
     # throws Exception
     def generate(image, angleIncrement, totalAngle)
         imageRotationUtil = ImageRotationUtil.getInstance()
-        totalFrames = totalAngle / angleIncrement
+        totalFrames = (totalAngle).java_idiv(angleIncrement)
         imageArray = Array.new(totalFrames, nil)
         imageArray[0] = image
-        (1...totalFrames).each do |index|
-            imageArray[index] = imageRotationUtil.createRotatedImage(image, index * angleIncrement)
+        index = 1
+        while index < totalFrames
+            imageArray[index] = imageRotationUtil.createRotatedImage(image, ((((index * angleIncrement) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            index += 1
         end
         return imageArray
     end

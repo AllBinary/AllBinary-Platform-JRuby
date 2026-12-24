@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "javax/microedition/lcdui/Canvas"
 require "org/allbinary/graphics/displayable/command/MyCommandInterface"
 require "org/allbinary/graphics/displayable/DisplayableInterface"
@@ -115,8 +116,10 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
     def removeAllCommands()
         java_monitor.synchronize do
         size = @commandStack.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             MyCanvas.superclass.java_super_method(:removeCommand, 1).bind(self).call(@commandStack.pop())
+            index += 1
         end
         end
     end

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.loader
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/loader/NativeLibraryHelperWrapper"
 
 module ::Org; module Allbinary; module Logic; module System; module Loader

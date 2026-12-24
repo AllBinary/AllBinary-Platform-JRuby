@@ -14,14 +14,17 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.os
 
+require "java/lang/Object"
+require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module System; module Os
 
-#ActualPlatform
 class SystemProperties
-    attr_accessor :OS_NAME, :OS_ARCH, :OS_VERSION, :USER_HOME
+    attr_accessor :commonStrings, :OS_NAME, :OS_ARCH, :OS_VERSION, :USER_HOME
 
     def jfields_org_allbinary_logic_system_os_SystemProperties
+        @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @OS_NAME = "os.name"
         @OS_ARCH = "os.arch"
         @OS_VERSION = "os.version"
@@ -57,6 +60,71 @@ class SystemProperties
     def getUserHomePath()
         return ::JavaRuntime::Lang::System.getProperty(@USER_HOME)
     end
+    
+
+    def getJavaHome()
+        begin
+            return ::JavaRuntime::Lang::System.getProperty("java.java.home")
+        rescue StandardError => e
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "getJavaHome()", e)
+            return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().NULL_STRING
+        end
+    end
+    
+
+    def getTempDir()
+        begin
+            return ::JavaRuntime::Lang::System.getProperty("java.io.tmpdir")
+        rescue StandardError => e
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "getTempDir()", e)
+            return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().NULL_STRING
+        end
+    end
+    
+
+    def getLibraryPath()
+        begin
+            return ::JavaRuntime::Lang::System.getProperty("java.library.path")
+        rescue StandardError => e
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "getLibraryPath()", e)
+            return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().NULL_STRING
+        end
+    end
+    
+
+    def getClassPath()
+        begin
+            return ::JavaRuntime::Lang::System.getProperty("java.class.path")
+        rescue StandardError => e
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "getClassPath()", e)
+            return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().NULL_STRING
+        end
+    end
+    
+
+    def getUserHome()
+        begin
+            return ::JavaRuntime::Lang::System.getProperty("user.home")
+        rescue StandardError => e
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "getUserHome()", e)
+            return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().NULL_STRING
+        end
+    end
+    
+
+    def getUserDir()
+        begin
+            return ::JavaRuntime::Lang::System.getProperty("user.dir")
+        rescue StandardError => e
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(@commonStrings.EXCEPTION, self, "getUserDir()", e)
+            return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().NULL_STRING
+        end
+    end
+    
+
+    def printUsage(anyType)
+        puts((::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Usage: java -cp ").append(self.getClassPath()).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).append(anyType.class.java_name).to_s).java_text)
+    end
 
     def self.instance()
         SystemProperties.java_static_fields unless @java_static_fields_started
@@ -89,6 +157,11 @@ class SystemProperties
     end
 end
 
+module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :PreLogUtil, "org/allbinary/logic/communication/log/PreLogUtil" unless const_defined?(:PreLogUtil, false); end; end; end; end; end
+module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end
+module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end
+module ::Org; module Allbinary; module StringPackage; autoload :CommonSeps, "org/allbinary/string/CommonSeps" unless const_defined?(:CommonSeps, false); end; end; end
+module ::Org; module Allbinary; module StringPackage; autoload :CommonStrings, "org/allbinary/string/CommonStrings" unless const_defined?(:CommonStrings, false); end; end; end
 require "java/lang/System"
 
 begin

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.input.motion.button
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Button
 
@@ -36,8 +38,10 @@ class CancelTouchButtonInputFactory
     def initialize()
         jfields_org_allbinary_input_motion_button_CancelTouchButtonInputFactory
         basicTouchInputFactory = BasicTouchInputFactory.getInstance()
-        (@cancelInputArray.length - 1).step(0, -(1)) do |index|
+        index = ((((@cancelInputArray.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             @cancelInputArray[index] = basicTouchInputFactory.NONE
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         @cancelInputArray[basicTouchInputFactory.UP.getId()] = basicTouchInputFactory.DOWN
         @cancelInputArray[basicTouchInputFactory.DOWN.getId()] = basicTouchInputFactory.UP

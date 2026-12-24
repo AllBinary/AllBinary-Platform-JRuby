@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
 
@@ -28,13 +30,13 @@ class AnimationFrameToImageUtil
 
     # throws Exception
     def getInstanceTranslate(width, height, animationInterface)
-        image = GameFeatureImageCacheFactory.getInstance().get(@@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance.class.java_name, ((width * 3) >> 1), ((height * 3) >> 1))
+        image = GameFeatureImageCacheFactory.getInstance().get(@@jfields_org_allbinary_image_AnimationFrameToImageUtil_instance.class.java_name, (((((((width * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((1) & 31)), (((((((height * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((1) & 31)))
         graphics = image.getGraphics()
-        tranlateX = (width >> 2)
-        tranlateY = (height >> 2)
+        tranlateX = ((width) >> ((2) & 31))
+        tranlateY = ((height) >> ((2) & 31))
         graphics.translate(tranlateX, tranlateY)
         animationInterface.paintXY(graphics, 0, 0)
-        graphics.translate(-tranlateX, -tranlateY)
+        graphics.translate(((((-tranlateX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-tranlateY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         return image
     end
     

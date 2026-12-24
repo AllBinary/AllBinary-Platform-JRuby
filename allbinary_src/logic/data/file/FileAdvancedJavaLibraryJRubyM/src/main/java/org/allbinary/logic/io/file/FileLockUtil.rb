@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/nio/channels/FileChannel"
 # require "java/nio/channels/FileLock"
 
@@ -41,16 +43,18 @@ class FileLockUtil
     def getAll(vector, isReturnOnFailure)
         fileLockVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             file = vector.get(index)
             fileLock = self.getLock(file)
             if fileLock != nil
-                @logUtil.putF("File Lock Obtained: " + (file.getAbsolutePath()).to_s, self, "getAll")
+                @logUtil.putF("File Lock Obtained: " + (file.getAbsolutePath()).java_text, self, "getAll")
                 fileLockVector.add(fileLock)
             elsif isReturnOnFailure
                 @logUtil.putF("Total Locks Obtained: " + (fileLockVector.size()).to_s, self, "getAll")
                 return fileLockVector
             end
+            index += 1
         end
         @logUtil.putF("Total Locks Obtained: " + (fileLockVector.size()).to_s, self, "getAll")
         return fileLockVector

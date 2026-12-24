@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
 
@@ -32,8 +34,10 @@ class ChoiceGroupImageUtil
         if features.isDefault(::Org::Allbinary::Graphics::Opengles::OpenGLFeatureFactory.getInstance().OPENGL)
             preResourceImageUtil = PreResourceImageUtil.getInstance()
             size = imageArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 imageArray[index] = preResourceImageUtil.encapsulate(imageArray[index])
+                index += 1
             end
             choiceGroupFactory.init(imageArray)
         end
@@ -47,8 +51,10 @@ class ChoiceGroupImageUtil
         if features.isDefault(::Org::Allbinary::Graphics::Opengles::OpenGLFeatureFactory.getInstance().OPENGL)
             preResourceImageUtil = PreResourceImageUtil.getInstance()
             size = imageArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 preResourceImageUtil.updateGL(gl, imageArray[index])
+                index += 1
             end
         end
         choiceGroupFactory.init(imageArray)
@@ -62,8 +68,10 @@ class ChoiceGroupImageUtil
         if features.isDefault(::Org::Allbinary::Graphics::Opengles::OpenGLFeatureFactory.getInstance().OPENGL)
             preResourceImageUtil = PreResourceImageUtil.getInstance()
             size = imageArray.length
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 preResourceImageUtil.update(graphics, imageArray[index])
+                index += 1
             end
         end
         choiceGroupFactory.init(imageArray)

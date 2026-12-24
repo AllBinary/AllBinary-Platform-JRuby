@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/paint/Paintable"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -40,12 +42,12 @@ class RTSLayerCompositePaintable < ::Org::Allbinary::Graphics::Paint::Paintable
 
     def update(rtsLayer)
         if rtsLayer.isUpgradeable()
-            self.setUpgradeCost(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@UPGRADE).appendint(((rtsLayer.getUpgradeCost()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s)
+            self.setUpgradeCost(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@UPGRADE).appendint(((rtsLayer.getUpgradeCost()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s)
         else
             self.setUpgradeCost(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         end
         if rtsLayer.isDowngradeable()
-            self.setDownGradeCost(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@DOWNGRADE).appendint(((rtsLayer.getDowngradeCost()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s)
+            self.setDownGradeCost(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@DOWNGRADE).appendint(((rtsLayer.getDowngradeCost()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s)
         else
             self.setDownGradeCost(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         end

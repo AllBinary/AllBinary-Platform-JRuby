@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.animation.vector
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/animation/Animation"
 require "org/allbinary/graphics/color/ColorCompositeInterface"
 
@@ -50,7 +52,7 @@ class RectangleAdjustedAnimation < ::Org::Allbinary::Animation::Animation
 
     def paintXY(graphics, x, y)
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
-        graphics.drawRect(x + @offsetX, y + @offsetY, @width, @height)
+        graphics.drawRect(((((x + @offsetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @offsetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @width, @height)
     end
     java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     

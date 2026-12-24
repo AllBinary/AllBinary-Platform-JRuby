@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/score/remote/RemoteHighScoresProcessorInterface"
 
 module ::Org; module Allbinary; module Game; module Score; module Remote

@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/media/image/capture/CapturedImageWorkerResultsListener"
 require "org/allbinary/logic/util/event/handler/BasicEventHandler"
 
@@ -101,8 +102,8 @@ class ImageComparisonWorker < ::Org::Allbinary::Logic::Util::Event::Handler::Bas
                 end
             end
             @bufferedImageVector.remove(0)
-            @index2 += 1
-            message = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Frame: ").appendint(@index2).append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).appendlong(((timeHelper.getElapsedTNT()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s
+            @index2 = ((((@index2 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            message = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Frame: ").appendint(@index2).append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).appendlong(((timeHelper.getElapsedTNT()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s
             @logUtil.putF(message, self, @commonStrings.RUN)
             self.setRunning(false)
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)

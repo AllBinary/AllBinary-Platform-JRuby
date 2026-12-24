@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/ColorModel"
 # require "java/awt/image/WritableRaster"
@@ -55,8 +57,10 @@ class ImageModifierUtil
         rx = 0
         gx = 0
         bx = 0
-        (0...width).each do |index|
-            (0...height).each do |index2|
+        index = 0
+        while index < width
+            index2 = 0
+            while index2 < height
                 colorModel = newBufferedImage.getColorModel()
                 dataElements = newBufferedImage.getRaster().getDataElements(index, index2, nil)
                 ax = colorModel.getAlpha(dataElements)
@@ -66,7 +70,9 @@ class ImageModifierUtil
                 if rx != 0 || gx != 0 || bx != 0
                     newBufferedImage.setRGB(index, index2, (((((ax) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((r) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((g) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (b))
                 end
+                index2 += 1
             end
+            index += 1
         end
     end
     
@@ -85,19 +91,23 @@ class ImageModifierUtil
         rx = 0
         gx = 0
         bx = 0
-        (0...width).each do |index|
-            (0...height).each do |index2|
+        index = 0
+        while index < width
+            index2 = 0
+            while index2 < height
                 colorModel = newBufferedImage.getColorModel()
                 dataElements = newBufferedImage.getRaster().getDataElements(index, index2, nil)
                 ax = colorModel.getAlpha(dataElements)
                 rx = colorModel.getRed(dataElements)
                 gx = colorModel.getGreen(dataElements)
                 bx = colorModel.getBlue(dataElements)
-                rx = (rx * r).to_i
-                gx = (gx * g).to_i
-                bx = (bx * b).to_i
+                rx = (rx * r).java_d2i
+                gx = (gx * g).java_d2i
+                bx = (bx * b).java_d2i
                 newBufferedImage.setRGB(index, index2, (((((ax) << ((24) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((rx) << ((16) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (((((gx) << ((8) & 31)) + 0x80000000) % 0x100000000 - 0x80000000)) | (bx))
+                index2 += 1
             end
+            index += 1
         end
     end
     
@@ -108,12 +118,16 @@ class ImageModifierUtil
         width = image.getWidth()
         height = image.getHeight()
         raster = newBufferedImage.getAlphaRaster()
-        (0...width).each do |index|
-            (0...height).each do |index2|
+        index = 0
+        while index < width
+            index2 = 0
+            while index2 < height
                 raster.getPixel(index, index2, @colorArray)
                 @colorArray[0] = alpha & @colorArray[0]
                 raster.setPixel(index, index2, @colorArray)
+                index2 += 1
             end
+            index += 1
         end
     end
     
@@ -123,11 +137,13 @@ class ImageModifierUtil
             newImageArray = Array.new(originalImageArray.length, nil)
             size = newImageArray.length
             originalImage = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 originalImage = originalImageArray[index]
                 image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
                 image.getGraphics().drawImage(originalImage, 0, 0, ::Org::Allbinary::Graphics::Anchor::TOP_LEFT)
                 newImageArray[index] = image
+                index += 1
             end
             return newImageArray
         rescue StandardError => e

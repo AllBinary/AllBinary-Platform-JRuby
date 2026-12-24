@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/communication/sql/AbSqlBean"
 require "org/allbinary/data/tables/user/UserEntityInterface"
 
@@ -75,11 +77,13 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         keysAndValues.put(::Org::Allbinary::Business::User::UserData::PERMISSIONS, storeFrontInterface.getName())
         usersHashMapVector = UserEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
         size = usersHashMapVector.size()
-        (0...size).each do |i|
+        i = 0
+        while i < size
             userHashMap = usersHashMapVector.get(i)
             if userHashMap != nil
                 usersVector.add(::Org::Allbinary::Business::User::Modules::User.new(userHashMap))
             end
+            i += 1
         end
         return usersVector
     end
@@ -100,11 +104,13 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         keysAndValues.put(::Org::Allbinary::Business::User::Role::UserRoleData::NAME.to_s, userRole.to_s)
         usersHashMapVector = UserEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
         size = usersHashMapVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             userHashMap = usersHashMapVector.get(index)
             if userHashMap != nil
                 usersVector.add(::Org::Allbinary::Business::User::Modules::User.new(userHashMap))
             end
+            index += 1
         end
         return usersVector
     end
@@ -118,11 +124,13 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         keysAndValues.put(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, storeFrontInterface.getName())
         usersHashMapVector = UserEntity.superclass.java_super_method(:getRows, 1).bind(self).call(keysAndValues)
         size = usersHashMapVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             userHashMap = usersHashMapVector.get(index)
             if userHashMap != nil
                 usersVector.add(::Org::Allbinary::Business::User::Modules::User.new(userHashMap))
             end
+            index += 1
         end
         return usersVector
     end
@@ -167,7 +175,7 @@ class UserEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
                 isUserNameAndPasswordCorrect = (result <=> ::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt.new(encryption.to_i).encrypt(password))
             else
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
-                    @logUtil.putF("Command Success but login failed for user: " + userName + " because user did not exist", self, "login")
+                    @logUtil.putF("Command Success but login failed for user: " + (userName).java_text + " because user did not exist", self, "login")
                 end
                 return ::Org::Allbinary::Globals::GLOBALS2::LOGINFAILED
             end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.servlet
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 
 module ::Org; module Allbinary; module Servlet

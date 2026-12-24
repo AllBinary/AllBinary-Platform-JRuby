@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ag; module Ai
 
@@ -21,7 +23,7 @@ class BasicProbabilityAIDataFactory
     
 
     def getInstance()
-        likelyhoodIntegerArray = Array.new(::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 1) { Array.new(2, nil) }
+        likelyhoodIntegerArray = Array.new(((((::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) { Array.new(2, nil) }
         smallIntegerSingletonFactory = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance()
         likelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::UP][0] = smallIntegerSingletonFactory.getAt(0)
         likelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::UP][1] = smallIntegerSingletonFactory.getAt(10)
@@ -37,7 +39,7 @@ class BasicProbabilityAIDataFactory
         likelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::KEY_NUM9][1] = smallIntegerSingletonFactory.getAt(30)
         likelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::KEY_NUM1][0] = smallIntegerSingletonFactory.getAt(30)
         likelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::KEY_NUM1][1] = smallIntegerSingletonFactory.getAt(40)
-        repeatLikelyhoodIntegerArray = Array.new(::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 1, nil)
+        repeatLikelyhoodIntegerArray = Array.new(((((::Javax::Microedition::Lcdui::Canvas::KEY_NUM9 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), nil)
         repeatLikelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::UP] = smallIntegerSingletonFactory.getAt(0)
         repeatLikelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::DOWN] = smallIntegerSingletonFactory.getAt(0)
         repeatLikelyhoodIntegerArray[::Javax::Microedition::Lcdui::Canvas::LEFT] = smallIntegerSingletonFactory.getAt(0)

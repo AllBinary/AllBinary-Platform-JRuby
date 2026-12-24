@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/util/Map"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"
@@ -124,7 +126,7 @@ class CategoryRequestHelper < ModifyTable
                 storeCategoryFactory = ::Org::Allbinary::Business::Category::Store::StoreCategoryFactory.new(@transformInfoInterface)
                 @categoryLoaderInterface = ::Org::Allbinary::DataPackage::Tree::Category::CategoryLoaderFactory.getInstance(storeCategoryFactory)
             else
-                raise StandardError.new("Store Name Error: " + storeName)
+                raise StandardError.new("Store Name Error: " + (storeName).java_text)
             end
         end
     end
@@ -155,7 +157,7 @@ class CategoryRequestHelper < ModifyTable
 
     def delete()
         begin
-            success = "Successfully Removed " + (::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME).to_s + "=" + (@childCategoryInterface.getPath()).to_s
+            success = "Successfully Removed " + (::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME).java_text + "=" + (@childCategoryInterface.getPath()).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF("Deleting", self, "delete()")
             end
@@ -166,7 +168,7 @@ class CategoryRequestHelper < ModifyTable
             return success
         rescue StandardError => e
             begin
-                error = "Failed to remove category: " + (@childCategoryInterface.getPath()).to_s
+                error = "Failed to remove category: " + (@childCategoryInterface.getPath()).java_text
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                     @logUtil.put(@commonStrings.EXCEPTION, self, "delete()", e)
                 end

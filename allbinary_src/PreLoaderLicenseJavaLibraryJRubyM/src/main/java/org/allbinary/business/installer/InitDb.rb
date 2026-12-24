@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.installer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 
 module ::Org; module Allbinary; module Business; module Installer

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.actions.script.condition
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/input/automation/actions/script/condition/AlwaysActionScriptConditionInterface"
 require "org/allbinary/input/automation/actions/script/condition/BasicProfileActionScriptCondition"
 
@@ -45,7 +47,8 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
         actionNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(AlwaysActionScriptConditionData::NAME, node.getChildNodes())
         if actionNode != nil
             nodeList = actionNode.getChildNodes()
-            (0...nodeList.getLength()).each do |index|
+            index = 0
+            while index < nodeList.getLength()
                 childNode = nodeList.item(index)
                 if childNode.getNodeName().compareTo(AlwaysActionScriptConditionData::IS_ON) == 0
                     booleanString = ::Org::Allbinary::DataPackage::Tree::Dom::DomNodeHelper.getTextNodeValue(childNode)
@@ -53,6 +56,7 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
                 else
                     raise StandardError.new("Action Script Condition Unknown Node")
                 end
+                index += 1
             end
         else
             raise StandardError.new("Action Script Condition Node Null")
@@ -94,8 +98,8 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
 
     def toHashMap()
         hashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
-        hashMap.put(AlwaysActionScriptConditionData::IS_ON, (self.isIsOn()).to_s)
-        @logUtil.putF("HashMap: " + hashMap.to_s, self, "toHashMap()")
+        hashMap.put(AlwaysActionScriptConditionData::IS_ON, (self.isIsOn()).java_text)
+        @logUtil.putF("HashMap: " + (hashMap.to_s).java_text, self, "toHashMap()")
         return hashMap
     end
     java_overload :toHashMap, 0

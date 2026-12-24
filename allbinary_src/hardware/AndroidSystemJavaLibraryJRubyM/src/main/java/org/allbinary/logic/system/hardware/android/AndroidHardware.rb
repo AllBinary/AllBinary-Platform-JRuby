@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.android
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"
 require "org/allbinary/logic/system/hardware/HardwareInterface"
@@ -30,7 +32,7 @@ class AndroidHardware
         @commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         @componentInterfaceVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         @PROC_BUS_INPUT_DIRECTORY = "/proc/bus/input/"
-        @DEVICES = @PROC_BUS_INPUT_DIRECTORY + "devices/"
+        @DEVICES = (@PROC_BUS_INPUT_DIRECTORY).java_text + "devices/"
         @MINHARDWARE = 3
     end
     
@@ -51,7 +53,7 @@ class AndroidHardware
         begin
             lineNumberReader = self.get(filePath)
         rescue StandardError => e
-            @logUtil.put("Hardware Data: " + self.to_s, self, @commonStrings.INIT, e)
+            @logUtil.put("Hardware Data: " + (self.to_s).java_text, self, @commonStrings.INIT, e)
             raise e
         ensure
             if lineNumberReader != nil
@@ -71,7 +73,9 @@ class AndroidHardware
         nextLine = lineNumberReader.readLine()
         while nextLine != nil
             nextLine = lineNumberReader.readLine()
-            @componentInterfaceVector.add(::Org::Allbinary::Logic::System::Hardware::Components::Android::UnknownHardware.new(nextLine))
+            if nextLine != nil
+                @componentInterfaceVector.add(::Org::Allbinary::Logic::System::Hardware::Components::Android::UnknownHardware.new(nextLine))
+            end
         end
         return lineNumberReader
     end
@@ -87,10 +91,12 @@ class AndroidHardware
     def toString()
         stringBuilder = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = @componentInterfaceVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             componentInterface = @componentInterfaceVector.get(index)
             stringBuilder.append(componentInterface.to_s)
             stringBuilder.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
+            index += 1
         end
         return stringBuilder.to_s
     end

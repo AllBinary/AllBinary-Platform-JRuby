@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/RTSLayer2LogHelper"
 
 module ::Org; module Allbinary; module Game; module Layer

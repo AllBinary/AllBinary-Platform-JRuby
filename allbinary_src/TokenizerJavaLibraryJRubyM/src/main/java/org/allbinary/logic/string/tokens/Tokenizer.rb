@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.string.tokens
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage; module Tokens
 
@@ -52,10 +54,10 @@ class Tokenizer
         while index < size
             index = (string.index(@sep, index) || -1)
             if index != -1
-                end_ = (string.index(@endSep, index + @sep.length) || -1)
+                end_ = (string.index(@endSep, ((((index + @sep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) || -1)
                 if end_ != -1
-                    tokenList.add(string[index + @sep.length...end_ - (@endSep.length - 1)])
-                    index = end_ + @endSep.length
+                    tokenList.add(string[((((index + @sep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...((((end_ - (@endSep.length - 1)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
+                    index = ((((end_ + @endSep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 else
                 end
             else
@@ -73,7 +75,7 @@ class Tokenizer
             end_ = (string.index(@sep, index) || -1)
             if end_ != -1
                 tokenVector.add(string[index...end_])
-                index = end_ + @sep.length
+                index = ((((end_ + @sep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             else
                 tokenVector.add(string[index...string.length])
                 break
@@ -88,12 +90,14 @@ class Tokenizer
         string = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
         end_ = 0
         size = stringVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             string = stringVector.objectArray[index]
             end_ = (string.index(@sep) || -1)
             if end_ >= 0
-                tokenHashtable.put(string[0...end_], string[end_ + 1...string.length])
+                tokenHashtable.put(string[0...end_], string[((((end_ + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...string.length])
             end
+            index += 1
         end
         return tokenHashtable
     end

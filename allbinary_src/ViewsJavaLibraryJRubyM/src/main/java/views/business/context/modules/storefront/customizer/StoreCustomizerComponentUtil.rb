@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.customizer
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Customizer
 
@@ -39,18 +41,20 @@ class StoreCustomizerComponentUtil
     # throws Exception
     def generate_j2(abeClientInformation, transformInfoInterface)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("Generating Modified Views For: " + transformInfoInterface.getName(), self, "generateModifiedViews()")
+            @logUtil.putF("Generating Modified Views For: " + (transformInfoInterface.getName()).java_text, self, "generateModifiedViews()")
         end
         customizerUtil = CustomizerUtil.getInstance()
         allCustomizedViews = customizerUtil.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
         size = allCustomizedViews.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextTransformInfoInterface = allCustomizedViews.get(index)
             allViewsToBeModified = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.getName(), self, "generateModifiedViews()")
+                @logUtil.putF("View or component that was modified by a Customizer: " + (nextTransformInfoInterface.getName()).java_text, self, "generateModifiedViews()")
             end
             self.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
+            index += 1
         end
         return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
@@ -60,13 +64,15 @@ class StoreCustomizerComponentUtil
     def generate_j3(abeClientInformation, transformInfoInterface, allViewsToBeModifiedVector)
         customizerUtil = CustomizerUtil.getInstance()
         size = allViewsToBeModifiedVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextTransformInfoInterface = allViewsToBeModifiedVector.get(index)
             specifiedTransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Retrieved: " + specifiedTransformInfoInterface.getName(), self, "generateModifiedViews()")
+                @logUtil.putF("Retrieved: " + (specifiedTransformInfoInterface.getName()).java_text, self, "generateModifiedViews()")
             end
             ::Org::Allbinary::Logic::Visual::Transform::Generator::TransformGeneratorUtil.getInstance().generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface)
+            index += 1
         end
     end
 

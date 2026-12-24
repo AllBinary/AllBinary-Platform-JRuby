@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.inventory.download
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/admin/inventory/download/DownloadableInventoryItemView"
 
@@ -57,7 +59,7 @@ class EditValidationView < DownloadableInventoryItemView
         if @itemInterface == nil
             return false
         end
-        downloadable = Integer(@itemInterface.getDownloads())
+        downloadable = Integer(@itemInterface.getDownloads(), 10)
         if downloadable != 0
             downloadItemsEntity = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::Downloads::DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
             vector = downloadItemsEntity.getForItem(@id, @downloadItemId)
@@ -94,7 +96,7 @@ class EditValidationView < DownloadableInventoryItemView
         if ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(@id) == nil
             stringBuffer.append("Item does not exist.<br />")
         end
-        downloadable = Integer(@itemInterface.getDownloads())
+        downloadable = Integer(@itemInterface.getDownloads(), 10)
         if downloadable != 0
             if @downloadableItem == nil
                 stringBuffer.append("DownloadableItem does not exist for item.<br />")

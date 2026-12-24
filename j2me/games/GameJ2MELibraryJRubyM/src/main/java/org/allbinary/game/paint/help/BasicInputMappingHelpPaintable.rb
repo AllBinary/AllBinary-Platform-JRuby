@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.paint.help
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/paint/help/HelpPaintable"
 
 module ::Org; module Allbinary; module Game; module Paint; module Help
@@ -46,12 +48,14 @@ class BasicInputMappingHelpPaintable < HelpPaintable
         gameInputMapping = nil
         gameKey = nil
         list = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             gameInputMapping = @gameInputMappingArray[index]
             gameKey = gameInputMapping.getGameKey()
             list = gameKeyMapping.getInputMapping().getMappedInput(gameKey)
             stringMaker.delete(0, stringMaker.length())
             keyInfo[index] = stringMaker.append(gameInputMapping.getName()).append(_EQUAL).append(self.get(list)).to_s
+            index += 1
         end
         BasicInputMappingHelpPaintable.superclass.java_super_method(:setInputInfoP, 1).bind(self).call(keyInfo)
     end
@@ -64,14 +68,15 @@ class BasicInputMappingHelpPaintable < HelpPaintable
         _AND = "and "
         key = nil
         size = keyList.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             key = keyList.objectArray[index]
             stringBuffer.append(key.getName())
-            if index + 1 < keyList.size()
+            if ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < keyList.size()
                 if keyList.size() == 2
                     stringBuffer.append(commonSeps.SPACE).append(_AND)
                 else
-                    if index + 2 == keyList.size()
+                    if ((((index + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == keyList.size()
                         stringBuffer.append(commonSeps.COMMA_SEP)
                         stringBuffer.append(_AND)
                     else
@@ -79,6 +84,7 @@ class BasicInputMappingHelpPaintable < HelpPaintable
                     end
                 end
             end
+            index += 1
         end
         return stringBuffer.to_s
     end

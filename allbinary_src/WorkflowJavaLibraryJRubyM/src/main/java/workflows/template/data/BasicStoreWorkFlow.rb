@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package workflows.template.data
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 require "org/allbinary/logic/control/workflow/StoreWorkFlowInterface"
 require "workflows/template/data/BasicWorkFlow"

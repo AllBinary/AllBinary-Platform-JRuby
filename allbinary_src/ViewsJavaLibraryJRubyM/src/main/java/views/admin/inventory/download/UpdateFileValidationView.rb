@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package views.admin.inventory.download
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/control/validate/ValidationComponentInterface"
 require "views/admin/inventory/download/DownloadableInventoryItemView"
 
@@ -42,7 +44,7 @@ class UpdateFileValidationView < DownloadableInventoryItemView
             command = self.getRequestHashMap().get(::Org::Allbinary::Globals::GLOBALS2::ADMINCOMMAND)
             if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(command) || (command <=> @commonStrings.UPDATE) != 0
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                    @logUtil.putF("Invalid AdminCommand=" + command, self, @commonStrings.IS_VALID)
+                    @logUtil.putF("Invalid AdminCommand=" + (command).java_text, self, @commonStrings.IS_VALID)
                 end
                 return false
             end
@@ -71,7 +73,7 @@ class UpdateFileValidationView < DownloadableInventoryItemView
             categoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(fullCategory)
             if !(categoryFile.isDirectory())
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                    @logUtil.putF("Category Does Not Exist: " + fullCategory, self, @commonStrings.IS_VALID)
+                    @logUtil.putF("Category Does Not Exist: " + (fullCategory).java_text, self, @commonStrings.IS_VALID)
                 end
                 return false
             end
@@ -183,7 +185,7 @@ class UpdateFileValidationView < DownloadableInventoryItemView
             storeFrontInterface = ::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontFactory.getInstance(self.getWeblisketSession().getStoreName())
             fullCategory = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::Globals::URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(@itemInterface.getCategory()).to_s
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-                @logUtil.putF("Category: " + fullCategory, self, "validationInfo()")
+                @logUtil.putF("Category: " + (fullCategory).java_text, self, "validationInfo()")
             end
             categoryFile = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFile(fullCategory)
             if !(categoryFile.isDirectory())
@@ -260,7 +262,7 @@ class UpdateFileValidationView < DownloadableInventoryItemView
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
                     stringBuffer.append(">")
-                    stringBuffer.appendint(((fileData.MAXDOWNLOADABLEFILESIZE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
                     @logUtil.putF(stringBuffer.to_s, self, @commonStrings.IS_VALID)
                 end
                 return false
@@ -271,7 +273,7 @@ class UpdateFileValidationView < DownloadableInventoryItemView
                 stringBuffer.append("File Size To Small: ")
                 stringBuffer.appendlong(size)
                 stringBuffer.append(">")
-                stringBuffer.appendint(((fileData.MINDOWNLOADABLEFILESIZE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
                 @logUtil.putF(stringBuffer.to_s, self, @commonStrings.IS_VALID)
             end
             return false
@@ -294,9 +296,9 @@ class UpdateFileValidationView < DownloadableInventoryItemView
             if size < fileData.MAXDOWNLOADABLEFILESIZE
                 if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN))
                     stringBuffer.append("File Name must be more than ")
-                    stringBuffer.appendint(((fileData.MINLEN).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(fileData.MINLEN)
                     stringBuffer.append(" and less than ")
-                    stringBuffer.appendint(((fileData.MAXLEN).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                    stringBuffer.appendint(fileData.MAXLEN)
                     stringBuffer.append(" characters in length: ")
                     stringBuffer.append(fileName)
                     stringBuffer.append("<br/>")
@@ -304,9 +306,9 @@ class UpdateFileValidationView < DownloadableInventoryItemView
                 end
             else
                 stringBuffer.append("File Is Not The Right Size. ")
-                stringBuffer.appendint(((fileData.MINDOWNLOADABLEFILESIZE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(fileData.MINDOWNLOADABLEFILESIZE)
                 stringBuffer.append("< >")
-                stringBuffer.appendint(((fileData.MAXDOWNLOADABLEFILESIZE).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+                stringBuffer.appendint(fileData.MAXDOWNLOADABLEFILESIZE)
                 stringBuffer.append("<br/>")
             end
         end

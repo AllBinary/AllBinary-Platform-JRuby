@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
@@ -132,19 +134,23 @@ class ClientInformation
     
 
     def isLargerOrDifferentServerList(list)
-        size = list.size() - 1
-        currentSize = @licenseServers.size() - 1
+        size = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        currentSize = ((((@licenseServers.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if size > currentSize
             return true
         end
-        (size).step(0, -(1)) do |index|
+        index = size
+        while index >= 0
             newServerName = list.objectArray[index]
-            (currentSize).step(0, -(1)) do |index2|
+            index2 = currentSize
+            while index2 >= 0
                 nextOldServerName = @licenseServers.objectArray[index]
                 if @tsUtil.compareTo(newServerName, nextOldServerName) != 0
                     return true
                 end
+                index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return false
     end

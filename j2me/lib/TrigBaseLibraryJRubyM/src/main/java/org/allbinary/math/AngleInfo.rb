@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
 # require "jsinterop/annotations/JsConstructor"
@@ -43,7 +45,7 @@ class AngleInfo
 
     def adjustAngle(frame)
         newAngle = @angleIncrementInfo.getAngleIncrement() * frame - 90
-        self.setAngle(((((@frameUtil.adjustAngleToFrameAngle(newAngle)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }) + 32768) % 65536 - 32768))
+        self.setAngle(((((@frameUtil.adjustAngleToFrameAngle(newAngle)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768))
     end
     
 

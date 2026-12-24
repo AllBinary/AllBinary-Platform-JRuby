@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.math.vector
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/math/vector/MathVectorInterface"
 
 module ::Org; module Allbinary; module Logic; module MathPackage; module Vector

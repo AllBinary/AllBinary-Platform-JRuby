@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package admin.taghelpers
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
 
@@ -46,15 +48,15 @@ class HelperFactory
             anyType = abeFactory.getInstance(abeClientInformation, className, classes, params)
             return anyType
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
-            error = "Failed To Get Instance Args: HashMap=" + hashMap.to_s + " HttpServletRequest=" + (httpServletRequest).to_s
+            error = "Failed To Get Instance Args: HashMap=" + (hashMap.to_s).java_text + " HttpServletRequest=" + (httpServletRequest).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(error, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             raise e
         rescue StandardError => e
             error = "Failed To Get Instance"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(error, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             return nil
         end
@@ -76,14 +78,14 @@ class HelperFactory
             return anyType
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
-                error = "Failed To Get Instance Args: HashMap=" + hashMap.to_s + " PageContext=" + (pageContext).to_s
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                error = "Failed To Get Instance Args: HashMap=" + (hashMap.to_s).java_text + " PageContext=" + (pageContext).java_text
+                logUtil.put(error, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             raise e
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             return nil
         end
@@ -107,14 +109,14 @@ class HelperFactory
             return anyType
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
-                error = "Failed To Get Instance Args: HashMap=" + hashMap.to_s + " PageContext=" + (pageContext).to_s
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                error = "Failed To Get Instance Args: HashMap=" + (hashMap.to_s).java_text + " PageContext=" + (pageContext).java_text
+                logUtil.put(error, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             raise e
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             return nil
         end
@@ -130,13 +132,13 @@ class HelperFactory
         rescue ::Org::Allbinary::Logic::System::Security::Licensing::LicensingException => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             raise e
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName).java_text + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             end
             return nil
         end

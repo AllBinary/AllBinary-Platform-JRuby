@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.components.linux
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"
 require "org/allbinary/logic/system/hardware/components/interfaces/CpuInterface"
@@ -91,7 +93,7 @@ class Cpu
                     index = (nextLine.index(":") || -1)
                     if index >= 0
                         key = nextLine[0...index]
-                        valueIndex = index + 1
+                        valueIndex = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         value = nextLine[valueIndex...nextLine.length]
                         if (key.index(CpuInfo::PROCESSOR.to_s) || -1) >= 0
                             @cpuHashMap.put(CpuInfo::PROCESSOR, value)

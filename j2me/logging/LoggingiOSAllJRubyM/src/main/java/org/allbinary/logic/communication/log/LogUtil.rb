@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log
 
@@ -50,30 +51,30 @@ class LogUtil
     def putF(specialMessage, anyType, functionName)
         className = ::Org::Allbinary::StringPackage::CommonStrings.getInstance().EMPTY
         if anyType.class.java_name != nil
-            className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append((::Org::Allbinary::Logic::TsUtil.getInstance().hashCode(anyType)).to_s(16)).to_s)
+            className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(((::Org::Allbinary::Logic::TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF).to_s(16)).to_s)
         end
         message = @logFormatUtil.getS(className, functionName, specialMessage)
-        print(LOG_SUCCESS)
-        puts(message)
+        print((LOG_SUCCESS).java_text)
+        puts((message).java_text)
     end
     
 
     def putFS(specialMessage, className, functionName)
-        className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(className).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append((::Org::Allbinary::Logic::TsUtil.getInstance().hashCode(@anyType)).to_s(16)).to_s)
+        className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(className).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(((::Org::Allbinary::Logic::TsUtil.getInstance().hashCode(@anyType)) & 0xFFFFFFFF).to_s(16)).to_s)
         message = @logFormatUtil.getS(className, functionName, specialMessage)
-        print(LOG_SUCCESS)
-        puts(message)
+        print((LOG_SUCCESS).java_text)
+        puts((message).java_text)
     end
     
 
     def put(specialMessage, anyType, functionName, exception)
         className = ::Org::Allbinary::StringPackage::CommonStrings.getInstance().EMPTY
         if anyType.class.java_name != nil
-            className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append((::Org::Allbinary::Logic::TsUtil.getInstance().hashCode(anyType)).to_s(16)).to_s)
+            className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(((::Org::Allbinary::Logic::TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF).to_s(16)).to_s)
         end
         message = @logFormatUtil.get(className, functionName, specialMessage, exception)
-        print(LOG_SUCCESS)
-        puts(message)
+        print((LOG_SUCCESS).java_text)
+        puts((message).java_text)
     end
 
     def self.instance()

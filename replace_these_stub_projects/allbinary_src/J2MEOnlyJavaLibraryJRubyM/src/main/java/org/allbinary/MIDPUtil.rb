@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 
 module ::Org; module Allbinary

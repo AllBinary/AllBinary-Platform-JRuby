@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/visitor/Visitor"
 
 module ::Org; module Allbinary; module Game; module Input
@@ -42,13 +44,15 @@ class SelectAdvancedRTSLayerVisitor < ::Org::Allbinary::Logic::Util::Visitor::Vi
             list = @selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList()
             currentRTSLayer = nil
             unitLayer = nil
-            (list.size() - 1).step(0, -(1)) do |index|
+            index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 currentRTSLayer = list.get(index)
                 if currentRTSLayer.getType() == ::Org::Allbinary::Game::Layer::Unit::UnitLayer.getStaticType()
                     unitLayer = currentRTSLayer
                     unitLayer.setParentLayer(rtsGameLayer)
                     assignWaypointsUtil.set(unitLayer, rtsGameLayer)
                 end
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
         end
         return ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT

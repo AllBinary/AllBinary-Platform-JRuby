@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface"
 require "org/allbinary/game/layer/RTSLayer"
 
@@ -262,7 +264,7 @@ class AdvancedRTSGameLayer < RTSLayer
     def onDestroyed(destroyedEvent)
         begin
             layerInterface = destroyedEvent.getLayerInterface()
-            if layerInterface == self
+            if (layerInterface).equal?(self)
                 ::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEventHandler.getInstance().removeListener(self)
                 waypoint = self.getWaypointBehavior().getWaypoint()
                 waypoint.reset()

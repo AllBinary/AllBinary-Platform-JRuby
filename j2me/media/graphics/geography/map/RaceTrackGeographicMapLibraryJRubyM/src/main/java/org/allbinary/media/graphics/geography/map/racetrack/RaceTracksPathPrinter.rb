@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map.racetrack
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack
 
@@ -22,18 +24,22 @@ class RaceTracksPathPrinter
 
     def printPath(list)
         size = list.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             anyType = list.get(index)
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("pathList.add(cellPositionFactory.getInstance").append(anyType.to_s).append(");").to_s, self, "printPath")
+            index += 1
         end
     end
     
 
     def printPaths(list)
         size = list.size()
-        (0...size).each do |index|
-            puts(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(" Path ").appendint(index).append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().COLON_SEP).to_s)
+        index = 0
+        while index < size
+            puts((::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(" Path ").appendint(index).append(::Org::Allbinary::StringPackage::CommonLabels.getInstance().COLON_SEP).to_s).java_text)
             self.printPath(list.get(index))
+            index += 1
         end
     end
 end

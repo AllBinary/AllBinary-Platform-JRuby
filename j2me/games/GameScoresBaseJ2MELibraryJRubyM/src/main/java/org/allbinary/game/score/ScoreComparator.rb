@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.score
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/EOFException"
 # require "java/io/IOException"
 require "javax/microedition/rms/RecordComparator"

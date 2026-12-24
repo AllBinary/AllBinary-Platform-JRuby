@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input
 
@@ -39,7 +41,7 @@ class J2MEKeyFactory
         gameKeyArray = [@gameKeyFactory.DOWN, @gameKeyFactory.FIRE, @gameKeyFactory.GAME_A, @gameKeyFactory.GAME_B, @gameKeyFactory.GAME_C, @gameKeyFactory.GAME_D, @gameKeyFactory.KEY_NUM0, @gameKeyFactory.KEY_NUM1, @gameKeyFactory.KEY_NUM2, @gameKeyFactory.KEY_NUM3, @gameKeyFactory.KEY_NUM4, @gameKeyFactory.KEY_NUM5, @gameKeyFactory.KEY_NUM6, @gameKeyFactory.KEY_NUM7, @gameKeyFactory.KEY_NUM8, @gameKeyFactory.KEY_NUM9, @gameKeyFactory.KEY_POUND, @gameKeyFactory.KEY_STAR, @gameKeyFactory.LEFT, @gameKeyFactory.LEVEL_DOWN, @gameKeyFactory.LEVEL_UP, @gameKeyFactory.NONE, @gameKeyFactory.RIGHT, @gameKeyFactory.UP]
         inputFactory = InputFactory.getInstance()
         index = gameKeyArray.length
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             inputFactory.add(gameKeyArray[index].getId(), gameKeyArray[index])
         end
     end

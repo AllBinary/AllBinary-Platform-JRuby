@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.layer
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Layer
 
@@ -46,15 +48,15 @@ class Layer
     
 
     def moveDXY(dx, dy)
-        @x += dx
-        @y += dy
+        @x = ((((@x + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @y = ((((@y + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def moveDXYZ(dx, dy, dz)
-        @x += dx
-        @y += dy
-        @z += dz
+        @x = ((((@x + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @y = ((((@y + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        @z = ((((@z + dz) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 

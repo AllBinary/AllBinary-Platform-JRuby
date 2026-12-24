@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.security.licensing
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/system/security/licensing/AbeLicenseInterface"
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing
@@ -46,8 +48,10 @@ class AbeClientLicense
         vector = hashtable.get(abeClientInformationData.LICENSESERVERS)
         @servers = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = vector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             @servers.add(vector.get(index))
+            index += 1
         end
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         self.setSpecial(stringUtil.getNonNull(hashtable.get(abeClientInformationData.SPECIAL)))
@@ -114,11 +118,13 @@ class AbeClientLicense
         stringBuffer.append(_BREAK)
         serverVector = self.getServers()
         size = serverVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             nextServerString = serverVector.get(index)
             stringBuffer.append("Server: ")
             stringBuffer.append(nextServerString)
             stringBuffer.append(_BREAK)
+            index += 1
         end
         return stringBuffer.to_s
     end

@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io
 
@@ -39,7 +41,7 @@ class SmallInsert
         begin
             idFile = ::JavaRuntime::Io::FileOutputStream.new(@fileName)
             idOutData = ::JavaRuntime::Io::DataOutputStream.new(idFile)
-            idOutData.writeBytes(text + @string)
+            idOutData.writeBytes((text).java_text + (@string).java_text)
             return true
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().IDLOGGING)
@@ -54,15 +56,15 @@ class SmallInsert
         begin
             index = (@string.index(after) || -1)
             if index < 0
-                puts("No such start: " + after + " in: " + @string)
+                puts("No such start: " + (after).java_text + " in: " + (@string).java_text)
                 return false
             end
-            index = index + after.length
+            index = ((((index + after.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             start = @string[0...index]
-            end_ = @string[index + 1...@string.length]
+            end_ = @string[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...@string.length]
             idFile = ::JavaRuntime::Io::FileOutputStream.new(@fileName)
             idOutData = ::JavaRuntime::Io::DataOutputStream.new(idFile)
-            idOutData.writeBytes(start + text + end_)
+            idOutData.writeBytes((start).java_text + (text).java_text + (end_).java_text)
             idOutData.close()
             idFile.close()
             return true
@@ -79,7 +81,7 @@ class SmallInsert
         begin
             idFile = ::JavaRuntime::Io::FileOutputStream.new(@fileName)
             idOutData = ::JavaRuntime::Io::DataOutputStream.new(idFile)
-            idOutData.writeBytes(@string + text)
+            idOutData.writeBytes((@string).java_text + (text).java_text)
             return true
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().IDLOGGING)

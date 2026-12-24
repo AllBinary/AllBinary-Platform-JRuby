@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/WaypointPathRunnableBase"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -43,7 +45,7 @@ class WaypointPathRunnable < WaypointPathRunnableBase
             end
             waypointBehavior.setWaypointPathsList(@targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition))
             @pathFindingLayer.getWaypointRunnableLogHelper().end_(@pathFindingLayer)
-            sleep((15 + (@priorityP * 2)) / 1000.0)
+            sleep((((jw = (15 + (((((@priorityP * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)) / 1000.0)
         rescue StandardError => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)

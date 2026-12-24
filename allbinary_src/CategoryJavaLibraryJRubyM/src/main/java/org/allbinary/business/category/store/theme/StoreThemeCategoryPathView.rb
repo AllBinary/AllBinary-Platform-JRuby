@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.business.category.store.theme
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/business/category/CategoryView"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
@@ -35,10 +37,12 @@ class StoreThemeCategoryPathView < ::Org::Allbinary::Business::Category::Categor
         storeThemeCategoryInterface = self.getCategoryInterface()
         themeArray = storeThemeCategoryInterface.getThemes().toArray()
         size = themeArray.length
-        (0...size).each do |i|
+        i = 0
+        while i < size
             themeValidation = themeArray[i]
             domNodeInterface = ::Org::Allbinary::Logic::Visual::Theme::ThemePropertiesView.new(themeValidation)
             node.appendChild(domNodeInterface.toXmlNode(document))
+            i += 1
         end
         return node
     end

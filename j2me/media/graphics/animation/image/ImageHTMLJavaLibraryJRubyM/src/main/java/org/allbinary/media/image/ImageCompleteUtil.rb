@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -47,7 +49,7 @@ class ImageCompleteUtil
         playnImage = image
         if !(playnImage.getImage().isReady()) && playnImage.getImage().width() + playnImage.getImage().height() == 0
             if timeDelayHelper.isTime()
-                raise StandardError.new("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+                raise StandardError.new("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name).java_text)
             end
             return false
         end
@@ -60,7 +62,7 @@ class ImageCompleteUtil
         playnImage = image
         while !(playnImage.getImage().isReady()) && playnImage.getImage().width() + playnImage.getImage().height() == 0
             if timeDelayHelper.isTime()
-                raise StandardError.new("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + name)
+                raise StandardError.new("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name).java_text)
             end
         end
     end
@@ -73,8 +75,10 @@ class ImageCompleteUtil
         objectArray = ::Org::Allbinary::Util::HashtableUtil.getInstance().getKeysAsArray(hashtable)
         size = objectArray.length
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("Total: " + (size).to_s, self, "waitForAll")
-        (0...size).each do |index|
+        index = 0
+        while index < size
             self.waitForATime(hashtable.get(objectArray[index]), objectArray[index], @allTimeDelayHelper)
+            index += 1
         end
     end
 

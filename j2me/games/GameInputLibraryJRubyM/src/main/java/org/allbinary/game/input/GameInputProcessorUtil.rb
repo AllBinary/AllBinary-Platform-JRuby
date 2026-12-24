@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.game.input
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input
 
@@ -23,11 +25,13 @@ class GameInputProcessorUtil
     def self.init(inputProcessorArray)
         noInputProcessor = GameInputProcessor.getInstance()
         total = InputFactory.getInstance().MAX
-        (0...total).each do |index|
+        index = 0
+        while index < total
             inputProcessorCanBeNull = inputProcessorArray[index]
             if inputProcessorCanBeNull == nil
                 inputProcessorArray[index] = noInputProcessor
             end
+            index += 1
         end
     end
 end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.input.automation.module
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Rectangle"
 # require "java/awt/image/BufferedImage"
@@ -57,11 +59,13 @@ class ImageComparatorConstraints
         isCollsionWithAvoidRectangles = false
         avoidVector = self.getAvoidVector()
         size = avoidVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             avoidRectangle = avoidVector.get(index)
             if ::Org::Allbinary::Collision::RectangleCollisionUtil.isCollision(avoidRectangle, rectangle)
                 isCollsionWithAvoidRectangles = true
             end
+            index += 1
         end
         return isCollsionWithAvoidRectangles
     end
@@ -71,12 +75,14 @@ class ImageComparatorConstraints
         isCollsionWithAvoidRectangles = false
         avoidVector = self.getAvoidVector()
         size = avoidVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             avoidRectangle = avoidVector.get(index)
             if ::Org::Allbinary::Collision::RectangleCollisionUtil.isCollision(avoidRectangle, point)
                 isCollsionWithAvoidRectangles = true
                 break
             end
+            index += 1
         end
         return isCollsionWithAvoidRectangles
     end
@@ -111,7 +117,7 @@ class ImageComparatorConstraints
     
 
     def isFrameAllowed(frame)
-        remainder = ((frame + 1) % @doImageComparisonEveryNthFrame)
+        remainder = (((((((frame + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).java_rem(@doImageComparisonEveryNthFrame))
         @logUtil.putF(" Frame: " + (frame).to_s + " remainder: " + (remainder).to_s + " this.doImageComparisonEveryNthFrame: " + (@doImageComparisonEveryNthFrame).to_s, self, "isCollisionWithAvoidRectangles")
         if remainder == 0
             return true
@@ -132,9 +138,11 @@ class ImageComparatorConstraints
     def log()
         avoidVector = self.getAvoidVector()
         size = avoidVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             avoidRectangle = avoidVector.get(index)
-            @logUtil.putF("Avoid Rectangle: " + (avoidRectangle).to_s, self, "log")
+            @logUtil.putF("Avoid Rectangle: " + (avoidRectangle).java_text, self, "log")
+            index += 1
         end
     end
     java_overload :log, 0

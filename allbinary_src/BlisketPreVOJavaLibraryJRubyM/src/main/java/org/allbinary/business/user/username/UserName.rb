@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.business.user.username
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Username
 
@@ -73,7 +75,7 @@ class UserName
             booleanFactory = ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance()
             valid = booleanFactory.TRUE
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VALIDATION)
-                @logUtil.putF("UserName: " + aUserName, self, commonStrings.IS_VALID)
+                @logUtil.putF("UserName: " + (aUserName).java_text, self, commonStrings.IS_VALID)
             end
             if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isValidRequired(aUserName, 5, ::Org::Allbinary::Business::User::UserData::MAXLEN))
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VALIDATION)

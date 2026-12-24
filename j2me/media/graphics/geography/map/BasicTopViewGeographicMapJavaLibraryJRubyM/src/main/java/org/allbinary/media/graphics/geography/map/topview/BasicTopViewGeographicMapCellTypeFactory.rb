@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Topview
@@ -61,7 +62,8 @@ class BasicTopViewGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
         idsWithTypeList = nil
         key = nil
         basicPlatormGeographicMapCellType = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             key = keyArray[index]
             idsWithTypeList = tileTypeToTileIdsMap.get(key)
             if (key == basicTopViewGeographicMapStrings.WALL)
@@ -86,6 +88,7 @@ class BasicTopViewGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
                 basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.OTHER, idsWithTypeList, 1)
                 _OTHER_CELL_TYPE = basicPlatormGeographicMapCellType
             end
+            index += 1
         end
         @BLOCK_CELL_TYPE = _BLOCK_CELL_TYPE
         @OFF_MAP_CELL_TYPE = _OFF_MAP_CELL_TYPE
@@ -94,12 +97,12 @@ class BasicTopViewGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
         @STAIRS_UP_CELL_TYPE = _STAIRS_UP_CELL_TYPE
         @STAIRS_DOWN_CELL_TYPE = _STAIRS_DOWN_CELL_TYPE
         @OTHER_CELL_TYPE = _OTHER_CELL_TYPE
-        type = @maxTileId - 1
+        type = ((((@maxTileId - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if geographicMapCellTypeArray[type] == nil
             ::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::RaceTrackGeographicMapCellType.new(commonStrings.START, type, 1, 0)
         else
         end
-        type = @maxTileId - 2
+        type = ((((@maxTileId - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if geographicMapCellTypeArray[type] == nil
             ::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::RaceTrackGeographicMapCellType.new(commonStrings.START, type, 1, 0)
         else
@@ -108,13 +111,13 @@ class BasicTopViewGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
     
 
     def getStartType()
-        return @maxTileId - 1
+        return ((((@maxTileId - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getStartType, 0
     
 
     def getEndType()
-        return @maxTileId - 2
+        return ((((@maxTileId - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     java_overload :getEndType, 0
     

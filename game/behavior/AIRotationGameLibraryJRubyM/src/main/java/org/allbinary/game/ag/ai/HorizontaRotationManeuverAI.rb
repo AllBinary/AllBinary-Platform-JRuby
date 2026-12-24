@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.ag.ai
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/ai/ArtificialIntelligenceTransitionInterface"
 require "org/allbinary/game/ai/BasicAI"
 
@@ -75,9 +77,9 @@ class HorizontaRotationManeuverAI < ::Org::Allbinary::Game::Ai::BasicAI
             self.drop()
         end
         index = @circularIndexUtil.getIndex()
-        if index % @currentSpeedDivisor == 0 && index % 2 == 0
+        if (index).java_rem(@currentSpeedDivisor) == 0 && (index).remainder(2) == 0
             HorizontaRotationManeuverAI.superclass.java_super_method(:processKeyAI, 1).bind(self).call(::Javax::Microedition::Lcdui::Canvas::UP)
-            @velocityInterface.limitMaxXYVelocity(@velocityInterface.getMaxForwardVelocity() / @currentSpeedDivisor)
+            @velocityInterface.limitMaxXYVelocity((@velocityInterface.getMaxForwardVelocity()).java_div(@currentSpeedDivisor))
         end
         @circularIndexUtil.next_()
         if frame == angleIncrementInfo.LEFT_FRAME.to_i
@@ -108,7 +110,7 @@ class HorizontaRotationManeuverAI < ::Org::Allbinary::Game::Ai::BasicAI
 
     def accelerate()
         if @currentSpeedDivisor > 1
-            @currentSpeedDivisor -= 1
+            @currentSpeedDivisor = ((((@currentSpeedDivisor - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :accelerate, 0
@@ -121,7 +123,7 @@ class HorizontaRotationManeuverAI < ::Org::Allbinary::Game::Ai::BasicAI
         if ownerLayerInterface.getY2() + ownerLayerInterface.getHeight() > displayInfo.getLastHeight()
             y = 0
         else
-            y += ownerLayerInterface.getHeight() + 1
+            y = ((((y + ownerLayerInterface.getHeight() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
     end

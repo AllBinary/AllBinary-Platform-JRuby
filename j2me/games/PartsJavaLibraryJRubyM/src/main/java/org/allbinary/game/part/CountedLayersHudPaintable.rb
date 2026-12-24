@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.part
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/PaintableInterface"
 
@@ -65,7 +67,7 @@ class CountedLayersHudPaintable
     def paint(graphics)
         @myFontProcessor.process(graphics)
         lastWidth = @displayInfoSingleton.getLastWidth()
-        widthEdge = lastWidth - @dropSize
+        widthEdge = ((((lastWidth - @dropSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         size = @partInterfaceArray.length
         count = 0
         y = 0
@@ -73,24 +75,26 @@ class CountedLayersHudPaintable
         pickedUpLayerInterfaceFactoryInterface = nil
         layerInterface = nil
         charArray = nil
-        (@startIndex...size).each do |index|
+        index = @startIndex
+        while index < size
             countedLayerInterfaceFactory = @partInterfaceArray[index]
             if countedLayerInterfaceFactory.getTotal() > 0
                 pickedUpLayerInterfaceFactoryInterface = countedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory()
                 layerInterface = pickedUpLayerInterfaceFactoryInterface.getIconLayer()
-                y = 40 + (count * @height)
+                y = ((((40 + (count * @height)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 layerInterface.setPosition(widthEdge, y, layerInterface.getZP())
                 layerInterface.paint(graphics)
                 graphics.setColor(@countedTotalStringColor)
                 countedLayerInterfaceFactory.paint(graphics)
                 charArray = countedLayerInterfaceFactory.getTotalString()
                 graphics.drawChars(charArray, 0, charArray.length, widthEdge - countedLayerInterfaceFactory.getXOffset(), y, 0)
-                count += 1
+                count = ((((count + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
+            index += 1
         end
         if count > 0
             graphics.setColor(@countedPartsBorder)
-            graphics.drawRect(lastWidth - (XXStringWidth + @dropSize), 40, XXStringWidth + @dropSize, (count * @height) + 3)
+            graphics.drawRect(((((lastWidth - (XXStringWidth + @dropSize)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 40, ((((XXStringWidth + @dropSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((((count * @height) + 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
     java_overload :paint, 1

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.business.context.modules.storefront.generator
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/business/context/modules/storefront/generator/GeneratorStoreFrontContextView"
 
 module ::Views; module Business; module Context; module Modules; module Storefront; module Generator
@@ -37,7 +39,7 @@ class PreviewGeneratorStoreFrontContextView < GeneratorStoreFrontContextView
     def view()
         begin
             httpTransformInfoInterface = self.getTransformInfoInterface()
-            httpTransformInfoInterface.getPropertiesHashMap().put(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL, ::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE + ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance().PREVIEW)
+            httpTransformInfoInterface.getPropertiesHashMap().put(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL, (::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance().PREVIEW).java_text)
             return self.view(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance().PREVIEW)
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERERROR)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/font/UpdateMyFontInterface"
 require "org/allbinary/graphics/paint/InitUpdatePaintable"
 
@@ -26,7 +28,7 @@ class GamePerformanceInitUpdatePaintable < ::Org::Allbinary::Graphics::Paint::In
 
     def jfields_org_allbinary_game_displayable_canvas_GamePerformanceInitUpdatePaintable
         @halfHeight = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance().getLastHalfHeight()
-        @yArray = [@halfHeight + 30, @halfHeight + 30, @halfHeight + 30 + 15, @halfHeight + 30 + 15, @halfHeight + 30 + 30, @halfHeight + 30 + 30, @halfHeight + 30 + 45, @halfHeight + 30 + 45]
+        @yArray = [((((@halfHeight + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@halfHeight + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@halfHeight + 30 + 15) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@halfHeight + 30 + 15) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@halfHeight + 30 + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@halfHeight + 30 + 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@halfHeight + 30 + 45) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@halfHeight + 30 + 45) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::UpdateMyFontProcessor.new(self)
         @baseRefreshHelperCharArray = Array.new(0) { Array.new(0, "\0") }
         @defaultStringWidth = 0 unless instance_variable_defined?(:@defaultStringWidth)
@@ -65,14 +67,16 @@ class GamePerformanceInitUpdatePaintable < ::Org::Allbinary::Graphics::Paint::In
         charArray2 = nil
         size2 = 0
         size3 = 0
-        size = @baseRefreshHelperCharArray.length - 2
-        (size).step(0, -(2)) do |index|
+        size = ((((@baseRefreshHelperCharArray.length - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        index = size
+        while index >= 0
             charArray = @baseRefreshHelperCharArray[index]
             charArray2 = @baseRefreshHelperCharArray[index + 1]
             size2 = charArray.length
             size3 = charArray2.length
             graphics.drawChars(charArray, 0, size2, 0, @yArray[index], 0)
-            graphics.drawChars(charArray2, 0, size3, size2 * @defaultStringWidth, @yArray[index + 1], 0)
+            graphics.drawChars(charArray2, 0, size3, ((((size2 * @defaultStringWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @yArray[index + 1], 0)
+            index = ((((index - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
     java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end

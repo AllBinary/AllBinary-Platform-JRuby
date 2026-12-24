@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.data
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/data/TransformDocumentInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module DataPackage

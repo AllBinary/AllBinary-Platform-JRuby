@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thread/RunnableInterface"
 
 module ::Org; module Allbinary; module ThreadPackage

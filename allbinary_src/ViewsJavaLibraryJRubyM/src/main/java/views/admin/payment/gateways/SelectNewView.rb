@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.payment.gateways
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "views/admin/payment/gateway/PaymentGatewayViewAbstract"
 
 module ::Views; module Admin; module Payment; module Gateways

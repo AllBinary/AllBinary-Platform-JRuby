@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package admin.tags
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Method"
 # require "javax/servlet/jsp/JspTagException"
 require "tags/StoreValidationTransformTag"
@@ -62,7 +64,7 @@ class PaymentProcessTag < ::Tags::StoreValidationTransformTag
     def doStartTag()
         begin
             if self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR) == 0 || self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEORDERANDEVALBODY) == 0 || self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR) == 0
-                @pageContext.getOut().print((self.process()).to_s + "<br />")
+                @pageContext.getOut().print((self.process()).java_text + "<br />")
                 if self.getCommand().compareTo(::Org::Allbinary::Globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR) == 0
                     return @SKIP_BODY
                 else

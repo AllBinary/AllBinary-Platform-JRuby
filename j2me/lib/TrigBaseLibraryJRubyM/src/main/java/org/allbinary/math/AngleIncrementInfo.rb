@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsProperty"
 # require "jsinterop/annotations/JsMethod"
@@ -39,10 +41,10 @@ class AngleIncrementInfo
         @angleIncrement = angleIncrement
         angleFactory = AngleFactory.getInstance()
         smallIntegerSingletonFactory = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance()
-        @DOWN_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.DOWN.getValue() / @angleIncrement)
-        @UP_FRAME = smallIntegerSingletonFactory.getAt(((angleFactory.UP.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
-        @LEFT_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.LEFT.getValue() / @angleIncrement)
-        @RIGHT_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.RIGHT.getValue() / @angleIncrement)
+        @DOWN_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.DOWN.getValue()).java_div(@angleIncrement))
+        @UP_FRAME = smallIntegerSingletonFactory.getAt(((angleFactory.UP.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
+        @LEFT_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.LEFT.getValue()).java_div(@angleIncrement))
+        @RIGHT_FRAME = smallIntegerSingletonFactory.getAt((angleFactory.RIGHT.getValue()).java_div(@angleIncrement))
     end
     
 
@@ -64,16 +66,16 @@ class AngleIncrementInfo
 
     def getClosestGeneralDirection(angle)
         closestDirection = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance().getAt(360)
-        if @UP_FRAME.to_i - angle < closestDirection.to_i - angle
+        if ((((@UP_FRAME.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < ((((closestDirection.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             closestDirection = @UP_FRAME
         end
-        if @DOWN_FRAME.to_i - angle < closestDirection.to_i - angle
+        if ((((@DOWN_FRAME.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < ((((closestDirection.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             closestDirection = @DOWN_FRAME
         end
-        if @LEFT_FRAME.to_i - angle < closestDirection.to_i - angle
+        if ((((@LEFT_FRAME.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < ((((closestDirection.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             closestDirection = @LEFT_FRAME
         end
-        if @RIGHT_FRAME.to_i - angle < closestDirection.to_i - angle
+        if ((((@RIGHT_FRAME.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < ((((closestDirection.to_i - angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             closestDirection = @RIGHT_FRAME
         end
         return closestDirection.to_i

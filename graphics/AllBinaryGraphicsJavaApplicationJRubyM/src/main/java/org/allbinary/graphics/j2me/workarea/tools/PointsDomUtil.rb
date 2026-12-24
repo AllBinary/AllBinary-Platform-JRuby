@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.j2me.workarea.tools
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools
 
@@ -52,7 +54,7 @@ class PointsDomUtil
         if index < size && index < size2
             rotatedFirstPoint = tempPointVector.get(index)
             firstPoint = pointVector.get(index)
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         while index < size && index < size2
             lineNode = document.createElement(@LINE)
@@ -69,7 +71,7 @@ class PointsDomUtil
             firstPoint = secondPoint
             rotatedFirstPoint = rotatedSecondPoint
             linesNode.appendChild(lineNode)
-            index += 1
+            index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         return linesNode
     end

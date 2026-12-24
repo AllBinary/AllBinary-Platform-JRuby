@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.image
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
 
@@ -44,7 +46,7 @@ class ImageRotationUtil
                 openGLESImage.openGLESImageProperties.angle = totalAngle
                 return
             else
-                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("OpenGL but image is: " + (image).to_s + " type: " + (image.getType()).to_s, self, "rotateImage")
+                ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("OpenGL but image is: " + (image).java_text + " type: " + (image.getType()).java_text, self, "rotateImage")
             end
         end
         originalSwtImage = (originalImage2.getImage())
@@ -56,7 +58,7 @@ class ImageRotationUtil
             gc = swtImage.getGc()
             @imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
         else
-            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("No rotation for: " + image.to_s, self, "rotateImage")
+            ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put("No rotation for: " + (image.to_s).java_text, self, "rotateImage")
         end
     end
     

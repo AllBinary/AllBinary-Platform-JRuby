@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.displayable.canvas
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor"
 
 module ::Org; module Allbinary; module Game; module Displayable; module Canvas
@@ -87,7 +89,8 @@ class CommandFormInputProcessor < BasicMenuInputProcessor
             size = list.size()
             key = 0
             gameKeyEvent = nil
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 gameKeyEvent = list.objectArray[index]
                 key = gameKeyEvent.getKey()
                 if gameKeyEvent.getSourceId() != @MOTION_GESTURE_SOURCE_ID
@@ -95,6 +98,7 @@ class CommandFormInputProcessor < BasicMenuInputProcessor
                         break
                     end
                 end
+                index += 1
             end
             self.clear()
             if size > 0 || motionInputsIndex >= 0
@@ -112,7 +116,7 @@ class CommandFormInputProcessor < BasicMenuInputProcessor
 
     # throws Exception
     def processMotionInputs()
-        lastIndex = @motionGestureEventList.size() - 1
+        lastIndex = ((((@motionGestureEventList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if lastIndex >= 0
             motionGestureEvent = @motionGestureEventList.objectArray[lastIndex]
             self.processMotionInput(motionGestureEvent)

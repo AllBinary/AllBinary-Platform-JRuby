@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.system.hardware.linux
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"
 require "org/allbinary/logic/system/hardware/HardwareInterface"
@@ -71,7 +73,7 @@ class LinuxHardware
             @componentInterfaceVector.add(cpu)
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().OS)
-            @logUtil.putF("Hardware Data: " + self.to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("Hardware Data: " + (self.to_s).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     
@@ -83,7 +85,7 @@ class LinuxHardware
             self.init(lineNumberReader, filePath)
         rescue StandardError => e
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().OS)
-                @logUtil.put("Hardware Data: " + self.to_s, self, @commonStrings.CONSTRUCTOR, e)
+                @logUtil.put("Hardware Data: " + (self.to_s).java_text, self, @commonStrings.CONSTRUCTOR, e)
             end
             raise e
         end
@@ -245,13 +247,15 @@ class LinuxHardware
     def toString()
         hardwareBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         size = @componentInterfaceVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             componentInterface = @componentInterfaceVector.get(index)
             hardwareBuffer.append("Component ")
             hardwareBuffer.appendint(index)
             hardwareBuffer.append(": \n")
             hardwareBuffer.append(componentInterface.to_s)
             hardwareBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE)
+            index += 1
         end
         return hardwareBuffer.to_s
     end

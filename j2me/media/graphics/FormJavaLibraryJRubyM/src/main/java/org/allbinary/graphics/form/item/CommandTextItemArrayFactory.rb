@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.form.item
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item
 
@@ -44,7 +46,8 @@ class CommandTextItemArrayFactory
             priorityLimit = 3
         end
         command = nil
-        (0...size).each do |index|
+        index = 0
+        while index < size
             command = vectorUtil.elementAt(vector, index)
             if command.getPriority() < priorityLimit
                 aBoolean = @visitorInterface.visit(command)
@@ -53,11 +56,14 @@ class CommandTextItemArrayFactory
                     @list.add(textItem)
                 end
             end
+            index += 1
         end
         textItemArray = Array.new(@list.size(), nil)
         size2 = textItemArray.length
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             textItemArray[index] = @list.objectArray[index]
+            index += 1
         end
         return textItemArray
     end

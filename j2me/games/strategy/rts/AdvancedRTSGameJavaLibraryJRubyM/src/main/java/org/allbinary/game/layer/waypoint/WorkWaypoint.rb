@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer.waypoint
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/waypoint/Waypoint"
 
 module ::Org; module Allbinary; module Game; module Layer; module Waypoint
@@ -39,12 +41,12 @@ class WorkWaypoint < Waypoint
             geologicalGeographicMapCellPosition = nil
             geologicalResource = nil
             index = occupyList.size()
-            while (index -= 1) >= 0
+            while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 geologicalGeographicMapCellPosition = occupyList.get(index)
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource()
                 if geologicalResource.getTotal() >= 1
                     outOfResources = false
-                    maxResourceLoad = ((unitLayer.getMaxResourceLoad()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                    maxResourceLoad = ((unitLayer.getMaxResourceLoad()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                     geologicalResource.remove(maxResourceLoad)
                     unitLayer.setLoad(maxResourceLoad)
                 end

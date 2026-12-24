@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.communication.http
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http
@@ -44,18 +46,20 @@ class AcceptableResponseGenerator
             acceptable = httpServletRequest.getHeader("accept")
             result = acceptableResponseUtil.getTagName(0)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTP)
-                @logUtil.putF("Request Type: " + acceptable, self, commonStrings.GET)
+                @logUtil.putF("Request Type: " + (acceptable).java_text, self, commonStrings.GET)
             end
             if acceptable != nil
                 size = acceptableResponseUtil.size()
-                (0...size).each do |index|
+                index = 0
+                while index < size
                     if (acceptable <=> acceptableResponseUtil.get(index)) == 0
                         result = acceptableResponseUtil.getTagName(index)
                     end
+                    index += 1
                 end
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTP)
-                @logUtil.putF("Response Type: " + result, self, commonStrings.GET)
+                @logUtil.putF("Response Type: " + (result).java_text, self, commonStrings.GET)
             end
             return result
         rescue StandardError => e

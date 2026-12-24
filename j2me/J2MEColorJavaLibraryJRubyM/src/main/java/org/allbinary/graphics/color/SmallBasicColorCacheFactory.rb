@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.color
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Color
 
@@ -41,16 +43,18 @@ class SmallBasicColorCacheFactory
     def add(basicDefaultColor)
         @BASIC_COLOR_ARRAY[@colorIndex] = basicDefaultColor
         @INDEX_TO_COLOR[@colorIndex] = basicDefaultColor.to_i
-        @colorIndex += 1
+        @colorIndex = ((((@colorIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
     
 
     def getAndOrCreate(colorAsInt)
         basicColor = nil
-        (0...@SIZE).each do |index|
+        index = 0
+        while index < @SIZE
             if @INDEX_TO_COLOR[index] == colorAsInt
                 return @BASIC_COLOR_ARRAY[index]
             end
+            index += 1
         end
         _ALPHA_MASK = (0xFF000000 - 0x100000000)
         basicColor = BasicColorFactory.getInstance().createInstanceAN(colorAsInt & _ALPHA_MASK, colorAsInt & 0x00FFFFFF, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.dhtml.style.css
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Css
@@ -111,18 +113,22 @@ class CssElementView
     def toXmlNode(document)
         hashMap = self.toHashMap()
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("CssView HashMap: " + hashMap.to_s, self, "toXmlNode")
+            @logUtil.putF("CssView HashMap: " + (hashMap.to_s).java_text, self, "toXmlNode")
         end
         node = ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, CssElementData.getInstance().NAME, hashMap)
         size = @cssPropertyVector.size()
-        (0...size).each do |index|
+        index = 0
+        while index < size
             cssPropertyDomNodeInterface = @cssPropertyVector.get(index)
             node.appendChild(cssPropertyDomNodeInterface.toXmlNode(document))
+            index += 1
         end
         size2 = @cssElementVector.size()
-        (0...size2).each do |index|
+        index = 0
+        while index < size2
             cssElementDomNodeInterface = @cssElementVector.get(index)
             node.appendChild(cssElementDomNodeInterface.toXmlNode(document))
+            index += 1
         end
         return node
     end

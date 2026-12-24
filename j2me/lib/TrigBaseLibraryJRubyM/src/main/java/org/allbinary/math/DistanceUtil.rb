@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.math
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module MathPackage
 
@@ -35,9 +37,9 @@ class DistanceUtil
     
 
     def getDistance(x1, y1, x2, y2)
-        dx = x1 - x2
-        dy = y1 - y2
-        return ((@mathUtil.sqrt((dx * dx) + (dy * dy))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+        dx = ((((x1 - x2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        dy = ((((y1 - y2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return ((@mathUtil.sqrt((((((dx * dx) + (dy * dy)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
     end
 
     def self.instance()

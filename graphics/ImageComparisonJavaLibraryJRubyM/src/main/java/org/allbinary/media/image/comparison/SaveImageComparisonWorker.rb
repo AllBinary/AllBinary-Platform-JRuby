@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/image/comparison/ImageComparisonResultsListener"
 
 module ::Org; module Allbinary; module Media; module Image; module Comparison
@@ -77,7 +78,7 @@ class SaveImageComparisonWorker
             @logUtil.putF(imageComparisonInfo.to_s, self, @commonStrings.RUN)
             ComparisonImageInputOutput.new().save(imageComparisonInfo, imageComparisonInfo.getFrameTwo())
             @imageComparisonInfoVector.remove(imageComparisonInfo)
-            @logUtil.putF(::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, @commonStrings.RUN)
+            @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().ELAPSED).java_text + (timeHelper.getElapsedTNT()).java_text, self, @commonStrings.RUN)
             @logUtil.putF(@commonStrings.END_, self, @commonStrings.RUN)
         rescue StandardError => e
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.RUN, e)

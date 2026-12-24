@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.user.commerce.inventory.order
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tables/BasicDataTableInterface"
 
 module ::Org; module Allbinary; module DataPackage; module Tables; module User; module Commerce; module Inventory; module Order

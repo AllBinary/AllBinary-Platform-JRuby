@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.io.file
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
 
@@ -23,8 +25,10 @@ class FileWrapperUtil
     def self.wrapFiles(files)
         begin
             abFileArray = Array.new(files.length, nil)
-            (files.length - 1).step(0, -(1)) do |index|
+            index = ((((files.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            while index >= 0
                 abFileArray[index] = AbFile.new(files[index])
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             return abFileArray
         rescue StandardError => e

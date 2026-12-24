@@ -4,6 +4,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/visitor/Visitor"
 
 module ::Org; module Allbinary; module Logic; module MathPackage; module Permutations
@@ -41,11 +42,13 @@ class ObjectPermutationVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
     def print_j2(data, stringBuilder)
         tsUtil = ::Org::Allbinary::TsUtil.getInstance()
         size = data.length
-        (0...size).each do |i|
-            stringBuilder.appendint(((tsUtil.hashCode(data[i])).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i }))
+        i = 0
+        while i < size
+            stringBuilder.appendint(((tsUtil.hashCode(data[i])).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
             stringBuilder.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
+            i += 1
         end
-        puts(stringBuilder.to_s)
+        puts((stringBuilder.to_s).java_text)
     end
 
     def print(*java_overload_args)

@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/layer/SelectionHudPaintable"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -62,9 +64,9 @@ class UpgradableRTSLayerHudPaintable < SelectionHudPaintable
     def update()
         UpgradableRTSLayerHudPaintable.superclass.java_super_method(:update, 0).bind(self).call()
         commonButtons = ::Org::Allbinary::Input::Motion::Button::CommonButtons.getInstance()
-        @costY = (@y + commonButtons.STANDARD_BUTTON_SIZE)
-        @costY1 = (@y + commonButtons.STANDARD_BUTTON_SIZE - @charHeight)
-        @percentCompleteX2 = @imageX + commonButtons.STANDARD_BUTTON_SIZE - @charWidth
+        @costY = (((((@y + commonButtons.STANDARD_BUTTON_SIZE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @costY1 = (((((@y + commonButtons.STANDARD_BUTTON_SIZE - @charHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        @percentCompleteX2 = ((((@imageX + commonButtons.STANDARD_BUTTON_SIZE - @charWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
         if displayInfoSingleton.getLastWidth() > 320
             @rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable.new(self)
@@ -103,7 +105,7 @@ class UpgradableRTSLayerHudPaintable < SelectionHudPaintable
     def paint(graphics)
         UpgradableRTSLayerHudPaintable.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
         @rtsLayerCompositePaintableLateInit.paint(graphics)
-        graphics.drawChars(@percentCompleteArray, 0, @currentTotalDigits, @imageX + @percentCompleteX, @costY, 0)
+        graphics.drawChars(@percentCompleteArray, 0, @currentTotalDigits, ((((@imageX + @percentCompleteX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @costY, 0)
         graphics.drawString(@PERCENT, @percentCompleteX2, @costY, 0)
         self.getAnimationInterface().paintXY(graphics, @imageX, @y)
     end

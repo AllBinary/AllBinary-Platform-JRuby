@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/identification/GroupInterfaceCompositeInterface"
 require "org/allbinary/graphics/paint/PaintableInterface"
 require "org/allbinary/layer/NamedInterface"

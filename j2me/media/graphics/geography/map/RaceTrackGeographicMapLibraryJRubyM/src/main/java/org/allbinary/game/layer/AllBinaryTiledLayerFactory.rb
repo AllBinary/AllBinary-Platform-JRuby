@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface"
 
 module ::Org; module Allbinary; module Game; module Layer
@@ -38,7 +40,7 @@ class AllBinaryTiledLayerFactory
     def getMiniInstance(raceTrackData)
         smallIntegerSingletonFactory = ::Org::Allbinary::Logic::MathPackage::SmallIntegerSingletonFactory.getInstance()
         tiledLayer = ::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::TiledLayerFactory.new().getMiniInstance(raceTrackData)
-        allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(smallIntegerSingletonFactory.getAt(raceTrackData.getId().to_i + 100 + 1), tiledLayer, raceTrackData.getMapArray(), ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().RED.to_i)
+        allbinaryTiledLayer = AllBinaryJ2METiledLayer.new(smallIntegerSingletonFactory.getAt(((((raceTrackData.getId().to_i + 100 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), tiledLayer, raceTrackData.getMapArray(), ::Org::Allbinary::Graphics::Color::BasicColorFactory.getInstance().RED.to_i)
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
         return allbinaryTiledLayer
     end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.graphics.canvas.transition.progress
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas"
 require "java/lang/Runnable"
 
@@ -41,7 +43,7 @@ class AndroidTitleProgressBar < ProgressCanvas
             logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             begin
-                value = ((@androidTitleProgressBar.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                value = ((@androidTitleProgressBar.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                 @androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value)
             rescue StandardError => e
                 logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
@@ -68,7 +70,7 @@ class AndroidTitleProgressBar < ProgressCanvas
             logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             begin
-                value = (((@androidTitleProgressBar.getValue() + @androidTitleProgressBar.getMaxValue() / @androidTitleProgressBar.portion)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                value = (((@androidTitleProgressBar.getValue() + (@androidTitleProgressBar.getMaxValue()).java_div(@androidTitleProgressBar.portion))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                 @androidTitleProgressBar.progressActivity.onTitleProgressBarSetProgress(value)
             rescue StandardError => e
                 logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
@@ -95,7 +97,7 @@ class AndroidTitleProgressBar < ProgressCanvas
             logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             begin
-                maxValue = ((@androidTitleProgressBar.getMaxValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })
+                maxValue = ((@androidTitleProgressBar.getMaxValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
                 @androidTitleProgressBar.progressActivity.onShowTitleProgressBar(maxValue, false)
             rescue StandardError => e
                 logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)

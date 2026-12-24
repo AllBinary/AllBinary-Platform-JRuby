@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.java.jar
 
+require "java/lang/Object"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 # require "java/net/URL"
 # require "java/net/URLConnection"
@@ -48,24 +50,24 @@ class JarUtil
                     if !(entry.isDirectory())
                         offset = 0
                         i = 0
-                        while ((i = jis.read(cache, offset, cache.length - offset))) != -1
-                            offset += i
+                        while ((i = jis.read(cache, offset, ((((cache.length - offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))) != -1
+                            offset = ((((offset + i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             if offset >= cache.length
-                                newcache = (Array.new(cache.length + 1024, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
+                                newcache = (Array.new(((((cache.length + 1024) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
                                 ::JavaRuntime::Lang::System.arraycopy(cache, 0, newcache, 0, cache.length)
                                 cache = newcache
                             end
                         end
                         tmp = (Array.new(offset, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
                         ::JavaRuntime::Lang::System.arraycopy(cache, 0, tmp, 0, offset)
-                        puts(entry.getName())
+                        puts((entry.getName()).java_text)
                     end
                 else
                     break
                 end
             end
         rescue IOError => ex
-            puts(ex)
+            puts((ex).java_text)
             puts(ex.full_message)
         end
     end

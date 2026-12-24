@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.game.layer
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/game/combat/destroy/DestroyableInterface"
 require "org/allbinary/game/identification/GroupInterfaceCompositeInterface"
 require "org/allbinary/game/input/GameKeyEventSourceInterface"

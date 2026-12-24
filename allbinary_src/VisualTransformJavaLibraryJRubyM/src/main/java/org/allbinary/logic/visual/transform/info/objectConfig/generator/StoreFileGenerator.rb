@@ -14,8 +14,10 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/visual/transform/info/objectConfig/generator/TransformInfoObjectConfigGenerator"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info; module ObjectConfig; module Generator
@@ -46,7 +48,7 @@ class StoreFileGenerator < TransformInfoObjectConfigGenerator
         stringValidationUtil = ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance()
         if stringValidationUtil.isEmpty(fileName)
             transformInfoHttpStoreInterface = transformInfoInterface
-            fileName = transformInfoInterface.getName().substring(transformInfoHttpStoreInterface.getStoreName().length() + 1)
+            fileName = transformInfoInterface.getName().substring(((((transformInfoHttpStoreInterface.getStoreName().length() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             outputMappingHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             outputMappingHashMap.put(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance().PREVIEW, "Preview")
             outputMappingHashMap.put(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance().SMALL_PREVIEW, "SmallPreview")
@@ -73,7 +75,7 @@ class StoreFileGenerator < TransformInfoObjectConfigGenerator
         @fileAbPath = abPath
         @file = ::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromAbPath(@fileAbPath)
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
-            @logUtil.putF("File: " + @fileAbPath.to_s, self, @commonStrings.CONSTRUCTOR)
+            @logUtil.putF("File: " + (@fileAbPath.to_s).java_text, self, @commonStrings.CONSTRUCTOR)
         end
     end
     
@@ -90,7 +92,7 @@ class StoreFileGenerator < TransformInfoObjectConfigGenerator
             inputStream = ::JavaRuntime::Io::ByteArrayInputStream.new(input.bytes)
             ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().write(inputStream, @file)
         else
-            raise StandardError.new("Could Not Create: " + @fileAbPath.to_s)
+            raise StandardError.new("Could Not Create: " + (@fileAbPath.to_s).java_text)
         end
         if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().VIEW)
             @logUtil.putF("Processed", self, @commonStrings.PROCESS)

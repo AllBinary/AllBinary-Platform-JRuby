@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.map
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
 
@@ -25,7 +27,7 @@ class MultiGeographicMapBehavior
         size = geographicMapInterfaceArray.length
         cellType = GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE
         index = size
-        while (index -= 1) >= 0
+        while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
             cellType = geographicMapInterfaceArray[index].getCellTypeAt(geographicMapCellPosition)
             geographicMapCellTypeArray[index] = cellType
         end

@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package org.allbinary.thread
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/thread/ThreadPool"
 
 module ::Org; module Allbinary; module ThreadPackage
@@ -34,20 +36,20 @@ class SecondaryThreadPool < ThreadPool
     
 
     def runTask(task)
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).appendlong((((::Time.now.to_f * 1000).to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @threadPoolStrings.ADD_TASK)
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).appendlong((((::Time.now.to_f * 1000).to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s, self, @threadPoolStrings.ADD_TASK)
         SecondaryThreadPool.superclass.java_super_method(:runTask, 1).bind(self).call(task)
     end
     java_overload :runTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
     
 
     def startTask(task)
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@threadPoolStrings.START_TASK).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).appendlong((((::Time.now.to_f * 1000).to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @commonStrings.RUN)
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@threadPoolStrings.START_TASK).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).appendlong((((::Time.now.to_f * 1000).to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s, self, @commonStrings.RUN)
     end
     java_overload :startTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
     
 
     def completedTask(task)
-        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@threadPoolStrings.COMPLETE_TASK).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).appendlong((((::Time.now.to_f * 1000).to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.to_i })).to_s, self, @commonStrings.RUN)
+        @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@threadPoolStrings.COMPLETE_TASK).append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(task)).appendlong((((::Time.now.to_f * 1000).to_i).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2l })).to_s, self, @commonStrings.RUN)
     end
     java_overload :completedTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
 

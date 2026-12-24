@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.logic.visual.transform.template
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Template
@@ -45,7 +47,7 @@ class TransformTemplateFactory
         rescue StandardError => e
             error = "Failed To Get Instance"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)
-                @logUtil.put(error + templateName + "->TemplateFactory", self, "getInstance(viewName, HashMap, PageContext)", e)
+                @logUtil.put((error).java_text + (templateName).java_text + "->TemplateFactory", self, "getInstance(viewName, HashMap, PageContext)", e)
             end
             raise e
         end

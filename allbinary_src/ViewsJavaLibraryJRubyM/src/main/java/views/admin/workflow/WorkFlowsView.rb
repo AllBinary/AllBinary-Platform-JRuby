@@ -14,7 +14,9 @@
 # frozen_string_literal: false
 # package views.admin.workflow
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/data/tree/dom/DomNodeInterface"
 require "views/business/context/modules/storefront/HttpStoreComponentView"
 
@@ -62,8 +64,10 @@ class WorkFlowsView < ::Views::Business::Context::Modules::Storefront::HttpStore
         begin
             node = document.createElement(::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().WORKFLOWS)
             size = @workFlowsVector.size()
-            (0...size).each do |index|
+            index = 0
+            while index < size
                 workFlowInterface = @workFlowsVector.get(index)
+                index += 1
             end
             return node
         rescue StandardError => e

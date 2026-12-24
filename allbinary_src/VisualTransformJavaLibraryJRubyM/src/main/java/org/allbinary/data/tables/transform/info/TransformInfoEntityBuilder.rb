@@ -14,6 +14,8 @@
 # frozen_string_literal: false
 # package org.allbinary.data.tables.transform.info
 
+require "java/lang/Object"
+require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tables; module Transform; module Info
 

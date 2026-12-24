@@ -2,7 +2,9 @@
 # frozen_string_literal: false
 # package org.allbinary.media.graphics.geography.pathfinding
 
+require "java/lang/Object"
 require "java/lang/JavaOverload"
+require "java/lang/JavaArithmetic"
 require "org/allbinary/logic/util/cache/BaseBasicArrayListCache"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Pathfinding
@@ -29,8 +31,10 @@ class BasicGeographicMapExtractedPathsCacheFactory < ::Org::Allbinary::Logic::Ut
 
     def init(maxConcurrentPaths, maxPaths)
         if maxConcurrentPaths != @maxConcurrentPaths
-            (maxConcurrentPaths).step(@maxConcurrentPaths, -(1)) do |index|
+            index = maxConcurrentPaths
+            while index >= @maxConcurrentPaths
                 @list.add(::Org::Allbinary::Util::BasicArrayListS.new(maxPaths))
+                index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end
             @maxConcurrentPaths = maxConcurrentPaths
         end
@@ -50,8 +54,10 @@ class BasicGeographicMapExtractedPathsCacheFactory < ::Org::Allbinary::Logic::Ut
     
 
     def release(list)
-        (list.size() - 1).step(0, -(1)) do |index|
+        index = ((((list.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        while index >= 0
             BasicGeographicMapExtractedPathCacheFactory.getInstance().release(list.get(index))
+            index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         list.clear()
         @list.add(list)
