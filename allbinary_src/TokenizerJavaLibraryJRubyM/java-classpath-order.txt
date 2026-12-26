@@ -1,12 +1,12 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/TokenizerJavaLibraryM/pom.xml own artifactId TokenizerJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-J2MEOnlyJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEOnlyJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT

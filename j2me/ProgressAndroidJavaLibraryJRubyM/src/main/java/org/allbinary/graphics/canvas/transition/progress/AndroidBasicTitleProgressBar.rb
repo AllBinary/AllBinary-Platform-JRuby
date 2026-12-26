@@ -138,7 +138,7 @@ class AndroidBasicTitleProgressBar < ProgressCanvas
             else
                 self.setImages(2, lastWidth, lastHeight)
             end
-        rescue ArgumentError => e
+        rescue ::JavaRuntime::Lang::JavaIllegalArgumentCatch => e
             @logUtil.putF("IllegalArgumentException " + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).java_text, self, "loadProgressImages")
             @animation = ::Org::Allbinary::Animation::NullAnimationFactory.getFactoryInstance().getInstance(0)
         rescue StandardError => e

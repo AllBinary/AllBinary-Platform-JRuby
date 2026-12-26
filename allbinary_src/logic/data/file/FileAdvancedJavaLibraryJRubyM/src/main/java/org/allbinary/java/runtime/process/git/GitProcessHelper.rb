@@ -59,7 +59,7 @@ class GitProcessHelper
         output = process.getInputStream().readAllBytes()
         exitCode = process.waitFor()
         if exitCode != 0
-            raise RuntimeError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("git ls-files failed for ").append(rootAsString).append(" with exit code ").appendint(exitCode).to_s)
+            raise ::JavaRuntime::Lang::IllegalStateException.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("git ls-files failed for ").append(rootAsString).append(" with exit code ").appendint(exitCode).to_s)
         end
         files = ::JavaRuntime::Util::ArrayList.new()
         start = 0

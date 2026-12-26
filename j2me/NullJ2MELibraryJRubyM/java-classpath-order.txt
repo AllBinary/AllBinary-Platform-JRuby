@@ -1,7 +1,7 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/NullJ2MELibraryM/pom.xml own artifactId NullJ2MELibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

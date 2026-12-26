@@ -1,19 +1,19 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/graphics/LazyGameResourceNoneJavaLibraryM/pom.xml own artifactId LazyGameResourceNoneJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-DebugJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-ImageCacheBaseJ2MEJavaLibrary
-NullJ2MELibrary
-ApplicationStatisticsJavaLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-BasicMathLibrary
-ApplicationStatisticsJ2MELibrary
-PCResourceLibrary
-FileJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+ImageCacheBaseJ2MEJavaLibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJ2MELibrary 1.0.0-SNAPSHOT
+PCResourceLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 3.0.0-SNAPSHOT
+microemu-cldc 3.0.0-SNAPSHOT

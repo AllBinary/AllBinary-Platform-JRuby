@@ -1,8 +1,8 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/cache/AllBinaryCacheLibraryM/pom.xml own artifactId AllBinaryCacheLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-BaseCacheJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT

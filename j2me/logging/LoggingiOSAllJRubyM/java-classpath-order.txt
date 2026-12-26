@@ -1,6 +1,6 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingiOSAllM/pom.xml own artifactId LoggingiOSAll (mvn dependency:build-classpath)
-junit
-Log
-CommonJavaLibrary
-LogJ2SEJavaLibrary
-J2SEExceptionLibrary
+junit 3.8.1
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+LogJ2SEJavaLibrary 1.0.0-SNAPSHOT
+J2SEExceptionLibrary 1.0.0-SNAPSHOT

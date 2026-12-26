@@ -1,8 +1,8 @@
 # Java class path order of G:/mnt/bc/mydev/working/replace_these_stub_projects/osgi/YourOSGIComponentLibraryM/pom.xml own artifactId YourOSGIComponentLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-servlet-api
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+servlet-api 2.5
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

@@ -56,8 +56,8 @@ class PathParser
             tok = tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]
             cmd = tok[0]
             if cmd == "M" || cmd == "m"
-                x = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                x = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "m"
                     x = ((((x + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -70,8 +70,8 @@ class PathParser
                 outY[count[0]] = curY
                 count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif cmd == "L" || cmd == "l"
-                x = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                x = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "l"
                     x = ((((x + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -82,7 +82,7 @@ class PathParser
                 outY[count[0]] = curY
                 count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif cmd == "V" || cmd == "v"
-                y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "v"
                     y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 end
@@ -91,12 +91,12 @@ class PathParser
                 outY[count[0]] = curY
                 count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             elsif cmd == "C" || cmd == "c"
-                x1 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                y1 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                x2 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                y2 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                x3 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                y3 = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                x1 = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y1 = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                x2 = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y2 = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                x3 = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                y3 = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                 if cmd == "c"
                     x1 = ((((x1 + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     y1 = ((((y1 + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -117,8 +117,8 @@ class PathParser
             end
             while idx < tokens.length && !(PathParser.isCommand(tokens[idx]))
                 if cmd == "M" || cmd == "m" || cmd == "L" || cmd == "l"
-                    x = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
-                    y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                    x = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                    y = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                     if cmd == "m" || cmd == "l"
                         x = ((((x + curX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -129,7 +129,7 @@ class PathParser
                     outY[count[0]] = curY
                     count[0] = ((((count[0] + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 elsif cmd == "V" || cmd == "v"
-                    y = fixedPoint.toFixed(Float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
+                    y = fixedPoint.toFixed(JavaSemanticsText.parse_float(tokens[(jp = idx; idx = ((((idx + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)]))
                     if cmd == "v"
                         y = ((((y + curY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     end

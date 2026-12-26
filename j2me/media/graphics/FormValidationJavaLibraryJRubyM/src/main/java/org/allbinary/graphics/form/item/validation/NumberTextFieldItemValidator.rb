@@ -61,7 +61,7 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
         if textLength > 0 && textLength < @maxChars
             begin
                 JavaSemanticsText.parse_int(@textFieldItem.getString(), 10, 32)
-            rescue ArgumentError => e
+            rescue ::JavaRuntime::Lang::NumberFormatException => e
                 result = ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().FALSE
             end
         else
@@ -94,7 +94,7 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
                     stringMaker.delete(0, stringMaker.length())
                     list.add(stringMaker.append(name).append(" is to large").to_s)
                 end
-            rescue ArgumentError => e
+            rescue ::JavaRuntime::Lang::NumberFormatException => e
                 stringMaker.delete(0, stringMaker.length())
                 list.add(stringMaker.append(name).append(" is not a number").to_s)
             end

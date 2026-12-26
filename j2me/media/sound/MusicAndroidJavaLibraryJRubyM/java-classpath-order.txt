@@ -1,31 +1,31 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/sound/MusicAndroidJavaLibraryM/pom.xml own artifactId MusicAndroidJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-AndroidResourceLibrary
-DebugJavaLibrary
-AndroidUtilJavaLibrary
-SoundJ2MELibrary
-BasicMathLibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-NotDeviceSpecificNoMediaMIDP1Library
-microemu-jsr-135
-microemu-midp
-microemu-cldc
-android
-commons-logging
-httpclient
-httpcore
-commons-codec
-opengl-api
-xmlParserAPIs
-xpp3
-android
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+AndroidResourceLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+AndroidUtilJavaLibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+NotDeviceSpecificNoMediaMIDP1Library 1.0.0-SNAPSHOT
+microemu-jsr-135 2.0.4
+microemu-midp 2.0.4
+microemu-cldc 2.0.4
+android 2.1_r1
+commons-logging 1.1.1
+httpclient 4.0.1
+httpcore 4.0.1
+commons-codec 1.3
+opengl-api gl1.1-android-2.1_r1
+xmlParserAPIs 2.6.2
+xpp3 1.1.4c
+android 2.1_r1

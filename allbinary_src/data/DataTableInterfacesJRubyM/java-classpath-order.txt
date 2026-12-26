@@ -1,6 +1,6 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/data/DataTableInterfacesM/pom.xml own artifactId DataTableInterfaces (mvn dependency:build-classpath)
-J2MEUtilJavaLibrary
-Log
-CommonJavaLibrary
-BaseMathLibrary
-junit
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+junit 3.8.1

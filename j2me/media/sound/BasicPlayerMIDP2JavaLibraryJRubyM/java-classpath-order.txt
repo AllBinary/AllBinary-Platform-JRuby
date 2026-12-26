@@ -1,11 +1,11 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/sound/BasicPlayerMIDP2JavaLibraryM/pom.xml own artifactId BasicPlayerMIDP2JavaLibrary (mvn dependency:build-classpath)
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-microemu-jsr-135
-microemu-midp
-microemu-cldc
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+microemu-jsr-135 2.0.4
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

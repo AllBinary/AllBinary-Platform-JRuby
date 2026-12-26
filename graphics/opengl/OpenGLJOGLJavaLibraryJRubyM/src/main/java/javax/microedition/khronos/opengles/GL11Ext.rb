@@ -5,10 +5,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/Buffer"
-# require "java/nio/FloatBuffer"
-# require "java/nio/IntBuffer"
-# require "java/nio/ShortBuffer"
 require "javax/microedition/khronos/opengles/GL"
 
 module ::Javax; module Microedition; module Khronos; module Opengles
@@ -48,7 +44,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glDrawTexfvOES_j1) { [nil] }
+    java_overload_classes(:glDrawTexfvOES_j1) { [::JavaRuntime::Nio::FloatBuffer] }
 
     def glDrawTexfvOES(*java_overload_args)
         return glDrawTexfvOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -76,7 +72,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glDrawTexivOES_j1) { [nil] }
+    java_overload_classes(:glDrawTexivOES_j1) { [::JavaRuntime::Nio::IntBuffer] }
 
     def glDrawTexivOES(*java_overload_args)
         return glDrawTexivOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -104,7 +100,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glDrawTexsvOES_j1) { [nil] }
+    java_overload_classes(:glDrawTexsvOES_j1) { [::JavaRuntime::Nio::ShortBuffer] }
 
     def glDrawTexsvOES(*java_overload_args)
         return glDrawTexsvOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -132,7 +128,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glDrawTexxvOES_j1) { [nil] }
+    java_overload_classes(:glDrawTexxvOES_j1) { [::JavaRuntime::Nio::IntBuffer] }
 
     def glDrawTexxvOES(*java_overload_args)
         return glDrawTexxvOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -168,7 +164,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glMatrixIndexPointerOES_j4_1) { [nil, nil, nil, nil] }
+    java_overload_classes(:glMatrixIndexPointerOES_j4_1) { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] }
     
 
     def glMatrixIndexPointerOES_j4_2(size, type, stride, offset)
@@ -184,7 +180,7 @@ module GL11Ext
     end
 
     def glMatrixIndexPointerOES_j4(*java_overload_args)
-        return glMatrixIndexPointerOES_j4_1(*java_overload_args) if true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array))
+        return glMatrixIndexPointerOES_j4_1(*java_overload_args) if true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer))
         return glMatrixIndexPointerOES_j4_2(*java_overload_args)
     end
     
@@ -193,7 +189,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glWeightPointerOES_j4_1) { [nil, nil, nil, nil] }
+    java_overload_classes(:glWeightPointerOES_j4_1) { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] }
     
 
     def glWeightPointerOES_j4_2(size, type, stride, offset)
@@ -209,7 +205,7 @@ module GL11Ext
     end
 
     def glWeightPointerOES_j4(*java_overload_args)
-        return glWeightPointerOES_j4_1(*java_overload_args) if true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array))
+        return glWeightPointerOES_j4_1(*java_overload_args) if true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer))
         return glWeightPointerOES_j4_2(*java_overload_args)
     end
 
@@ -248,6 +244,11 @@ module GL11Ext
         super
     end
 end
+
+module ::JavaRuntime; module Nio; autoload :Buffer, "java/nio/Buffer" unless const_defined?(:Buffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :IntBuffer, "java/nio/IntBuffer" unless const_defined?(:IntBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :ShortBuffer, "java/nio/ShortBuffer" unless const_defined?(:ShortBuffer, false); end; end
 
 begin
     GL11Ext.java_static_fields

@@ -1,18 +1,18 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/android/AndroidUtilJavaLibraryM/pom.xml own artifactId AndroidUtilJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-AndroidResourceLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-DebugJavaLibrary
-android
-commons-logging
-httpclient
-httpcore
-commons-codec
-opengl-api
-xmlParserAPIs
-xpp3
-android
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+AndroidResourceLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+android 1.5_r4
+commons-logging 1.1.1
+httpclient 4.0.1
+httpcore 4.0.1
+commons-codec 1.3
+opengl-api gl1.1-android-2.1_r1
+xmlParserAPIs 2.6.2
+xpp3 1.1.4c
+android 1.5_r4

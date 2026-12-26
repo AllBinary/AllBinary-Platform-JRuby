@@ -1,10 +1,10 @@
 # Java class path order of G:/mnt/bc/mydev/working/replace_these_stub_projects/communication/YourXmlRpcJavaLibraryM/pom.xml own artifactId YourXmlRpcJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-SimpleCryptLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+SimpleCryptLibrary 1.0.0-SNAPSHOT

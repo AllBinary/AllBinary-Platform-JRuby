@@ -1,12 +1,12 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/logic/data/file/FileJ2SEJavaLibraryM/pom.xml own artifactId FileJ2SEJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2SEJavaLibrary
-CommonJavaLibrary
-J2SEExceptionLibrary
-J2MEOnlyJavaLibrary
-BasePreloaderFileJavaLibrary
-allbinary_src_designpatterns_src
-BasePreloaderJ2MEJavaLibrary
-FileJavaLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2SEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2SEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEOnlyJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT

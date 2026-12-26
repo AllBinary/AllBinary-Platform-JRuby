@@ -5,9 +5,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/Buffer"
-# require "java/nio/FloatBuffer"
-# require "java/nio/IntBuffer"
 require "javax/microedition/khronos/opengles/GL10"
 
 module ::Javax; module Microedition; module Khronos; module Opengles
@@ -27,14 +24,14 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBufferData, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glBufferData, 4, -> { [nil, nil, ::JavaRuntime::Nio::Buffer, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Nio::Buffer)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glBufferSubData(target, offset, size, data)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBufferSubData, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glBufferSubData, 4, -> { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glClipPlanef_j3(plane, equation, offset)
@@ -47,7 +44,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glClipPlanef_j2) { [nil, nil] }
+    java_overload_classes(:glClipPlanef_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glClipPlanef(*java_overload_args)
         return glClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
@@ -82,7 +79,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glDeleteBuffers_j2) { [nil, nil] }
+    java_overload_classes(:glDeleteBuffers_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glDeleteBuffers(*java_overload_args)
         return glDeleteBuffers_j3(*java_overload_args) if java_overload_args.length == 3
@@ -110,7 +107,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGenBuffers_j2) { [nil, nil] }
+    java_overload_classes(:glGenBuffers_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGenBuffers(*java_overload_args)
         return glGenBuffers_j3(*java_overload_args) if java_overload_args.length == 3
@@ -131,7 +128,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetBufferParameteriv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetBufferParameteriv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetBufferParameteriv(*java_overload_args)
         return glGetBufferParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -152,7 +149,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetClipPlanef_j2) { [nil, nil] }
+    java_overload_classes(:glGetClipPlanef_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetClipPlanef(*java_overload_args)
         return glGetClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
@@ -173,7 +170,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetFloatv_j2) { [nil, nil] }
+    java_overload_classes(:glGetFloatv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetFloatv(*java_overload_args)
         return glGetFloatv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -194,7 +191,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetLightfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetLightfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetLightfv(*java_overload_args)
         return glGetLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -215,7 +212,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetMaterialfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetMaterialfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetMaterialfv(*java_overload_args)
         return glGetMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -236,7 +233,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetTexEnviv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetTexEnviv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetTexEnviv(*java_overload_args)
         return glGetTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -257,7 +254,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetTexParameterfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetTexParameterfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetTexParameterfv(*java_overload_args)
         return glGetTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -278,7 +275,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetTexParameteriv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetTexParameteriv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetTexParameteriv(*java_overload_args)
         return glGetTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -334,7 +331,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glPointParameterfv_j2) { [nil, nil] }
+    java_overload_classes(:glPointParameterfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glPointParameterfv(*java_overload_args)
         return glPointParameterfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -369,7 +366,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glTexEnviv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexEnviv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glTexEnviv(*java_overload_args)
         return glTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -390,7 +387,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glTexParameterfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexParameterfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glTexParameterfv(*java_overload_args)
         return glTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -411,7 +408,7 @@ module GL11
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glTexParameteriv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexParameteriv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glTexParameteriv(*java_overload_args)
         return glTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -569,6 +566,10 @@ module GL11
         super
     end
 end
+
+module ::JavaRuntime; module Nio; autoload :Buffer, "java/nio/Buffer" unless const_defined?(:Buffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :IntBuffer, "java/nio/IntBuffer" unless const_defined?(:IntBuffer, false); end; end
 
 begin
     GL11.java_static_fields

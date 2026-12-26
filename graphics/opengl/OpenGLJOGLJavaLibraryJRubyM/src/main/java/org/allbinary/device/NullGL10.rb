@@ -18,9 +18,6 @@ require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "javax/microedition/khronos/opengles/GL10"
-# require "java/nio/Buffer"
-# require "java/nio/FloatBuffer"
-# require "java/nio/IntBuffer"
 
 module ::Org; module Allbinary; module Device
 
@@ -148,7 +145,7 @@ class NullGL10
     def glDeleteTextures_j2(n, textures)
         return
     end
-    java_overload_classes(:glDeleteTextures_j2) { [nil, nil] }
+    java_overload_classes(:glDeleteTextures_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glDeleteTextures(*java_overload_args)
         return glDeleteTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -240,7 +237,7 @@ class NullGL10
     def glFogfv_j2(pname, params)
         return
     end
-    java_overload_classes(:glFogfv_j2) { [nil, nil] }
+    java_overload_classes(:glFogfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glFogfv(*java_overload_args)
         return glFogfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -275,7 +272,7 @@ class NullGL10
     def glGenTextures_j2(n, textures)
         return
     end
-    java_overload_classes(:glGenTextures_j2) { [nil, nil] }
+    java_overload_classes(:glGenTextures_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGenTextures(*java_overload_args)
         return glGenTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -298,7 +295,7 @@ class NullGL10
     def glGetIntegerv_j2(pname, params)
         return
     end
-    java_overload_classes(:glGetIntegerv_j2) { [nil, nil] }
+    java_overload_classes(:glGetIntegerv_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetIntegerv(*java_overload_args)
         return glGetIntegerv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -334,7 +331,7 @@ class NullGL10
     def glLightModelfv_j2(pname, params)
         return
     end
-    java_overload_classes(:glLightModelfv_j2) { [nil, nil] }
+    java_overload_classes(:glLightModelfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glLightModelfv(*java_overload_args)
         return glLightModelfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -358,7 +355,7 @@ class NullGL10
     def glLightfv_j3(light, pname, params)
         return
     end
-    java_overload_classes(:glLightfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glLightfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glLightfv(*java_overload_args)
         return glLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -388,7 +385,7 @@ class NullGL10
     def glLoadMatrixf_j1(m)
         return
     end
-    java_overload_classes(:glLoadMatrixf_j1) { [nil] }
+    java_overload_classes(:glLoadMatrixf_j1) { [::JavaRuntime::Nio::FloatBuffer] }
 
     def glLoadMatrixf(*java_overload_args)
         return glLoadMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -418,7 +415,7 @@ class NullGL10
     def glMaterialfv_j3(face, pname, params)
         return
     end
-    java_overload_classes(:glMaterialfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glMaterialfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glMaterialfv(*java_overload_args)
         return glMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -441,7 +438,7 @@ class NullGL10
     def glMultMatrixf_j1(m)
         return
     end
-    java_overload_classes(:glMultMatrixf_j1) { [nil] }
+    java_overload_classes(:glMultMatrixf_j1) { [::JavaRuntime::Nio::FloatBuffer] }
 
     def glMultMatrixf(*java_overload_args)
         return glMultMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -615,7 +612,7 @@ class NullGL10
     def glTexEnvfv_j3(target, pname, params)
         return
     end
-    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glTexEnvfv(*java_overload_args)
         return glTexEnvfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -717,6 +714,9 @@ class NullGL10
     end
 end
 
+module ::JavaRuntime; module Nio; autoload :Buffer, "java/nio/Buffer" unless const_defined?(:Buffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :IntBuffer, "java/nio/IntBuffer" unless const_defined?(:IntBuffer, false); end; end
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end
 
 begin

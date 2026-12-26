@@ -1,7 +1,7 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/logic/BasePreloaderJ2MEJavaLibraryM/pom.xml own artifactId BasePreloaderJ2MEJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-TempBaseJavaLibrary
-allbinary_src_designpatterns_src
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+TempBaseJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT

@@ -1,7 +1,7 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/data/BaseDataJavaLibraryM/pom.xml own artifactId BaseDataJavaLibrary (mvn dependency:build-classpath)
-junit
-CommonJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-LogJ2MEJavaLibrary
-J2MEExceptionLibrary
+junit 3.8.1
+CommonJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT

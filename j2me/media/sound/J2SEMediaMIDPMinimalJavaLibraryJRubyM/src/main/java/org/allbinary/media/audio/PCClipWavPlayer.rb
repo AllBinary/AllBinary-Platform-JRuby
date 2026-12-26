@@ -106,7 +106,7 @@ class PCClipWavPlayer < BasicPlayer
             opened.open(stream)
             if Boolean.getBoolean("allbinary.test.mute")
                 if !(opened.isControlSupported(::Javax::Sound::Sampled::BooleanControl::Type.MUTE))
-                    raise RuntimeError.new("The test requires a mute-capable mixer")
+                    raise ::JavaRuntime::Lang::IllegalStateException.new("The test requires a mute-capable mixer")
                 end
                 (opened.getControl(::Javax::Sound::Sampled::BooleanControl::Type.MUTE)).setValue(true)
             end
@@ -291,7 +291,7 @@ class PCClipWavPlayer < BasicPlayer
     def setVolumeF(volume)
         volume = volume.to_f
         if volume < 0.0 || volume > 1.0
-            raise ArgumentError.new("Volume: " + (volume).java_float_text)
+            raise ::JavaRuntime::Lang::IllegalArgumentException.new("Volume: " + (volume).java_float_text)
         end
         masterGainFloatControl = @clip.getControl(::Javax::Sound::Sampled::FloatControl::Type.MASTER_GAIN)
         gain = (volume == 0.0 ? masterGainFloatControl.getMinimum() : 20.0 * Math.log10(volume))

@@ -29,7 +29,7 @@ class BasicArrayListS < BasicArrayList
     def initialize(size)
         super(::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT_ARRAY)
         if size < 0
-            raise ArgumentError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Init Size Exception: ").appendint(size).to_s)
+            raise ::JavaRuntime::Lang::IllegalArgumentException.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Init Size Exception: ").appendint(size).to_s)
         end
         @objectArray = Array.new(size, nil)
     end

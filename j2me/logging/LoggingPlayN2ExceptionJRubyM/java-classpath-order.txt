@@ -1,24 +1,24 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingPlayN2ExceptionM/pom.xml own artifactId LoggingPlayN2Exception (mvn dependency:build-classpath)
-junit
-J2MEJsInteropCompatibilityJavaLibrary
-Log
-CommonJavaLibrary
-LogPlayN2JavaLibrary
-ExceptionHTMLJavaLibrary
-playn-core
-J2MEUtilJavaLibrary
-BaseMathLibrary
-pythagoras
-react
-jsinterop-annotations
-playn-html
-playn-core
-playn-webgl
-playn-webgl
-gwt-user
-jsinterop-annotations
-validation-api
-validation-api
-javax.servlet-api
-sac
-gwt-voices
+junit 3.8.1
+J2MEJsInteropCompatibilityJavaLibrary 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+LogPlayN2JavaLibrary 1.0.0-SNAPSHOT
+ExceptionHTMLJavaLibrary 1.0.0-SNAPSHOT
+playn-core 2.0.3
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+pythagoras 1.4.3
+react 1.5.4
+jsinterop-annotations 1.0.1
+playn-html 2.0.3
+playn-core 2.0.3
+playn-webgl 2.0.3
+playn-webgl 2.0.3
+gwt-user 2.8.1
+jsinterop-annotations 1.0.1
+validation-api 1.0.0.GA
+validation-api 1.0.0.GA
+javax.servlet-api 3.1.0
+sac 1.3
+gwt-voices 3.3.2

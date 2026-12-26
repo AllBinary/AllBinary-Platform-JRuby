@@ -1,22 +1,22 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/GatewayJavaLibraryM/pom.xml own artifactId GatewayJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-YourRuntimeEnvironmentJavaLibrary
-NoSystemJavaLibrary
-NoHardwareJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-BaseHardwareJavaLibrary
-BaseOperatingSystemJavaLibrary
-InitInfoJavaLibrary
-DataTableInterfaces
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasePreloaderJavaLibrary
-DataJavaLibrary
-BaseDataJavaLibrary
-DocumentObjectModelJavaLibrary
-JavaUtilLibrary
-BasePreloaderFileJavaLibrary
-allbinary_src_designpatterns_src
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+YourRuntimeEnvironmentJavaLibrary 1.0.0-SNAPSHOT
+NoSystemJavaLibrary 1.0.0-SNAPSHOT
+NoHardwareJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+InitInfoJavaLibrary 1.0.0-SNAPSHOT
+DataTableInterfaces 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasePreloaderJavaLibrary 1.0.0-SNAPSHOT
+DataJavaLibrary 1.0.0-SNAPSHOT
+BaseDataJavaLibrary 1.0.0-SNAPSHOT
+DocumentObjectModelJavaLibrary 1.0.0-SNAPSHOT
+JavaUtilLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT

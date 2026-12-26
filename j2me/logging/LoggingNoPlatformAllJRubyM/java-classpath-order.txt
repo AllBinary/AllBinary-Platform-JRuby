@@ -1,6 +1,6 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingNoPlatformAllM/pom.xml own artifactId LoggingNoPlatformAll (mvn dependency:build-classpath)
-junit
-Log
-CommonJavaLibrary
-LogJ2MEJavaLibrary
-J2MEExceptionLibrary
+junit 3.8.1
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT

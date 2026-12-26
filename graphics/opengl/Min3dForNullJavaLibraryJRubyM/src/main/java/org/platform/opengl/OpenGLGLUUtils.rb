@@ -5,7 +5,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/ByteBuffer"
 
 module ::Org; module Platform; module Opengl
 
@@ -87,6 +86,7 @@ class OpenGLGLUUtils
     end
 end
 
+module ::JavaRuntime; module Nio; autoload :ByteBuffer, "java/nio/ByteBuffer" unless const_defined?(:ByteBuffer, false); end; end
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL10, "javax/microedition/khronos/opengles/GL10" unless const_defined?(:GL10, false); end; end; end; end
 module ::Org; module Allbinary; module Graphics; autoload :OpenGLBitmap, "org/allbinary/graphics/OpenGLBitmap" unless const_defined?(:OpenGLBitmap, false); end; end; end
 module ::Org; module Allbinary; module Image; module Opengles; autoload :OpenGLESImage, "org/allbinary/image/opengles/OpenGLESImage" unless const_defined?(:OpenGLESImage, false); end; end; end; end

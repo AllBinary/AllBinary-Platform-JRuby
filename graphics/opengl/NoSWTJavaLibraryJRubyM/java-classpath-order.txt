@@ -1,6 +1,6 @@
 # Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/NoSWTJavaLibraryM/pom.xml own artifactId NoSWTJavaLibrary (mvn dependency:build-classpath)
-SWTWithoutJOGLJavaLibrary
-J2MEUtilJavaLibrary
-Log
-CommonJavaLibrary
-BaseMathLibrary
+SWTWithoutJOGLJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT

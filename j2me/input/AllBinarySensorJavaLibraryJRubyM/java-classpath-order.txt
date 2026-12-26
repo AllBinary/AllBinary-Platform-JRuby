@@ -1,11 +1,11 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/input/AllBinarySensorJavaLibraryM/pom.xml own artifactId AllBinarySensorJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-EventJ2MELibrary
-BaseCacheJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT

@@ -1,20 +1,20 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/hardware/PersonalComputerHardwareJavaLibraryM/pom.xml own artifactId PersonalComputerHardwareJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2SEJavaLibrary
-CommonJavaLibrary
-J2SEExceptionLibrary
-LogConfigTypeGameClientJavaLibrary
-BasicLogConfigTypeJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-FileJ2SEJavaLibrary
-FileJavaLibrary
-FileAdvancedJavaLibrary
-BasePreloaderJavaLibrary
-BasePreloaderFileJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-BaseHardwareJavaLibrary
-BaseOperatingSystemJavaLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2SEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2SEExceptionLibrary 1.0.0-SNAPSHOT
+LogConfigTypeGameClientJavaLibrary 1.0.0-SNAPSHOT
+BasicLogConfigTypeJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+FileJ2SEJavaLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+FileAdvancedJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT

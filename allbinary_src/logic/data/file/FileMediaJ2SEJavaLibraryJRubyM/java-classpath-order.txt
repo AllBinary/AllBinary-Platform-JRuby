@@ -1,25 +1,25 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/logic/data/file/FileMediaJ2SEJavaLibraryM/pom.xml own artifactId FileMediaJ2SEJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2SEJavaLibrary
-CommonJavaLibrary
-J2SEExceptionLibrary
-InitInfoJavaLibrary
-DataTableInterfaces
-DocumentObjectModelJavaLibrary
-JavaUtilLibrary
-BasePreloaderFileJavaLibrary
-allbinary_src_designpatterns_src
-BasePreloaderJ2MEJavaLibrary
-LogConfigTypeFreeblisketJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasePreloaderJavaLibrary
-DataJavaLibrary
-BaseDataJavaLibrary
-FileJ2SEJavaLibrary
-FileJavaLibrary
-ImageJ2SEJavaLibrary
-commons-fileupload
-commons-io
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2SEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2SEExceptionLibrary 1.0.0-SNAPSHOT
+InitInfoJavaLibrary 1.0.0-SNAPSHOT
+DataTableInterfaces 1.0.0-SNAPSHOT
+DocumentObjectModelJavaLibrary 1.0.0-SNAPSHOT
+JavaUtilLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+LogConfigTypeFreeblisketJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasePreloaderJavaLibrary 1.0.0-SNAPSHOT
+DataJavaLibrary 1.0.0-SNAPSHOT
+BaseDataJavaLibrary 1.0.0-SNAPSHOT
+FileJ2SEJavaLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+ImageJ2SEJavaLibrary 1.0.0-SNAPSHOT
+commons-fileupload 1.6.0
+commons-io 2.19.0

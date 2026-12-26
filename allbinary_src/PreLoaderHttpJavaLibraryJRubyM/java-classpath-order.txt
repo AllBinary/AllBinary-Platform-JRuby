@@ -1,26 +1,26 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/PreLoaderHttpJavaLibraryM/pom.xml own artifactId PreLoaderHttpJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2SEJavaLibrary
-CommonJavaLibrary
-J2SEExceptionLibrary
-BasicLogConfigTypeJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-LogConfigTypeFreeblisketJavaLibrary
-DataJavaLibrary
-BaseDataJavaLibrary
-BasePreloaderFileJavaLibrary
-BasePreloaderJavaLibrary
-allbinary_src_designpatterns_src
-BasePreloaderJ2MEJavaLibrary
-javax.servlet-api
-apache-jsp
-jetty-util
-jetty-servlet-api
-apache-jsp
-ecj
-jetty-schemas
-apache-el
-slf4j-api
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2SEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2SEExceptionLibrary 1.0.0-SNAPSHOT
+BasicLogConfigTypeJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+LogConfigTypeFreeblisketJavaLibrary 1.0.0-SNAPSHOT
+DataJavaLibrary 1.0.0-SNAPSHOT
+BaseDataJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+javax.servlet-api 3.1.0
+apache-jsp 10.0.26
+jetty-util 10.0.26
+jetty-servlet-api 4.0.6
+apache-jsp 9.0.90
+ecj 3.33.0
+jetty-schemas 5.2
+apache-el 9.0.90
+slf4j-api 2.0.13

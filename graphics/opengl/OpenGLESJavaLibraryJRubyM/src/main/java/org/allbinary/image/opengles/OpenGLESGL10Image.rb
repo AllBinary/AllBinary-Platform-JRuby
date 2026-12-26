@@ -17,9 +17,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/ByteBuffer"
-# require "java/nio/ByteOrder"
-# require "java/nio/FloatBuffer"
 require "org/allbinary/image/opengles/OpenGLESImage"
 
 module ::Org; module Allbinary; module Image; module Opengles
@@ -28,7 +25,7 @@ class OpenGLESGL10Image < OpenGLESImage
     attr_accessor :textureVertexFloatBuffer, :realOpenGLESImageDraw, :openGLESImageDraw
 
     def jfields_org_allbinary_image_opengles_OpenGLESGL10Image
-        @textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
+        @textureVertexFloatBuffer = ::JavaRuntime::Nio::ByteBuffer.allocateDirect(4 * 4 * 2).order(::JavaRuntime::Nio::ByteOrder.nativeOrder()).asFloatBuffer()
         @realOpenGLESImageDraw = ->(java_outer_self) { Class.new(OpenGLESImageDraw.is_a?(Class) ? OpenGLESImageDraw : Object) do
         include(OpenGLESImageDraw) unless OpenGLESImageDraw.is_a?(Class)
         define_method(:initialize) do |*java_arguments|
@@ -37,9 +34,9 @@ class OpenGLESGL10Image < OpenGLESImage
             @displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
             @textureVertexFloatBuffer = java_outer_self.textureVertexFloatBuffer
             @regionTextureRectangleFloatArray = (Array.new(8, 0.0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :F) }
-            @regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
+            @regionTextureVertexFloatBuffer = ::JavaRuntime::Nio::ByteBuffer.allocateDirect(4 * 4 * 2).order(::JavaRuntime::Nio::ByteOrder.nativeOrder()).asFloatBuffer()
             @regionRectangleFloatArray = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-            @regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer()
+            @regionRectangleVertexFloatBuffer = ::JavaRuntime::Nio::ByteBuffer.allocateDirect(4 * 4 * 3).order(::JavaRuntime::Nio::ByteOrder.nativeOrder()).asFloatBuffer()
             @openGLESImageProperties = java_outer_self.openGLESImageProperties
         end
         
@@ -189,6 +186,9 @@ class OpenGLESGL10Image < OpenGLESImage
     java_overload :draw, 4, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
+module ::JavaRuntime; module Nio; autoload :ByteBuffer, "java/nio/ByteBuffer" unless const_defined?(:ByteBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :ByteOrder, "java/nio/ByteOrder" unless const_defined?(:ByteOrder, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL10, "javax/microedition/khronos/opengles/GL10" unless const_defined?(:GL10, false); end; end; end; end
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end

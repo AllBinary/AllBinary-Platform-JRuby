@@ -1,9 +1,9 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/statistics/ApplicationStatisticsJ2SELibraryM/pom.xml own artifactId ApplicationStatisticsJ2SELibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-ApplicationStatisticsJavaLibrary
-BasicMathLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT

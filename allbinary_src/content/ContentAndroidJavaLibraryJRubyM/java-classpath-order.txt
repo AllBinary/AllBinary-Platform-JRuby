@@ -1,31 +1,31 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/content/ContentAndroidJavaLibraryM/pom.xml own artifactId ContentAndroidJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-AndroidResourceLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-DebugJavaLibrary
-AndroidUtilJavaLibrary
-AndroidSystemJavaLibrary
-BaseSystemJavaLibrary
-BaseHardwareJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-BaseOperatingSystemJavaLibrary
-FileJavaLibrary
-microemu-midp
-microemu-cldc
-android
-commons-logging
-httpclient
-httpcore
-commons-codec
-opengl-api
-xmlParserAPIs
-xpp3
-json
-android
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+AndroidResourceLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+AndroidUtilJavaLibrary 1.0.0-SNAPSHOT
+AndroidSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4
+android 4.1.1.4
+commons-logging 1.1.1
+httpclient 4.0.1
+httpcore 4.0.1
+commons-codec 1.3
+opengl-api gl1.1-android-2.1_r1
+xmlParserAPIs 2.6.2
+xpp3 1.1.4c
+json 20080701
+android 4.1.1.4

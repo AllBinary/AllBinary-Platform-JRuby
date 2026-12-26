@@ -1,41 +1,41 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryM/pom.xml own artifactId J2SEMediaMIDPMinimalJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-J2MEOnlyJavaLibrary
-ThreadJ2MELibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasicMathLibrary
-ProgressJ2MEJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-J2MEColorJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-TrigBaseLibrary
-GraphBaseJavaLibrary
-ThreadLibrary
-GameConfigurationJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-ApplicationStatisticsJavaLibrary
-BasicPlayerJavaLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-NoPlayerJavaLibrary
-SoundJ2MELibrary
-MediaData
-PCResourceLibrary
-FileJavaLibrary
-microemu-midp
-microemu-cldc
-microemu-jsr-135
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEOnlyJavaLibrary 1.0.0-SNAPSHOT
+ThreadJ2MELibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+ProgressJ2MEJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+MediaData 1.0.0-SNAPSHOT
+PCResourceLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4
+microemu-jsr-135 2.0.4

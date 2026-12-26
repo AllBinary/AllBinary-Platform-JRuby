@@ -1,14 +1,14 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/graphics/geography/map/TerrainEventJavaLibraryM/pom.xml own artifactId TerrainEventJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-EventJ2MELibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BaseCacheJavaLibrary
-TrigJ2MELibrary
-TrigBaseLibrary
-BasicMathLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+TrigJ2MELibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT

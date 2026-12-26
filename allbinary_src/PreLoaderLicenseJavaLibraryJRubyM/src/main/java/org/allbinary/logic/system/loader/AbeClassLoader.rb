@@ -71,20 +71,20 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
                     if normalClass != nil
                         return normalClass
                     end
-                rescue NameError => e
+                rescue ::JavaRuntime::Lang::ClassNotFoundException => e
                     logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstance("Failed to Load Class: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS, e))
                 rescue StandardError => e
                     logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstance("Failed to Load Class: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS, e))
-                rescue StandardError => e
+                rescue ::JavaRuntime::Lang::NoClassDefFoundError, ::JavaRuntime::Lang::JavaStaticInitCatch => e
                     logBuffer.add(::Org::Allbinary::Logic::Communication::Log::LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " + (name).java_text + "\nwith: " + (loadedWith).java_text, self, @LOAD_CLASS))
                 end
                 classBytes = self.loadClassBytesFromFile(name)
                 if (classBytes).equal?(nil)
-                    raise NameError.new("My Bytes not loaded for: " + (name).java_text + "\nwith: " + "loadClassBytes")
+                    raise ::JavaRuntime::Lang::ClassNotFoundException.new("My Bytes not loaded for: " + (name).java_text + "\nwith: " + "loadClassBytes")
                 end
                 myClass = defineClass(name, classBytes, 0, classBytes.length)
                 if myClass == nil
-                    raise NameError.new("My Class Not Defineable for: " + (name).java_text + "\nwith: " + "loadClassBytes")
+                    raise ::JavaRuntime::Lang::ClassNotFoundException.new("My Class Not Defineable for: " + (name).java_text + "\nwith: " + "loadClassBytes")
                 end
                 @@classes.put(name, myClass)
             else
@@ -129,7 +129,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
                 @logUtil.put("(Before LogBuffer Output) Failed to Loaded Class: " + (name).java_text + " File: " + (cname).java_text + "\nwith: " + (loadedWith).java_text, self, "loadClassBytes", e)
             end
-        rescue StandardError => e
+        rescue ::JavaRuntime::Lang::NoClassDefFoundError, ::JavaRuntime::Lang::JavaStaticInitCatch => e
             loadedWith = "loadClassBytes"
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADERERROR)
                 @logUtil.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + (name).java_text + " File: " + (cname).java_text + "\nwith: " + (loadedWith).java_text, self, "loadClassBytes")
@@ -153,7 +153,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
                     if normalClass != nil
                         return normalClass
                     end
-                rescue NameError => e
+                rescue ::JavaRuntime::Lang::ClassNotFoundException => e
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADER)
                         @logUtil.putF("Failed Loaded Class: " + (name).java_text + " with: " + (loadedWith).java_text, self, @LOAD_CLASS)
                     end
@@ -161,7 +161,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADER)
                         @logUtil.putF("Failed Loaded Class: " + (name).java_text + " with: " + (loadedWith).java_text, self, @LOAD_CLASS)
                     end
-                rescue StandardError => e
+                rescue ::JavaRuntime::Lang::NoClassDefFoundError, ::JavaRuntime::Lang::JavaStaticInitCatch => e
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().LOADER)
                         @logUtil.putF("Failed Loaded Class: " + (name).java_text + " with: " + (loadedWith).java_text, self, @LOAD_CLASS)
                     end
@@ -169,11 +169,11 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
                 loadedWith = "loadClassBytes"
                 classBytes = self.loadClassBytesFromFile(name)
                 if (classBytes).equal?(nil)
-                    raise NameError.new("Bytes not loaded for: " + (name).java_text)
+                    raise ::JavaRuntime::Lang::ClassNotFoundException.new("Bytes not loaded for: " + (name).java_text)
                 end
                 myClass = defineClass(name, classBytes, 0, classBytes.length)
                 if myClass == nil
-                    raise NameError.new("Class Not Defineable for: " + (name).java_text)
+                    raise ::JavaRuntime::Lang::ClassNotFoundException.new("Class Not Defineable for: " + (name).java_text)
                 end
                 @@classes.put(name, myClass)
             else

@@ -88,7 +88,7 @@ class ResizeImageJPanel < JPanel
                 begin
                     imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
                     percent = (java_outer_self.jComboBox1.getSelectedItem()).to_s
-                    percentAsFloat = Float(java_outer_self.floatPercentJTextField.getText())
+                    percentAsFloat = JavaSemanticsText.parse_float(java_outer_self.floatPercentJTextField.getText())
                     imageProcessorInput = java_outer_self.getImageProcessorInput()
                     files = imageProcessorInput.getFiles()
                     generatedBufferedImageArray = nil

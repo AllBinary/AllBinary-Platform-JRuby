@@ -1,12 +1,12 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/J2MEColorJavaLibraryM/pom.xml own artifactId J2MEColorJavaLibrary (mvn dependency:build-classpath)
-junit
-J2MEJsInteropCompatibilityJavaLibrary
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
+junit 3.8.1
+J2MEJsInteropCompatibilityJavaLibrary 1.0.0-SNAPSHOT
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT

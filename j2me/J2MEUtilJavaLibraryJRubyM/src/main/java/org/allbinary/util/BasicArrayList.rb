@@ -36,7 +36,7 @@ class BasicArrayList
             stringBuffer.appendint(index)
             stringBuffer.append(SIZE)
             stringBuffer.appendint(@currentIndex)
-            raise IndexError.new(stringBuffer.to_s)
+            raise ::JavaRuntime::Lang::IndexOutOfBoundsException.new(stringBuffer.to_s)
         end
         self.ensureCapacity(((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         ::JavaRuntime::Lang::System.arraycopy(@objectArray, index, @objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((@currentIndex - index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
@@ -59,7 +59,7 @@ class BasicArrayList
             stringBuffer.appendint(index)
             stringBuffer.append(SIZE)
             stringBuffer.appendint(@currentIndex)
-            raise IndexError.new(stringBuffer.to_s)
+            raise ::JavaRuntime::Lang::IndexOutOfBoundsException.new(stringBuffer.to_s)
         end
         oldValue = @objectArray[index]
         numMoved = ((((@currentIndex - index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -216,7 +216,7 @@ class BasicArrayList
             stringBuffer.appendint(index)
             stringBuffer.append(SIZE)
             stringBuffer.appendint(@currentIndex)
-            raise IndexError.new(stringBuffer.to_s)
+            raise ::JavaRuntime::Lang::IndexOutOfBoundsException.new(stringBuffer.to_s)
         end
         return @objectArray[index]
     end
@@ -229,7 +229,7 @@ class BasicArrayList
             stringBuffer.appendint(index)
             stringBuffer.append(SIZE)
             stringBuffer.appendint(@currentIndex)
-            raise IndexError.new(stringBuffer.to_s)
+            raise ::JavaRuntime::Lang::IndexOutOfBoundsException.new(stringBuffer.to_s)
         end
         oldValue = @objectArray[index]
         @objectArray[index] = element

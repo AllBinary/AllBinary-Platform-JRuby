@@ -17,9 +17,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/Buffer"
-# require "java/nio/FloatBuffer"
-# require "java/nio/IntBuffer"
 require "javax/microedition/khronos/opengles/GL10"
 
 module ::Org; module Allbinary; module Opengles
@@ -183,7 +180,7 @@ class JOGL10
     def glDeleteTextures_j2(n, textures)
         @gl10.glDeleteTextures(n, textures)
     end
-    java_overload_classes(:glDeleteTextures_j2) { [nil, nil] }
+    java_overload_classes(:glDeleteTextures_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glDeleteTextures(*java_overload_args)
         return glDeleteTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -275,7 +272,7 @@ class JOGL10
     def glFogfv_j2(pname, params)
         @gl10.glFogfv(pname, params)
     end
-    java_overload_classes(:glFogfv_j2) { [nil, nil] }
+    java_overload_classes(:glFogfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glFogfv(*java_overload_args)
         return glFogfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -310,7 +307,7 @@ class JOGL10
     def glGenTextures_j2(n, textures)
         @gl10.glGenTextures(n, textures)
     end
-    java_overload_classes(:glGenTextures_j2) { [nil, nil] }
+    java_overload_classes(:glGenTextures_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGenTextures(*java_overload_args)
         return glGenTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -333,7 +330,7 @@ class JOGL10
     def glGetIntegerv_j2(pname, params)
         @gl10.glGetIntegerv(pname, params)
     end
-    java_overload_classes(:glGetIntegerv_j2) { [nil, nil] }
+    java_overload_classes(:glGetIntegerv_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetIntegerv(*java_overload_args)
         return glGetIntegerv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -369,7 +366,7 @@ class JOGL10
     def glLightModelfv_j2(pname, params)
         @gl10.glLightModelfv(pname, params)
     end
-    java_overload_classes(:glLightModelfv_j2) { [nil, nil] }
+    java_overload_classes(:glLightModelfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glLightModelfv(*java_overload_args)
         return glLightModelfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -393,7 +390,7 @@ class JOGL10
     def glLightfv_j3(light, pname, params)
         @gl10.glLightfv(light, pname, params)
     end
-    java_overload_classes(:glLightfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glLightfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glLightfv(*java_overload_args)
         return glLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -423,7 +420,7 @@ class JOGL10
     def glLoadMatrixf_j1(m)
         @gl10.glLoadMatrixf(m)
     end
-    java_overload_classes(:glLoadMatrixf_j1) { [nil] }
+    java_overload_classes(:glLoadMatrixf_j1) { [::JavaRuntime::Nio::FloatBuffer] }
 
     def glLoadMatrixf(*java_overload_args)
         return glLoadMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -453,7 +450,7 @@ class JOGL10
     def glMaterialfv_j3(face, pname, params)
         @gl10.glMaterialfv(face, pname, params)
     end
-    java_overload_classes(:glMaterialfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glMaterialfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glMaterialfv(*java_overload_args)
         return glMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -476,7 +473,7 @@ class JOGL10
     def glMultMatrixf_j1(m)
         @gl10.glMultMatrixf(m)
     end
-    java_overload_classes(:glMultMatrixf_j1) { [nil] }
+    java_overload_classes(:glMultMatrixf_j1) { [::JavaRuntime::Nio::FloatBuffer] }
 
     def glMultMatrixf(*java_overload_args)
         return glMultMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -650,7 +647,7 @@ class JOGL10
     def glTexEnvfv_j3(target, pname, params)
         @gl10.glTexEnvfv(target, pname, params)
     end
-    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glTexEnvfv(*java_overload_args)
         return glTexEnvfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -735,6 +732,9 @@ end
 module ::Com; module Jogamp; module Opengl; module Glu; autoload :GLU, "com/jogamp/opengl/glu/GLU" unless const_defined?(:GLU, false); end; end; end; end
 module ::Com; module Jogamp; module Opengl; autoload :GL, "com/jogamp/opengl/GL" unless const_defined?(:GL, false); end; end; end
 module ::Com; module Jogamp; module Opengl; autoload :GL2, "com/jogamp/opengl/GL2" unless const_defined?(:GL2, false); end; end; end
+module ::JavaRuntime; module Nio; autoload :Buffer, "java/nio/Buffer" unless const_defined?(:Buffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :IntBuffer, "java/nio/IntBuffer" unless const_defined?(:IntBuffer, false); end; end
 
 end; end; end
 

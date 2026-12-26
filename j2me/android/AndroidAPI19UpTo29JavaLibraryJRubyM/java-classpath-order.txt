@@ -1,54 +1,54 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/android/AndroidAPI19UpTo29JavaLibraryM/pom.xml own artifactId AndroidAPI19UpTo29JavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-VirtualKeyboardJavaLibrary
-GameInputLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-AllBinaryLayerJavaLibrary
-J2MEColorJavaLibrary
-BasicMathLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-GroupLibrary
-GameConfigurationJavaLibrary
-ClientInfoBaseJavaLibrary
-ApplicationStatisticsJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-ThreadLibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-TrigBaseLibrary
-TimeJavaLibrary
-GraphBaseJavaLibrary
-GameInputAndroidBaseJavaLibrary
-BasePreloaderFileJavaLibrary
-allbinary_src_designpatterns_src
-TouchScreenJavaLibrary
-AndroidBaseJavaLibrary
-AndroidUtilJavaLibrary
-AndroidSystemJavaLibrary
-AndroidResourceLibrary
-DebugJavaLibrary
-BaseSystemJavaLibrary
-BaseHardwareJavaLibrary
-BaseOperatingSystemJavaLibrary
-FileJavaLibrary
-TouchButtonJavaLibrary
-TouchButtonBaseJavaLibrary
-GameAnimationJavaLibrary
-AnimationLibrary
-RotationAnimationJavaLibrary
-TrigJ2MELibrary
-AnimationResourceJavaLibrary
-LayerPlacementLibrary
-VectorThreeDimensionalLibrary
-AndroidAPI16UpTo19JavaLibrary
-AndroidAPI5AndUpJavaLibrary
-AndroidThroughAPI4JavaLibrary
-android
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+VirtualKeyboardJavaLibrary 1.0.0-SNAPSHOT
+GameInputLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryLayerJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+GroupLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+GameInputAndroidBaseJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+TouchScreenJavaLibrary 1.0.0-SNAPSHOT
+AndroidBaseJavaLibrary 1.0.0-SNAPSHOT
+AndroidUtilJavaLibrary 1.0.0-SNAPSHOT
+AndroidSystemJavaLibrary 1.0.0-SNAPSHOT
+AndroidResourceLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonBaseJavaLibrary 1.0.0-SNAPSHOT
+GameAnimationJavaLibrary 1.0.0-SNAPSHOT
+AnimationLibrary 1.0.0-SNAPSHOT
+RotationAnimationJavaLibrary 1.0.0-SNAPSHOT
+TrigJ2MELibrary 1.0.0-SNAPSHOT
+AnimationResourceJavaLibrary 1.0.0-SNAPSHOT
+LayerPlacementLibrary 1.0.0-SNAPSHOT
+VectorThreeDimensionalLibrary 1.0.0-SNAPSHOT
+AndroidAPI16UpTo19JavaLibrary 1.0.0-SNAPSHOT
+AndroidAPI5AndUpJavaLibrary 1.0.0-SNAPSHOT
+AndroidThroughAPI4JavaLibrary 1.0.0-SNAPSHOT
+android 4.4

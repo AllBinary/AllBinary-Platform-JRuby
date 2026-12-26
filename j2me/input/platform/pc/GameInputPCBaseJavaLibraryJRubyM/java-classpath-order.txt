@@ -1,8 +1,8 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/input/platform/pc/GameInputPCBaseJavaLibraryM/pom.xml own artifactId GameInputPCBaseJavaLibrary (mvn dependency:build-classpath)
-junit
-J2MEJsInteropCompatibilityJavaLibrary
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
+junit 3.8.1
+J2MEJsInteropCompatibilityJavaLibrary 1.0.0-SNAPSHOT
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT

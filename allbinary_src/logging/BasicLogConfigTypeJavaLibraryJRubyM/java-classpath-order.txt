@@ -1,7 +1,7 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/logging/BasicLogConfigTypeJavaLibraryM/pom.xml own artifactId BasicLogConfigTypeJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT

@@ -1,8 +1,8 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/QueueJavaLibraryM/pom.xml own artifactId QueueJavaLibrary (mvn dependency:build-classpath)
-junit
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-J2MEUtilJavaLibrary
-Log
-BaseMathLibrary
+junit 3.8.1
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT

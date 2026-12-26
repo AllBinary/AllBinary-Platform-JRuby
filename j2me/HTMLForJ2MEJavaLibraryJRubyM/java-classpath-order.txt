@@ -1,40 +1,40 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/HTMLForJ2MEJavaLibraryM/pom.xml own artifactId HTMLForJ2MEJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-TempJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-ThreadJ2MELibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasicMathLibrary
-ThreadLibrary
-OpenGLESBaseJavaLibrary
-ApplicationStatisticsJ2MELibrary
-TimeJavaLibrary
-ApplicationStatisticsJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-allbinary_src_designpatterns_src
-BasePreloaderJ2MEJavaLibrary
-TrigBaseLibrary
-J2MEColorJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-GraphBaseJavaLibrary
-playn-core
-playn-glyph-font-core
-pythagoras
-microemu-midp
-microemu-cldc
-microemu-jsr-135-no-javax
-microemu-javase
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+TempJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+ThreadJ2MELibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+OpenGLESBaseJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJ2MELibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+playn-core 1.1-SNAPSHOT
+playn-glyph-font-core 1.1-SNAPSHOT
+pythagoras 1.1
+microemu-midp 3.0.0-SNAPSHOT
+microemu-cldc 3.0.0-SNAPSHOT
+microemu-jsr-135-no-javax 3.0.0-SNAPSHOT
+microemu-javase 3.0.0-SNAPSHOT

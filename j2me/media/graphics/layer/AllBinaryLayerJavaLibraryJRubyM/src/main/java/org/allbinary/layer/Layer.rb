@@ -110,7 +110,7 @@ class Layer
 
     def setLayerWidth(width)
         if width < 0
-            raise ArgumentError.new()
+            raise ::JavaRuntime::Lang::IllegalArgumentException.new()
         end
         @width = width
     end
@@ -118,7 +118,7 @@ class Layer
 
     def setLayerHeight(height)
         if height < 0
-            raise ArgumentError.new()
+            raise ::JavaRuntime::Lang::IllegalArgumentException.new()
         end
         @height = height
     end

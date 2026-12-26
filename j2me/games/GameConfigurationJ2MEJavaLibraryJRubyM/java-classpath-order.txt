@@ -1,25 +1,25 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/games/GameConfigurationJ2MEJavaLibraryM/pom.xml own artifactId GameConfigurationJ2MEJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-J2MEOnlyJavaLibrary
-TempJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasicMathLibrary
-ApplicationStatisticsJavaLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-OpenGLNoneJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEOnlyJavaLibrary 1.0.0-SNAPSHOT
+TempJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+OpenGLNoneJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

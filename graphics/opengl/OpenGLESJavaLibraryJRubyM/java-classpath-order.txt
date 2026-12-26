@@ -1,49 +1,49 @@
 # Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/OpenGLESJavaLibraryM/pom.xml own artifactId OpenGLESJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-ImageCacheOpenGLESJavaLibrary
-GameConfigurationJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasicMathLibrary
-ApplicationStatisticsJavaLibrary
-TimeJavaLibrary
-TokenizerJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-J2SEForJ2MEJavaLibrary
-ThreadLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-GraphBaseJavaLibrary
-OpenGLNoneOtherJavaLibrary
-J2MEColorJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-ImageCacheJ2MEJavaLibrary
-DebugJavaLibrary
-ImageCacheBaseJ2MEJavaLibrary
-OpenGLESNullImageJavaLibrary
-Min3dForNullJavaLibrary
-TrigBaseLibrary
-Min3dBaseJavaLibrary
-ProgressJ2MEJavaLibrary
-OpenGLESBaseJavaLibrary
-OpenGLESFileConfigurationJavaLibrary
-MicroEmulatorCustomJavaLibrary
-OpenGLNoneJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+ImageCacheOpenGLESJavaLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+TokenizerJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+J2SEForJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneOtherJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+ImageCacheJ2MEJavaLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+ImageCacheBaseJ2MEJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESNullImageJavaLibrary 1.0.0-SNAPSHOT
+Min3dForNullJavaLibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+Min3dBaseJavaLibrary 1.0.0-SNAPSHOT
+ProgressJ2MEJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESBaseJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESFileConfigurationJavaLibrary 1.0.0-SNAPSHOT
+MicroEmulatorCustomJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

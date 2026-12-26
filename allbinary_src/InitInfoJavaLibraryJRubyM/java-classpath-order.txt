@@ -1,19 +1,19 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/InitInfoJavaLibraryM/pom.xml own artifactId InitInfoJavaLibrary (mvn dependency:build-classpath)
-junit
-Log
-CommonJavaLibrary
-LogJ2SEJavaLibrary
-J2SEExceptionLibrary
-LogConfigTypeFreeblisketJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-DataTableInterfaces
-NullInitInfoJavaLibrary
-BasePreloaderFileJavaLibrary
-JavaUtilLibrary
-BasePreloaderJavaLibrary
-allbinary_src_designpatterns_src
-BasePreloaderJ2MEJavaLibrary
-DataJavaLibrary
-BaseDataJavaLibrary
-DocumentObjectModelJavaLibrary
+junit 3.8.1
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+LogJ2SEJavaLibrary 1.0.0-SNAPSHOT
+J2SEExceptionLibrary 1.0.0-SNAPSHOT
+LogConfigTypeFreeblisketJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+DataTableInterfaces 1.0.0-SNAPSHOT
+NullInitInfoJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+JavaUtilLibrary 1.0.0-SNAPSHOT
+BasePreloaderJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+DataJavaLibrary 1.0.0-SNAPSHOT
+BaseDataJavaLibrary 1.0.0-SNAPSHOT
+DocumentObjectModelJavaLibrary 1.0.0-SNAPSHOT

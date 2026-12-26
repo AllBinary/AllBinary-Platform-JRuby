@@ -1,61 +1,61 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/graphics/FormBaseJavaLibraryM/pom.xml own artifactId FormBaseJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-NullCustomUIJavaLibrary
-NullCustomUIPreJavaLibrary
-GameInputPersistanceLibrary
-GameInputLibrary
-AllBinaryLayerJavaLibrary
-BasicMathLibrary
-GroupLibrary
-BasePreloaderJ2MEJavaLibrary
-ThreadJ2MELibrary
-NoSWTJavaLibrary
-OpenGLNoneJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-ThreadLibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-allbinary_src_designpatterns_src
-TrigBaseLibrary
-TimeJavaLibrary
-ApplicationStatisticsJavaLibrary
-J2MEColorJavaLibrary
-GraphBaseJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-FormValidationJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-GameConfigurationJavaLibrary
-AllBinarySensorJavaLibrary
-GameSoundsJavaLibrary
-GameInputPCMotionJavaLibrary
-TouchButtonJavaLibrary
-TouchScreenJavaLibrary
-GameAnimationJavaLibrary
-AnimationLibrary
-RotationAnimationJavaLibrary
-TrigJ2MELibrary
-AnimationResourceJavaLibrary
-LayerPlacementLibrary
-VectorThreeDimensionalLibrary
-TouchButtonBaseJavaLibrary
-MotionGestureBaseJavaLibrary
-GameInputPCJavaLibrary
-GameInputPCBaseJavaLibrary
-FormJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+NullCustomUIJavaLibrary 1.0.0-SNAPSHOT
+NullCustomUIPreJavaLibrary 1.0.0-SNAPSHOT
+GameInputPersistanceLibrary 1.0.0-SNAPSHOT
+GameInputLibrary 1.0.0-SNAPSHOT
+AllBinaryLayerJavaLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+GroupLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ThreadJ2MELibrary 1.0.0-SNAPSHOT
+NoSWTJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+FormValidationJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+AllBinarySensorJavaLibrary 1.0.0-SNAPSHOT
+GameSoundsJavaLibrary 1.0.0-SNAPSHOT
+GameInputPCMotionJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonJavaLibrary 1.0.0-SNAPSHOT
+TouchScreenJavaLibrary 1.0.0-SNAPSHOT
+GameAnimationJavaLibrary 1.0.0-SNAPSHOT
+AnimationLibrary 1.0.0-SNAPSHOT
+RotationAnimationJavaLibrary 1.0.0-SNAPSHOT
+TrigJ2MELibrary 1.0.0-SNAPSHOT
+AnimationResourceJavaLibrary 1.0.0-SNAPSHOT
+LayerPlacementLibrary 1.0.0-SNAPSHOT
+VectorThreeDimensionalLibrary 1.0.0-SNAPSHOT
+TouchButtonBaseJavaLibrary 1.0.0-SNAPSHOT
+MotionGestureBaseJavaLibrary 1.0.0-SNAPSHOT
+GameInputPCJavaLibrary 1.0.0-SNAPSHOT
+GameInputPCBaseJavaLibrary 1.0.0-SNAPSHOT
+FormJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

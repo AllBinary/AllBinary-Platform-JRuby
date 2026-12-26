@@ -1,40 +1,40 @@
 # Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/AppNoneOpenGLESJavaLibraryM/pom.xml own artifactId AppNoneOpenGLESJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-GameConfigurationJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasicMathLibrary
-ApplicationStatisticsJavaLibrary
-TimeJavaLibrary
-J2SEForJ2MEJavaLibrary
-ThreadLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-allbinary_src_designpatterns_src
-BasePreloaderJ2MEJavaLibrary
-GraphBaseJavaLibrary
-OpenGLJ2MENoneJavaLibrary
-CommonJavaLibrary
-OpenGLNoneOtherJavaLibrary
-J2MEColorJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-OpenGLESNullImageJavaLibrary
-Min3dForNullJavaLibrary
-TrigBaseLibrary
-Min3dBaseJavaLibrary
-ProgressJ2MEJavaLibrary
-AllBinaryToMin3dBaseJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+J2SEForJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+OpenGLJ2MENoneJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneOtherJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESNullImageJavaLibrary 1.0.0-SNAPSHOT
+Min3dForNullJavaLibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+Min3dBaseJavaLibrary 1.0.0-SNAPSHOT
+ProgressJ2MEJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryToMin3dBaseJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

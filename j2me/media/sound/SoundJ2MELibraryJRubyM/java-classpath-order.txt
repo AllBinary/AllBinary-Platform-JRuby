@@ -1,16 +1,16 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/sound/SoundJ2MELibraryM/pom.xml own artifactId SoundJ2MELibrary (mvn dependency:build-classpath)
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-BasicMathLibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-microemu-midp
-microemu-cldc
-microemu-jsr-135
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4
+microemu-jsr-135 2.0.4

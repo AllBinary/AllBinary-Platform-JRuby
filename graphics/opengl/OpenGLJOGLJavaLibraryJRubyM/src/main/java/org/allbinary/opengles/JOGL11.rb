@@ -17,9 +17,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/Buffer"
-# require "java/nio/FloatBuffer"
-# require "java/nio/IntBuffer"
 require "javax/microedition/khronos/opengles/GL11"
 require "org/allbinary/opengles/JOGL10"
 
@@ -64,13 +61,13 @@ class JOGL11 < JOGL10
     def glBufferData(target, size, data, usage)
         @gl11.glBufferData(target, size, data, usage)
     end
-    java_overload :glBufferData, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glBufferData, 4, -> { [nil, nil, ::JavaRuntime::Nio::Buffer, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Nio::Buffer)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glBufferSubData(target, offset, size, data)
         @gl11.glBufferSubData(target, offset, size, data)
     end
-    java_overload :glBufferSubData, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glBufferSubData, 4, -> { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glClipPlanef_j3(plane, equation, offset)
@@ -81,7 +78,7 @@ class JOGL11 < JOGL10
     def glClipPlanef_j2(plane, equation)
         @gl11.glClipPlanef(plane, equation)
     end
-    java_overload_classes(:glClipPlanef_j2) { [nil, nil] }
+    java_overload_classes(:glClipPlanef_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glClipPlanef(*java_overload_args)
         return glClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
@@ -112,7 +109,7 @@ class JOGL11 < JOGL10
     def glDeleteBuffers_j2(n, buffers)
         @gl11.glDeleteBuffers(n, buffers)
     end
-    java_overload_classes(:glDeleteBuffers_j2) { [nil, nil] }
+    java_overload_classes(:glDeleteBuffers_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glDeleteBuffers(*java_overload_args)
         return glDeleteBuffers_j3(*java_overload_args) if java_overload_args.length == 3
@@ -137,7 +134,7 @@ class JOGL11 < JOGL10
     def glGenBuffers_j2(n, buffers)
         @gl11.glGenBuffers(n, buffers)
     end
-    java_overload_classes(:glGenBuffers_j2) { [nil, nil] }
+    java_overload_classes(:glGenBuffers_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGenBuffers(*java_overload_args)
         return glGenBuffers_j3(*java_overload_args) if java_overload_args.length == 3
@@ -156,7 +153,7 @@ class JOGL11 < JOGL10
     def glGetBufferParameteriv_j3(target, pname, params)
         @gl11.glGetBufferParameteriv(target, pname, params)
     end
-    java_overload_classes(:glGetBufferParameteriv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetBufferParameteriv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetBufferParameteriv(*java_overload_args)
         return glGetBufferParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -175,7 +172,7 @@ class JOGL11 < JOGL10
     def glGetClipPlanef_j2(pname, eqn)
         @gl11.glGetClipPlanef(pname, eqn)
     end
-    java_overload_classes(:glGetClipPlanef_j2) { [nil, nil] }
+    java_overload_classes(:glGetClipPlanef_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetClipPlanef(*java_overload_args)
         return glGetClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
@@ -194,7 +191,7 @@ class JOGL11 < JOGL10
     def glGetFloatv_j2(pname, params)
         @gl11.glGetFloatv(pname, params)
     end
-    java_overload_classes(:glGetFloatv_j2) { [nil, nil] }
+    java_overload_classes(:glGetFloatv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetFloatv(*java_overload_args)
         return glGetFloatv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -213,7 +210,7 @@ class JOGL11 < JOGL10
     def glGetLightfv_j3(light, pname, params)
         @gl11.glGetLightfv(light, pname, params)
     end
-    java_overload_classes(:glGetLightfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetLightfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetLightfv(*java_overload_args)
         return glGetLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -232,7 +229,7 @@ class JOGL11 < JOGL10
     def glGetMaterialfv_j3(face, pname, params)
         @gl11.glGetMaterialfv(face, pname, params)
     end
-    java_overload_classes(:glGetMaterialfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetMaterialfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetMaterialfv(*java_overload_args)
         return glGetMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -251,7 +248,7 @@ class JOGL11 < JOGL10
     def glGetTexEnviv_j3(env, pname, params)
         @gl11.glGetTexEnviv(env, pname, params)
     end
-    java_overload_classes(:glGetTexEnviv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetTexEnviv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetTexEnviv(*java_overload_args)
         return glGetTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -270,7 +267,7 @@ class JOGL11 < JOGL10
     def glGetTexParameterfv_j3(target, pname, params)
         @gl11.glGetTexParameterfv(target, pname, params)
     end
-    java_overload_classes(:glGetTexParameterfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetTexParameterfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glGetTexParameterfv(*java_overload_args)
         return glGetTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -289,7 +286,7 @@ class JOGL11 < JOGL10
     def glGetTexParameteriv_j3(target, pname, params)
         @gl11.glGetTexParameteriv(target, pname, params)
     end
-    java_overload_classes(:glGetTexParameteriv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glGetTexParameteriv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetTexParameteriv(*java_overload_args)
         return glGetTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -339,7 +336,7 @@ class JOGL11 < JOGL10
     def glPointParameterfv_j2(pname, params)
         @gl11.glPointParameterfv(pname, params)
     end
-    java_overload_classes(:glPointParameterfv_j2) { [nil, nil] }
+    java_overload_classes(:glPointParameterfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glPointParameterfv(*java_overload_args)
         return glPointParameterfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -370,7 +367,7 @@ class JOGL11 < JOGL10
     def glTexEnviv_j3(target, pname, params)
         @gl11.glTexEnviv(target, pname, params)
     end
-    java_overload_classes(:glTexEnviv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexEnviv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glTexEnviv(*java_overload_args)
         return glTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -389,7 +386,7 @@ class JOGL11 < JOGL10
     def glTexParameterfv_j3(target, pname, params)
         @gl11.glTexParameterfv(target, pname, params)
     end
-    java_overload_classes(:glTexParameterfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexParameterfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glTexParameterfv(*java_overload_args)
         return glTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -414,7 +411,7 @@ class JOGL11 < JOGL10
     def glTexParameteriv_j3(target, pname, params)
         @gl11.glTexParameteriv(target, pname, params)
     end
-    java_overload_classes(:glTexParameteriv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexParameteriv_j3) { [nil, nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glTexParameteriv(*java_overload_args)
         return glTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -439,6 +436,9 @@ end
 
 module ::Com; module Jogamp; module Opengl; autoload :GL, "com/jogamp/opengl/GL" unless const_defined?(:GL, false); end; end; end
 module ::Com; module Jogamp; module Opengl; autoload :GL2, "com/jogamp/opengl/GL2" unless const_defined?(:GL2, false); end; end; end
+module ::JavaRuntime; module Nio; autoload :Buffer, "java/nio/Buffer" unless const_defined?(:Buffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :IntBuffer, "java/nio/IntBuffer" unless const_defined?(:IntBuffer, false); end; end
 
 end; end; end
 

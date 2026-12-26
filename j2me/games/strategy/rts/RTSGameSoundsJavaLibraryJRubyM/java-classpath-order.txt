@@ -1,14 +1,14 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/games/strategy/rts/RTSGameSoundsJavaLibraryM/pom.xml own artifactId RTSGameSoundsJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-GameSoundsJavaLibrary
-SoundJ2MELibrary
-BasicMathLibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-J2MEUtilJavaLibrary
-BaseMathLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+GameSoundsJavaLibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT

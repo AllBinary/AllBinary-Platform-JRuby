@@ -93,6 +93,10 @@ module JRubyBuildStaticInitializers
 
     # Java exception name of an error, or nil when it is a Ruby error (a converter or runtime gap)
     def self.java_exception(error)
+        # s5c: the runtime's Java exception classes (java/lang/JavaExceptions.rb: ::JavaRuntime::Lang::NumberFormatException ...,
+        # java.lang.Error subclasses derive from ::Exception)
+        runtime_class = error.class.name.to_s
+        return "java.lang." + runtime_class.split("::").last if runtime_class.start_with?("JavaRuntime::Lang::")
         case error
         when NoMethodError
             receiver = begin
@@ -275,6 +279,26 @@ module JRubyBuildClasspathOrder
         body[%r{<artifactId>\s*([^<\s]+)\s*</artifactId>}, 1]
     end
 
+    # t8: the pom's own version (the first version after its own artifactId, before its dependency / build blocks), else the
+    # parent's version, like llmtools.jruby.JRubyJavaClasspathOrderWriter.ownVersion
+    def self.own_version(source_dir)
+        dir = source_dir.sub(%r{[/\\]src[/\\]main[/\\]java\z}, "")
+        pom = File.join(dir, "pom.xml")
+        return nil unless File.file?(pom)
+        full = File.read(pom, encoding: "UTF-8").gsub(/<!--.*?-->/m, "")
+        parent_block = full[%r{<parent>(.*?)</parent>}m, 1].to_s
+        body = full.sub(%r{<parent>.*?</parent>}m, "")
+        id = body.match(%r{<artifactId>\s*([^<\s]+)\s*</artifactId>})
+        unless id.nil?
+            rest = body[id.end(0)..]
+            stop = ["<dependencies>", "<dependencyManagement>", "<build>", "<profiles>", "<modules>", "<reporting>"].map { |block| rest.index(block) }.compact.min
+            rest = rest[0...stop] unless stop.nil?
+            version = rest[%r{<version>\s*([^<\s]+)\s*</version>}, 1]
+            return version unless version.nil?
+        end
+        parent_block[%r{<version>\s*([^<\s]+)\s*</version>}, 1]
+    end
+
     # s4 t4: the Java module of a JRuby dependency source folder, mapped like llmtools.jruby.JRubyJavaClasspathOrderWriter
     # (tree folder mapped, "JRuby" removed from the folder names below it); true when that Java module has a pom
     JAVA_TREES = { "/workingjruby/" => "/working/", "/workjruby/" => "/work/", "/working_thirdpartyjruby/" => "/working_thirdparty/",
@@ -304,13 +328,29 @@ module JRubyBuildClasspathOrder
         end
         lines = File.readlines(order_path, encoding: "UTF-8").map(&:strip)
         no_java = lines.first.to_s.start_with?("# no Java module")
+        # t8 (JRuby integration s5): every entry is "artifactId version" (the version Maven mediated onto the Java class path, or
+        # the source folder pom's version in an explicit JRuby order). t8b (scoped, coordinator 12-26): the version decides only
+        # between copies whose folders share one artifact key (microemu-midp 2.0.4 and 3.0.0 both listed, Maven mediates 2.0.4
+        # onto the class path): the copies of the other version are unranked. A single folder at another version (a version
+        # stand-in from the pom generator, which lists source folders by artifactId without version) keeps its name rank like t7.
         rank = {}
-        lines.reject { |line| line.empty? || line.start_with?("#") }.each_with_index { |name, index| rank[name.downcase] ||= index }
+        entries = lines.reject { |line| line.empty? || line.start_with?("#") }
+        unversioned = entries.reject { |line| line.split(/\s+/).length >= 2 }
+        unless unversioned.empty?
+            warn "JRuby duplicate order file entry without version: #{order_path}: #{unversioned.first(3).join(', ')}"
+            return [[], ["duplicate order file entry without version #{order_path}"]]
+        end
+        entries.each_with_index do |line, index|
+            name, version = line.split(/\s+/)
+            rank[name.downcase] ||= [index, version]
+        end
         ids = dependency_dirs.map { |dir| artifact_id(dir) }
-        rank_of = lambda do |id|
+        versions = dependency_dirs.map { |dir| own_version(dir) }
+        rank_of = lambda do |dir_index|
+            id = ids[dir_index]
             next nil if id.nil?
-            next rank[id.downcase] if no_java
-            rank[id.downcase.sub(/-for-polyglotjruby\z/, "")] || rank[id.downcase.sub(/jruby\z/, "")]
+            entry = no_java ? rank[id.downcase] : (rank[id.downcase.sub(/-for-polyglotjruby\z/, "")] || rank[id.downcase.sub(/jruby\z/, "")])
+            entry
         end
         owners = {}
         dependency_dirs.each_with_index do |dir, index|
@@ -322,6 +362,7 @@ module JRubyBuildClasspathOrder
         differ = 0
         fallbacks = 0
         unused = 0
+        version_dropped = 0
         JavaFiles.rm_rf(resolved_dir)
         owners.keys.sort.each do |feature|
             candidates = owners[feature]
@@ -334,7 +375,17 @@ module JRubyBuildClasspathOrder
                 own_wins += 1
                 next
             end
-            ranks = candidates.map { |index| rank_of.call(ids[index]) }
+            entries_of = candidates.map { |index| rank_of.call(index) }
+            ranks = entries_of.map { |entry| entry && entry[0] }
+            entries_of.each_with_index.group_by { |entry, at| entry && entry[0] }.each do |key, group|
+                next if key.nil? || group.length < 2
+                matching = group.select { |entry, at| entry[1] == versions[candidates[at]] }
+                next if matching.empty?
+                (group - matching).each do |entry, at|
+                    ranks[at] = nil
+                    version_dropped += 1
+                end
+            end
             ordered = candidates.each_with_index.sort_by { |index, at| [ranks[at] || Float::INFINITY, at] }.map(&:first)
             # JRuby integration s4 (Goose s12 precedent): a copy whose module is on the Java class path is the one Java loads;
             # copies of modules that are not on it (the pom's source closure also names optional dependencies of
@@ -404,7 +455,7 @@ module JRubyBuildClasspathOrder
         end
         puts "JRuby duplicates: #{picks.values.sum} picks (#{picks.map { |kind, count| "#{kind} #{count}" }.join(', ')}), " \
              "#{own_wins} own sources first, #{differ} differ from pom order, #{fallbacks} fallbacks, order file #{no_java ? 'explicit JRuby' : 'Java'}, " \
-             "#{unused} not on the Java class path"
+             "#{unused} not on the Java class path, #{version_dropped} copies of another version of a listed artifact unranked"
         [[resolved_dir], failures]
     end
 end

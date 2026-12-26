@@ -1,98 +1,98 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/licensing/LicenseRegistrationJavaLibraryM/pom.xml own artifactId LicenseRegistrationJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-J2MEExceptionLibrary
-J2MEMidletAsViewJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-allbinary_src_designpatterns_src
-BasePreloaderJ2MEJavaLibrary
-TrigBaseLibrary
-J2MEColorJavaLibrary
-GraphBaseJavaLibrary
-AndroidAPI3AndUpJavaLibrary
-VirtualKeyboardJavaLibrary
-OpenGLESBaseJavaLibrary
-GyroSensorAndroidJavaLibrary
-GameNotificationJavaLibrary
-AllBinaryGyroSensorJavaLibrary
-VectorThreeDimensionalLibrary
-AllBinaryAccelerometerSensorJavaLibrary
-AllBinaryMagneticFieldSensorJavaLibrary
-SensorAndroidJavaLibrary
-MotionInputAndroidDynamicJavaLibrary
-AndroidBaseJavaLibrary
-AndroidUtilJavaLibrary
-AndroidResourceLibrary
-DebugJavaLibrary
-AndroidAPI19UpTo29JavaLibrary
-GameInputAndroidBaseJavaLibrary
-BasePreloaderFileJavaLibrary
-TouchScreenJavaLibrary
-AndroidSystemJavaLibrary
-TouchButtonJavaLibrary
-TouchButtonBaseJavaLibrary
-AndroidAPI16UpTo19JavaLibrary
-AndroidAPI5AndUpJavaLibrary
-AndroidThroughAPI4JavaLibrary
-MotionInputThroughAPI4AndroidJavaLibrary
-MotionInputAndroidJavaLibrary
-MotionGestureJavaLibrary
-MotionGestureBaseJavaLibrary
-MotionInputAPI5AndUpAndroidJavaLibrary
-ApplicationStatisticsAndroidLibrary
-ProgressJ2MEJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-YourXmlRpcJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-SimpleCryptLibrary
-RemoteXmlRpcJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-CommonJavaLibrary
-FileLicenseInitInfoJavaLibrary
-BaseDataJavaLibrary
-BasicSecurityJavaLibrary
-TokenizerJavaLibrary
-FileJavaLibrary
-FileJ2SEJavaLibrary
-GameJ2MELibrary
-ThreadLibrary
-GameScoresBaseJavaLibrary
-BasicMathLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-TrigJ2MELibrary
-AllBinaryLayerJavaLibrary
-ArtificialIntelligenceLibrary
-AnimationLibrary
-GameInputLibrary
-GameConfigurationJavaLibrary
-GameIntermissionLibrary
-GroupLibrary
-AllBinarySensorJavaLibrary
-TimeJavaLibrary
-GameConfigurationFormJavaLibrary
-FormBaseJavaLibrary
-FormValidationJavaLibrary
-FormJavaLibrary
-ApplicationStatisticsJavaLibrary
-GameSoundsJavaLibrary
-AnimationResourceJavaLibrary
-LayerPlacementLibrary
-GameResourceJavaLibrary
-GameAnimationJavaLibrary
-RotationAnimationJavaLibrary
-MediaData
-ClientInfoBaseJavaLibrary
-YourSecurityJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+J2MEMidletAsViewJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+AndroidAPI3AndUpJavaLibrary 1.0.0-SNAPSHOT
+VirtualKeyboardJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESBaseJavaLibrary 1.0.0-SNAPSHOT
+GyroSensorAndroidJavaLibrary 1.0.0-SNAPSHOT
+GameNotificationJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryGyroSensorJavaLibrary 1.0.0-SNAPSHOT
+VectorThreeDimensionalLibrary 1.0.0-SNAPSHOT
+AllBinaryAccelerometerSensorJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryMagneticFieldSensorJavaLibrary 1.0.0-SNAPSHOT
+SensorAndroidJavaLibrary 1.0.0-SNAPSHOT
+MotionInputAndroidDynamicJavaLibrary 1.0.0-SNAPSHOT
+AndroidBaseJavaLibrary 1.0.0-SNAPSHOT
+AndroidUtilJavaLibrary 1.0.0-SNAPSHOT
+AndroidResourceLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+AndroidAPI19UpTo29JavaLibrary 1.0.0-SNAPSHOT
+GameInputAndroidBaseJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+TouchScreenJavaLibrary 1.0.0-SNAPSHOT
+AndroidSystemJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonBaseJavaLibrary 1.0.0-SNAPSHOT
+AndroidAPI16UpTo19JavaLibrary 1.0.0-SNAPSHOT
+AndroidAPI5AndUpJavaLibrary 1.0.0-SNAPSHOT
+AndroidThroughAPI4JavaLibrary 1.0.0-SNAPSHOT
+MotionInputThroughAPI4AndroidJavaLibrary 1.0.0-SNAPSHOT
+MotionInputAndroidJavaLibrary 1.0.0-SNAPSHOT
+MotionGestureJavaLibrary 1.0.0-SNAPSHOT
+MotionGestureBaseJavaLibrary 1.0.0-SNAPSHOT
+MotionInputAPI5AndUpAndroidJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsAndroidLibrary 1.0.0-SNAPSHOT
+ProgressJ2MEJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+YourXmlRpcJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+SimpleCryptLibrary 1.0.0-SNAPSHOT
+RemoteXmlRpcJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+FileLicenseInitInfoJavaLibrary 1.0.0-SNAPSHOT
+BaseDataJavaLibrary 1.0.0-SNAPSHOT
+BasicSecurityJavaLibrary 1.0.0-SNAPSHOT
+TokenizerJavaLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+FileJ2SEJavaLibrary 1.0.0-SNAPSHOT
+GameJ2MELibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+GameScoresBaseJavaLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+TrigJ2MELibrary 1.0.0-SNAPSHOT
+AllBinaryLayerJavaLibrary 1.0.0-SNAPSHOT
+ArtificialIntelligenceLibrary 1.0.0-SNAPSHOT
+AnimationLibrary 1.0.0-SNAPSHOT
+GameInputLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+GameIntermissionLibrary 1.0.0-SNAPSHOT
+GroupLibrary 1.0.0-SNAPSHOT
+AllBinarySensorJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+GameConfigurationFormJavaLibrary 1.0.0-SNAPSHOT
+FormBaseJavaLibrary 1.0.0-SNAPSHOT
+FormValidationJavaLibrary 1.0.0-SNAPSHOT
+FormJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+GameSoundsJavaLibrary 1.0.0-SNAPSHOT
+AnimationResourceJavaLibrary 1.0.0-SNAPSHOT
+LayerPlacementLibrary 1.0.0-SNAPSHOT
+GameResourceJavaLibrary 1.0.0-SNAPSHOT
+GameAnimationJavaLibrary 1.0.0-SNAPSHOT
+RotationAnimationJavaLibrary 1.0.0-SNAPSHOT
+MediaData 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+YourSecurityJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

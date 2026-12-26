@@ -83,7 +83,7 @@ class SVGAsJSONSimpleLoader
             end
             return self.toPoints(pointVector)
         rescue ::Org::Json::Me::JSONException => e
-            raise ArgumentError.new(@ERROR_PARSE_SVG_JSON, e)
+            raise ::JavaRuntime::Lang::IllegalArgumentException.new(@ERROR_PARSE_SVG_JSON, e)
         end
     end
     
@@ -171,7 +171,7 @@ class SVGAsJSONSimpleLoader
     def readInt_j2(anyType, key)
         value = anyType.get(key)
         if value == nil
-            raise ArgumentError.new((@ERROR_MISSING_KEY_PREFIX).java_text + (key).java_text)
+            raise ::JavaRuntime::Lang::IllegalArgumentException.new((@ERROR_MISSING_KEY_PREFIX).java_text + (key).java_text)
         end
         return self.toInt(value, key)
     end
@@ -203,9 +203,9 @@ class SVGAsJSONSimpleLoader
             return ((((((value).to_f).java_round) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
         if value.is_a?(String)
-            return (((((Float(value)).java_round) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            return (((((JavaSemanticsText.parse_float(value)).java_round) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
-        raise ArgumentError.new((@ERROR_INVALID_NUMBER_PREFIX).java_text + (key).java_text)
+        raise ::JavaRuntime::Lang::IllegalArgumentException.new((@ERROR_INVALID_NUMBER_PREFIX).java_text + (key).java_text)
     end
     
 
@@ -213,7 +213,7 @@ class SVGAsJSONSimpleLoader
         if value.is_a?(::Org::Json::Me::JSONObject)
             return value
         end
-        raise ArgumentError.new((@ERROR_EXPECTED_OBJECT_PREFIX).java_text + (name).java_text)
+        raise ::JavaRuntime::Lang::IllegalArgumentException.new((@ERROR_EXPECTED_OBJECT_PREFIX).java_text + (name).java_text)
     end
     
 

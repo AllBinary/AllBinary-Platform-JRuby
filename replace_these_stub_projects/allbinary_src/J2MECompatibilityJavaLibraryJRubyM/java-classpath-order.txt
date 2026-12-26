@@ -1,2 +1,2 @@
 # Java class path order of G:/mnt/bc/mydev/working/replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryM/pom.xml own artifactId J2MECompatibilityJavaLibrary (mvn dependency:build-classpath)
-junit
+junit 3.8.1

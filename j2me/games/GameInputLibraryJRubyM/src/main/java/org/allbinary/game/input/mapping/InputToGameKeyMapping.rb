@@ -189,7 +189,7 @@ class InputToGameKeyMapping < InputMapping
             while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 self.initGameKey(canvas, @mappedGameKeys[index])
             end
-        rescue StandardError => t
+        rescue ::Exception => t
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.INIT, t)
         end
     end

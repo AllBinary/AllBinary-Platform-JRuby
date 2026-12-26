@@ -1,9 +1,9 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingHTMLAllM/pom.xml own artifactId LoggingHTMLAll (mvn dependency:build-classpath)
-junit
-Log
-CommonJavaLibrary
-LogJ2MEJavaLibrary
-J2MEExceptionLibrary
-playn-core
-playn-glyph-font-core
-pythagoras
+junit 3.8.1
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+playn-core 1.1-SNAPSHOT
+playn-glyph-font-core 1.1-SNAPSHOT
+pythagoras 1.1

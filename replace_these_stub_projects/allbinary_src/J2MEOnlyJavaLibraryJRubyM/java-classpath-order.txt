@@ -1,7 +1,7 @@
 # Java class path order of G:/mnt/bc/mydev/working/replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryM/pom.xml own artifactId J2MEOnlyJavaLibrary (mvn dependency:build-classpath)
-junit
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

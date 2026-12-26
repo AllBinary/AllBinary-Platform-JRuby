@@ -1,45 +1,45 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryM/pom.xml own artifactId ImageSwtJ2SEJavaLibrary (mvn dependency:build-classpath)
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-OpenGLESJavaLibrary
-TokenizerJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-OpenGLESBaseJavaLibrary
-AllBinaryJ2MELibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-TrigBaseLibrary
-GraphBaseJavaLibrary
-OpenGLESNullImageJavaLibrary
-J2MEColorJavaLibrary
-OpenGLNoneOtherJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-TimeJavaLibrary
-ThreadLibrary
-ImageCacheJ2MEJavaLibrary
-DebugJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-ImageCacheBaseJ2MEJavaLibrary
-NullJ2MELibrary
-ApplicationStatisticsJavaLibrary
-GameConfigurationJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-BasicMathLibrary
-microemu-midp
-microemu-cldc
-microemu-javase-swt
-microemu-avian-javase
-org.eclipse.swt.win32.win32.x86_64
-J2SEExceptionLibrary
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+OpenGLESJavaLibrary 1.0.0-SNAPSHOT
+TokenizerJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+OpenGLESBaseJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESNullImageJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneOtherJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+ImageCacheJ2MEJavaLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+ImageCacheBaseJ2MEJavaLibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+microemu-midp 3.0.0-SNAPSHOT
+microemu-cldc 3.0.0-SNAPSHOT
+microemu-javase-swt 3.0.0-SNAPSHOT
+microemu-avian-javase 3.0.0-SNAPSHOT
+org.eclipse.swt.win32.win32.x86_64 4.4.2.0
+J2SEExceptionLibrary 1.0.0-SNAPSHOT

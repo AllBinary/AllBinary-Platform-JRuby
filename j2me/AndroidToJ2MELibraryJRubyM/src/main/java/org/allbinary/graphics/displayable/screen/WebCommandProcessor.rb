@@ -47,7 +47,7 @@ class WebCommandProcessor
             intent.putExtra(@aboutCommandProcessor.URL, @list.removeAt(0))
             intent.setFlags(::Android::Content::Intent::FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(intent)
-        rescue NameError => e
+        rescue ::JavaRuntime::Lang::ClassNotFoundException => e
             commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
             @logUtil.put(commonStrings.EXCEPTION, self, "process", e)
         end

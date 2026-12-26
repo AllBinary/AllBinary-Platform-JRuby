@@ -92,7 +92,7 @@ class LogUtil
                     @stringBuffer.append(::Org::Allbinary::Canvas::SpecialMessageUtil.getInstance().get())
                     hashtable.put(@MESSAGE, @stringBuffer.to_s)
                     XmlRpcRemoteLogClient.new(@abeClientInformation).get(hashtable)
-                rescue StandardError => e
+                rescue ::Exception => e
                     puts("Exception")
                     puts(e.full_message)
                 end

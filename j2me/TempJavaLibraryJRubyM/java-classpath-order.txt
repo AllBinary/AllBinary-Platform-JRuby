@@ -1,14 +1,14 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/TempJavaLibraryM/pom.xml own artifactId TempJavaLibrary (mvn dependency:build-classpath)
-junit
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-CommonJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-J2MEUtilJavaLibrary
-Log
-BaseMathLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

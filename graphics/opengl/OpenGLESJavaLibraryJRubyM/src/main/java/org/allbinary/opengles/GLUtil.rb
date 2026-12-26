@@ -17,10 +17,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/Buffer"
-# require "java/nio/ByteBuffer"
-# require "java/nio/ByteOrder"
-# require "java/nio/FloatBuffer"
 
 module ::Org; module Allbinary; module Opengles
 
@@ -29,7 +25,7 @@ class GLUtil
 
     def jfields_org_allbinary_opengles_GLUtil
         @BYTES_PER_FLOAT = 4
-        @NULL_FLOAT_BUFFER = ByteBuffer.allocateDirect(0).asFloatBuffer()
+        @NULL_FLOAT_BUFFER = ::JavaRuntime::Nio::ByteBuffer.allocateDirect(0).asFloatBuffer()
     end
 
     def initialize
@@ -46,8 +42,8 @@ class GLUtil
         p_a = p_a.to_f
         p_b = p_b.to_f
         p_c = p_c.to_f
-        b = ByteBuffer.allocateDirect(((((3 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-        b.order(ByteOrder.nativeOrder())
+        b = ::JavaRuntime::Nio::ByteBuffer.allocateDirect(((((3 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        b.order(::JavaRuntime::Nio::ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
         buffer.put(p_a)
         buffer.put(p_b)
@@ -62,8 +58,8 @@ class GLUtil
         p_b = p_b.to_f
         p_c = p_c.to_f
         p_d = p_d.to_f
-        b = ByteBuffer.allocateDirect(((((4 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-        b.order(ByteOrder.nativeOrder())
+        b = ::JavaRuntime::Nio::ByteBuffer.allocateDirect(((((4 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        b.order(::JavaRuntime::Nio::ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
         buffer.put(p_a)
         buffer.put(p_b)
@@ -75,13 +71,13 @@ class GLUtil
     
 
     def makeFloatBuffer(byteBuffer)
-        b = ByteBuffer.allocateDirect(byteBuffer.limit() * @BYTES_PER_FLOAT)
-        b.order(ByteOrder.nativeOrder())
+        b = ::JavaRuntime::Nio::ByteBuffer.allocateDirect(byteBuffer.limit() * @BYTES_PER_FLOAT)
+        b.order(::JavaRuntime::Nio::ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
         unsigned = 0
         v = 0.0
         while byteBuffer.hasRemaining()
-            unsigned = (((byteBuffer.get()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })) & 0xFF
+            unsigned = (byteBuffer.get()) & 0xFF
             v = ((unsigned).to_f) / 255.0
             buffer.put(v)
         end
@@ -146,6 +142,11 @@ class GLUtil
         super
     end
 end
+
+module ::JavaRuntime; module Nio; autoload :Buffer, "java/nio/Buffer" unless const_defined?(:Buffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :ByteBuffer, "java/nio/ByteBuffer" unless const_defined?(:ByteBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :ByteOrder, "java/nio/ByteOrder" unless const_defined?(:ByteOrder, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
 
 begin
     GLUtil.java_static_fields

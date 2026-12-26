@@ -1,25 +1,25 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/LogPlayNJavaLibraryM/pom.xml own artifactId LogPlayNJavaLibrary (mvn dependency:build-classpath)
-junit
-CommonJavaLibrary
-ExceptionHTMLJavaLibrary
-playn-core
-playn-glyph-font-core
-pythagoras
-playn-html
-LazyGameResourceNoneJavaLibrary
-DebugJavaLibrary
-J2MEUtilJavaLibrary
-Log
-BaseMathLibrary
-ApplicationStatisticsJavaLibrary
-TimeJavaLibrary
-allbinary_src_designpatterns_src
-BasicMathLibrary
-playn-core-gl
-playn-glyph-font-core-gl
-playn-webgl
-gwt-user
-validation-api
-validation-api
-json
-gwt-voices
+junit 3.8.1
+CommonJavaLibrary 1.0.0-SNAPSHOT
+ExceptionHTMLJavaLibrary 1.0.0-SNAPSHOT
+playn-core 1.1-SNAPSHOT
+playn-glyph-font-core 1.1-SNAPSHOT
+pythagoras 1.1
+playn-html 1.1-SNAPSHOT
+LazyGameResourceNoneJavaLibrary 1.0.0-SNAPSHOT
+DebugJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+playn-core-gl 1.1-SNAPSHOT
+playn-glyph-font-core-gl 1.1-SNAPSHOT
+playn-webgl 1.1-SNAPSHOT
+gwt-user 2.6.1
+validation-api 1.0.0.GA
+validation-api 1.0.0.GA
+json 20090211
+gwt-voices 3.3.2

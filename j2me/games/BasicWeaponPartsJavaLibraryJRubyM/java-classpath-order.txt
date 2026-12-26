@@ -1,68 +1,68 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/games/BasicWeaponPartsJavaLibraryM/pom.xml own artifactId BasicWeaponPartsJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-OpenGLNoneOtherJavaLibrary
-J2MEColorJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-TimeJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-GraphBaseJavaLibrary
-AllBinaryGameClientBaseNullJavaLibrary
-PartsJavaLibrary
-PickupGameJavaLibrary
-DamageGameJavaLibrary
-AllBinaryLayerJavaLibrary
-GameNotificationJavaLibrary
-GameJ2MELibrary
-GameScoresBaseJavaLibrary
-ArtificialIntelligenceLibrary
-AllBinarySensorJavaLibrary
-ApplicationStatisticsJavaLibrary
-GameSoundsJavaLibrary
-AnimationResourceJavaLibrary
-LayerPlacementLibrary
-VectorThreeDimensionalLibrary
-GameResourceJavaLibrary
-MediaData
-EventJ2MELibrary
-BaseCacheJavaLibrary
-DropJavaLibrary
-AnimationLibrary
-CollisionLibrary
-GroupLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-ThreadLibrary
-GameInputLibrary
-GameIntermissionLibrary
-CollisionLayerJavaLibrary
-BasicMathLibrary
-GameConfigurationFormJavaLibrary
-FormBaseJavaLibrary
-FormValidationJavaLibrary
-FormJavaLibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-WeaponLayerJavaLibrary
-WeaponPropertiesJavaLibrary
-GameConfigurationJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-TrigJ2MELibrary
-TrigBaseLibrary
-GameAnimationJavaLibrary
-RotationAnimationJavaLibrary
-TickableJavaLibrary
-VelocityLibrary
-MovementJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneOtherJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryGameClientBaseNullJavaLibrary 1.0.0-SNAPSHOT
+PartsJavaLibrary 1.0.0-SNAPSHOT
+PickupGameJavaLibrary 1.0.0-SNAPSHOT
+DamageGameJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryLayerJavaLibrary 1.0.0-SNAPSHOT
+GameNotificationJavaLibrary 1.0.0-SNAPSHOT
+GameJ2MELibrary 1.0.0-SNAPSHOT
+GameScoresBaseJavaLibrary 1.0.0-SNAPSHOT
+ArtificialIntelligenceLibrary 1.0.0-SNAPSHOT
+AllBinarySensorJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+GameSoundsJavaLibrary 1.0.0-SNAPSHOT
+AnimationResourceJavaLibrary 1.0.0-SNAPSHOT
+LayerPlacementLibrary 1.0.0-SNAPSHOT
+VectorThreeDimensionalLibrary 1.0.0-SNAPSHOT
+GameResourceJavaLibrary 1.0.0-SNAPSHOT
+MediaData 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+DropJavaLibrary 1.0.0-SNAPSHOT
+AnimationLibrary 1.0.0-SNAPSHOT
+CollisionLibrary 1.0.0-SNAPSHOT
+GroupLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+GameInputLibrary 1.0.0-SNAPSHOT
+GameIntermissionLibrary 1.0.0-SNAPSHOT
+CollisionLayerJavaLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+GameConfigurationFormJavaLibrary 1.0.0-SNAPSHOT
+FormBaseJavaLibrary 1.0.0-SNAPSHOT
+FormValidationJavaLibrary 1.0.0-SNAPSHOT
+FormJavaLibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+WeaponLayerJavaLibrary 1.0.0-SNAPSHOT
+WeaponPropertiesJavaLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+TrigJ2MELibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+GameAnimationJavaLibrary 1.0.0-SNAPSHOT
+RotationAnimationJavaLibrary 1.0.0-SNAPSHOT
+TickableJavaLibrary 1.0.0-SNAPSHOT
+VelocityLibrary 1.0.0-SNAPSHOT
+MovementJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

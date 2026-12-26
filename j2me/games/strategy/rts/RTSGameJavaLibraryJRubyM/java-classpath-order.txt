@@ -1,101 +1,101 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/games/strategy/rts/RTSGameJavaLibraryM/pom.xml own artifactId RTSGameJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-ThreadJ2MELibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasicMathLibrary
-FullScreenNoneJavaLibrary
-GameAnimationJavaLibrary
-RotationAnimationJavaLibrary
-AnimationResourceJavaLibrary
-LayerPlacementLibrary
-VectorThreeDimensionalLibrary
-AllBinaryGameClientBaseNullJavaLibrary
-DamageGameJavaLibrary
-PickupGameJavaLibrary
-GameLicensingBaseJavaLibrary
-GameJ2MELibrary
-GameScoresBaseJavaLibrary
-ArtificialIntelligenceLibrary
-AllBinarySensorJavaLibrary
-ApplicationStatisticsJavaLibrary
-GameResourceJavaLibrary
-MediaData
-GameNotificationJavaLibrary
-ThirdPartyStoreJavaLibrary
-ContentNoneJavaLibrary
-ClientInfoLicensingJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-OpenGLNoneOtherJavaLibrary
-J2MEColorJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-NullCustomUIJavaLibrary
-GameConfigurationJavaLibrary
-NullCustomUIPreJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-allbinary_src_designpatterns_src
-TrigBaseLibrary
-GraphBaseJavaLibrary
-GameLicensingOnlyDemoJavaLibrary
-NoThirdPartyStoreJavaLibrary
-J2SEForJ2MEJavaLibrary
-ThreadLibrary
-CombatGameJavaLibrary
-AllBinaryLayerJavaLibrary
-AnimationLibrary
-TrigJ2MELibrary
-VelocityLibrary
-GameInputLibrary
-CollisionLibrary
-GroupLibrary
-CollisionLayerJavaLibrary
-WeaponLayerJavaLibrary
-WeaponPropertiesJavaLibrary
-TickableJavaLibrary
-MovementJavaLibrary
-GameIntermissionLibrary
-DropJavaLibrary
-GameConfigurationFormJavaLibrary
-FormBaseJavaLibrary
-FormValidationJavaLibrary
-CommonHeadsUpDisplayLibrary
-BasePreloaderJ2MEJavaLibrary
-TimeJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-MotionGestureBaseJavaLibrary
-TouchButtonJavaLibrary
-TouchButtonBaseJavaLibrary
-TouchScreenJavaLibrary
-BasicWeaponPartsJavaLibrary
-PartsJavaLibrary
-TrackingEventJavaLibrary
-RaceTrackGeographicMapLibrary
-FrictionJavaLibrary
-PickupLayerJavaLibrary
-GeographicMapLibrary
-AllBinaryTiledLayerJavaLibrary
-AllBinaryImageAnimationJavaLibrary
-GeographicPathFindingLibrary
-MapSelectionGameJavaLibrary
-FormJavaLibrary
-PreGameSelectionJavaLibrary
-RTSTouchJavaLibrary
-TouchButtonMappingJavaLibrary
-RTSGameSoundsJavaLibrary
-GameSoundsJavaLibrary
-microemu-midp
-microemu-cldc
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+ThreadJ2MELibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+FullScreenNoneJavaLibrary 1.0.0-SNAPSHOT
+GameAnimationJavaLibrary 1.0.0-SNAPSHOT
+RotationAnimationJavaLibrary 1.0.0-SNAPSHOT
+AnimationResourceJavaLibrary 1.0.0-SNAPSHOT
+LayerPlacementLibrary 1.0.0-SNAPSHOT
+VectorThreeDimensionalLibrary 1.0.0-SNAPSHOT
+AllBinaryGameClientBaseNullJavaLibrary 1.0.0-SNAPSHOT
+DamageGameJavaLibrary 1.0.0-SNAPSHOT
+PickupGameJavaLibrary 1.0.0-SNAPSHOT
+GameLicensingBaseJavaLibrary 1.0.0-SNAPSHOT
+GameJ2MELibrary 1.0.0-SNAPSHOT
+GameScoresBaseJavaLibrary 1.0.0-SNAPSHOT
+ArtificialIntelligenceLibrary 1.0.0-SNAPSHOT
+AllBinarySensorJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+GameResourceJavaLibrary 1.0.0-SNAPSHOT
+MediaData 1.0.0-SNAPSHOT
+GameNotificationJavaLibrary 1.0.0-SNAPSHOT
+ThirdPartyStoreJavaLibrary 1.0.0-SNAPSHOT
+ContentNoneJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoLicensingJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneOtherJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+NullCustomUIJavaLibrary 1.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+NullCustomUIPreJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+GameLicensingOnlyDemoJavaLibrary 1.0.0-SNAPSHOT
+NoThirdPartyStoreJavaLibrary 1.0.0-SNAPSHOT
+J2SEForJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+CombatGameJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryLayerJavaLibrary 1.0.0-SNAPSHOT
+AnimationLibrary 1.0.0-SNAPSHOT
+TrigJ2MELibrary 1.0.0-SNAPSHOT
+VelocityLibrary 1.0.0-SNAPSHOT
+GameInputLibrary 1.0.0-SNAPSHOT
+CollisionLibrary 1.0.0-SNAPSHOT
+GroupLibrary 1.0.0-SNAPSHOT
+CollisionLayerJavaLibrary 1.0.0-SNAPSHOT
+WeaponLayerJavaLibrary 1.0.0-SNAPSHOT
+WeaponPropertiesJavaLibrary 1.0.0-SNAPSHOT
+TickableJavaLibrary 1.0.0-SNAPSHOT
+MovementJavaLibrary 1.0.0-SNAPSHOT
+GameIntermissionLibrary 1.0.0-SNAPSHOT
+DropJavaLibrary 1.0.0-SNAPSHOT
+GameConfigurationFormJavaLibrary 1.0.0-SNAPSHOT
+FormBaseJavaLibrary 1.0.0-SNAPSHOT
+FormValidationJavaLibrary 1.0.0-SNAPSHOT
+CommonHeadsUpDisplayLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+MotionGestureBaseJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonBaseJavaLibrary 1.0.0-SNAPSHOT
+TouchScreenJavaLibrary 1.0.0-SNAPSHOT
+BasicWeaponPartsJavaLibrary 1.0.0-SNAPSHOT
+PartsJavaLibrary 1.0.0-SNAPSHOT
+TrackingEventJavaLibrary 1.0.0-SNAPSHOT
+RaceTrackGeographicMapLibrary 1.0.0-SNAPSHOT
+FrictionJavaLibrary 1.0.0-SNAPSHOT
+PickupLayerJavaLibrary 1.0.0-SNAPSHOT
+GeographicMapLibrary 1.0.0-SNAPSHOT
+AllBinaryTiledLayerJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryImageAnimationJavaLibrary 1.0.0-SNAPSHOT
+GeographicPathFindingLibrary 1.0.0-SNAPSHOT
+MapSelectionGameJavaLibrary 1.0.0-SNAPSHOT
+FormJavaLibrary 1.0.0-SNAPSHOT
+PreGameSelectionJavaLibrary 1.0.0-SNAPSHOT
+RTSTouchJavaLibrary 1.0.0-SNAPSHOT
+TouchButtonMappingJavaLibrary 1.0.0-SNAPSHOT
+RTSGameSoundsJavaLibrary 1.0.0-SNAPSHOT
+GameSoundsJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 3.0.0-SNAPSHOT
+microemu-cldc 3.0.0-SNAPSHOT

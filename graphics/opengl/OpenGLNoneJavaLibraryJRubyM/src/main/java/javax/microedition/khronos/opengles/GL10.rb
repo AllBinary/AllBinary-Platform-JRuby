@@ -5,9 +5,6 @@
 require "java/lang/Object"
 require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
-# require "java/nio/Buffer"
-# require "java/nio/FloatBuffer"
-# require "java/nio/IntBuffer"
 require "javax/microedition/khronos/opengles/GL"
 
 module ::Javax; module Microedition; module Khronos; module Opengles
@@ -97,21 +94,21 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glColorPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glColorPointer, 4, -> { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCompressedTexImage2D, 8, -> { [nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && !(java_overload_args[7].is_a?(::Numeric) || java_overload_args[7] == true || java_overload_args[7] == false || java_overload_args[7].is_a?(::Array)) end
+    java_overload :glCompressedTexImage2D, 8, -> { [nil, nil, nil, nil, nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && (java_overload_args[7].nil? || java_overload_args[7].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCompressedTexSubImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
+    java_overload :glCompressedTexSubImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && (java_overload_args[8].nil? || java_overload_args[8].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glCopyTexImage2D(target, level, internalformat, x, y, width, height, border)
@@ -145,7 +142,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glDeleteTextures_j2) { [nil, nil] }
+    java_overload_classes(:glDeleteTextures_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glDeleteTextures(*java_overload_args)
         return glDeleteTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -202,7 +199,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawElements, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glDrawElements, 4, -> { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glEnable(cap)
@@ -250,7 +247,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glFogfv_j2) { [nil, nil] }
+    java_overload_classes(:glFogfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glFogfv(*java_overload_args)
         return glFogfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -285,7 +282,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGenTextures_j2) { [nil, nil] }
+    java_overload_classes(:glGenTextures_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGenTextures(*java_overload_args)
         return glGenTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -313,7 +310,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glGetIntegerv_j2) { [nil, nil] }
+    java_overload_classes(:glGetIntegerv_j2) { [nil, ::JavaRuntime::Nio::IntBuffer] }
 
     def glGetIntegerv(*java_overload_args)
         return glGetIntegerv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -355,7 +352,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glLightModelfv_j2) { [nil, nil] }
+    java_overload_classes(:glLightModelfv_j2) { [nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glLightModelfv(*java_overload_args)
         return glLightModelfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -383,7 +380,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glLightfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glLightfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glLightfv(*java_overload_args)
         return glLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -418,7 +415,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glLoadMatrixf_j1) { [nil] }
+    java_overload_classes(:glLoadMatrixf_j1) { [::JavaRuntime::Nio::FloatBuffer] }
 
     def glLoadMatrixf(*java_overload_args)
         return glLoadMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -453,7 +450,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glMaterialfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glMaterialfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glMaterialfv(*java_overload_args)
         return glMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -481,7 +478,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glMultMatrixf_j1) { [nil] }
+    java_overload_classes(:glMultMatrixf_j1) { [::JavaRuntime::Nio::FloatBuffer] }
 
     def glMultMatrixf(*java_overload_args)
         return glMultMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -510,7 +507,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glNormalPointer, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) end
+    java_overload :glNormalPointer, 3, -> { [nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glOrthof(left, right, bottom, top, zNear, zFar)
@@ -559,7 +556,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glReadPixels, 7, -> { [nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && !(java_overload_args[6].is_a?(::Numeric) || java_overload_args[6] == true || java_overload_args[6] == false || java_overload_args[6].is_a?(::Array)) end
+    java_overload :glReadPixels, 7, -> { [nil, nil, nil, nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && (java_overload_args[6].nil? || java_overload_args[6].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glRotatef(angle, x, y, z)
@@ -636,7 +633,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexCoordPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glTexCoordPointer, 4, -> { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glTexEnvf(target, pname, param)
@@ -656,7 +653,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, nil] }
+    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, ::JavaRuntime::Nio::FloatBuffer] }
 
     def glTexEnvfv(*java_overload_args)
         return glTexEnvfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -671,7 +668,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
+    java_overload :glTexImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && (java_overload_args[8].nil? || java_overload_args[8].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glTexParameterf(target, pname, param)
@@ -692,7 +689,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexSubImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
+    java_overload :glTexSubImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && (java_overload_args[8].nil? || java_overload_args[8].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glTranslatef(x, y, z)
@@ -706,7 +703,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glVertexPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glVertexPointer, 4, -> { [nil, nil, nil, ::JavaRuntime::Nio::Buffer] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Nio::Buffer)) end
     
 
     def glViewport(x, y, width, height)
@@ -999,6 +996,10 @@ module GL10
         super
     end
 end
+
+module ::JavaRuntime; module Nio; autoload :Buffer, "java/nio/Buffer" unless const_defined?(:Buffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :FloatBuffer, "java/nio/FloatBuffer" unless const_defined?(:FloatBuffer, false); end; end
+module ::JavaRuntime; module Nio; autoload :IntBuffer, "java/nio/IntBuffer" unless const_defined?(:IntBuffer, false); end; end
 
 begin
     GL10.java_static_fields

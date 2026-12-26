@@ -1,51 +1,51 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/SWTToJ2MELibraryM/pom.xml own artifactId SWTToJ2MELibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-OpenGLJ2MENoneJavaLibrary
-OpenGLNoneOtherJavaLibrary
-J2MEColorJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-PreGameJ2MEJavaLibrary
-ScreenCaptureJavaLibrary
-OpenGLESNullImageJavaLibrary
-J2MEForJ2MEJavaLibrary
-ThreadLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-allbinary_src_designpatterns_src
-TrigBaseLibrary
-GraphBaseJavaLibrary
-ResourceLibrary
-NoSystemJavaLibrary
-NoHardwareJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-BaseHardwareJavaLibrary
-BaseOperatingSystemJavaLibrary
-ApplicationStatisticsJ2MELibrary
-TimeJavaLibrary
-ApplicationStatisticsJavaLibrary
-OpenGLESBaseJavaLibrary
-TempJavaLibrary
-ClientInfoBaseJavaLibrary
-BaseSystemJavaLibrary
-ThreadJ2MELibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasicMathLibrary
-org.eclipse.swt.win32.win32.x86_64
-J2SEExceptionLibrary
-microemu-javase-swt
-GameConfigurationJavaLibrary
-microemu-avian-javase
-microemu-midp
-microemu-cldc
-microemu-jsr-135-no-javax
-microemu-javase
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+OpenGLJ2MENoneJavaLibrary 1.0.0-SNAPSHOT
+OpenGLNoneOtherJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+PreGameJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ScreenCaptureJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESNullImageJavaLibrary 1.0.0-SNAPSHOT
+J2MEForJ2MEJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+ResourceLibrary 1.0.0-SNAPSHOT
+NoSystemJavaLibrary 1.0.0-SNAPSHOT
+NoHardwareJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJ2MELibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+OpenGLESBaseJavaLibrary 1.0.0-SNAPSHOT
+TempJavaLibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+ThreadJ2MELibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+org.eclipse.swt.win32.win32.x86_64 4.4.2.0
+J2SEExceptionLibrary 1.0.0-SNAPSHOT
+microemu-javase-swt 3.0.0-SNAPSHOT
+GameConfigurationJavaLibrary 1.0.0-SNAPSHOT
+microemu-avian-javase 3.0.0-SNAPSHOT
+microemu-midp 3.0.0-SNAPSHOT
+microemu-cldc 3.0.0-SNAPSHOT
+microemu-jsr-135-no-javax 3.0.0-SNAPSHOT
+microemu-javase 3.0.0-SNAPSHOT

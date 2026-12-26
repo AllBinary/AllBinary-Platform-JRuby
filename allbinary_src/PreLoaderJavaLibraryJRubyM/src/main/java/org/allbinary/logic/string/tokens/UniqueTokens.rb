@@ -102,7 +102,7 @@ class UniqueTokens
         begin
             JavaSemanticsText.parse_int(subCleaningString, 10, 32)
             return true
-        rescue ArgumentError => e
+        rescue ::JavaRuntime::Lang::NumberFormatException => e
             return false
         end
     end

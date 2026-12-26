@@ -1,8 +1,8 @@
 # Java class path order of G:/mnt/bc/mydev/working/j2me/games/licensing/GameLicensingNullJavaLibraryM/pom.xml own artifactId GameLicensingNullJavaLibrary (mvn dependency:build-classpath)
-LoggingJ2MEAll
-Log
-CommonJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-microemu-midp
-microemu-cldc
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4

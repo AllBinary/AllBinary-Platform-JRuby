@@ -1,61 +1,61 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/data/vo/EntitiesOrderHistoryVOJavaLibraryM/pom.xml own artifactId EntitiesOrderHistoryVOJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2SEJavaLibrary
-CommonJavaLibrary
-J2SEExceptionLibrary
-InitInfoJavaLibrary
-DataTableInterfaces
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BasePreloaderJavaLibrary
-DataJavaLibrary
-BaseDataJavaLibrary
-BasePreloaderFileJavaLibrary
-DocumentObjectModelJavaLibrary
-JavaUtilLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-EntitiesBlisketVOJavaLibrary
-PreLoaderJavaLibrary
-TokenizerJavaLibrary
-BasicSecurityJavaLibrary
-SimpleCryptLibrary
-FileJavaLibrary
-EntityStoreFrontVOJavaLibrary
-ConfigurationJavaLibrary
-SMTPConfigurationJavaLibrary
-UserCommerceJavaLibrary
-SQLAllBinaryJavaLibrary
-BasicLogConfigTypeJavaLibrary
-BlisketPreVOJavaLibrary
-CategoryBaseJavaLibrary
-AllBinaryJ2MELibrary
-NullJ2MELibrary
-ClientInfoBaseJavaLibrary
-BaseHardwareJavaLibrary
-BaseSystemJavaLibrary
-BaseOperatingSystemJavaLibrary
-ThreadLibrary
-SoundJ2MELibrary
-NoPlayerJavaLibrary
-BasicPlayerJavaLibrary
-BasicMathLibrary
-TrigBaseLibrary
-TimeJavaLibrary
-ApplicationStatisticsJavaLibrary
-J2MEColorJavaLibrary
-EventJ2MELibrary
-BaseCacheJavaLibrary
-GraphBaseJavaLibrary
-VisualTransformBaseJavaLibrary
-javax.servlet-api
-apache-jsp
-jetty-util
-jetty-servlet-api
-apache-jsp
-ecj
-jetty-schemas
-apache-el
-slf4j-api
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2SEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2SEExceptionLibrary 1.0.0-SNAPSHOT
+InitInfoJavaLibrary 1.0.0-SNAPSHOT
+DataTableInterfaces 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BasePreloaderJavaLibrary 1.0.0-SNAPSHOT
+DataJavaLibrary 1.0.0-SNAPSHOT
+BaseDataJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderFileJavaLibrary 1.0.0-SNAPSHOT
+DocumentObjectModelJavaLibrary 1.0.0-SNAPSHOT
+JavaUtilLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+EntitiesBlisketVOJavaLibrary 1.0.0-SNAPSHOT
+PreLoaderJavaLibrary 1.0.0-SNAPSHOT
+TokenizerJavaLibrary 1.0.0-SNAPSHOT
+BasicSecurityJavaLibrary 1.0.0-SNAPSHOT
+SimpleCryptLibrary 1.0.0-SNAPSHOT
+FileJavaLibrary 1.0.0-SNAPSHOT
+EntityStoreFrontVOJavaLibrary 1.0.0-SNAPSHOT
+ConfigurationJavaLibrary 1.0.0-SNAPSHOT
+SMTPConfigurationJavaLibrary 1.0.0-SNAPSHOT
+UserCommerceJavaLibrary 1.0.0-SNAPSHOT
+SQLAllBinaryJavaLibrary 1.0.0-SNAPSHOT
+BasicLogConfigTypeJavaLibrary 1.0.0-SNAPSHOT
+BlisketPreVOJavaLibrary 1.0.0-SNAPSHOT
+CategoryBaseJavaLibrary 1.0.0-SNAPSHOT
+AllBinaryJ2MELibrary 1.0.0-SNAPSHOT
+NullJ2MELibrary 1.0.0-SNAPSHOT
+ClientInfoBaseJavaLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BaseSystemJavaLibrary 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT
+ThreadLibrary 1.0.0-SNAPSHOT
+SoundJ2MELibrary 1.0.0-SNAPSHOT
+NoPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicPlayerJavaLibrary 1.0.0-SNAPSHOT
+BasicMathLibrary 1.0.0-SNAPSHOT
+TrigBaseLibrary 1.0.0-SNAPSHOT
+TimeJavaLibrary 1.0.0-SNAPSHOT
+ApplicationStatisticsJavaLibrary 1.0.0-SNAPSHOT
+J2MEColorJavaLibrary 1.0.0-SNAPSHOT
+EventJ2MELibrary 1.0.0-SNAPSHOT
+BaseCacheJavaLibrary 1.0.0-SNAPSHOT
+GraphBaseJavaLibrary 1.0.0-SNAPSHOT
+VisualTransformBaseJavaLibrary 1.0.0-SNAPSHOT
+javax.servlet-api 3.1.0
+apache-jsp 10.0.26
+jetty-util 10.0.26
+jetty-servlet-api 4.0.6
+apache-jsp 9.0.90
+ecj 3.33.0
+jetty-schemas 5.2
+apache-el 9.0.90
+slf4j-api 2.0.13

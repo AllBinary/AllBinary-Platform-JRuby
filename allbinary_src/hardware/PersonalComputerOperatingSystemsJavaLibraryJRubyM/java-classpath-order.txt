@@ -1,15 +1,15 @@
 # Java class path order of G:/mnt/bc/mydev/working/allbinary_src/hardware/PersonalComputerOperatingSystemsJavaLibraryM/pom.xml own artifactId PersonalComputerOperatingSystemsJavaLibrary (mvn dependency:build-classpath)
-junit
-LoggingJ2MEAll
-Log
-LogJ2MEJavaLibrary
-CommonJavaLibrary
-J2MEExceptionLibrary
-LogConfigTypeGameClientJavaLibrary
-BasicLogConfigTypeJavaLibrary
-J2MEUtilJavaLibrary
-BaseMathLibrary
-BaseHardwareJavaLibrary
-BasePreloaderJ2MEJavaLibrary
-allbinary_src_designpatterns_src
-BaseOperatingSystemJavaLibrary
+junit 3.8.1
+LoggingJ2MEAll 1.0.0-SNAPSHOT
+Log 1.0.0-SNAPSHOT
+LogJ2MEJavaLibrary 1.0.0-SNAPSHOT
+CommonJavaLibrary 1.0.0-SNAPSHOT
+J2MEExceptionLibrary 1.0.0-SNAPSHOT
+LogConfigTypeGameClientJavaLibrary 1.0.0-SNAPSHOT
+BasicLogConfigTypeJavaLibrary 1.0.0-SNAPSHOT
+J2MEUtilJavaLibrary 1.0.0-SNAPSHOT
+BaseMathLibrary 1.0.0-SNAPSHOT
+BaseHardwareJavaLibrary 1.0.0-SNAPSHOT
+BasePreloaderJ2MEJavaLibrary 1.0.0-SNAPSHOT
+allbinary_src_designpatterns_src 1.0.0-SNAPSHOT
+BaseOperatingSystemJavaLibrary 1.0.0-SNAPSHOT

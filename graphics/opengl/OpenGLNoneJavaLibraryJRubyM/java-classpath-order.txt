@@ -1,4 +1,4 @@
 # Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/OpenGLNoneJavaLibraryM/pom.xml own artifactId OpenGLNoneJavaLibrary (mvn dependency:build-classpath)
-CommonJavaLibrary
-microemu-midp
-microemu-cldc
+CommonJavaLibrary 1.0.0-SNAPSHOT
+microemu-midp 2.0.4
+microemu-cldc 2.0.4
