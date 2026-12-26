@@ -456,8 +456,24 @@ def references(source_dir, sources)
     found
 end
 
+# Like Ruby's scoped constant lookup (::A::B::C): a name is found in the scope or its ancestors up to Object, so an interface
+# constant reached through the implementing class (::Javax::Microedition::Lcdui::List::IMPLICIT from the included Choice) resolves
+# as it does at run time (JRuby integration s5; const_get(name, false) saw only the scope itself). Object.const_get("A::B")
+# does not search the ancestors in JRuby 10, so each part is looked up here.
+def resolve_in(scope, name)
+    return scope.const_get(name, false) if scope.const_defined?(name, false)
+    if scope.is_a?(Module) && !scope.equal?(Object)
+        scope.ancestors.each do |ancestor|
+            next if ancestor.equal?(scope)
+            break if ancestor.equal?(Object)
+            return ancestor.const_get(name, false) if ancestor.const_defined?(name, false)
+        end
+    end
+    scope.const_get(name, false)
+end
+
 def resolve(path)
-    path.split("::").reject(&:empty?).inject(Object) { |scope, name| scope.const_get(name, false) }
+    path.split("::").reject(&:empty?).inject(Object) { |scope, name| resolve_in(scope, name) }
 end
 
 def check_references(source_dir, sources)
