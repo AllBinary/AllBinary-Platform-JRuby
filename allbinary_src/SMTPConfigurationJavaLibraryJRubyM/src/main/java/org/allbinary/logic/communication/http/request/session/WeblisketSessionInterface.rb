@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http.request.session
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module Request; module Session

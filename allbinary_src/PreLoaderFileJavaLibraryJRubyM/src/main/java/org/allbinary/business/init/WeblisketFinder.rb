@@ -15,6 +15,7 @@
 # package org.allbinary.business.init
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Init
@@ -56,7 +57,7 @@ class WeblisketFinder
     def getInstallationPath(file)
         begin
             filePath = file.getPath()
-            end_ = (filePath.index(KEY) || -1)
+            end_ = filePath.indexOf(KEY)
             if end_ < 0
                 return nil
             end

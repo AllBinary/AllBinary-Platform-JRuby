@@ -15,6 +15,7 @@
 # package org.allbinary.logic.control.search
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 # require "javax/servlet/http/HttpServletRequest"

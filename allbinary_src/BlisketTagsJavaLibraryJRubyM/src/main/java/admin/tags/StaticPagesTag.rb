@@ -43,7 +43,7 @@ class StaticPagesTag < TableTag
     def setXsl(value)
         @xslFile = value
     end
-    java_overload :setXsl, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setXsl, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws LicensingException

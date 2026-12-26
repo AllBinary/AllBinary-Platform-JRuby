@@ -29,203 +29,203 @@ module ItemInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setId, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setId, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setNumber(number)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setNumber, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setNumber, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setInBaskets(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setInBaskets, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setInBaskets, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setWeight(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setWeight, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setWeight, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setEnabled(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setEnabled, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setEnabled, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setNewOrUsed(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setNewOrUsed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setNewOrUsed, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSummary(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSummary, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSummary, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDistributor(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setDistributor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setDistributor, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setIdUsedByDistributor(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setIdUsedByDistributor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setIdUsedByDistributor, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setProducedBy(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setProducedBy, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setProducedBy, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setProductionDate(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setProductionDate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setProductionDate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setStartProductionDate(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setStartProductionDate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setStartProductionDate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDescription(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setDescription, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setDescription, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setKeywords(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setKeywords, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setKeywords, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setCategory(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setCategory, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setCategory, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setType(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setType, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setType, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSmallImage(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSmallImage, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSmallImage, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setMediumImage(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setMediumImage, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setMediumImage, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setLargeImage(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setLargeImage, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setLargeImage, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTimeEntered(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTimeEntered, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTimeEntered, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setLastModified(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setLastModified, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setLastModified, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPrice(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPrice, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
+    java_overload :setPrice, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Money] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
     
 
     def setComment(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setComment, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setComment, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setCustoms(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setCustoms, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setCustoms, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDownloads(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setDownloads, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setDownloads, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setGroups(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setGroups, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setGroups, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setOptions(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setOptions, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setOptions, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPermissions(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPermissions, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setPermissions, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSpecials(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSpecials, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSpecials, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getId()

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.path
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module Path
@@ -40,8 +41,8 @@ class AbPathData
     
 
     def getExtensionIndex(filePath)
-        indexOfFileExtensionDelmiter = (filePath.rindex(@EXTENSION_SEP) || -1)
-        indexOfLatDelimiter = (filePath.rindex(@SEPARATORCHAR) || -1)
+        indexOfFileExtensionDelmiter = filePath.lastIndexOf(@EXTENSION_SEP)
+        indexOfLatDelimiter = filePath.lastIndexOf(@SEPARATORCHAR)
         if indexOfFileExtensionDelmiter < 0
             return -1
         end
@@ -73,9 +74,9 @@ class AbPathData
     
 
     def getNameFromPath(path)
-        endIndex = (path.rindex(@SEPARATORCHAR) || -1)
+        endIndex = path.lastIndexOf(@SEPARATORCHAR)
         if endIndex < 0
-            endIndex = (path.rindex(::Org::Allbinary::Logic::Io::FilePackage::FilePathData.getInstance().SEPARATORCHAR) || -1)
+            endIndex = path.lastIndexOf(::Org::Allbinary::Logic::Io::FilePackage::FilePathData.getInstance().SEPARATORCHAR)
         end
         if endIndex < 0
             return path
@@ -91,9 +92,9 @@ class AbPathData
     
 
     def removeNameFromPath(path)
-        endIndex = (path.rindex(@SEPARATORCHAR) || -1)
+        endIndex = path.lastIndexOf(@SEPARATORCHAR)
         if endIndex < 0
-            endIndex = (path.rindex(::Org::Allbinary::Logic::Io::FilePackage::FilePathData.getInstance().SEPARATORCHAR) || -1)
+            endIndex = path.lastIndexOf(::Org::Allbinary::Logic::Io::FilePackage::FilePathData.getInstance().SEPARATORCHAR)
         end
         if endIndex < 0
             return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING

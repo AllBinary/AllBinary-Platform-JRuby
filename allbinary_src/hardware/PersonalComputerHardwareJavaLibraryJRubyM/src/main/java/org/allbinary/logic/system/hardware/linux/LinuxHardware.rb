@@ -164,6 +164,7 @@ class LinuxHardware
             end
         end
     end
+    java_overload_classes(:init_j2) { [nil, nil] }
 
     def init(*java_overload_args)
         return init_j1(*java_overload_args) if java_overload_args.length == 1

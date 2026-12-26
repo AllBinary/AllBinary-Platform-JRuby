@@ -30,7 +30,7 @@ module ViewPositionEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ViewPositionEvent)) end
+    java_overload :onChangeEvent, 1, -> { [ViewPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ViewPositionEvent)) end
 end
 
 autoload :ViewPositionEvent, "org/allbinary/view/event/ViewPositionEvent" unless const_defined?(:ViewPositionEvent, false)

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.dhtml.html.head.meta
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html; module Head; module Meta

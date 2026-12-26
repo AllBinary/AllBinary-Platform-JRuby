@@ -1,0 +1,8 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/J2MEUtilJavaLibraryM/pom.xml own artifactId J2MEUtilJavaLibrary (mvn dependency:build-classpath)
+junit
+J2MEJsInteropCompatibilityJavaLibrary
+Log
+CommonJavaLibrary
+LogNoPlatformJavaLibrary
+J2MEExceptionLibrary
+BaseMathLibrary

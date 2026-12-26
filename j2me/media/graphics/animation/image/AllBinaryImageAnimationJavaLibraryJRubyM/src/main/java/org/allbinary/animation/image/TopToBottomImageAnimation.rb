@@ -66,7 +66,7 @@ class TopToBottomImageAnimation < ImageSegmentAnimation
         TopToBottomImageAnimation.superclass.java_super_method(:setFrame, 1).bind(self).call(index)
         self.update()
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def update()
@@ -78,7 +78,7 @@ class TopToBottomImageAnimation < ImageSegmentAnimation
     def paintXY(graphics, x, y)
         graphics.drawRegion(self.getImage(), self.getStartX(), self.getStartY(), self.getDrawWidth(), @currentHeight, ::Javax::Microedition::Lcdui::Game::Sprite::TRANS_NONE, x, y, @anchor)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

@@ -30,7 +30,7 @@ module GameInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processInput, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def initInputProcessors()

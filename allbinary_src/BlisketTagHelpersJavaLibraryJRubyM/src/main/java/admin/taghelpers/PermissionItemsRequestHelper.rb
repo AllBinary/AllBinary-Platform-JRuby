@@ -83,7 +83,7 @@ class PermissionItemsRequestHelper < ModifyTable
         values.put(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Permission::PermissionItemData::END_TIME, @endTime)
         values.put(@basicItemData.PRICE, @price)
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         values.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().LASTMODIFIED, time)
         return values
     end
@@ -93,7 +93,7 @@ class PermissionItemsRequestHelper < ModifyTable
     def insert()
         begin
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             values = ::Org::Allbinary::Util::BasicArrayListD.new()
             values.add(@id)
             values.add(@number)

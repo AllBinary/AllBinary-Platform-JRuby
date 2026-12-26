@@ -43,8 +43,23 @@ class TransformInfoHttp < TransformInfo
     end
 
     def jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3(*java_overload_args)
-        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && (java_overload_args[2] == true || java_overload_args[2] == false)
-        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3_2(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+        (java_n += 1; java_m = 2) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::JavaRuntime::Util::HashMap, nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+                java_p = JavaOverloadPick.better(java_p, 2, [nil, ::JavaRuntime::Util::HashMap, nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 3, [::JavaRuntime::Util::HashMap, ::JavaRuntime::Util::HashMap, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3_2(*java_overload_args) if java_m == 2
+        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3_3(*java_overload_args) if java_m == 3
         return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttp_3_3(*java_overload_args)
     end
     
@@ -129,7 +144,7 @@ class TransformInfoHttp < TransformInfo
             @logUtil.putF(self.log(), self, "set()")
         end
     end
-    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :set, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def getWeblisketSession()

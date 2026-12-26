@@ -30,7 +30,7 @@ module GeographicMapCellPositionEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onGeographicMapCellPositionEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GeographicMapCellPositionEvent)) end
+    java_overload :onGeographicMapCellPositionEvent, 1, -> { [GeographicMapCellPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GeographicMapCellPositionEvent)) end
     
 
     # throws Exception
@@ -38,7 +38,7 @@ module GeographicMapCellPositionEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onRemoveGeographicMapCellPositionEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GeographicMapCellPositionEvent)) end
+    java_overload :onRemoveGeographicMapCellPositionEvent, 1, -> { [GeographicMapCellPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GeographicMapCellPositionEvent)) end
 end
 
 autoload :GeographicMapCellPositionEvent, "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent" unless const_defined?(:GeographicMapCellPositionEvent, false)

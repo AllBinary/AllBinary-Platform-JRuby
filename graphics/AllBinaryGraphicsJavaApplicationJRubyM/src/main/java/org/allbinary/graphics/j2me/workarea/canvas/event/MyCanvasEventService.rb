@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.j2me.workarea.canvas.event
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/swing/event/EventListenerList"
 

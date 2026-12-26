@@ -40,10 +40,49 @@ module JRubyBuildStaticInitializers
         end
     end
 
+    LOCATIONS = {}
+
     def self.added(owner)
         return if CLASSES.include?(owner)
         CLASSES << owner
+        # where the generated initializer is defined (before RECORDER is prepended), for the coverage line
+        location = owner.method(:java_static_fields).source_location rescue nil
+        LOCATIONS[owner] = location unless location.nil?
         owner.singleton_class.prepend(RECORDER)
+    end
+
+    # JRuby integration s1 (12-25): coverage. Every "def self.java_static_fields" of the project's own sources (as copied to
+    # LibDir) must belong to a recorded class that ran; a definition that never ran (file not loaded, class not recorded) fails.
+    def self.coverage(lib_dir, sources)
+        key = ->(file, line) { "#{File.expand_path(file).downcase}:#{line}" }
+        expected = {}
+        sources.each do |source|
+            path = File.join(lib_dir, source)
+            # JRuby integration s4: a file that did not parse is not in LibDir; its compile failure is already counted
+            next unless File.file?(path)
+            File.foreach(path, encoding: "UTF-8").with_index(1) do |line, number|
+                expected[key.call(path, number)] = "#{source}:#{number}" if line =~ /^\s*def self\.java_static_fields\b/
+            end
+        end
+        run = {}
+        dependency = 0
+        CLASSES.each do |owner|
+            location = LOCATIONS[owner]
+            next if location.nil?
+            started = ERRORS.key?(owner) || owner.instance_variable_get(:@java_static_fields_started)
+            k = key.call(location[0], location[1])
+            if expected.key?(k)
+                run[k] = true if started
+            else
+                dependency += 1
+            end
+        end
+        missing = expected.keys.reject { |k| run.key?(k) }
+        puts "JRuby static initializer coverage: #{expected.length - missing.length} of #{expected.length} own definitions run (#{dependency} dependency classes)"
+        missing.map do |k|
+            warn "JRuby static initializer not run: #{expected[k]}"
+            "static initializer not run #{expected[k]}"
+        end
     end
 
     def self.java_class_name(owner)
@@ -194,6 +233,164 @@ def compile_sources(source_dir, lib_dir, sources)
     failures
 end
 
+# JRuby integration s1 (12-25): duplicate files are ranked like Java's class path. A file (require feature) that several
+# dependency source folders have is loaded from the folder Java would load the class from: java-classpath-order.txt in the
+# module folder (next to this build.rb; written by llmtools.jruby.JRubyJavaClasspathOrderWriter from the mvn class path of the
+# Java module, keyed by that module's own artifactId) lists the Java artifactIds in class path order. A folder's module is
+# the own artifactId of the pom above src/main/java (parent block removed); it matches a Java artifactId when it is that name
+# + "JRuby" or + "-for-polyglotJRuby" (case insensitive). Rules:
+# - the project's own sources always win (Java: target/classes first);
+# - every copy ranked: the first in the Java order ("java order");
+# - some copies ranked: the first ranked copy; the unranked modules are not on the Java class path, so Java never loads
+#   their copy ("java order (unranked not on the Java class path)", s4, Goose s12 precedent);
+# - no copy ranked, every copy in a Java module, copies differ and none is a superset: no copy is picked and a require of
+#   the feature raises LoadError, so a use fails loudly ("not on the Java class path", s4 t4); it is not a module failure;
+# - a copy with no Java counterpart (language-only module): the copy whose methods are a superset of every other copy's
+#   ("language-only: superset rule"; identical copies: the first in Java order, else pom order);
+# - no superset: "JRuby duplicate fallback" fails the module. A missing order file fails the module.
+# An order file starting "# no Java module" lists JRuby artifactIds (explicit order of a module with no Java counterpart).
+# The winners are copied to target/jruby-resolved, which is on the load path right after LibDir.
+module JRubyBuildClasspathOrder
+    ORDER_FILE = "java-classpath-order.txt"
+    # s4 t4: features no copy of which is on this module's Java class path (feature => modules). Requiring one raises
+    # LoadError (JRubyBuildBlockedRequire), so a use fails loudly like Java's NoClassDefFoundError instead of loading a copy
+    # in pom order.
+    BLOCKED = {}
+
+    def self.artifact_id(source_dir)
+        dir = source_dir.sub(%r{[/\\]src[/\\]main[/\\]java\z}, "")
+        pom = File.join(dir, "pom.xml")
+        return nil unless File.file?(pom)
+        body = File.read(pom, encoding: "UTF-8").gsub(/<!--.*?-->/m, "").sub(%r{<parent>.*?</parent>}m, "")
+        body[%r{<artifactId>\s*([^<\s]+)\s*</artifactId>}, 1]
+    end
+
+    # s4 t4: the Java module of a JRuby dependency source folder, mapped like llmtools.jruby.JRubyJavaClasspathOrderWriter
+    # (tree folder mapped, "JRuby" removed from the folder names below it); true when that Java module has a pom
+    JAVA_TREES = { "/workingjruby/" => "/working/", "/workjruby/" => "/work/", "/working_thirdpartyjruby/" => "/working_thirdparty/",
+                   "/AllBinary-Platform-Integrationjruby/" => "/AllBinary-Platform-Integration/" }
+
+    def self.java_counterpart?(source_dir)
+        dir = source_dir.tr("\\", "/").sub(%r{/src/main/java\z}, "")
+        JAVA_TREES.each do |from, to|
+            index = dir.index(from)
+            next if index.nil?
+            java = dir[0...index] + to + dir[(index + from.length)..].gsub("JRuby", "")
+            return File.file?(File.join(java, "pom.xml"))
+        end
+        false
+    end
+
+    def self.methods_of(path)
+        File.read(path, encoding: "UTF-8").scan(/^\s*def\s+((?:self\.)?[A-Za-z_]\w*[?!=]?)/).flatten.uniq
+    end
+
+    def self.resolve(module_dir, resolved_dir, sources, dependency_dirs)
+        failures = []
+        order_path = File.join(module_dir, ORDER_FILE)
+        unless File.file?(order_path)
+            warn "JRuby duplicate order file missing: #{order_path}"
+            return [[], ["duplicate order file missing #{order_path}"]]
+        end
+        lines = File.readlines(order_path, encoding: "UTF-8").map(&:strip)
+        no_java = lines.first.to_s.start_with?("# no Java module")
+        rank = {}
+        lines.reject { |line| line.empty? || line.start_with?("#") }.each_with_index { |name, index| rank[name.downcase] ||= index }
+        ids = dependency_dirs.map { |dir| artifact_id(dir) }
+        rank_of = lambda do |id|
+            next nil if id.nil?
+            next rank[id.downcase] if no_java
+            rank[id.downcase.sub(/-for-polyglotjruby\z/, "")] || rank[id.downcase.sub(/jruby\z/, "")]
+        end
+        owners = {}
+        dependency_dirs.each_with_index do |dir, index|
+            Dir.glob("**/*.rb", base: dir).each { |feature| (owners[feature] ||= []) << index }
+        end
+        own = sources.to_h { |source| [source, true] }
+        picks = { "java order" => 0, "java order (unranked not on the Java class path)" => 0, "language-only: superset rule" => 0, "identical" => 0 }
+        own_wins = 0
+        differ = 0
+        fallbacks = 0
+        unused = 0
+        JavaFiles.rm_rf(resolved_dir)
+        owners.keys.sort.each do |feature|
+            candidates = owners[feature]
+            # target/jruby-dependencies is Maven's merged unpack of the dependency jars (no one module): a copy there only
+            # counts when no named dependency source folder has the file
+            named = candidates.reject { |index| dependency_dirs[index].include?("/jruby-dependencies/") }
+            candidates = named unless named.empty?
+            next if candidates.length < 2
+            if own.key?(feature)
+                own_wins += 1
+                next
+            end
+            ranks = candidates.map { |index| rank_of.call(ids[index]) }
+            ordered = candidates.each_with_index.sort_by { |index, at| [ranks[at] || Float::INFINITY, at] }.map(&:first)
+            # JRuby integration s4 (Goose s12 precedent): a copy whose module is on the Java class path is the one Java loads;
+            # copies of modules that are not on it (the pom's source closure also names optional dependencies of
+            # dependencies) never shadow it. Only when no copy is ranked do the identical / superset rules decide.
+            if ranks.any? { |rank| !rank.nil? }
+                winner = ordered.first
+                kind = ranks.none?(&:nil?) ? "java order" : "java order (unranked not on the Java class path)"
+            else
+                texts = candidates.map { |index| File.binread(File.join(dependency_dirs[index], feature)) }
+                if texts.uniq.length == 1
+                    winner = ordered.first
+                    kind = "identical"
+                else
+                    members = candidates.to_h { |index| [index, methods_of(File.join(dependency_dirs[index], feature))] }
+                    supersets = ordered.select { |index| candidates.all? { |other| (members[other] - members[index]).empty? } }
+                    winner = supersets.first
+                    kind = "language-only: superset rule"
+                end
+            end
+            names = candidates.map { |index| ids[index] || dependency_dirs[index] }
+            if winner.nil? && !no_java && candidates.all? { |index| java_counterpart?(dependency_dirs[index]) }
+                # s4 t4: no copy ranked, every copy in a Java module (none on this module's Java class path), copies differ and
+                # none is a superset: which one a program gets depends on the program's class path, not this module's. No
+                # copy is picked and a require of it raises LoadError, so any use in this module's check fails loudly.
+                # (Not-on-class-path is not "unused": a dependency's static initializer may need a class only the program's
+                # run time class path has, e.g. LogUtil -> LogFormatUtil, which the superset rule above resolves.)
+                unused += 1
+                BLOCKED[feature] = candidates.map { |index| ids[index] }
+                puts "JRuby duplicate not on the Java class path: #{feature} in #{names.join(' ')} (no copy picked; a require fails)"
+                next
+            end
+            if winner.nil?
+                fallbacks += 1
+                warn "JRuby duplicate fallback: #{feature} in #{names.join(' ')} (no Java order and no superset copy)"
+                failures << "duplicate fallback #{feature}"
+                next
+            end
+            picks[kind] += 1
+            differ += 1 if winner != candidates.first
+            puts "JRuby duplicate pick: #{feature} #{ids[winner]} by #{kind} over #{(candidates - [winner]).map { |index| ids[index] }.join(' ')}"
+            target = File.join(resolved_dir, feature)
+            JavaFiles.mkdir_p(File.dirname(target))
+            JavaFiles.cp(File.join(dependency_dirs[winner], feature), target)
+        end
+        puts "JRuby duplicates: #{picks.values.sum} picks (#{picks.map { |kind, count| "#{kind} #{count}" }.join(', ')}), " \
+             "#{own_wins} own sources first, #{differ} differ from pom order, #{fallbacks} fallbacks, order file #{no_java ? 'explicit JRuby' : 'Java'}, " \
+             "#{unused} not on the Java class path"
+        [[resolved_dir], failures]
+    end
+end
+
+# s4 t4: a require of a feature that is in no module of this module's Java class path fails (see BLOCKED)
+module JRubyBuildBlockedRequire
+    private
+
+    def require(name)
+        feature = name.to_s.tr("\\", "/").sub(/\.rb\z/, "") + ".rb"
+        modules = JRubyBuildClasspathOrder::BLOCKED[feature]
+        unless modules.nil?
+            raise LoadError, "JRuby duplicate not on the Java class path: #{feature} (only in #{modules.join(' ')}, none on this module's Java class path)"
+        end
+        super
+    end
+end
+Object.prepend(JRubyBuildBlockedRequire)
+
 def load_sources(lib_dir, dependency_dirs, sources)
     $LOAD_PATH.unshift(*([lib_dir] + dependency_dirs))
     failures = []
@@ -275,13 +472,17 @@ failures = compile_sources(source_dir, lib_dir, sources)
 puts "JRuby files parsed: #{sources.length - failures.length} of #{sources.length}"
 
 if load_check
-    load_failures = load_sources(lib_dir, dependency_dirs, sources)
+    module_dir = File.dirname(File.expand_path(__FILE__))
+    resolved_dirs, order_failures = JRubyBuildClasspathOrder.resolve(module_dir, File.join(module_dir, "target", "jruby-resolved"), sources, dependency_dirs)
+    failures += order_failures
+    load_failures = load_sources(lib_dir, resolved_dirs + dependency_dirs, sources)
     puts "JRuby files loaded: #{sources.length - load_failures.length} of #{sources.length}"
     failures += load_failures
     reference_failures = check_references(source_dir, sources)
     puts "JRuby qualified references unresolved: #{reference_failures.length}"
     failures += reference_failures
     failures += JRubyBuildStaticInitializers.check
+    failures += JRubyBuildStaticInitializers.coverage(lib_dir, sources)
 end
 
 unless failures.empty?

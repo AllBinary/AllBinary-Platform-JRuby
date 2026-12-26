@@ -67,7 +67,7 @@ class CategoryModifierTree < CategoryPrivateTree
         end
         end
     end
-    java_overload :insert, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
+    java_overload :insert, 2, -> { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
     
 
     def delete(parentCategoryInterface, existingChildCategoryInterface)
@@ -90,7 +90,7 @@ class CategoryModifierTree < CategoryPrivateTree
         end
         end
     end
-    java_overload :delete, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
+    java_overload :delete, 2, -> { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
 end
 
 module ::Org; module Allbinary; module Business; module Category; autoload :CategoryFactoryInterface, "org/allbinary/business/category/CategoryFactoryInterface" unless const_defined?(:CategoryFactoryInterface, false); end; end; end; end

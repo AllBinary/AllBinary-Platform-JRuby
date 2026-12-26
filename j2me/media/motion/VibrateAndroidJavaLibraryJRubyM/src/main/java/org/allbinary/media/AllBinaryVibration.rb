@@ -52,7 +52,7 @@ class AllBinaryVibration < AllBinaryVibrationME
     def vibrate(duration, type, volume)
         @vibrator.vibrate(duration)
     end
-    java_overload :vibrate, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :vibrate, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

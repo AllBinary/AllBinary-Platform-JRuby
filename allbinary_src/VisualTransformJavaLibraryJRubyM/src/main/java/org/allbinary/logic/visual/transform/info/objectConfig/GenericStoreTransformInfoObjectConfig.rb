@@ -80,6 +80,7 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         replaceHashMap = self.createReplaceHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
         return self.generate(objectConfigDocumentString, replaceHashMap)
     end
+    java_overload_classes(:generate_j1) { [::Org::W3c::Dom::Document] }
     
 
     # throws Exception
@@ -92,7 +93,7 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         hashMap.put((transformInfoObjectConfigData.VARKEY).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().PARTIAL).java_text, pageName)
         return hashMap
     end
-    java_overload :createReplaceHashMap, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :createReplaceHashMap, 2, -> { [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -110,14 +111,14 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         templateNameStringBuffer.append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE)
         templateNameStringBuffer.append(::Org::Allbinary::Logic::Visual::Transform::Info::RootTransformInfoData::NAME)
         templateNameKey = (TransformInfoObjectConfigData.getInstance().VARKEY).java_text + (::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().OWNER).java_text
-        if (objectConfigDocumentString.index(templateNameKey) || -1) != -1
+        if objectConfigDocumentString.indexOf(templateNameKey) != -1
             templateInterface = ::Org::Allbinary::Logic::Visual::Transform::Template::TransformTemplateFactory.getInstance().getInstance(@abeClientInformation, templateNameStringBuffer.to_s, transformInfoHttpStoreInterface.getPropertiesHashMap(), transformInfoHttpStoreInterface.getPageContext())
             selectedTemplate = templateInterface.getName()
             hashMap.put(templateNameKey, selectedTemplate)
         end
         return hashMap
     end
-    java_overload :createHashMap, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :createHashMap, 2, -> { [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoHttp)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -129,6 +130,7 @@ class GenericStoreTransformInfoObjectConfig < TransformInfoObjectConfig
         end
         return newObjectConfigDocument
     end
+    java_overload_classes(:generate_j2) { [nil, ::JavaRuntime::Util::HashMap] }
 
     def generate(*java_overload_args)
         return generate_j1(*java_overload_args) if java_overload_args.length == 1

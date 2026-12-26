@@ -36,7 +36,7 @@ class DragVelocityBehavior < VelocityBehaviorBase
             basicDecimal.divideint(denominator)
         end
     end
-    java_overload :reduce, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :reduce, 3, -> { [BasicVelocityProperties, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def reduceX(velocityProperties, nominator, denominator)
@@ -46,7 +46,7 @@ class DragVelocityBehavior < VelocityBehaviorBase
             basicDecimal.divideint(denominator)
         end
     end
-    java_overload :reduceX, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :reduceX, 3, -> { [BasicVelocityProperties, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def reduceY(velocityProperties, nominator, denominator)
@@ -56,7 +56,7 @@ class DragVelocityBehavior < VelocityBehaviorBase
             basicDecimal.divideint(denominator)
         end
     end
-    java_overload :reduceY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :reduceY, 3, -> { [BasicVelocityProperties, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicVelocityProperties)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 
     def self.instance()
         DragVelocityBehavior.java_static_fields unless @java_static_fields_started

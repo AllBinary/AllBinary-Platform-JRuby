@@ -15,6 +15,7 @@
 # package org.allbinary.dom
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "javax/xml/parsers/DocumentBuilder"
@@ -67,6 +68,7 @@ class DomHelper
             raise e
         end
     end
+    java_overload_classes(:createDocument_j1) { [::JavaRuntime::Io::File] }
 
     def createDocument(*java_overload_args)
         return createDocument_j0(*java_overload_args) if java_overload_args.length == 0
@@ -168,6 +170,7 @@ class DomHelper
         end
         raise StandardError.new((nodeName).java_text + " Node Not Found in search")
     end
+    java_overload_classes(:searchNodeList_j2_1) { [nil, ::Org::W3c::Dom::NodeList] }
     
 
     # throws Exception
@@ -184,6 +187,7 @@ class DomHelper
         end
         raise StandardError.new((nodeName).java_text + " Node Not Found in search")
     end
+    java_overload_classes(:searchNodeList_j2_2) { [nil, ::Org::Allbinary::Util::BasicArrayList] }
 
     def searchNodeList(*java_overload_args)
         return searchNodeList_j2(*java_overload_args) if java_overload_args.length == 2
@@ -191,7 +195,20 @@ class DomHelper
     end
 
     def searchNodeList_j2(*java_overload_args)
-        return searchNodeList_j2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::NodeList))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::NodeList))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :searchNodeList_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil, ::Org::W3c::Dom::NodeList]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::NodeList))
+                java_p = JavaOverloadPick.better(java_p, 2, [nil, ::Org::Allbinary::Util::BasicArrayList]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList))
+                java_p[0]
+            end
+        end
+        return searchNodeList_j2_1(*java_overload_args) if java_m == 1
+        return searchNodeList_j2_2(*java_overload_args) if java_m == 2
         return searchNodeList_j2_2(*java_overload_args)
     end
 

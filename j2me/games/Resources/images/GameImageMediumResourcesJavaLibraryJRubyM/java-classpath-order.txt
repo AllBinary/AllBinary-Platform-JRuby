@@ -1,0 +1,1 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/games/Resources/images/GameImageMediumResourcesJavaLibraryM/pom.xml own artifactId GameImageMediumResourcesJavaLibrary (mvn dependency:build-classpath)

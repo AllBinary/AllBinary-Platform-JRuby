@@ -46,7 +46,7 @@ class LimitCommandsVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
             return booleanFactory.FALSE
         end
     end
-    java_overload :visit, 1 do |java_overload_args| true end
+    java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Command, "javax/microedition/lcdui/Command" unless const_defined?(:Command, false); end; end; end

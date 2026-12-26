@@ -33,7 +33,7 @@ class SpecialAnalogLeftGameInputProcessor < SpecialGameInputProcessor
     def processAnalog(allbinaryLayerManager, gameKeyEvent, xAnalogValue)
         @collidableDestroyableDamageableLayer.leftAnalog(xAnalogValue)
     end
-    java_overload :processAnalog, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :processAnalog, 3, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; module Event; autoload :GameKeyEvent, "org/allbinary/game/input/event/GameKeyEvent" unless const_defined?(:GameKeyEvent, false); end; end; end; end; end

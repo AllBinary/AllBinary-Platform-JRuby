@@ -68,7 +68,7 @@ class GenericInputAutomationWorker < ::Org::Allbinary::Input::Automation::Module
         if keyArray.length > 0
             @logUtil.putF("Image Available", self, @PROCESS_DATA_WORKER_RESULTS)
             self.setFrame(keyArray[keyArray.length - 1])
-            if getFrame() > @lastFrame
+            if (getFrame()).java_unbox > (@lastFrame).java_unbox
                 @logUtil.putF("Processing new frame: " + (getFrame()).to_s, self, @PROCESS_DATA_WORKER_RESULTS)
                 hashMap = self.getGenericProfile().getGenericProfileActions().getHashMap()
                 set = hashMap.keySet()
@@ -112,7 +112,7 @@ class GenericInputAutomationWorker < ::Org::Allbinary::Input::Automation::Module
     def setGenericProfile(genericProfile)
         @genericProfile = genericProfile
     end
-    java_overload :setGenericProfile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfile)) end
+    java_overload :setGenericProfile, 1, -> { [::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfile] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfile)) end
     
 
     def getFrame()
@@ -124,7 +124,7 @@ class GenericInputAutomationWorker < ::Org::Allbinary::Input::Automation::Module
     def setFrame(frame)
         @frame = frame
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

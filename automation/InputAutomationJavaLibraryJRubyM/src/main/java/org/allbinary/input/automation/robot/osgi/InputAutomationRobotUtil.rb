@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.robot.osgi
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module Robot; module Osgi

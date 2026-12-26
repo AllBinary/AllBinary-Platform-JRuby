@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -60,7 +61,7 @@ class ImageJ2MEScaleUtil
             index2 = width
             while (index2 = ((((index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= 0
                 dx = ((((((index2 * widthRatioFactor) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> ((3) & 31)
-                scaledData[(jp = scaledIndex; scaledIndex = ((((scaledIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = originalData[(sourceWidth * dy) + dx]
+                (java_aN66788 = scaledData; java_iN66788 = (jp = scaledIndex; scaledIndex = ((((scaledIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN66788[java_iN66788] = originalData[(sourceWidth * dy) + dx])
             end
         end
         scaledImage = ::Javax::Microedition::Lcdui::Image.createRGBImage(scaledData, width, height, true)

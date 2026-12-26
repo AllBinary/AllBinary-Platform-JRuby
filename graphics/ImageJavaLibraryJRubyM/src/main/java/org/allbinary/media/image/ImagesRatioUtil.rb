@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Graphics2D"
@@ -75,6 +76,7 @@ class ImagesRatioUtil
 
     # throws Exception
     def fudge_j2(bufferedImage, ratio)
+        ratio = ratio.to_f
         imageRatio = ((bufferedImage.getWidth()).to_f / bufferedImage.getHeight())
         point = Point.new()
         newHeight = bufferedImage.getHeight()
@@ -115,10 +117,12 @@ class ImagesRatioUtil
         g.drawImage(bufferedImage, point.x, point.y, bufferedImage.getWidth(), bufferedImage.getHeight(), nil)
         return newBufferedImage
     end
+    java_overload_classes(:fudge_j2) { [nil, nil] }
     
 
     # throws Exception
     def fudge_j3(bufferedImageArray, totalImages, ratio)
+        ratio = ratio.to_f
         end_ = totalImages
         if bufferedImageArray.length < totalImages
             end_ = bufferedImageArray.length

@@ -35,7 +35,7 @@ class ActivityFractureUtilAPI30 < ::Org::Allbinary::Android::Api5::ActivityFract
         windowInsetsController.hide(::Androidx::Core::View::WindowInsetsCompat::Type.systemBars())
         windowInsetsController.setSystemBarsBehavior(::Androidx::Core::View::WindowInsetsControllerCompat::BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE)
     end
-    java_overload :setFullScreen, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :setFullScreen, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
 
     def self.instance30()
         ActivityFractureUtilAPI30.java_static_fields unless @java_static_fields_started

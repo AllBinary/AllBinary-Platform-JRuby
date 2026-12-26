@@ -53,7 +53,7 @@ class CapitalEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setValue(value)
         @value = value
     end
-    java_overload :setValue, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setValue, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end

@@ -56,13 +56,13 @@ class TerrainEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setBasicTerrainInfo(basicTerrainInfo)
         @basicTerrainInfo = basicTerrainInfo
     end
-    java_overload :setBasicTerrainInfo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicTerrainInfo)) end
+    java_overload :setBasicTerrainInfo, 1, -> { [BasicTerrainInfo] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicTerrainInfo)) end
     
 
     def setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo)
         @basicTerrainInfo = basicTerrainInfo
     end
-    java_overload :setBasicTerrainInfoForCircularStaticPool, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicTerrainInfo)) end
+    java_overload :setBasicTerrainInfoForCircularStaticPool, 1, -> { [BasicTerrainInfo] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicTerrainInfo)) end
 end
 
 module ::Org; module Allbinary; module Logic; autoload :NullUtil, "org/allbinary/logic/NullUtil" unless const_defined?(:NullUtil, false); end; end; end

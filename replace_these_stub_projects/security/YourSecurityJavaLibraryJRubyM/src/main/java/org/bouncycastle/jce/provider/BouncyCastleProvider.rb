@@ -19,7 +19,7 @@ class BouncyCastleProvider < ::JavaRuntime::Security::Provider
 
     def setParameter(parameterName, parameter)
     end
-    java_overload :setParameter, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setParameter, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 
     def self.info()
         BouncyCastleProvider.java_static_fields unless @java_static_fields_started

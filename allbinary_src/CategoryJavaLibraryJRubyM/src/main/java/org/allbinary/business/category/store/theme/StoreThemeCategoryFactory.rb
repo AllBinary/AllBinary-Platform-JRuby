@@ -66,6 +66,7 @@ class StoreThemeCategoryFactory
             return nil
         end
     end
+    java_overload_classes(:getRootInstance_j1) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
 
     def getRootInstance(*java_overload_args)
         return getRootInstance_j0(*java_overload_args) if java_overload_args.length == 0
@@ -114,6 +115,7 @@ class StoreThemeCategoryFactory
             return nil
         end
     end
+    java_overload_classes(:getInstance_j3_1) { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface, nil] }
     
 
     def getInstance_j2_2(node, level)
@@ -127,6 +129,7 @@ class StoreThemeCategoryFactory
             return nil
         end
     end
+    java_overload_classes(:getInstance_j2_2) { [::Org::W3c::Dom::Node, nil] }
     
 
     def getInstance_j3_2(rootCategoryInterface, parentCategoryInterface, node)
@@ -140,6 +143,7 @@ class StoreThemeCategoryFactory
             return nil
         end
     end
+    java_overload_classes(:getInstance_j3_2) { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface, ::Org::W3c::Dom::Node] }
     
 
     def getInstance_j2_3(categoryPropertiesHashMap, level)
@@ -153,6 +157,7 @@ class StoreThemeCategoryFactory
             return nil
         end
     end
+    java_overload_classes(:getInstance_j2_3) { [::JavaRuntime::Util::HashMap, nil] }
     
 
     def getInstance_j3_3(rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap)
@@ -166,6 +171,7 @@ class StoreThemeCategoryFactory
             return nil
         end
     end
+    java_overload_classes(:getInstance_j3_3) { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface, ::JavaRuntime::Util::HashMap] }
 
     def getInstance(*java_overload_args)
         return getInstance_j2(*java_overload_args) if java_overload_args.length == 2
@@ -174,14 +180,44 @@ class StoreThemeCategoryFactory
     end
 
     def getInstance_j2(*java_overload_args)
-        return getInstance_j2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer)
-        return getInstance_j2_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) && java_overload_args[1].is_a?(::Integer)
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer)
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) && java_overload_args[1].is_a?(::Integer)
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && java_overload_args[1].is_a?(::Integer)
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getInstance_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer)
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::W3c::Dom::Node, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) && java_overload_args[1].is_a?(::Integer)
+                java_p = JavaOverloadPick.better(java_p, 3, [::JavaRuntime::Util::HashMap, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && java_overload_args[1].is_a?(::Integer)
+                java_p[0]
+            end
+        end
+        return getInstance_j2_1(*java_overload_args) if java_m == 1
+        return getInstance_j2_2(*java_overload_args) if java_m == 2
+        return getInstance_j2_3(*java_overload_args) if java_m == 3
         return getInstance_j2_3(*java_overload_args)
     end
 
     def getInstance_j3(*java_overload_args)
-        return getInstance_j3_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
-        return getInstance_j3_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Node))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Node))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getInstance_j3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface, ::Org::W3c::Dom::Node]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Node))
+                java_p = JavaOverloadPick.better(java_p, 3, [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface, ::JavaRuntime::Util::HashMap]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap))
+                java_p[0]
+            end
+        end
+        return getInstance_j3_1(*java_overload_args) if java_m == 1
+        return getInstance_j3_2(*java_overload_args) if java_m == 2
+        return getInstance_j3_3(*java_overload_args) if java_m == 3
         return getInstance_j3_3(*java_overload_args)
     end
 end

@@ -30,7 +30,7 @@ module DestroyedEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(DestroyedEvent)) end
+    java_overload :onDestroyed, 1, -> { [DestroyedEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(DestroyedEvent)) end
 end
 
 autoload :DestroyedEvent, "org/allbinary/game/combat/destroy/event/DestroyedEvent" unless const_defined?(:DestroyedEvent, false)

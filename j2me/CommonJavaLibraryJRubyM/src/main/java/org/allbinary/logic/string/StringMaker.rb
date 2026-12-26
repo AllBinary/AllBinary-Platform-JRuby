@@ -3,6 +3,7 @@
 # package org.allbinary.logic.string
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
@@ -37,7 +38,7 @@ class StringMaker
 
     def appendchar(c)
         self.ensureCapacity(((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-        @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = c
+        (java_aN66073 = @charArray; java_iN66073 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN66073[java_iN66073] = c)
         return self
     end
     
@@ -46,7 +47,7 @@ class StringMaker
         self.ensureCapacity(((((@currentLength + (end_ - start)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         index = start
         while index < end_
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = charArray[index]
+            (java_aN66263 = @charArray; java_iN66263 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN66263[java_iN66263] = charArray[index])
             index += 1
         end
         return self
@@ -78,6 +79,7 @@ class StringMaker
     
 
     def appendfloat(f)
+        f = f.to_f
         self.append((f).java_float_text)
         return self
     end
@@ -86,17 +88,17 @@ class StringMaker
     def appendboolean(bool)
         if bool
             self.ensureCapacity(((((@currentLength + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "t"
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "r"
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "u"
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "e"
+            (java_aN67421 = @charArray; java_iN67421 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67421[java_iN67421] = "t")
+            (java_aN67465 = @charArray; java_iN67465 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67465[java_iN67465] = "r")
+            (java_aN67509 = @charArray; java_iN67509 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67509[java_iN67509] = "u")
+            (java_aN67553 = @charArray; java_iN67553 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67553[java_iN67553] = "e")
         else
             self.ensureCapacity(((((@currentLength + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "f"
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "a"
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "l"
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "s"
-            @charArray[(jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = "e"
+            (java_aN67156 = @charArray; java_iN67156 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67156[java_iN67156] = "f")
+            (java_aN67200 = @charArray; java_iN67200 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67200[java_iN67200] = "a")
+            (java_aN67244 = @charArray; java_iN67244 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67244[java_iN67244] = "l")
+            (java_aN67288 = @charArray; java_iN67288 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67288[java_iN67288] = "s")
+            (java_aN67332 = @charArray; java_iN67332 = (jp = @currentLength; @currentLength = ((((@currentLength + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67332[java_iN67332] = "e")
         end
         return self
     end

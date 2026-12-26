@@ -39,7 +39,7 @@ class AllBinaryLayerCircularPool < ::Org::Allbinary::Logic::Util::Cache::BaseCir
             localIndex += 1
         end
     end
-    java_overload :initAllBinaryLayerCircularPool, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayerFactoryInterface)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :initAllBinaryLayerCircularPool, 2, -> { [AllBinaryLayerFactoryInterface, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayerFactoryInterface)) && java_overload_args[1].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :CircularIndexUtil, "org/allbinary/util/CircularIndexUtil" unless const_defined?(:CircularIndexUtil, false); end; end; end

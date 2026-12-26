@@ -55,13 +55,13 @@ class AnyRandomDropCellPositionGenerator < BaseDropCellPositionGenerator
             end
         end
     end
-    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
+    java_overload :update, 2, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager, ::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     # throws Exception
     def processTick(allBinaryLayerManager)
     end
-    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processTick, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

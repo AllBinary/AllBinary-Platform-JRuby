@@ -21,21 +21,21 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexParameterfv, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].instance_variable_get(:@java_component) || :F) == :F && (java_overload_args[2].empty? || java_overload_args[2][0].is_a?(::Numeric)))) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glTexParameterfv, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].instance_variable_get(:@java_component) || :F) == :F && (java_overload_args[2].empty? || java_overload_args[2][0].is_a?(::Numeric)))) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glCurrentPaletteMatrixOES(matrixpaletteindex)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCurrentPaletteMatrixOES, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glCurrentPaletteMatrixOES, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glDrawTexfOES(x, y, z, width, height)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexfOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) end
+    java_overload :glDrawTexfOES, 5, -> { [nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) end
     
 
     def glDrawTexfvOES_j2(coords, offset)
@@ -48,6 +48,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glDrawTexfvOES_j1) { [nil] }
 
     def glDrawTexfvOES(*java_overload_args)
         return glDrawTexfvOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -62,7 +63,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexiOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :glDrawTexiOES, 5, -> { [nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def glDrawTexivOES_j2(coords, offset)
@@ -75,6 +76,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glDrawTexivOES_j1) { [nil] }
 
     def glDrawTexivOES(*java_overload_args)
         return glDrawTexivOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -89,7 +91,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexsOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :glDrawTexsOES, 5, -> { [nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def glDrawTexsvOES_j2(coords, offset)
@@ -102,6 +104,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glDrawTexsvOES_j1) { [nil] }
 
     def glDrawTexsvOES(*java_overload_args)
         return glDrawTexsvOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -116,7 +119,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawTexxOES, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :glDrawTexxOES, 5, -> { [nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def glDrawTexxvOES_j2(coords, offset)
@@ -129,6 +132,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glDrawTexxvOES_j1) { [nil] }
 
     def glDrawTexxvOES(*java_overload_args)
         return glDrawTexxvOES_j2(*java_overload_args) if java_overload_args.length == 2
@@ -143,14 +147,14 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glEnable, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glEnable, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glEnableClientState(array)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glEnableClientState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glEnableClientState, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glLoadPaletteFromModelViewMatrixOES()
@@ -164,6 +168,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glMatrixIndexPointerOES_j4_1) { [nil, nil, nil, nil] }
     
 
     def glMatrixIndexPointerOES_j4_2(size, type, stride, offset)
@@ -188,6 +193,7 @@ module GL11Ext
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glWeightPointerOES_j4_1) { [nil, nil, nil, nil] }
     
 
     def glWeightPointerOES_j4_2(size, type, stride, offset)

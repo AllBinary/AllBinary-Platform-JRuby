@@ -29,7 +29,7 @@ module GameInitializedListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onGameInitialized, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameInitializedEvent)) end
+    java_overload :onGameInitialized, 1, -> { [GameInitializedEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameInitializedEvent)) end
 end
 
 autoload :GameInitializedEvent, "org/allbinary/game/configuration/event/GameInitializedEvent" unless const_defined?(:GameInitializedEvent, false)

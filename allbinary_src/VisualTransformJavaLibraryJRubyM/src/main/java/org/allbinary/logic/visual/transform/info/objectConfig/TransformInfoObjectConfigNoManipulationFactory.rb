@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.transform.info.objectConfig
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Info; module ObjectConfig

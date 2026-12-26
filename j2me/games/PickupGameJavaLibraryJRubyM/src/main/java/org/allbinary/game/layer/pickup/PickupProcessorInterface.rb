@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer.pickup
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Pickup

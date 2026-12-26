@@ -112,14 +112,14 @@ module LayerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :moveDXYZ, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :moveDXYZ, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setVisible(visible)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setVisible, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setVisible, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def implmentsTickableInterface()

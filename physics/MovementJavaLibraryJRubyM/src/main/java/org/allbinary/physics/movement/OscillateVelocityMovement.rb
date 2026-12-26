@@ -56,7 +56,7 @@ class OscillateVelocityMovement < BasicConstantVelocityMovement
             self.getVelocityProperties().getVelocityXBasicDecimalP().subtractint(2000)
         end
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
+    java_overload :process, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :AllBinaryGameLayer, "org/allbinary/game/layer/AllBinaryGameLayer" unless const_defined?(:AllBinaryGameLayer, false); end; end; end; end

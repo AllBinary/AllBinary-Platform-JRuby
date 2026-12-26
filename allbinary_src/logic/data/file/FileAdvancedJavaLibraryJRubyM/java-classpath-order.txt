@@ -1,0 +1,17 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/logic/data/file/FileAdvancedJavaLibraryM/pom.xml own artifactId FileAdvancedJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+BasicLogConfigTypeJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+LogConfigTypeThickClientJavaLibrary
+BasePreloaderJavaLibrary
+allbinary_src_designpatterns_src
+BasePreloaderJ2MEJavaLibrary
+BasePreloaderFileJavaLibrary
+FileJavaLibrary
+FileJ2SEJavaLibrary

@@ -56,7 +56,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         return true
         end
     end
-    java_overload :offer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
+    java_overload :offer, 1, -> { [::Org::Allbinary::Logic::Communication::Smtp::EmailInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
     
 
     def remove_j1(emailInterface)
@@ -64,6 +64,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         self.remove(emailInterface)
         end
     end
+    java_overload_classes(:remove_j1) { [::Org::Allbinary::Logic::Communication::Smtp::EmailInterface] }
     
 
     def remove_j0()
@@ -90,7 +91,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         end
         end
     end
-    java_overload :post, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
+    java_overload :post, 1, -> { [::Org::Allbinary::Logic::Communication::Smtp::EmailInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
     
 
     # throws Exception
@@ -130,7 +131,7 @@ class BasicEmailQueue < ::Org::Allbinary::Logic::Util::QueuePackage::BasicQueue
         end
         end
     end
-    java_overload :send, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
+    java_overload :send, 1, -> { [::Org::Allbinary::Logic::Communication::Smtp::EmailInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::EmailInterface)) end
 
     def self.instance()
         BasicEmailQueue.java_static_fields unless @java_static_fields_started

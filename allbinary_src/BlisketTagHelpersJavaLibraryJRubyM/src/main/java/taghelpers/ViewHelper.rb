@@ -55,9 +55,9 @@ class ViewHelper
         rescue StandardError => e
             error = "Failed to View: "
             if @componentInterface != nil
-                error += (@componentInterface.class.java_name).java_text
+                error = (error).java_text + (@componentInterface.class.java_name).java_text
             else
-                error += ("Unknown").java_text
+                error = (error).java_text + ("Unknown").java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "view()", e)
@@ -75,9 +75,9 @@ class ViewHelper
         rescue StandardError => e
             error = "Failed to View: "
             if @componentInterface != nil
-                error += (@componentInterface.class.java_name).java_text
+                error = (error).java_text + (@componentInterface.class.java_name).java_text
             else
-                error += ("Unknown").java_text
+                error = (error).java_text + ("Unknown").java_text
             end
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGSERROR)
                 @logUtil.put(@commonStrings.EXCEPTION, self, "view()", e)

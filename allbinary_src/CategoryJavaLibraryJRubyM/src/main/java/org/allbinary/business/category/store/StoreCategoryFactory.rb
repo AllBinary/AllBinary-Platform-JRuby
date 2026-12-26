@@ -67,6 +67,7 @@ class StoreCategoryFactory < ::Org::Allbinary::Business::Category::CategoryAbstr
             return nil
         end
     end
+    java_overload_classes(:getRootInstance_j1) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
 
     def getRootInstance(*java_overload_args)
         return getRootInstance_j0(*java_overload_args) if java_overload_args.length == 0
@@ -90,7 +91,7 @@ class StoreCategoryFactory < ::Org::Allbinary::Business::Category::CategoryAbstr
             return nil
         end
     end
-    java_overload :getRootInstanceFromNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
+    java_overload :getRootInstanceFromNode, 1, -> { [::Org::W3c::Dom::Node] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
 end
 
 module ::Org; module Allbinary; module Business; module Category; autoload :Category, "org/allbinary/business/category/Category" unless const_defined?(:Category, false); end; end; end; end

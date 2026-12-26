@@ -106,8 +106,8 @@ class CanvasImageJPanel < JPanel
             
 
             define_method(:paint) do |graphics|
-                if @result != nil
-                    graphics.drawImage(@result, 0, 0, @result.getWidth(nil), @result.getHeight(nil), nil)
+                if java_outer_self.result != nil
+                    graphics.drawImage(java_outer_self.result, 0, 0, java_outer_self.result.getWidth(nil), java_outer_self.result.getHeight(nil), nil)
                 end
             end
             java_overload :paint, 1
@@ -189,23 +189,23 @@ class CanvasImageJPanel < JPanel
 
     def writeOverOriginalJCheckBoxActionPerformed(evt)
     end
-    java_overload :writeOverOriginalJCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :writeOverOriginalJCheckBoxActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def generateJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :generateJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :generateJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def widthReductionTextFieldActionPerformed(evt)
     end
-    java_overload :widthReductionTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :widthReductionTextFieldActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def widthReductionTextField1ActionPerformed(evt)
     end
-    java_overload :widthReductionTextField1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :widthReductionTextField1ActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getImageProcessorInput()
@@ -217,7 +217,7 @@ class CanvasImageJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
+    java_overload :setImageProcessorInput, 1, -> { [::Org::Allbinary::Media::Image::ImageProcessorInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
     
 
     # throws IOException
@@ -228,14 +228,14 @@ class CanvasImageJPanel < JPanel
         file = @imageProcessorInput.getFiles()[index]
         if !(@writeOverOriginalJCheckBox.isSelected())
             filePath = file.getAbsolutePath()
-            extensionIndex = (filePath.index(@imageStrings.PNG_EXTENSION) || -1)
+            extensionIndex = filePath.indexOf(@imageStrings.PNG_EXTENSION)
             filePath = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(filePath[0...extensionIndex]).append(@commonSeps.UNDERSCORE).append(name).append(@imageStrings.PNG_EXTENSION).to_s
             file = ::JavaRuntime::Io::File.new(filePath)
         end
         isWritten = ImageIO.write(@result, @imageStrings.PNG, file)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("File: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(file)).append(" Wrote: ").appendboolean(isWritten).to_s, self, @commonStrings.RUN)
     end
-    java_overload :visit, 3 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :visit, 3, -> { [nil, nil, nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::JavaRuntime; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end

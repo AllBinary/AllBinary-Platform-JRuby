@@ -30,7 +30,7 @@ module PressGameKeyEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onPressGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameKeyEvent)) end
+    java_overload :onPressGameKeyEvent, 1, -> { [GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameKeyEvent)) end
 end
 
 autoload :GameKeyEvent, "org/allbinary/game/input/event/GameKeyEvent" unless const_defined?(:GameKeyEvent, false)

@@ -90,33 +90,33 @@ class Cpu
             if lineNumberReader != nil
                 nextLine = lineNumberReader.readLine()
                 while nextLine != nil
-                    index = (nextLine.index(":") || -1)
+                    index = nextLine.indexOf(":")
                     if index >= 0
                         key = nextLine[0...index]
                         valueIndex = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         value = nextLine[valueIndex...nextLine.length]
-                        if (key.index(CpuInfo::PROCESSOR.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::PROCESSOR.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::PROCESSOR, value)
                         end
-                        if (key.index(CpuInfo::VENDORID.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::VENDORID.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::VENDORID, value)
                         end
-                        if (key.index(CpuInfo::CPUFAMILY.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::CPUFAMILY.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::CPUFAMILY, value)
                         end
-                        if (key.index(CpuInfo::MODEL.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::MODEL.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::MODEL, value)
                         end
-                        if (key.index(CpuInfo::MODELNAME.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::MODELNAME.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::MODELNAME, value)
                         end
-                        if (key.index(CpuInfo::STEPPING.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::STEPPING.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::STEPPING, value)
                         end
-                        if (key.index(CpuInfo::CPUMHZ.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::CPUMHZ.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::CPUMHZ, value)
                         end
-                        if (key.index(CpuInfo::CACHESIZE.to_s) || -1) >= 0
+                        if key.indexOf(CpuInfo::CACHESIZE.to_s) >= 0
                             @cpuHashMap.put(CpuInfo::CACHESIZE, value)
                         end
                     end
@@ -129,6 +129,7 @@ class Cpu
             end
         end
     end
+    java_overload_classes(:init_j2) { [nil, nil] }
 
     def init(*java_overload_args)
         return init_j1(*java_overload_args) if java_overload_args.length == 1
@@ -188,11 +189,13 @@ class Cpu
     def compareTo_j1_1(cpuInterface)
         return true
     end
+    java_overload_classes(:compareTo_j1_1) { [::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::CpuInterface] }
     
 
     def compareTo_j1_2(componentInterface)
         return true
     end
+    java_overload_classes(:compareTo_j1_2) { [::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::HardwareComponentInterface] }
 
     def compareTo(*java_overload_args)
         return compareTo_j1(*java_overload_args) if java_overload_args.length == 1
@@ -200,7 +203,20 @@ class Cpu
     end
 
     def compareTo_j1(*java_overload_args)
-        return compareTo_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::CpuInterface))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::CpuInterface))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::HardwareComponentInterface))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :compareTo_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::CpuInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::CpuInterface))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::HardwareComponentInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Hardware::Components::Interfaces::HardwareComponentInterface))
+                java_p[0]
+            end
+        end
+        return compareTo_j1_1(*java_overload_args) if java_m == 1
+        return compareTo_j1_2(*java_overload_args) if java_m == 2
         return compareTo_j1_2(*java_overload_args)
     end
     

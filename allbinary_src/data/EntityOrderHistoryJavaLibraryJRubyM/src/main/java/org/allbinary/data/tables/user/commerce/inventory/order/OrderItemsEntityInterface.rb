@@ -29,33 +29,35 @@ module OrderItemsEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setStatus, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) end
+    java_overload :setStatus, 3, -> { [nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) end
     
 
     def isEverythingShipped(orderId)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :isEverythingShipped, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :isEverythingShipped, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getBasketReview(orderId)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getBasketReview, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getBasketReview, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def insert_j2(userName, order)
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:insert_j2) { [nil, ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderInterface] }
     
 
     def insert_j1(values)
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:insert_j1) { [::Org::Allbinary::Util::BasicArrayList] }
 
     def insert(*java_overload_args)
         return insert_j2(*java_overload_args) if java_overload_args.length == 2

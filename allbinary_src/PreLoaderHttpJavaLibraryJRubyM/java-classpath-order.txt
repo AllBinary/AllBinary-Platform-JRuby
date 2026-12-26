@@ -1,0 +1,26 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/PreLoaderHttpJavaLibraryM/pom.xml own artifactId PreLoaderHttpJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2SEJavaLibrary
+CommonJavaLibrary
+J2SEExceptionLibrary
+BasicLogConfigTypeJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+LogConfigTypeFreeblisketJavaLibrary
+DataJavaLibrary
+BaseDataJavaLibrary
+BasePreloaderFileJavaLibrary
+BasePreloaderJavaLibrary
+allbinary_src_designpatterns_src
+BasePreloaderJ2MEJavaLibrary
+javax.servlet-api
+apache-jsp
+jetty-util
+jetty-servlet-api
+apache-jsp
+ecj
+jetty-schemas
+apache-el
+slf4j-api

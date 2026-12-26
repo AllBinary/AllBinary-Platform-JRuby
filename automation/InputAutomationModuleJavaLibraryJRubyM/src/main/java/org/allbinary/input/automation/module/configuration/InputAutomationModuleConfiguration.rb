@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.module.configuration
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "javax/xml/bind/annotation/XmlAccessType"
@@ -88,6 +89,7 @@ class InputAutomationModuleConfiguration
             @logUtil.putF((::Org::Allbinary::Input::Automation::InputAutomationData::NAME).java_text + " Node Has No Children", self, "Contructor")
         end
     end
+    java_overload_classes(:init_j2) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::W3c::Dom::Node] }
     
 
     def init_j1(abeClientInformation)
@@ -100,6 +102,7 @@ class InputAutomationModuleConfiguration
             raise RuntimeError.new()
         end
     end
+    java_overload_classes(:init_j1) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface] }
 
     def init(*java_overload_args)
         return init_j2(*java_overload_args) if java_overload_args.length == 2

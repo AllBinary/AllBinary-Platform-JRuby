@@ -15,6 +15,7 @@
 # package org.allbinary.business.init
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/sql/Connection"
@@ -117,7 +118,7 @@ class InitSql
             i = 0
             while i < size
                 key = keyArray[i]
-                value = String.new(keysAndValues.get(key))
+                value = JavaSemanticsText.new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.string
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage
@@ -39,7 +40,7 @@ class StringValidationUtil
     
 
     def containsSpaces(value)
-        if (value.index(" ") || -1) >= 0
+        if value.indexOf(" ") >= 0
             return true
         end
         return false

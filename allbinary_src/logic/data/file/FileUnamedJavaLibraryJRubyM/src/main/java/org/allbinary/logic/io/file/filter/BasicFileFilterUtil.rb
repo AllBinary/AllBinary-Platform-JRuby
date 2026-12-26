@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file.filter
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/io/FileFilter"
 

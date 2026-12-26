@@ -53,7 +53,7 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
         stringBuffer.append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(pathsList))
         @logUtil.putF(stringBuffer.to_s, self, "selected: setClosestGeographicMapCellHistory")
     end
-    java_overload :setClosestGeographicMapCellHistory, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :setClosestGeographicMapCellHistory, 2, -> { [PathFindingLayerInterface, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def trackTo(associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
@@ -70,7 +70,7 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
         stringBuffer.append(reason)
         @logUtil.putF(stringBuffer.to_s, self, "selected: trackTo")
     end
-    java_overload :trackTo, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::String)) end
+    java_overload :trackTo, 5, -> { [PathFindingLayerInterface, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::String)) end
     
 
     def turnTo(associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle)
@@ -97,86 +97,86 @@ class RTSLayerSelectedLogHelper < RTSLayerLogHelper
         stringBuffer.appendboolean(evading)
         @logUtil.putF(stringBuffer.to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :turnTo, 8 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::MathPackage::AngleInfo)) && java_overload_args[4].is_a?(::Integer) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::MathPackage::NamedAngle)) && (java_overload_args[6] == true || java_overload_args[6] == false) && java_overload_args[7].is_a?(::Integer) end
+    java_overload :turnTo, 8, -> { [PathFindingLayerInterface, nil, nil, ::Org::Allbinary::MathPackage::AngleInfo, nil, ::Org::Allbinary::MathPackage::NamedAngle, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::MathPackage::AngleInfo)) && java_overload_args[4].is_a?(::Integer) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::MathPackage::NamedAngle)) && (java_overload_args[6] == true || java_overload_args[6] == false) && java_overload_args[7].is_a?(::Integer) end
     
 
     def doneMoving(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - done moving 0,0").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :doneMoving, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :doneMoving, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def closeEnough(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - close enough").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :closeEnough, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :closeEnough, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def movingLeft(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingLeft").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :movingLeft, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :movingLeft, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def movingRight(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingRight").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :movingRight, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :movingRight, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def movingUp(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingUp").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :movingUp, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :movingUp, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def movingDown(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingDown").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :movingDown, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :movingDown, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def currentMoveEnded(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - correct angle, but movement not needed for current deltas so reseting movement angle").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :currentMoveEnded, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :currentMoveEnded, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def evade(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - evade").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :evade, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :evade, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def rotateLeft(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating left").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :rotateLeft, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :rotateLeft, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def rotateRight(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating right").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :rotateRight, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :rotateRight, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def handle(associatedAdvancedRTSGameLayer, movementAngle)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(@commonSeps.FORWARD_SLASH).appendshort(((((movementAngle.getValue()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }) + 32768) % 65536 - 32768)).to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :handle, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::MathPackage::NamedAngle)) end
+    java_overload :handle, 2, -> { [PathFindingLayerInterface, ::Org::Allbinary::MathPackage::NamedAngle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::MathPackage::NamedAngle)) end
     
 
     def noRotation(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - Do not rotate").to_s, self, @TRACKTO_TURNTO)
     end
-    java_overload :noRotation, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :noRotation, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def notOnPath(associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList)
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).appendint(((geographicMapCellHistory.getTotalVisited()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList)).to_s, self, "turnTo")
     end
-    java_overload :notOnPath, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :notOnPath, 4, -> { [PathFindingLayerInterface, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 
     def self.instanceC()
         RTSLayerSelectedLogHelper.java_static_fields unless @java_static_fields_started

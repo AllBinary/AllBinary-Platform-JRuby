@@ -15,6 +15,7 @@
 # package org.allbinary.data.tree.dom
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/xml/transform/stream/StreamResult"
 # require "javax/xml/transform/stream/StreamSource"
@@ -33,12 +34,14 @@ class AbXslHelper
     def translate_j2_1(xslFile, xmlFile)
         return self.translate(xslFile.getAbsolutePath(), xmlFile.getAbsolutePath())
     end
+    java_overload_classes(:translate_j2_1) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile, ::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     # throws Exception
     def translate_j2_2(xslPath, xmlPath)
         return self.translate(xslPath.getPath(), xmlPath.getPath())
     end
+    java_overload_classes(:translate_j2_2) { [::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath] }
     
 
     # throws Exception
@@ -57,8 +60,23 @@ class AbXslHelper
     end
 
     def translate_j2(*java_overload_args)
-        return translate_j2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
-        return translate_j2_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :translate_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::Io::FilePackage::AbFile, ::Org::Allbinary::Logic::Io::FilePackage::AbFile]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+                java_p = JavaOverloadPick.better(java_p, 3, [nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String))
+                java_p[0]
+            end
+        end
+        return translate_j2_1(*java_overload_args) if java_m == 1
+        return translate_j2_2(*java_overload_args) if java_m == 2
+        return translate_j2_3(*java_overload_args) if java_m == 3
         return translate_j2_3(*java_overload_args)
     end
 

@@ -3,6 +3,7 @@
 # package org.allbinary.animation
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "java/lang/JavaString"
 
@@ -145,7 +146,7 @@ class PathParser
 
     def self.isCommand(tok)
         c = tok[0]
-        return ("MmLlVvCcZz".index(c) || -1) >= 0
+        return "MmLlVvCcZz".indexOf(c) >= 0
     end
 end
 

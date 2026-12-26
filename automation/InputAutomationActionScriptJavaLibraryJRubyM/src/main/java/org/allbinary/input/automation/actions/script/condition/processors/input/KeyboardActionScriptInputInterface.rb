@@ -64,14 +64,14 @@ module KeyboardActionScriptInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPress, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setPress, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def setRelease(release)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setRelease, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setRelease, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def setNormal()
@@ -92,7 +92,7 @@ module KeyboardActionScriptInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setText, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def log()

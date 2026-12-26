@@ -34,8 +34,8 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
             
 
             def initialize(lazyImageRotationAnimation)
-                super(::Org::Allbinary::MathPackage::AngleInfo.getInstance(::Org::Allbinary::MathPackage::AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), ::Org::Allbinary::Util::CircularIndexUtil.createInstance(4), @animationBehavior)
-                jfields_org_allbinary_animation_image_LazyImageRotationAnimation
+                super(::Org::Allbinary::MathPackage::AngleInfo.getInstance(::Org::Allbinary::MathPackage::AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), ::Org::Allbinary::Util::CircularIndexUtil.createInstance(4), @java_captured_animationBehavior)
+                jfields_org_allbinary_animation_image_LazyImageRotationAnimation_ActualRotationAnimation
                 @lazyImageRotationAnimation = lazyImageRotationAnimation
             end
             
@@ -43,7 +43,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
             def setFrame(index)
                 @index = index
             end
-            java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+            java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
             
 
             def getFrame()
@@ -61,7 +61,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
                     logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
                 end
             end
-            java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+            java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
             
 
             def paintThreedXYZ(graphics, x, y, z)
@@ -73,7 +73,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
                     logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
                 end
             end
-            java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+            java_overload :paintThreedXYZ, 4, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
         end
 
     def jfields_org_allbinary_animation_image_LazyImageRotationAnimation
@@ -98,7 +98,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
         @scaleProperties = scaleProperties
         @NULL_INDEX_ANIMATION = ::Org::Allbinary::Animation::NullRotationAnimationFactory.getFactoryInstance().getInstance(0)
         # local class ActualRotationAnimation is defined in the class body
-        @animation = ActualRotationAnimation.new(self)
+        @animation = ActualRotationAnimation.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.instance_variable_set(:@java_captured_animationBehavior, animationBehavior); java_inner.__send__(:initialize, self) }
     end
     
 
@@ -116,9 +116,11 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
     
 
     def setScale(scaleX, scaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
         @animation.setScale(scaleX, scaleY)
     end
-    java_overload :setScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :setScale, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def getAnimationBehavior()
@@ -131,31 +133,33 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
     def set(gl)
         @animation.set(gl)
     end
-    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
+    java_overload :set, 1, -> { [::Javax::Microedition::Khronos::Opengles::GL] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
     
 
     def setAlpha(alpha)
         @animation.setAlpha(alpha)
     end
-    java_overload :setAlpha, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setAlpha, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setDx(dx)
         @animation.setDx(dx)
     end
-    java_overload :setDx, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setDx, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setDy(dy)
         @animation.setDy(dy)
     end
-    java_overload :setDy, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setDy, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setMaxScale(maxScaleX, maxScaleY)
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
         @animation.setMaxScale(maxScaleX, maxScaleY)
     end
-    java_overload :setMaxScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :setMaxScale, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def nextRotation()
@@ -203,7 +207,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
     def changeBasicColor(basicColor)
         @animation.changeBasicColor(basicColor)
     end
-    java_overload :changeBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :changeBasicColor, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getBasicColorP()
@@ -264,7 +268,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
     def setFrame(index)
         @animation.setFrame(index)
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFrame()
@@ -301,7 +305,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
     def setSequence(sequence)
         @animation.setSequence(sequence)
     end
-    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :setSequence, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -323,7 +327,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
         end
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintThreedXYZ(graphics, x, y, z)
@@ -333,7 +337,7 @@ class ActualRotationAnimation < ::Org::Allbinary::Animation::RotationAnimation
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
         end
     end
-    java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :paintThreedXYZ, 4, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def toString()

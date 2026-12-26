@@ -67,7 +67,7 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
         end
         return nonRoadGeographicMapCellPosition
     end
-    java_overload :getFirstNonRoadAdjacentCellPosition, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :getFirstNonRoadAdjacentCellPosition, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -75,7 +75,7 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
         @hashtable.put(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager::ID, allBinaryGameLayerManager)
         RaceTrackAdjacentDropCellPositionGenerator.superclass.java_super_method(:update, 2).bind(self).call(allBinaryGameLayerManager, geographicMapInterface)
     end
-    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
+    java_overload :update, 2, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager, ::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     # throws Exception
@@ -116,7 +116,7 @@ class RaceTrackAdjacentDropCellPositionGenerator < RaceTrackDropCellPositionGene
             allBinaryLayerManager.append(layerInterface)
         end
     end
-    java_overload :drop, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :drop, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

@@ -3,6 +3,7 @@
 # package org.allbinary.logic.system.os.env
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -45,7 +46,7 @@ class RuntimeEnvironmentVariables
             operatingSystems = ::Org::Allbinary::Logic::System::Os::OperatingSystems.getInstance()
             if (osName <=> operatingSystems.LINUX) == 0
                 process = ::JavaRuntime::Lang::Runtime.getRuntime().exec(linuxCommand)
-            elsif (osName.index(operatingSystems.WINDOWS) || -1) >= 0
+            elsif osName.indexOf(operatingSystems.WINDOWS) >= 0
                 process = ::JavaRuntime::Lang::Runtime.getRuntime().exec(windowsCommand)
             elsif (osName <=> operatingSystems.SOLARIS) == 0
                 process = ::JavaRuntime::Lang::Runtime.getRuntime().exec(solarisCommand)
@@ -56,7 +57,7 @@ class RuntimeEnvironmentVariables
             bufferedReader = ::JavaRuntime::Io::BufferedReader.new(processInputStreamReader)
             keyValuePair = nil
             while ((keyValuePair = bufferedReader.readLine())) != nil
-                index = (keyValuePair.index("=") || -1)
+                index = keyValuePair.indexOf("=")
                 key = keyValuePair[0...index]
                 value = keyValuePair[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
                 environmentVariables.put(key, value)
@@ -162,7 +163,7 @@ class RuntimeEnvironmentVariables
             windowsCommand = "cmd.exe /c set" + (var).java_text + "=" + (val).java_text
             if (osName <=> operatingSystems.LINUX) == 0
                 raise StandardError.new()
-            elsif (osName.index(operatingSystems.WINDOWS) || -1) >= 0
+            elsif osName.indexOf(operatingSystems.WINDOWS) >= 0
                 process = ::JavaRuntime::Lang::Runtime.getRuntime().exec(windowsCommand)
             elsif (osName <=> operatingSystems.SOLARIS) == 0
                 raise StandardError.new()

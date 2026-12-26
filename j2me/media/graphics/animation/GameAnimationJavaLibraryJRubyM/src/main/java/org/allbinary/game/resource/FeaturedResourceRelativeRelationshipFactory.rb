@@ -57,7 +57,7 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
         end
         raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Not available for current feature selection or Resource: ").append(resource).to_s)
     end
-    java_overload :getRelativeRelationshipList, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
+    java_overload :getRelativeRelationshipList, 2, -> { [nil, ::Org::Allbinary::Layer::AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
     
 
     # throws Exception
@@ -73,7 +73,7 @@ class FeaturedResourceRelativeRelationshipFactory < FeaturedResourceFactory
         end
         return newList
     end
-    java_overload :duplicate, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
+    java_overload :duplicate, 2, -> { [::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Layer::AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

@@ -57,6 +57,7 @@ class BooleanFileVisitor
         end
         return false
     end
+    java_overload_classes(:visit_j1_2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     def getFilterStringBasicArrayList()
@@ -74,6 +75,7 @@ class BooleanFileVisitor
     def visit_j2(file, fileNameString)
         return false
     end
+    java_overload_classes(:visit_j2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
 
     def visit(*java_overload_args)
         return visit_j1(*java_overload_args) if java_overload_args.length == 1

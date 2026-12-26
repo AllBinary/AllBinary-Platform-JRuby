@@ -61,7 +61,7 @@ class AbSqlRow < AbSqlColumn
         end
         end
     end
-    java_overload :getValue, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getValue, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def updateWhere_j3(key, value, updatedKeyValuePairs)
@@ -109,6 +109,7 @@ class AbSqlRow < AbSqlColumn
         end
         end
     end
+    java_overload_classes(:updateWhere_j3) { [nil, nil, ::JavaRuntime::Util::HashMap] }
     
 
     # throws Exception
@@ -175,6 +176,7 @@ class AbSqlRow < AbSqlColumn
         end
         end
     end
+    java_overload_classes(:updateWhere_j2) { [::JavaRuntime::Util::HashMap, ::JavaRuntime::Util::HashMap] }
 
     def updateWhere(*java_overload_args)
         return updateWhere_j3(*java_overload_args) if java_overload_args.length == 3
@@ -225,7 +227,7 @@ class AbSqlRow < AbSqlColumn
             i = 0
             while i < size
                 key = keyArray[i]
-                value = String.new(keysAndValues.get(key))
+                value = JavaSemanticsText.new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
@@ -247,6 +249,7 @@ class AbSqlRow < AbSqlColumn
         end
         end
     end
+    java_overload_classes(:deleteWhere_j1) { [::JavaRuntime::Util::HashMap] }
 
     def deleteWhere(*java_overload_args)
         return deleteWhere_j2(*java_overload_args) if java_overload_args.length == 2
@@ -286,7 +289,7 @@ class AbSqlRow < AbSqlColumn
             end
         end
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def getRow(keysAndValues)
@@ -302,7 +305,7 @@ class AbSqlRow < AbSqlColumn
             index = 0
             while index < size
                 key = keyArray[index]
-                value = String.new(keysAndValues.get(key))
+                value = JavaSemanticsText.new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
@@ -344,12 +347,13 @@ class AbSqlRow < AbSqlColumn
             return nil
         end
     end
-    java_overload :getRow, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :getRow, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def getRows_j1(keysAndValues)
         return self.getRows(keysAndValues, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
     end
+    java_overload_classes(:getRows_j1) { [::JavaRuntime::Util::HashMap] }
     
 
     def getRows_j2(keysAndValues, more)
@@ -365,7 +369,7 @@ class AbSqlRow < AbSqlColumn
             index = 0
             while index < size
                 key = keyArray[index]
-                value = String.new(keysAndValues.get(key))
+                value = JavaSemanticsText.new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
@@ -406,6 +410,7 @@ class AbSqlRow < AbSqlColumn
             return nil
         end
     end
+    java_overload_classes(:getRows_j2) { [::JavaRuntime::Util::HashMap, nil] }
 
     def getRows(*java_overload_args)
         return getRows_j1(*java_overload_args) if java_overload_args.length == 1
@@ -521,6 +526,7 @@ class AbSqlRow < AbSqlColumn
             return nil
         end
     end
+    java_overload_classes(:getRowsWhereBetween_j4) { [::JavaRuntime::Util::HashMap, nil, nil, nil] }
     
 
     def getRowsWhereBetween_j3(betweenColumn, smallest, largest)

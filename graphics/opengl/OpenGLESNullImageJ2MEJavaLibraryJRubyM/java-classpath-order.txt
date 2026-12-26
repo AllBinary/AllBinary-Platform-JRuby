@@ -1,0 +1,12 @@
+# Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/OpenGLESNullImageJ2MEJavaLibraryM/pom.xml own artifactId OpenGLESNullImageJ2MEJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+OpenGLNoneJavaLibrary
+CommonJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+OpenGLESBaseJ2MEJavaLibrary
+NullJ2MELibrary
+microemu-midp
+microemu-cldc

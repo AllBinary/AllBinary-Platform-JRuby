@@ -43,7 +43,7 @@ class RectangleLayerBounds < LayerBounds
             boundsVisitorInterface.minY()
         end
     end
-    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BoundsVisitorInterface)) end
+    java_overload :visit, 1, -> { [BoundsVisitorInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BoundsVisitorInterface)) end
 end
 
 module ::Org; module Allbinary; module Graphics; autoload :Rectangle, "org/allbinary/graphics/Rectangle" unless const_defined?(:Rectangle, false); end; end; end

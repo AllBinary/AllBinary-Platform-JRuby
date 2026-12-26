@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file.directory
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/io/FileFilter"
 
@@ -35,12 +36,14 @@ class Directory
     def create_j1_1(directoryAbPath)
         return self.create(directoryAbPath.toFileSystemString())
     end
+    java_overload_classes(:create_j1_1) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
     
 
     # throws Exception
     def remove_j1_1(existingDirectoryAbPath)
         self.remove(existingDirectoryAbPath.toFileSystemString())
     end
+    java_overload_classes(:remove_j1_1) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
     
 
     def create_j1_2(directory)
@@ -98,6 +101,7 @@ class Directory
     def search_j2_1(fileFilter, file)
         return self.search(fileFilter, file, false)
     end
+    java_overload_classes(:search_j2_1) { [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     def search_j3_1(fileFilter, file, isRecursiveSearch)
@@ -125,11 +129,13 @@ class Directory
         end
         return fileList
     end
+    java_overload_classes(:search_j3_1) { [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
     
 
     def search_j1(file)
         return self.search(file, false)
     end
+    java_overload_classes(:search_j1) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     def search_j2_2(file, isRecursiveSearch)
@@ -156,11 +162,13 @@ class Directory
         end
         return fileList
     end
+    java_overload_classes(:search_j2_2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
     
 
     def search_j2_3(searchValue, file)
         return self.search(searchValue, file, false)
     end
+    java_overload_classes(:search_j2_3) { [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     def search_j3_2(searchValue, file, isRecursiveSearch)
@@ -189,11 +197,13 @@ class Directory
         end
         return fileList
     end
+    java_overload_classes(:search_j3_2) { [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
     
 
     def search_j2_4(level, file)
         return self.search(level, file, false)
     end
+    java_overload_classes(:search_j2_4) { [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     def search_j3_3(level, file, isRecursiveSearch)
@@ -221,6 +231,7 @@ class Directory
         end
         return fileList
     end
+    java_overload_classes(:search_j3_3) { [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
 
     def search(*java_overload_args)
         return search_j2(*java_overload_args) if java_overload_args.length == 2
@@ -230,15 +241,47 @@ class Directory
     end
 
     def search_j2(*java_overload_args)
-        return search_j2_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
-        return search_j2_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[1] == true || java_overload_args[1] == false)
-        return search_j2_3(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[1] == true || java_overload_args[1] == false)
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+        (java_n += 1; java_m = 4) if true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :search_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[1] == true || java_overload_args[1] == false)
+                java_p = JavaOverloadPick.better(java_p, 3, [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+                java_p = JavaOverloadPick.better(java_p, 4, [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile]) if true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+                java_p[0]
+            end
+        end
+        return search_j2_1(*java_overload_args) if java_m == 1
+        return search_j2_2(*java_overload_args) if java_m == 2
+        return search_j2_3(*java_overload_args) if java_m == 3
+        return search_j2_4(*java_overload_args) if java_m == 4
         return search_j2_4(*java_overload_args)
     end
 
     def search_j3(*java_overload_args)
-        return search_j3_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
-        return search_j3_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+        (java_n += 1; java_m = 3) if true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :search_j3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+                java_p = JavaOverloadPick.better(java_p, 2, [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+                java_p = JavaOverloadPick.better(java_p, 3, [nil, ::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil]) if true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false)
+                java_p[0]
+            end
+        end
+        return search_j3_1(*java_overload_args) if java_m == 1
+        return search_j3_2(*java_overload_args) if java_m == 2
+        return search_j3_3(*java_overload_args) if java_m == 3
         return search_j3_3(*java_overload_args)
     end
 

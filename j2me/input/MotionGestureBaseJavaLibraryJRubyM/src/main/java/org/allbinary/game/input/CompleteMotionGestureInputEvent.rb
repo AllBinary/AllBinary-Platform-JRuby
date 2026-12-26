@@ -49,7 +49,7 @@ class CompleteMotionGestureInputEvent < ::Org::Allbinary::Logic::Util::Event::Al
     def setName(name)
         @name = name
     end
-    java_overload :setName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getName()
@@ -61,7 +61,7 @@ class CompleteMotionGestureInputEvent < ::Org::Allbinary::Logic::Util::Event::Al
     def setMotionGestureInput(motionGestureInput)
         @motionGestureInput = motionGestureInput
     end
-    java_overload :setMotionGestureInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput)) end
+    java_overload :setMotionGestureInput, 1, -> { [::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::MotionGestureInput)) end
     
 
     def getMotionGestureInput()

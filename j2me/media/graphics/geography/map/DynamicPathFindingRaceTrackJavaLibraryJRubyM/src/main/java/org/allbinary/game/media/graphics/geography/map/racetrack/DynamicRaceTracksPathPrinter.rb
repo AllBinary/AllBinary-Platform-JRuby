@@ -49,7 +49,7 @@ class DynamicRaceTracksPathPrinter < ::Org::Allbinary::Media::Graphics::Geograph
             @logUtil.put(commonStrings.EXCEPTION, self, commonStrings.PROCESS, e)
         end
     end
-    java_overload :printAllPaths, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::RaceTrackGeographicMapInterfaceFactoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo)) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :printAllPaths, 3, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::RaceTrackGeographicMapInterfaceFactoryInterface, ::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Racetrack::RaceTrackGeographicMapInterfaceFactoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Pathfinding::PathFindingInfo)) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

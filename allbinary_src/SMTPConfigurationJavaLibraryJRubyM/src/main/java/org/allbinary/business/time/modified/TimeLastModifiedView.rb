@@ -37,7 +37,20 @@ class TimeLastModifiedView
     end
 
     def jnew_org_allbinary_business_time_modified_TimeLastModifiedView_1(*java_overload_args)
-        return jnew_org_allbinary_business_time_modified_TimeLastModifiedView_1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TimeLastModified))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TimeLastModified))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_business_time_modified_TimeLastModifiedView_1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [TimeLastModified]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TimeLastModified))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::W3c::Dom::Node]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_business_time_modified_TimeLastModifiedView_1_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_business_time_modified_TimeLastModifiedView_1_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_business_time_modified_TimeLastModifiedView_1_2(*java_overload_args)
     end
     

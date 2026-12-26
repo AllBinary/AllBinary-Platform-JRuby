@@ -53,7 +53,7 @@ class TopViewGameLayerBehavior < ::Org::Allbinary::Game::Layer::Behavior::GameLa
         velocityProperties.getVelocityYBasicDecimalP().setint(0)
         self.landReset()
     end
-    java_overload :land, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::VelocityProperties)) end
+    java_overload :land, 1, -> { [::Org::Allbinary::Game::Physics::Velocity::VelocityProperties] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::VelocityProperties)) end
     
 
     def landReset()
@@ -81,7 +81,7 @@ class TopViewGameLayerBehavior < ::Org::Allbinary::Game::Layer::Behavior::GameLa
             @isJumpAction = false
         end
     end
-    java_overload :up, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::VelocityProperties)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Physics::Acceleration::BasicAccelerationProperties)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(InitialJumpBehavior)) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :up, 4, -> { [::Org::Allbinary::Game::Physics::Velocity::VelocityProperties, ::Org::Allbinary::Game::Physics::Acceleration::BasicAccelerationProperties, InitialJumpBehavior, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::VelocityProperties)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Physics::Acceleration::BasicAccelerationProperties)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(InitialJumpBehavior)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def inputFrames(velocityProperties)
@@ -89,7 +89,7 @@ class TopViewGameLayerBehavior < ::Org::Allbinary::Game::Layer::Behavior::GameLa
             @isJumpOver = true
         end
     end
-    java_overload :inputFrames, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::VelocityProperties)) end
+    java_overload :inputFrames, 1, -> { [::Org::Allbinary::Game::Physics::Velocity::VelocityProperties] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::VelocityProperties)) end
 end
 
 module ::Org; module Allbinary; module Game; module Physics; module Acceleration; autoload :BasicAccelerationProperties, "org/allbinary/game/physics/acceleration/BasicAccelerationProperties" unless const_defined?(:BasicAccelerationProperties, false); end; end; end; end; end

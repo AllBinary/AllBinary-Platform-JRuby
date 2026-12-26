@@ -48,31 +48,31 @@ class SearchRequest < ::Org::Allbinary::Business::Context::AbContext
     def setStoreFront(storeFront)
         @storeFront = storeFront
     end
-    java_overload :setStoreFront, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
+    java_overload :setStoreFront, 1, -> { [::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
     
 
     def setParams(searchParams)
         @searchParams = searchParams
     end
-    java_overload :setParams, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(SearchParams)) end
+    java_overload :setParams, 1, -> { [SearchParams] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(SearchParams)) end
     
 
     def setXslFile(value)
         @xslFile = value
     end
-    java_overload :setXslFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setXslFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFileBaseName(value)
         @pageName = value
     end
-    java_overload :setFileBaseName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setFileBaseName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setContentType(value)
         @contentType = value
     end
-    java_overload :setContentType, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setContentType, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getStoreFront()
@@ -109,7 +109,7 @@ class SearchRequest < ::Org::Allbinary::Business::Context::AbContext
     def getFileBaseNameNode(document)
         return ::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(document, SearchData::FILENAME, self.getFileBaseName())
     end
-    java_overload :getFileBaseNameNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :getFileBaseNameNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

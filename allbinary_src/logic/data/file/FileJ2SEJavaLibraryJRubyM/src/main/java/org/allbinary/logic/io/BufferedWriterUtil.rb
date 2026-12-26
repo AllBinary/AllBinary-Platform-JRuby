@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/io/BufferedWriter"
 
@@ -81,6 +82,7 @@ class BufferedWriterUtil
         end
         self.write(abFile, data)
     end
+    java_overload_classes(:overwrite_j2_2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
 
     def overwrite(*java_overload_args)
         return overwrite_j2(*java_overload_args) if java_overload_args.length == 2

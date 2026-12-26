@@ -1,0 +1,8 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/lib/VectorThreeDimensionalLibraryM/pom.xml own artifactId VectorThreeDimensionalLibrary (mvn dependency:build-classpath)
+junit
+BasicMathLibrary
+TrigBaseLibrary
+J2MEUtilJavaLibrary
+Log
+CommonJavaLibrary
+BaseMathLibrary

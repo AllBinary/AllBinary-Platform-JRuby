@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.log
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -62,7 +63,7 @@ class LogUtil
 
     def put(specialMessage, anyType, functionName, exception)
         className = @LABEL
-        className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(@commonSeps.COLON).append(((::Org::Allbinary::TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF).to_s(16)).to_s)
+        className = JavaSemanticsText.new_string(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(@commonSeps.COLON).append(((::Org::Allbinary::TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF).to_s(16)).to_s)
         message = @logFormatUtil.get(className, functionName, specialMessage, exception)
         ::Android::Util::Log.i(@LABEL, message)
     end
@@ -70,7 +71,7 @@ class LogUtil
 
     def putS(specialMessage, string, functionName, exception)
         className = @LABEL
-        className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(string).append(@commonSeps.COLON).append(((::Org::Allbinary::TsUtil.getInstance().hashCode(string)) & 0xFFFFFFFF).to_s(16)).to_s)
+        className = JavaSemanticsText.new_string(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(string).append(@commonSeps.COLON).append(((::Org::Allbinary::TsUtil.getInstance().hashCode(string)) & 0xFFFFFFFF).to_s(16)).to_s)
         message = @logFormatUtil.get(className, functionName, specialMessage, exception)
         ::Android::Util::Log.i(@LABEL, message)
     end

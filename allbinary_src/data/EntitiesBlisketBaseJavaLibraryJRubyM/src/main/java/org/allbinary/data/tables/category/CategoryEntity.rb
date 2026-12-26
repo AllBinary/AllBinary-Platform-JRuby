@@ -70,6 +70,7 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
+    java_overload_classes(:insert_j1_1) { [::Org::Allbinary::Business::Category::Category] }
     
 
     def delete(value)
@@ -84,7 +85,7 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :delete, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -113,7 +114,7 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def update(updatedValues)
         CategoryEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME, updatedValues.get(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME), updatedValues)
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def dropTable()
@@ -125,6 +126,7 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def insert_j1_2(values)
         CategoryEntity.superclass.java_super_method(:insert, 1).bind(self).call(values)
     end
+    java_overload_classes(:insert_j1_2) { [::Org::Allbinary::Util::BasicArrayList] }
 
     def insert(*java_overload_args)
         return insert_j1(*java_overload_args) if java_overload_args.length == 1
@@ -134,7 +136,20 @@ class CategoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     end
 
     def insert_j1(*java_overload_args)
-        return insert_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Category))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Category))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :insert_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Business::Category::Category]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Category))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Util::BasicArrayList]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList))
+                java_p[0]
+            end
+        end
+        return insert_j1_1(*java_overload_args) if java_m == 1
+        return insert_j1_2(*java_overload_args) if java_m == 2
         return insert_j1_2(*java_overload_args)
     end
 end

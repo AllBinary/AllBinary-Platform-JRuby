@@ -15,6 +15,7 @@
 # package org.allbinary.logic.java.exception
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module ExceptionPackage
@@ -45,7 +46,7 @@ class ExceptionUtil
             puts(e.full_message)
             output = bs.to_s
             if output != nil
-                return String.new(output)
+                return JavaSemanticsText.new_string(output)
             end
         end
         return @NONE

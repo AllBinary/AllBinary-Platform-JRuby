@@ -49,13 +49,13 @@ class ImageComparisonSearchWorker < ::Org::Allbinary::Logic::Util::Event::Handle
         @imageComparisonInfoVector.add(imageComparisonResultsEvent.getImageComparisonResult())
         self.run()
     end
-    java_overload :onImageComparisonResultsEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::ImageComparisonResultsEvent)) end
+    java_overload :onImageComparisonResultsEvent, 1, -> { [::Org::Allbinary::Media::Image::Comparison::ImageComparisonResultsEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::ImageComparisonResultsEvent)) end
     
 
     def onEvent(allBinaryEventObject)
         self.onImageComparisonResultsEvent(allBinaryEventObject)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def isRunning()
@@ -71,7 +71,7 @@ class ImageComparisonSearchWorker < ::Org::Allbinary::Logic::Util::Event::Handle
         @running = running
         end
     end
-    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setRunning, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def run()

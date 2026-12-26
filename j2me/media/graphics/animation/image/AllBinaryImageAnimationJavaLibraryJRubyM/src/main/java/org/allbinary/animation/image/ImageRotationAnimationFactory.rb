@@ -47,7 +47,7 @@ class ImageRotationAnimationFactory < BaseImageAnimationFactory
             return ImageBaseRotationAnimation.new(self.getImage(), ::Org::Allbinary::MathPackage::AngleInfo.getInstance(@angleIncrement), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE, @animationBehaviorFactory.getOrCreateInstance())
         end
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getInstance, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getAngleIncrementP()

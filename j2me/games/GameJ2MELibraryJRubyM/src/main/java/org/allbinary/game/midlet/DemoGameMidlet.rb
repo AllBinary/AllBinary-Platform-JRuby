@@ -59,7 +59,7 @@ class DemoGameMidlet < GameMidlet
     def createGameCanvasRunnable(allBinaryGameLayerManager)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :createGameCanvasRunnable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
+    java_overload :createGameCanvasRunnable, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception

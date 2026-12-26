@@ -54,7 +54,7 @@ class TransactionResultEntity < ::Org::Allbinary::Logic::Communication::Sql::AbS
             end
         end
     end
-    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :remove, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def add(userName, orderNumber, transactionResultInterface)
@@ -77,7 +77,7 @@ class TransactionResultEntity < ::Org::Allbinary::Logic::Communication::Sql::AbS
             end
         end
     end
-    java_overload :add, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::Transaction::TransactionResultInterface)) end
+    java_overload :add, 3, -> { [nil, nil, ::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::Transaction::TransactionResultInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::Transaction::TransactionResultInterface)) end
     
 
     def getTransactionResultInterface(orderNumber)
@@ -102,7 +102,7 @@ class TransactionResultEntity < ::Org::Allbinary::Logic::Communication::Sql::AbS
             return nil
         end
     end
-    java_overload :getTransactionResultInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getTransactionResultInterface, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()

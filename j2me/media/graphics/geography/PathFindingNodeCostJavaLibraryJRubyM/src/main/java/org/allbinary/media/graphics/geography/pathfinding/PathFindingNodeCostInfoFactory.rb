@@ -40,7 +40,7 @@ class PathFindingNodeCostInfoFactory < PathFindingNodeCostInfoFactoryBase
     def create(geographicMapInterface, goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
         self.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
     end
-    java_overload :create, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :create, 5, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     # throws Exception
@@ -57,11 +57,13 @@ class PathFindingNodeCostInfoFactory < PathFindingNodeCostInfoFactoryBase
         end
         return pathFindingNodeCostInfo
     end
+    java_overload_classes(:getInstance_j4) { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, nil, nil] }
     
 
     def getInstance_j2(goingToFromGeographicMapCellPosition, geographicMapCellPosition)
         return @pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToFromGeographicMapCellPosition.getId()]
     end
+    java_overload_classes(:getInstance_j2) { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] }
 
     def getInstance(*java_overload_args)
         return getInstance_j4(*java_overload_args) if java_overload_args.length == 4
@@ -75,7 +77,7 @@ class PathFindingNodeCostInfoFactory < PathFindingNodeCostInfoFactoryBase
     def getTotalCost(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition)
         return self.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP
     end
-    java_overload :getTotalCost, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :getTotalCost, 3, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
 end
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; autoload :BasicGeographicMap, "org/allbinary/media/graphics/geography/map/BasicGeographicMap" unless const_defined?(:BasicGeographicMap, false); end; end; end; end; end; end

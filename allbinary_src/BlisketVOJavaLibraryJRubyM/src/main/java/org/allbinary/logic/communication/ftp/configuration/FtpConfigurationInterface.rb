@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.ftp.configuration
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Ftp; module Configuration

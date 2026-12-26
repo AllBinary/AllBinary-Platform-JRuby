@@ -38,19 +38,19 @@ class NoMenuInputProcessor < BasicMenuInputProcessor
         java_monitor.synchronize do
         end
     end
-    java_overload :onDownGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onDownGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onUpGameKeyEvent(gameKeyEvent)
         java_monitor.synchronize do
         end
     end
-    java_overload :onUpGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onUpGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onMotionGestureEvent(motionGestureEvent)
     end
-    java_overload :onMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
+    java_overload :onMotionGestureEvent, 1, -> { [::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

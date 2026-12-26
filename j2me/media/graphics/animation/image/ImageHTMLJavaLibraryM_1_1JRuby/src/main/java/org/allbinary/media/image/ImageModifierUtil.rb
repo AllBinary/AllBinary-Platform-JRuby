@@ -57,6 +57,7 @@ class ImageModifierUtil
     
 
     def setAlphaF(originalImage, image, imageIndex, alpha)
+        alpha = alpha.to_f
         if @alphaArray[imageIndex]
             @alphaArray[imageIndex] = false
             self.setAlpha2(originalImage, image, imageIndex, alpha)
@@ -65,6 +66,7 @@ class ImageModifierUtil
     
 
     def setAlpha2(originalImage, image, imageIndex, alpha)
+        alpha = alpha.to_f
         htmlImage = image
         canvasImage = htmlImage.getImage()
         originalPlaynImage = (originalImage).getImage()
@@ -76,6 +78,7 @@ class ImageModifierUtil
     
 
     def setAlpha3(image, alpha)
+        alpha = alpha.to_f
         alphaF = alpha
         alphaFloat = alphaF / 255.0
         htmlImage = image

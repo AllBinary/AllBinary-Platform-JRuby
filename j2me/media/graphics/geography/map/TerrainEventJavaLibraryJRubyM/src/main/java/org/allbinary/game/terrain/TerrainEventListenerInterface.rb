@@ -30,7 +30,7 @@ module TerrainEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onTerrainEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TerrainEvent)) end
+    java_overload :onTerrainEvent, 1, -> { [TerrainEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TerrainEvent)) end
 end
 
 autoload :TerrainEvent, "org/allbinary/game/terrain/TerrainEvent" unless const_defined?(:TerrainEvent, false)

@@ -15,6 +15,7 @@
 # package org.allbinary.animation
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -174,6 +175,7 @@ class SVGAsJSONSimpleLoader
         end
         return self.toInt(value, key)
     end
+    java_overload_classes(:readInt_j2) { [::Org::Json::Me::JSONObject, nil] }
     
 
     def readInt_j3(anyType, key, defaultValue)
@@ -187,6 +189,7 @@ class SVGAsJSONSimpleLoader
         end
         return defaultValue
     end
+    java_overload_classes(:readInt_j3) { [::Org::Json::Me::JSONObject, nil, nil] }
 
     def readInt(*java_overload_args)
         return readInt_j2(*java_overload_args) if java_overload_args.length == 2

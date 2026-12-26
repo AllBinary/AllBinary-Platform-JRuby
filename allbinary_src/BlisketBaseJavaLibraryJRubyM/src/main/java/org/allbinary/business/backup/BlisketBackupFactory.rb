@@ -15,6 +15,7 @@
 # package org.allbinary.business.backup
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Backup
@@ -186,6 +187,7 @@ class BlisketBackupFactory
             @logUtil.put(@commonStrings.EXCEPTION, self, "backup()", e)
         end
     end
+    java_overload_classes(:backup_j2) { [::Org::Allbinary::Util::BasicArrayList, nil] }
 
     def backup(*java_overload_args)
         return backup_j0(*java_overload_args) if java_overload_args.length == 0

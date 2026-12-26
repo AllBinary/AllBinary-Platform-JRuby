@@ -1,0 +1,25 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/FileInitInfoJavaLibraryM/pom.xml own artifactId FileInitInfoJavaLibrary (mvn dependency:build-classpath)
+junit
+Log
+CommonJavaLibrary
+LogJ2MEJavaLibrary
+J2MEExceptionLibrary
+LogConfigTypeFreeblisketJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BasicSecurityJavaLibrary
+TokenizerJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+SimpleCryptLibrary
+InitInfoJavaLibrary
+DataTableInterfaces
+BasePreloaderJavaLibrary
+allbinary_src_designpatterns_src
+DataJavaLibrary
+DocumentObjectModelJavaLibrary
+BaseDataJavaLibrary
+JavaUtilLibrary
+FileJavaLibrary
+FileAdvancedJavaLibrary
+BasePreloaderFileJavaLibrary
+FileJ2SEJavaLibrary

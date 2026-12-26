@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -147,10 +148,10 @@ class ImageCopyUtil
                 openGLESImageProperties = openGLESImage.openGLESImageProperties
                 openGLWidth = openGLESImage.openGLBitmap.getWidth()
                 openGLHeight = openGLESImage.openGLBitmap.getHeight()
-                openGLESImageProperties.scaleX2 = (((width).to_f) / (openGLWidth).to_f)
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = (((height).to_f) / (openGLHeight).to_f)
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
+                (java_oN72230 = openGLESImageProperties; openGLESImageProperties.scaleX2 = (((width).to_f) / (openGLWidth).to_f)
+                java_oN72230.scaleX = openGLESImageProperties.scaleX2)
+                (java_oN72313 = openGLESImageProperties; openGLESImageProperties.scaleY2 = (((height).to_f) / (openGLHeight).to_f)
+                java_oN72313.scaleY = openGLESImageProperties.scaleY2)
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
                 if (originalImage.getHeight()).remainder(2) != 0
@@ -162,10 +163,10 @@ class ImageCopyUtil
                 image = originalImage
                 openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(@openGLUtil, image))
                 openGLESImageProperties = openGLESImage.openGLESImageProperties
-                openGLESImageProperties.scaleX2 = ((((width).to_f) / openGLESImage.getWidth())).to_f
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = ((((height).to_f) / openGLESImage.getHeight())).to_f
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
+                (java_oN70907 = openGLESImageProperties; openGLESImageProperties.scaleX2 = ((((width).to_f) / openGLESImage.getWidth())).to_f
+                java_oN70907.scaleX = openGLESImageProperties.scaleX2)
+                (java_oN71006 = openGLESImageProperties; openGLESImageProperties.scaleY2 = ((((height).to_f) / openGLESImage.getHeight())).to_f
+                java_oN71006.scaleY = openGLESImageProperties.scaleY2)
                 if image.getName().startsWith(@INFORMATION)
                     openGLESImage.openGLESImageTranslate = ::Org::Allbinary::Image::Opengles::OpenGLESDeviceImageTranslate.new()
                     openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
@@ -217,6 +218,7 @@ class ImageCopyUtil
 
     # throws Exception
     def createImageScale(originalImage, canvasScale, resize)
+        canvasScale = canvasScale.to_f
         if !(@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
             @logUtil.putF(@NO_COPY, self, @commonStrings.CONSTRUCTOR)
             return originalImage

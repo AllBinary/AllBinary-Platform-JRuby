@@ -56,7 +56,7 @@ class TileLayerPositionIntoViewPosition < ::Org::Allbinary::View::ViewPosition
     def setTiledLayer(tiledLayer)
         @tiledLayer = tiledLayer
     end
-    java_overload :setTiledLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryTiledLayer)) end
+    java_overload :setTiledLayer, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryTiledLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryTiledLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :AllBinaryTiledLayer, "org/allbinary/game/layer/AllBinaryTiledLayer" unless const_defined?(:AllBinaryTiledLayer, false); end; end; end; end

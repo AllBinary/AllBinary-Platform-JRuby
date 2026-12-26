@@ -15,6 +15,7 @@
 # package views.generic.inventory
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Views; module Generic; module Inventory
@@ -113,11 +114,11 @@ class InventorySearchUtil
                 size = column.size()
                 index = 0
                 while index < size
-                    product = String.new(column.get(index))
+                    product = JavaSemanticsText.new_string(column.get(index))
                     itemInterface = inventoryEntityInterface.getItem(product)
                     keywords = itemInterface.getKeywords()
                     keywords = keywords.upcase
-                    if (keywords.index(keyword) || -1) != -1
+                    if keywords.indexOf(keyword) != -1
                         if ((((currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= startPage && ((((currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) <= endPage
                             itemNode = ::Org::Allbinary::Business::User::Commerce::Inventory::Item::BasicItemView.new(itemInterface, ::Org::Allbinary::Util::BasicArrayListD.new()).toXmlNode(viewDocumentInterface.getDoc())
                             itemNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), ::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketData::ITEMTOTALINBASKET, @commonPhoneStrings.ONE))

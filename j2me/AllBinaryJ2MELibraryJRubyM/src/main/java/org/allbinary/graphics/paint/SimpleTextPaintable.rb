@@ -52,7 +52,7 @@ class SimpleTextPaintable < Paintable
         @fontHeight = font.getHeight()
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paint(graphics)
@@ -61,13 +61,13 @@ class SimpleTextPaintable < Paintable
         graphics.setColor(self.getBasicColorP().to_i)
         graphics.drawString(@text, ((((((width) >> ((1) & 31)) - @topScoresWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @fontHeight, @anchor)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setBasicColorP(basicColor)
         @basicColor = basicColor
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getBasicColorP()
@@ -80,7 +80,7 @@ class SimpleTextPaintable < Paintable
         @text = text
         @myFontProcessor = @updateMyFontProcessor
     end
-    java_overload :setText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setText, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getText()

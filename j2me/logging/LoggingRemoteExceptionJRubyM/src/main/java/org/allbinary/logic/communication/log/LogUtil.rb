@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.log
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
@@ -76,7 +77,7 @@ class LogUtil
                 className = ::Org::Allbinary::StringPackage::CommonStrings.getInstance().EMPTY
                 @isFirstException = false
                 if anyType != nil && anyType.class.java_name != nil
-                    className = String.new(anyType.class.java_name)
+                    className = JavaSemanticsText.new_string(anyType.class.java_name)
                 end
                 message = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
                 begin

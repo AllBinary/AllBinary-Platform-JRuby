@@ -1,0 +1,12 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/time/TimeJavaLibraryM/pom.xml own artifactId TimeJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+ThreadJ2MELibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BasicMathLibrary
+allbinary_src_designpatterns_src

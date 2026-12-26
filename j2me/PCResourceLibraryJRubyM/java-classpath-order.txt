@@ -1,0 +1,6 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/PCResourceLibraryM/pom.xml own artifactId PCResourceLibrary (mvn dependency:build-classpath)
+junit
+FileJavaLibrary
+LoggingJ2MEAll
+Log
+CommonJavaLibrary

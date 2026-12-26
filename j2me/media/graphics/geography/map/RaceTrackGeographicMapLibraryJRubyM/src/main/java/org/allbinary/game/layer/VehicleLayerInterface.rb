@@ -59,7 +59,7 @@ module VehicleLayerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setRotationAnimationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::RotationAnimation)) end
+    java_overload :setRotationAnimationInterface, 1, -> { [::Org::Allbinary::Animation::RotationAnimation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::RotationAnimation)) end
     
 
     def isDestroyed()
@@ -109,7 +109,7 @@ module VehicleLayerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setGeographicMapCellHistoryArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
+    java_overload :setGeographicMapCellHistoryArray, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -33,12 +34,20 @@ class ImageScaleUtil
 
     # throws Exception
     def createImage2(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
     end
     
 
     # throws Exception
     def createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         return originalImage
     end
 

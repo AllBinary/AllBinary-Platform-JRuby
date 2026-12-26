@@ -92,7 +92,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onDisplayChangeEvent(displayChangeEvent)
@@ -108,7 +108,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @canvasStrings.ON_DISPLAY_CHANGE_EVENT, e)
         end
     end
-    java_overload :onDisplayChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
+    java_overload :onDisplayChangeEvent, 1, -> { [::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     def getCustomCommands()
@@ -158,7 +158,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         ::Org::Allbinary::Canvas::CustomGameMenuUtil.add(self)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
+    java_overload :initCommands, 1, -> { [::Javax::Microedition::Lcdui::CommandListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     # throws Exception
@@ -177,7 +177,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def itemStateChanged(item)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(@commonStrings.NOT_IMPLEMENTED, self)
     end
-    java_overload :itemStateChanged, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Item)) end
+    java_overload :itemStateChanged, 1, -> { [::Javax::Microedition::Lcdui::Item] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Item)) end
     
 
     # throws Exception
@@ -211,31 +211,31 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def keyPressed(keyCode)
         self.keyPressedByDevice(keyCode, 0)
     end
-    java_overload :keyPressed, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keyPressed, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyReleased(keyCode)
         self.keyReleasedByDevice(keyCode, 0)
     end
-    java_overload :keyReleased, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keyReleased, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyRepeated(keyCode)
         self.keyRepeatedByDevice(keyCode, 0)
     end
-    java_overload :keyRepeated, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keyRepeated, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyPressedByDevice(keyCode, deviceId)
         self.addGameKeyEvent(keyCode, false)
     end
-    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :keyPressedByDevice, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyReleasedByDevice(keyCode, deviceId)
         self.removeGameKeyEvent(keyCode, false)
     end
-    java_overload :keyReleasedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :keyReleasedByDevice, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyRepeatedByDevice(keyCode, deviceId)
@@ -243,7 +243,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             self.addGameKeyEvent(keyCode, true)
         end
     end
-    java_overload :keyRepeatedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :keyRepeatedByDevice, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def addGameKeyEvent(keyCode, repeated)
@@ -259,7 +259,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :addGameKeyEvent, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
+    java_overload :addGameKeyEvent, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     def removeGameKeyEvent(keyCode, repeated)
@@ -275,7 +275,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.REMOVE_KEY_EVENT, e)
         end
     end
-    java_overload :removeGameKeyEvent, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
+    java_overload :removeGameKeyEvent, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     def pause()
@@ -317,7 +317,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setLoadStateHashtable(hashtable)
         @logUtil.putF("Trying to continue a demo lol - only continue a game canvas not the demo", self, "setLoadStateHashtable")
     end
-    java_overload :setLoadStateHashtable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) end
+    java_overload :setLoadStateHashtable, 1, -> { [::Org::Allbinary::Util::ABHashtable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) end
     
 
     # throws Exception
@@ -338,7 +338,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def setHighScoreSubmitted(isNotUsed)
     end
-    java_overload :setHighScoreSubmitted, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setHighScoreSubmitted, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def paint(graphics)
@@ -349,14 +349,14 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         @overlayPaintable.paint(graphics)
         @progressPaintable.paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
         @paintableInterface.paintThreed(graphics)
         @paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0)
     end
-    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paintThreed, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def processGameOver()
@@ -418,14 +418,14 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def createGameLayerManager(randomValue)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :createGameLayerManager, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :createGameLayerManager, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def createRunnable(randomLevel)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :createRunnable, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :createRunnable, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -526,7 +526,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @SET_RUNNING, e)
         end
     end
-    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setRunning, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws Exception
@@ -546,7 +546,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
 
     def setGameState(gameState)
     end
-    java_overload :setGameState, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::State::GameState)) end
+    java_overload :setGameState, 1, -> { [::Org::Allbinary::Game::State::GameState] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::State::GameState)) end
     
 
     def getGameState()
@@ -564,7 +564,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setState(state)
         @state = state
     end
-    java_overload :setState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setState, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isHighScoreSubmitted()
@@ -584,7 +584,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
         specialAnimationInterface.setFrame(0)
         @specialAnimationInterface = specialAnimationInterface
     end
-    java_overload :setSpecialAnimationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Special::SpecialAnimation)) end
+    java_overload :setSpecialAnimationInterface, 1, -> { [::Org::Allbinary::Animation::Special::SpecialAnimation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Special::SpecialAnimation)) end
     
 
     def getSpecialAnimationInterface()
@@ -596,7 +596,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setPaintableInterface(paintableInterface)
         @paintableInterface = paintableInterface
     end
-    java_overload :setPaintableInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::PaintableInterface)) end
+    java_overload :setPaintableInterface, 1, -> { [::Org::Allbinary::Graphics::Paint::PaintableInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::PaintableInterface)) end
     
 
     def getPaintableInterface()
@@ -608,7 +608,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setDefaultPaintableInterface(defaultPaintableInterface)
         @defaultPaintableInterface = defaultPaintableInterface
     end
-    java_overload :setDefaultPaintableInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::Paintable)) end
+    java_overload :setDefaultPaintableInterface, 1, -> { [::Org::Allbinary::Graphics::Paint::Paintable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::Paintable)) end
     
 
     def getDefaultPaintableInterface()
@@ -626,7 +626,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setMenuInputProcessor(menuInputProcessor)
         @menuInputProcessor = menuInputProcessor
     end
-    java_overload :setMenuInputProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicMenuInputProcessor)) end
+    java_overload :setMenuInputProcessor, 1, -> { [BasicMenuInputProcessor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicMenuInputProcessor)) end
     
 
     def getMenuInputProcessor()
@@ -644,7 +644,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setMenuForm(menuForm)
         @menuForm = menuForm
     end
-    java_overload :setMenuForm, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::ScrollSelectionForm)) end
+    java_overload :setMenuForm, 1, -> { [::Org::Allbinary::Graphics::Form::ScrollSelectionForm] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::ScrollSelectionForm)) end
     
 
     def isInitialized()
@@ -662,7 +662,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setBasicGameDemoPaintable(basicGameDemoPaintable)
         @basicGameDemoPaintable = basicGameDemoPaintable
     end
-    java_overload :setBasicGameDemoPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::StatePaintable)) end
+    java_overload :setBasicGameDemoPaintable, 1, -> { [::Org::Allbinary::Graphics::Paint::StatePaintable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::StatePaintable)) end
     
 
     def getBasicGameDemoPaintable()
@@ -674,7 +674,7 @@ class StartCanvas < ::Org::Allbinary::Canvas::RunnableCanvas
     def setTempWait(tempWait)
         @tempWait = tempWait
     end
-    java_overload :setTempWait, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setTempWait, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getTempWait()

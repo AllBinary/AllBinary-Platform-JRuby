@@ -41,7 +41,20 @@ class TransformInfoHttpStore < TransformInfoHttp
     end
 
     def jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore_3(*java_overload_args)
-        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore_3_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore_3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::JavaRuntime::Util::HashMap, ::JavaRuntime::Util::HashMap, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface, ::JavaRuntime::Util::HashMap, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore_3_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore_3_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_logic_visual_transform_info_TransformInfoHttpStore_3_2(*java_overload_args)
     end
     
@@ -116,7 +129,7 @@ class TransformInfoHttpStore < TransformInfoHttp
     def setStoreName(value)
         TransformInfoHttpStore.superclass.java_super_method(:setStoreName, 1).bind(self).call(value)
     end
-    java_overload :setStoreName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setStoreName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getStoreName()

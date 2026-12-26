@@ -47,7 +47,7 @@ class PathAnimation < ::Org::Allbinary::Animation::Animation
     def setAllBinaryGameLayerManager(allBinaryGameLayerManager)
         @allBinaryGameLayerManagerP = allBinaryGameLayerManager
     end
-    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayerManager)) end
+    java_overload :setAllBinaryGameLayerManager, 1, -> { [AllBinaryGameLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -96,7 +96,7 @@ class PathAnimation < ::Org::Allbinary::Animation::Animation
             @logUtil.putF("Cleared Target", self, ::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance().PAINT)
         end
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

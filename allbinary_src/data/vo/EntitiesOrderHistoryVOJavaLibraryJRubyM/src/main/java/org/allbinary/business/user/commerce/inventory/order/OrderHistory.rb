@@ -52,7 +52,20 @@ class OrderHistory < Order
     end
 
     def jnew_org_allbinary_business_user_commerce_inventory_order_OrderHistory_2(*java_overload_args)
-        return jnew_org_allbinary_business_user_commerce_inventory_order_OrderHistory_2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(OrderHistory))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(OrderHistory))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_business_user_commerce_inventory_order_OrderHistory_2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketInterface, OrderHistory]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(OrderHistory))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketInterface, ::JavaRuntime::Util::HashMap]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Inventory::Basket::BasketInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_business_user_commerce_inventory_order_OrderHistory_2_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_business_user_commerce_inventory_order_OrderHistory_2_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_business_user_commerce_inventory_order_OrderHistory_2_2(*java_overload_args)
     end
     
@@ -112,79 +125,79 @@ class OrderHistory < Order
     def setUserName(value)
         @userName = value
     end
-    java_overload :setUserName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setUserName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDefaultShippingAddress(shippingAddress)
         @shippingAddress = shippingAddress
     end
-    java_overload :setDefaultShippingAddress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
+    java_overload :setDefaultShippingAddress, 1, -> { [::Org::Allbinary::Business::User::Address::StreetAddress] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
     
 
     def setBillingAddress(billingAddress)
         @billingAddress = billingAddress
     end
-    java_overload :setBillingAddress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
+    java_overload :setBillingAddress, 1, -> { [::Org::Allbinary::Business::User::Address::StreetAddress] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
     
 
     def setPaymentInfo(payment)
         @payment = payment
     end
-    java_overload :setPaymentInfo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Payment)) end
+    java_overload :setPaymentInfo, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Payment::Payment] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Payment)) end
     
 
     def setShipDate(value)
         @shipDate = value
     end
-    java_overload :setShipDate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setShipDate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setOrderDate(value)
         @orderDate = value
     end
-    java_overload :setOrderDate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setOrderDate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTransDate(value)
         @transDate = value
     end
-    java_overload :setTransDate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTransDate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setCancelDate(value)
         @cancelDate = value
     end
-    java_overload :setCancelDate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setCancelDate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setStatus(value)
         @status = value
     end
-    java_overload :setStatus, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setStatus, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSubTotal(value)
         @subTotal = value
     end
-    java_overload :setSubTotal, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
+    java_overload :setSubTotal, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Money] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
     
 
     def setShippingCost(value)
         @shippingCost = value
     end
-    java_overload :setShippingCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
+    java_overload :setShippingCost, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Money] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
     
 
     def setTaxes(value)
         @taxes = value
     end
-    java_overload :setTaxes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
+    java_overload :setTaxes, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Money] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
     
 
     def setTotal(value)
         @total = value
     end
-    java_overload :setTotal, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
+    java_overload :setTotal, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Money] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Money)) end
     
 
     def getUserName()
@@ -311,7 +324,7 @@ class OrderHistory < Order
         end
         return node
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def getPaymentMethod()

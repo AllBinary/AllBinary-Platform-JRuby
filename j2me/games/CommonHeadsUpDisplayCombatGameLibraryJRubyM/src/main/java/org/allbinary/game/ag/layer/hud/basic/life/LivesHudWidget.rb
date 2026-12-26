@@ -54,21 +54,21 @@ class LivesHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
             index += 1
         end
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def onDisplayChangeEvent(displayChangeEvent)
         LivesHudWidget.superclass.java_super_method(:onDisplayChangeEvent, 1).bind(self).call(displayChangeEvent)
         @myFontProcessor = @updateMyFontProcessor
     end
-    java_overload :onDisplayChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
+    java_overload :onDisplayChangeEvent, 1, -> { [::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     def setX(x)
         LivesHudWidget.superclass.java_super_method(:setX, 1).bind(self).call(x)
         @myFontProcessor = @updateMyFontProcessor
     end
-    java_overload :setX, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setX, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint(graphics)
@@ -78,12 +78,12 @@ class LivesHudWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
             @animationInterface.paintXY(graphics, @xArray[index], self.getY())
         end
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintThreed(graphics)
     end
-    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paintThreed, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getLifeInterface()

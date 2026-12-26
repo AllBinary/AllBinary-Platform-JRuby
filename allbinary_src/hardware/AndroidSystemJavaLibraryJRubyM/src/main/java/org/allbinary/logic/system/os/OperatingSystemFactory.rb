@@ -48,11 +48,11 @@ class OperatingSystemFactory
             osName = systemProperties.getName()
             if !(@hasDetected)
                 @hasDetected = true
-                if (osName.index(OperatingSystems.getInstance().ANDROID) || -1) >= 0
+                if osName.indexOf(OperatingSystems.getInstance().ANDROID) >= 0
                     @logUtil.putF("Found a Android OS", self, commonStrings.GET_INSTANCE)
                     @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Android::AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
                     @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Operating System Info: ").append(@genericOperatingSystem.to_s).to_s, self, commonStrings.GET_INSTANCE)
-                elsif (osName.index(OperatingSystems.getInstance().HARMONY) || -1) >= 0
+                elsif osName.indexOf(OperatingSystems.getInstance().HARMONY) >= 0
                     @logUtil.putF("Found a Harmony OS", self, commonStrings.GET_INSTANCE)
                     @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Android::AndroidOperatingSystemFactory.getInstance().getOperatingSystemInstance()
                     @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Operating System Info: ").append(@genericOperatingSystem.to_s).to_s, self, commonStrings.GET_INSTANCE)

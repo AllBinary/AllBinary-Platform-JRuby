@@ -55,7 +55,7 @@ class AllBinaryHTMLImageRotationAnimation < ImageBaseRotationAnimation
         canvasSurface.translate((@originalImage.getWidth()).java_div(2), (@originalImage.getHeight()).java_div(2))
         return canvasSurface
     end
-    java_overload :getCanvasSurface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) end
+    java_overload :getCanvasSurface, 1, -> { [::Javax::Microedition::Lcdui::Image] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) end
     
 
     def setBasicColorP(basicColor)
@@ -68,7 +68,7 @@ class AllBinaryHTMLImageRotationAnimation < ImageBaseRotationAnimation
             self.updateImage()
         end
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setAlpha(alpha)
@@ -82,7 +82,7 @@ class AllBinaryHTMLImageRotationAnimation < ImageBaseRotationAnimation
             self.updateImage()
         end
     end
-    java_overload :setAlpha, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setAlpha, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def nextRotation()
@@ -115,7 +115,7 @@ class AllBinaryHTMLImageRotationAnimation < ImageBaseRotationAnimation
         AllBinaryHTMLImageRotationAnimation.superclass.java_super_method(:setFrame, 1).bind(self).call(index)
         self.updateImage()
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def swap()
@@ -132,7 +132,7 @@ class AllBinaryHTMLImageRotationAnimation < ImageBaseRotationAnimation
     def paintXY(graphics, x, y)
         graphics.drawImage(@imageToShow, x, y, @anchor)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

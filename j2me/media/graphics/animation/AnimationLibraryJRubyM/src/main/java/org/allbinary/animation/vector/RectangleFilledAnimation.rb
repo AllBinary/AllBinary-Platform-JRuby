@@ -50,19 +50,19 @@ class RectangleFilledAnimation < ::Org::Allbinary::Animation::Animation
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         graphics.fillRect(x, y, @widthP, @heightP)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setWidth(width)
         @widthP = width
     end
-    java_overload :setWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setWidth, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setHeight(height)
         @heightP = height
     end
-    java_overload :setHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setHeight, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getBasicColorP()
@@ -74,7 +74,7 @@ class RectangleFilledAnimation < ::Org::Allbinary::Animation::Animation
     def setBasicColorP(basicColor)
         RectangleFilledAnimation.superclass.java_super_method(:setBasicColorP, 1).bind(self).call(basicColor)
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

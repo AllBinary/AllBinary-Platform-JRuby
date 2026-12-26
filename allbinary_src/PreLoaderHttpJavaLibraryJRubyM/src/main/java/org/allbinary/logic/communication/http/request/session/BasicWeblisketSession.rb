@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http.request.session
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/http/HttpSession"

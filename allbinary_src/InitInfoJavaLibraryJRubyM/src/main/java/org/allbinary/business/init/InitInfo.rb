@@ -15,6 +15,7 @@
 # package org.allbinary.business.init
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Init
@@ -85,6 +86,7 @@ class InitInfo
         end
         end
     end
+    java_overload_classes(:set_j1) { [::JavaRuntime::Util::HashMap] }
 
     def set(*java_overload_args)
         return set_j0(*java_overload_args) if java_overload_args.length == 0

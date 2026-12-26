@@ -50,7 +50,7 @@ class XmlRpcRemoteLicenseRegistrationClient < ::Org::Allbinary::Logic::Communica
             @logUtil.putF((::Org::Allbinary::StringPackage::CommonLabels.getInstance().START_LABEL).java_text + (stringBuffer.to_s).java_text, self, @commonStrings.GET)
             param = ::Org::Allbinary::Util::BasicArrayListD.new()
             serverUrl = getClientInfo().getLicenseServer(self.getServer())
-            index = (serverUrl.rindex("/") || -1)
+            index = serverUrl.lastIndexOf("/")
             serverUrl = serverUrl[0...((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] + (@PAGE).java_text
             xmlRpcClient = ::Org::Apache::Xmlrpc::XmlRpcClient.new(serverUrl)
             self.setClient(xmlRpcClient)
@@ -60,7 +60,7 @@ class XmlRpcRemoteLicenseRegistrationClient < ::Org::Allbinary::Logic::Communica
             param.add(hashtable)
             result = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, cryptInterface)
             @logUtil.putF((RESULT).java_text + (result.to_s).java_text, self, @commonStrings.GET)
-            @isOnline = true
+            XmlRpcRemoteLicenseRegistrationClient.isOnline = true
             return result
         rescue IOError => e
             @logUtil.putF((TRYING_OTHER_SERVERS).java_text + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).java_text, self, @commonStrings.GET)
@@ -77,7 +77,7 @@ class XmlRpcRemoteLicenseRegistrationClient < ::Org::Allbinary::Logic::Communica
             return self.tryAnother(anyType)
         end
     end
-    java_overload :get, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
+    java_overload :get, 2, -> { [nil, ::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

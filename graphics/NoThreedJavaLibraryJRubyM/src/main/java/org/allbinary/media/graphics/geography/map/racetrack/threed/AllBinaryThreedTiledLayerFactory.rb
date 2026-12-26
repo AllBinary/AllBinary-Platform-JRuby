@@ -15,6 +15,7 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.threed
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Racetrack; module Threed

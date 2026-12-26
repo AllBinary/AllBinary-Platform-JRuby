@@ -46,7 +46,7 @@ class MultipleScrollSelectionHorizontalForm < ScrollSelectionForm
         graphics.setColor(@backgroundColor)
         graphics.fillRect(@x, @y, @rectangle.getWidth(), @rectangle.getHeight())
     end
-    java_overload :fillRect, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :fillRect, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -62,7 +62,7 @@ class MultipleScrollSelectionHorizontalForm < ScrollSelectionForm
             raise StandardError.new(formTypeFactory.UNK)
         end
     end
-    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(FormType)) end
+    java_overload :init, 2, -> { [::Org::Allbinary::Graphics::Rectangle, FormType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(FormType)) end
     
 
     def updateMeasurement(graphics)
@@ -70,7 +70,7 @@ class MultipleScrollSelectionHorizontalForm < ScrollSelectionForm
         @fontHeight = font.getHeight()
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -80,7 +80,7 @@ class MultipleScrollSelectionHorizontalForm < ScrollSelectionForm
         dx = dx2
         return dx
     end
-    java_overload :paintHorizontal, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :paintHorizontal, 5, -> { [::Javax::Microedition::Lcdui::Graphics, nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     # throws Exception
@@ -89,7 +89,7 @@ class MultipleScrollSelectionHorizontalForm < ScrollSelectionForm
         @paintable.paint(graphics, index, dx, dy)
         return dx
     end
-    java_overload :paintVertical, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :paintVertical, 5, -> { [::Javax::Microedition::Lcdui::Graphics, nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def getStartIndex()
@@ -125,7 +125,7 @@ class MultipleScrollSelectionHorizontalForm < ScrollSelectionForm
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(@commonStrings.EXCEPTION, self, @canvasStrings.PAINT)
         end
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

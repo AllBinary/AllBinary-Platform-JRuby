@@ -48,32 +48,32 @@ class AllBinarySpriteRotationAnimation < HackRotationSpriteIndexedAnimation
         angle = @directionUtil.getFrameAngle(direction)
         self.adjustFrameToAngle(angle)
     end
-    java_overload :setFrameByDirection, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Direction::Direction)) end
+    java_overload :setFrameByDirection, 1, -> { [::Org::Allbinary::Direction::Direction] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Direction::Direction)) end
     
 
     def setFrameToAngle(angle)
         self.adjustFrameToAngle(angle)
     end
-    java_overload :setFrameToAngle, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
+    java_overload :setFrameToAngle, 1, -> { [::Org::Allbinary::MathPackage::Angle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
     
 
     def setFrame(index)
         @sprite.setFrame(index)
         @angleInfo.adjustAngle(self.getFrame())
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def adjustFrameToAngle(angle)
         self.adjustFrame(angle.getValue())
     end
-    java_overload :adjustFrameToAngle, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
+    java_overload :adjustFrameToAngle, 1, -> { [::Org::Allbinary::MathPackage::Angle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
     
 
     def adjustFrame(angle)
         self.setFrame(@frameUtil.getFrameForAngle(angle, ((@angleInfo.getAngleIncrementInfo().getAngleIncrement()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })))
     end
-    java_overload :adjustFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :adjustFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end

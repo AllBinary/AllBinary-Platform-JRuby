@@ -251,7 +251,7 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "savedCaptureJRadioButtonActionPerformed", e)
         end
     end
-    java_overload :savedCaptureJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :savedCaptureJRadioButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def screenCaptureJRadioButtonActionPerformed(evt)
@@ -267,7 +267,7 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "screenCaptureJRadioButtonActionPerformed", e)
         end
     end
-    java_overload :screenCaptureJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :screenCaptureJRadioButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def captureMotionAnalysisJCheckBoxActionPerformed(evt)
@@ -282,7 +282,7 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "captureComparisonJCheckBoxActionPerformed", e)
         end
     end
-    java_overload :captureMotionAnalysisJCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :captureMotionAnalysisJCheckBoxActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def captureComparisonJCheckBoxActionPerformed(evt)
@@ -297,7 +297,7 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "captureComparisonJCheckBoxActionPerformed", e)
         end
     end
-    java_overload :captureComparisonJCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :captureComparisonJCheckBoxActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
@@ -318,7 +318,7 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.putF("Null Configuration Profile", self, "updateProfileUI")
         end
     end
-    java_overload :updateProfileUI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :updateProfileUI, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -379,7 +379,7 @@ class GenericModuleConfigurationJPanel < JPanel
     def setBlankGenericProfileActionsJPanel(blankGenericProfileActionsJPanel)
         @blankGenericProfileActionsJPanel = blankGenericProfileActionsJPanel
     end
-    java_overload :setBlankGenericProfileActionsJPanel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setBlankGenericProfileActionsJPanel, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getGenericProfiles()
@@ -391,7 +391,7 @@ class GenericModuleConfigurationJPanel < JPanel
     def setGenericProfiles(genericProfiles)
         @genericProfiles = genericProfiles
     end
-    java_overload :setGenericProfiles, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfiles)) end
+    java_overload :setGenericProfiles, 1, -> { [::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfiles] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfiles)) end
     
 
     def getSelectedGenericProfile()
@@ -403,7 +403,7 @@ class GenericModuleConfigurationJPanel < JPanel
     def setSelectedGenericProfile(selectedGenericProfile)
         @selectedGenericProfile = selectedGenericProfile
     end
-    java_overload :setSelectedGenericProfile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfile)) end
+    java_overload :setSelectedGenericProfile, 1, -> { [::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfile] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::GenericProfile)) end
     
 
     def genericProfilesJListValueChanged(evt)
@@ -414,7 +414,7 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "genericProfilesJListValueChanged", e)
         end
     end
-    java_overload :genericProfilesJListValueChanged, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :genericProfilesJListValueChanged, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def deleteProfileJButtonActionPerformed(evt)
@@ -431,7 +431,7 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "deleteProfileJButtonActionPerformed", e)
         end
     end
-    java_overload :deleteProfileJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :deleteProfileJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def okNewProfileJButtonActionPerformed(evt)
@@ -446,13 +446,13 @@ class GenericModuleConfigurationJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "okNewProfileJButtonActionPerformed", e)
         end
     end
-    java_overload :okNewProfileJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :okNewProfileJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def newProfileJButtonActionPerformed(evt)
         @newProfileJDialog.setVisible(true)
     end
-    java_overload :newProfileJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :newProfileJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

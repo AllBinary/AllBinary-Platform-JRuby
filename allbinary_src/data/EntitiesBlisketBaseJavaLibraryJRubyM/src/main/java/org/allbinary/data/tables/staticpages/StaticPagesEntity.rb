@@ -52,7 +52,7 @@ class StaticPagesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def getFile(store, keywords)
@@ -62,13 +62,13 @@ class StaticPagesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         file = StaticPagesEntity.superclass.java_super_method(:getField, 2).bind(self).call(whereHashMap, ::Org::Allbinary::Logic::ControlPackage::Search::SearchData::PAGE)
         return file
     end
-    java_overload :getFile, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :getFile, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def delete(keywords)
         StaticPagesEntity.superclass.java_super_method(:deleteWhere, 2).bind(self).call(@basicItemData.KEYWORDS, keywords)
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :delete, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def dropTable()
@@ -81,7 +81,7 @@ class StaticPagesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def update(updatedValues)
         StaticPagesEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(@basicItemData.KEYWORDS, updatedValues.get(@basicItemData.KEYWORDS), updatedValues)
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def createTableStatement()

@@ -55,6 +55,10 @@ class OpenGLESImage
     
 
     def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
+        x_src = x_src.to_f
+        y_src = y_src.to_f
+        width = width.to_f
+        height = height.to_f
     end
     java_overload :drawRegion, 9
     

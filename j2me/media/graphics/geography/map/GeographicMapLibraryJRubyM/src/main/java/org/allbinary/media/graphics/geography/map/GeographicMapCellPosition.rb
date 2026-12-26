@@ -56,7 +56,7 @@ class GeographicMapCellPosition < ::Org::Allbinary::Graphics::CellPosition
     def setMidPoint(midPoint)
         @midPoint = midPoint
     end
-    java_overload :setMidPoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
+    java_overload :setMidPoint, 1, -> { [::Org::Allbinary::Graphics::GPoint] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
 end
 
 module ::Org; module Allbinary; module Graphics; autoload :GPoint, "org/allbinary/graphics/GPoint" unless const_defined?(:GPoint, false); end; end; end

@@ -1,0 +1,25 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/LogPlayNJavaLibraryM/pom.xml own artifactId LogPlayNJavaLibrary (mvn dependency:build-classpath)
+junit
+CommonJavaLibrary
+ExceptionHTMLJavaLibrary
+playn-core
+playn-glyph-font-core
+pythagoras
+playn-html
+LazyGameResourceNoneJavaLibrary
+DebugJavaLibrary
+J2MEUtilJavaLibrary
+Log
+BaseMathLibrary
+ApplicationStatisticsJavaLibrary
+TimeJavaLibrary
+allbinary_src_designpatterns_src
+BasicMathLibrary
+playn-core-gl
+playn-glyph-font-core-gl
+playn-webgl
+gwt-user
+validation-api
+validation-api
+json
+gwt-voices

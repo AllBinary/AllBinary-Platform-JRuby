@@ -144,7 +144,7 @@ class DownloadableItem
         values.put(DownloadItemData::VALID_TIME, self.getValidTime().to_s)
         values.put(DownloadItemData::RETRIES, self.getRetries())
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         values.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().LASTMODIFIED, time)
         return values
     end

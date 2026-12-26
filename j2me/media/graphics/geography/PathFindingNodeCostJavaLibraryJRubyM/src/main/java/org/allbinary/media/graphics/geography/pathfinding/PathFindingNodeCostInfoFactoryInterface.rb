@@ -30,12 +30,14 @@ module PathFindingNodeCostInfoFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:getInstance_j4) { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, nil, nil] }
     
 
     def getInstance_j2(comingFromGeographicMapCellPosition, geographicMapCellPosition)
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:getInstance_j2) { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] }
 
     def getInstance(*java_overload_args)
         return getInstance_j4(*java_overload_args) if java_overload_args.length == 4
@@ -50,7 +52,7 @@ module PathFindingNodeCostInfoFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getTotalCost, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :getTotalCost, 2, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
 end
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; autoload :GeographicMapCellPosition, "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition" unless const_defined?(:GeographicMapCellPosition, false); end; end; end; end; end; end

@@ -315,7 +315,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "createStripImageJMenuItemActionPerformed", e)
         end
     end
-    java_overload :createStripImageJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :createStripImageJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def okJButtonActionPerformed(evt)
@@ -331,12 +331,12 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "okJButtonActionPerformed", e)
         end
     end
-    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :okJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def processingJMenuActionPerformed(evt)
     end
-    java_overload :processingJMenuActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :processingJMenuActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def openImageJMenuItemActionPerformed(evt)
@@ -347,7 +347,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "openImageJMenuItemActionPerformed", e)
         end
     end
-    java_overload :openImageJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :openImageJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def onFiles(files)
@@ -368,10 +368,10 @@ class ImageToolJFrame < JFrame
                 define_method(:extractIndexNumberIfAnyFromFileName) do |name|
                     i = 0
                     begin
-                        start = (name.rindex("_") || -1) + 1
-                        end_ = (name.rindex(".") || -1)
+                        start = name.lastIndexOf("_") + 1
+                        end_ = name.lastIndexOf(".")
                         number = name[start...end_]
-                        i = Integer(number, 10)
+                        i = JavaSemanticsText.parse_int(number, 10, 32)
                     rescue StandardError => e
                         i = 0
                     end
@@ -397,12 +397,12 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "onFiles", e)
         end
     end
-    java_overload :onFiles, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
+    java_overload :onFiles, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def fileJMenuActionPerformed(evt)
     end
-    java_overload :fileJMenuActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :fileJMenuActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def analyzeJMenuItemActionPerformed(evt)
@@ -413,7 +413,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "analyzeJMenuItemActionPerformed", e)
         end
     end
-    java_overload :analyzeJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :analyzeJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def generateRotationSpriteJMenuItemActionPerformed(evt)
@@ -428,7 +428,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "generateRotationSpriteJMenuItemActionPerformed", e)
         end
     end
-    java_overload :generateRotationSpriteJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :generateRotationSpriteJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def generateSpriteSplitterMenuItemActionPerformed(evt)
@@ -443,7 +443,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "generateRotationMenuItemActionPerformed", e)
         end
     end
-    java_overload :generateSpriteSplitterMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :generateSpriteSplitterMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def generateRotationMenuItemActionPerformed(evt)
@@ -458,7 +458,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "generateRotationMenuItemActionPerformed", e)
         end
     end
-    java_overload :generateRotationMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :generateRotationMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def scaleImagesJMenuItemActionPerformed(evt)
@@ -473,7 +473,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e)
         end
     end
-    java_overload :scaleImagesJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :scaleImagesJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def createIconsJMenuItemActionPerformed(evt)
@@ -488,7 +488,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e)
         end
     end
-    java_overload :createIconsJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :createIconsJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def canvasImagesJMenuItemActionPerformed(evt)
@@ -503,7 +503,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "scaleImagesJMenuItemActionPerformed", e)
         end
     end
-    java_overload :canvasImagesJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :canvasImagesJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def generateMirrorSpriteMenuItemActionPerformed(evt)
@@ -518,7 +518,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "generateMirrorSpriteJMenuItemActionPerformed", e)
         end
     end
-    java_overload :generateMirrorSpriteMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :generateMirrorSpriteMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mirrorJMenuItemActionPerformed(evt)
@@ -533,7 +533,7 @@ class ImageToolJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "generateMirrorJMenuItemActionPerformed", e)
         end
     end
-    java_overload :mirrorJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :mirrorJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getColorRangeInterface()
@@ -558,7 +558,7 @@ class ImageToolJFrame < JFrame
     def setMaxBlueJTextField(maxBlueJTextField)
         @maxBlueJTextField = @maxBlueJTextField
     end
-    java_overload :setMaxBlueJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setMaxBlueJTextField, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMaxGreenJTextField()
@@ -570,7 +570,7 @@ class ImageToolJFrame < JFrame
     def setMaxGreenJTextField(maxGreenJTextField)
         @maxGreenJTextField = @maxGreenJTextField
     end
-    java_overload :setMaxGreenJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setMaxGreenJTextField, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMaxRedJTextField()
@@ -582,7 +582,7 @@ class ImageToolJFrame < JFrame
     def setMaxRedJTextField(maxRedJTextField)
         @maxRedJTextField = @maxRedJTextField
     end
-    java_overload :setMaxRedJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setMaxRedJTextField, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMinBlueJTextField()
@@ -594,7 +594,7 @@ class ImageToolJFrame < JFrame
     def setMinBlueJTextField(minBlueJTextField)
         @minBlueJTextField = @minBlueJTextField
     end
-    java_overload :setMinBlueJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setMinBlueJTextField, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMinGreenJTextField()
@@ -606,7 +606,7 @@ class ImageToolJFrame < JFrame
     def setMinGreenJTextField(minGreenJTextField)
         @minGreenJTextField = @minGreenJTextField
     end
-    java_overload :setMinGreenJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setMinGreenJTextField, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getMinRedJTextField()
@@ -618,7 +618,7 @@ class ImageToolJFrame < JFrame
     def setMinRedJTextField(minRedJTextField)
         @minRedJTextField = @minRedJTextField
     end
-    java_overload :setMinRedJTextField, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setMinRedJTextField, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 
     def self.imageProcessorInputCompositeInterface()
         ImageToolJFrame.java_static_fields unless @java_static_fields_started

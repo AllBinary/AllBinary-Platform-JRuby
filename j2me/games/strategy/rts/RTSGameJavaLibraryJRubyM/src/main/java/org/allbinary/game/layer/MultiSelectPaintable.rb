@@ -47,7 +47,7 @@ class MultiSelectPaintable < SelectionHudPaintable
         @totalWidth = font.stringWidth(@TOTAL)
         @textLine2Y = (@y + font.getHeight())
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def update(list)
@@ -75,7 +75,7 @@ class MultiSelectPaintable < SelectionHudPaintable
         end
         @rootNamesString = stringBuffer.to_s
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :update, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def clear()
@@ -92,7 +92,7 @@ class MultiSelectPaintable < SelectionHudPaintable
         graphics.drawChars(@totalCharArray, 0, self.getPrimitiveLongUtil().getCurrentTotalDigits(), ((((@textX + @totalWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @y, 0)
         graphics.drawString(@rootNamesString, @textX, @textLine2Y, 0)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

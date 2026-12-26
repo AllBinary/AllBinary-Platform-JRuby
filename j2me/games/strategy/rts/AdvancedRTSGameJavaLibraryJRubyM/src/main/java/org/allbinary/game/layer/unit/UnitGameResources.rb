@@ -67,7 +67,7 @@ class UnitGameResources < ::Org::Allbinary::Game::Layer::Resources::BasicGameRes
         ::Org::Allbinary::Game::Layer::Resources::BasicGameResources.stringBuffer.append(@ICON_SIZE)
         @RESOURCE_ICON_BUILD = ::Org::Allbinary::Game::Layer::Resources::BasicGameResources.stringBuffer.to_s
     end
-    java_overload :append, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :append, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception

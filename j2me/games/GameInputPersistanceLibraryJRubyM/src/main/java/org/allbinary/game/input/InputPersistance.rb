@@ -68,10 +68,10 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
                     value = 0
                     while inputStream.available() > 0
                         gameActionInputIdAsString = inputStream.readUTF()
-                        value = Integer(gameActionInputIdAsString, 10)
+                        value = JavaSemanticsText.parse_int(gameActionInputIdAsString, 10, 32)
                         gameActionInputId = value
                         inputStream.readUTF()
-                        value = Integer(inputStream.readUTF(), 10)
+                        value = JavaSemanticsText.parse_int(inputStream.readUTF(), 10, 32)
                         inputId = value
                         gameActionInput = gameKeyFactory.getGameKey(((((gameActionInputId) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                         input = inputFactory.getInstanceById(((((inputId) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
@@ -110,7 +110,7 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
             end
         end
     end
-    java_overload :loadAll, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
+    java_overload :loadAll, 1, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     # throws Exception
@@ -157,7 +157,7 @@ class InputPersistance < ::Org::Allbinary::Game::Configuration::Persistance::Bas
             end
         end
     end
-    java_overload :save, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::ABHashtable)) end
+    java_overload :save, 2, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Util::ABHashtable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::ABHashtable)) end
 end
 
 module ::JavaRuntime; module Io; autoload :ByteArrayInputStream, "java/io/ByteArrayInputStream" unless const_defined?(:ByteArrayInputStream, false); end; end

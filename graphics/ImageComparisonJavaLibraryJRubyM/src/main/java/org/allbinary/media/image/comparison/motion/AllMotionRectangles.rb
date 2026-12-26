@@ -42,7 +42,7 @@ class AllMotionRectangles < MotionRectangles
             index += 1
         end
     end
-    java_overload :createMotionRectangles, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::ImageComparisonResult)) end
+    java_overload :createMotionRectangles, 1, -> { [::Org::Allbinary::Media::Image::Comparison::ImageComparisonResult] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::ImageComparisonResult)) end
     
 
     # throws Exception
@@ -68,7 +68,7 @@ class AllMotionRectangles < MotionRectangles
         end
         return false
     end
-    java_overload :addPixelDeltaToExistingMotionRectangle, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
+    java_overload :addPixelDeltaToExistingMotionRectangle, 1, -> { [::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
     
 
     # throws Exception
@@ -80,7 +80,7 @@ class AllMotionRectangles < MotionRectangles
             self.getVector().add(motionRectangle)
         end
     end
-    java_overload :addPixelDeltaToAMotionRectangle, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
+    java_overload :addPixelDeltaToAMotionRectangle, 1, -> { [::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
     
 
     # throws Exception
@@ -97,7 +97,7 @@ class AllMotionRectangles < MotionRectangles
         end
         return false
     end
-    java_overload :shouldPixelDeltaPartOfMotionRectangle, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
+    java_overload :shouldPixelDeltaPartOfMotionRectangle, 2, -> { [MotionRectangle, ::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
     
 
     # throws Exception
@@ -111,7 +111,7 @@ class AllMotionRectangles < MotionRectangles
         end
         return false
     end
-    java_overload :isPixelDeltaLikelyPartOfMotionRectangle, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
+    java_overload :isPixelDeltaLikelyPartOfMotionRectangle, 2, -> { [MotionRectangle, ::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Image::Comparison::Pixel::PixelDelta)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

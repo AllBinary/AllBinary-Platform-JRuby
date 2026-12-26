@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/nio/channels/FileChannel"
 # require "java/nio/channels/FileLock"
@@ -88,6 +89,7 @@ class FileLockUtil
         ensure
         end
     end
+    java_overload_classes(:getLock_j1_1) { [AbFile] }
     
 
     # throws Exception
@@ -103,6 +105,7 @@ class FileLockUtil
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(fileOutputStream)
         end
     end
+    java_overload_classes(:getLock_j1_2) { [::Org::Allbinary::Logic::Io::AbFileOutputStream] }
     
 
     # throws Exception
@@ -118,6 +121,7 @@ class FileLockUtil
             fileChannel.close()
         end
     end
+    java_overload_classes(:getLock_j1_3) { [nil] }
 
     def getLock(*java_overload_args)
         return getLock_j1(*java_overload_args) if java_overload_args.length == 1
@@ -125,8 +129,23 @@ class FileLockUtil
     end
 
     def getLock_j1(*java_overload_args)
-        return getLock_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile))
-        return getLock_j1_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::AbFileOutputStream))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::AbFileOutputStream))
+        (java_n += 1; java_m = 3) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getLock_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [AbFile]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Io::AbFileOutputStream]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::AbFileOutputStream))
+                java_p = JavaOverloadPick.better(java_p, 3, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return getLock_j1_1(*java_overload_args) if java_m == 1
+        return getLock_j1_2(*java_overload_args) if java_m == 2
+        return getLock_j1_3(*java_overload_args) if java_m == 3
         return getLock_j1_3(*java_overload_args)
     end
 

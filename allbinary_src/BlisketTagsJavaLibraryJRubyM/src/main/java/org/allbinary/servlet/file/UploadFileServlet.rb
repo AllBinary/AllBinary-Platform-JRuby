@@ -61,7 +61,7 @@ class UploadFileServlet < HttpServlet
                 if ::Admin::Taghelpers::AuthenticationHelperUtil.getInstance().isAuthorized(authenticationHelper, filePath)
                     self.saveFile(filePath)
                     response.setContentType("text/plain")
-                    response.getOutputStream().write("OK!".bytes)
+                    response.getOutputStream().write("OK!".unpack("c*"))
                 else
                     isError = true
                     response.sendError(HttpServletResponse::SC_UNAUTHORIZED, "You are not Authorized")
@@ -84,7 +84,7 @@ class UploadFileServlet < HttpServlet
             end
         end
     end
-    java_overload :processRequest, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
+    java_overload :processRequest, 2, -> { [nil, nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     # throws Exception
@@ -121,21 +121,21 @@ class UploadFileServlet < HttpServlet
             end
         end
     end
-    java_overload :saveFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :saveFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws ServletException, IOException
     def doGet(request, response)
         self.processRequest(request, response)
     end
-    java_overload :doGet, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
+    java_overload :doGet, 2, -> { [nil, nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     # throws ServletException, IOException
     def doPost(request, response)
         self.processRequest(request, response)
     end
-    java_overload :doPost, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
+    java_overload :doPost, 2, -> { [nil, nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     def getServletInfo()

@@ -80,7 +80,7 @@ class Email
                 if !(stringValidationUtil.isEmpty(contentBase))
                     internetHeaders.addHeader("Content-Base", contentBase)
                 end
-                mimeBodyParts[1] = MimeBodyPart.new(internetHeaders, htmlAttachment.bytes)
+                mimeBodyParts[1] = MimeBodyPart.new(internetHeaders, htmlAttachment.unpack("c*"))
             end
             self.init(server, nil, [InternetAddress.new(from)], [InternetAddress.new(to)], nil, nil, subject, mimeBodyParts)
         rescue StandardError => e
@@ -135,6 +135,7 @@ class Email
         end
         @msg.setContent(mimeMultipart)
     end
+    java_overload_classes(:init_j8) { [nil, nil, nil, nil, nil, nil, nil, nil] }
 
     def init(*java_overload_args)
         return init_j7(*java_overload_args) if java_overload_args.length == 7
@@ -151,7 +152,7 @@ class Email
 
     def getDebugInfo()
         if @isDebug
-            return "More Logging Before This To Standard Out: " + (String.new(@bs.to_s)).java_text
+            return "More Logging Before This To Standard Out: " + (JavaSemanticsText.new_string(@bs.to_s)).java_text
         else
             return "Debugging Is Off"
         end

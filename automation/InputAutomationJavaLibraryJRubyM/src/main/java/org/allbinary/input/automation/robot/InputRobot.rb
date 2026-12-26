@@ -67,15 +67,17 @@ class InputRobot
     # throws Exception
     def mouseMoveToTarget_j3(rectangle, x, y)
         point = ::Org::Allbinary::Input::Automation::PointHelper.getCenterPoint(rectangle)
-        @robot.mouseMove(point.x + x, point.y + y)
+        @robot.mouseMove(point.x + (x).java_unbox, point.y + (y).java_unbox)
         message = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Moved Mouse To: x: ").appendint(((point.x).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(" y: ").appendint(((point.y).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(" in the middle of: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(rectangle)).to_s
         @logUtil.putF(message, self, "moveMouseToTarget")
     end
+    java_overload_classes(:mouseMoveToTarget_j3) { [nil, nil, nil] }
     
 
     def mouseMove_j1(point)
         self.mouseMove(point.x, point.y)
     end
+    java_overload_classes(:mouseMove_j1) { [nil] }
     
 
     def mouseMove_j2_1(x, y)
@@ -89,6 +91,7 @@ class InputRobot
     def mouseMoveToTarget_j1(rectangle)
         self.mouseMoveToTarget(rectangle, 0, 0)
     end
+    java_overload_classes(:mouseMoveToTarget_j1) { [nil] }
 
     def mouseMoveToTarget(*java_overload_args)
         return mouseMoveToTarget_j3(*java_overload_args) if java_overload_args.length == 3

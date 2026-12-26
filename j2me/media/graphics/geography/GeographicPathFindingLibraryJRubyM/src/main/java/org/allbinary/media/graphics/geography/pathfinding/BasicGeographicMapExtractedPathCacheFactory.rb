@@ -40,7 +40,7 @@ class BasicGeographicMapExtractedPathCacheFactory < ::Org::Allbinary::Logic::Uti
         end
         @maxPaths = maxPaths
     end
-    java_overload :init, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :init, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getPath()
@@ -57,7 +57,7 @@ class BasicGeographicMapExtractedPathCacheFactory < ::Org::Allbinary::Logic::Uti
         list.clear()
         @list.add(list)
     end
-    java_overload :release, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :release, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 
     def self.instance()
         BasicGeographicMapExtractedPathCacheFactory.java_static_fields unless @java_static_fields_started

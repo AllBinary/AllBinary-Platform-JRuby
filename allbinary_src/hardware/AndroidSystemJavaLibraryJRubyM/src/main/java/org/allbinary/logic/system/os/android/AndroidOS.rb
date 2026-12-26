@@ -107,7 +107,7 @@ class AndroidOS < ::Org::Allbinary::Logic::System::Os::GenericOperatingSystem
 
     def isOverScan()
         properties = AndroidSystemProperties.getInstance()
-        if (properties.getDevice().toLowerCase().index(@OUYA) || -1) >= 0
+        if properties.getDevice().toLowerCase().indexOf(@OUYA) >= 0
             return true
         end
         return false

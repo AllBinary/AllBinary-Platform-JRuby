@@ -80,7 +80,7 @@ class CustomMapGenerator < CustomMapGeneratorBase
         end
         return currentType
     end
-    java_overload :getCustomType, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :getCustomType, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getCustomMapArray()

@@ -35,14 +35,14 @@ class TransformInfoHttpStoreNoManipulation < TransformInfoHttpStore
         self.setObjectConfigFileName(value)
         self.setObjectConfigInterface(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigNoManipulationFactory.getInstance().getInstance(self, self.getObjectConfigFilePath()))
     end
-    java_overload :setObjectConfigFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setObjectConfigFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
     def setObjectConfig(value)
         raise StandardError.new("Should not set from config")
     end
-    java_overload :setObjectConfig, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setObjectConfig, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Rectangle"

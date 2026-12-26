@@ -50,14 +50,14 @@ class HighScoresPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @charHeight = font.getHeight()
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def onEvent(eventObject)
         colorChangeEvent = eventObject
         @basicColor = colorChangeEvent.getBasicColorP()
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def paint(graphics)
@@ -96,13 +96,13 @@ class HighScoresPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
             vectorIndex = ((((vectorIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setBasicColorP(basicColor)
         @basicColor = basicColor
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getBasicColorP()
@@ -114,7 +114,7 @@ class HighScoresPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
     def setHighScores(highScores)
         @highScores = highScores
     end
-    java_overload :setHighScores, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScores)) end
+    java_overload :setHighScores, 1, -> { [HighScores] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScores)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

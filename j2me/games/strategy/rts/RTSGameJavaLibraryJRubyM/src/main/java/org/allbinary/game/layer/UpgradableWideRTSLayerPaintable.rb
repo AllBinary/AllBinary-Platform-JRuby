@@ -39,19 +39,19 @@ class UpgradableWideRTSLayerPaintable < RTSLayerCompositePaintable
         UpgradableWideRTSLayerPaintable.superclass.java_super_method(:update, 1).bind(self).call(rtsLayer)
         self.setCost(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(self.getUpgradeCost()).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().SPACE).append(self.getDownGradeCost()).to_s)
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :update, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def paint(graphics)
         graphics.drawString(self.getCost(), @upgradableRTSLayerHudPaintable.textX, @upgradableRTSLayerHudPaintable.costY, 0)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setCost(cost)
         @cost = cost
     end
-    java_overload :setCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setCost, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getCost()

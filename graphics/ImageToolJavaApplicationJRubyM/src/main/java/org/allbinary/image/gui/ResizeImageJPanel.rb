@@ -87,8 +87,8 @@ class ResizeImageJPanel < JPanel
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
                     imageUtil = ::Org::Allbinary::Media::Image::ImageUtil.getInstance()
-                    percent = (@jComboBox1.getSelectedItem()).to_s
-                    percentAsFloat = Float(@floatPercentJTextField.getText())
+                    percent = (java_outer_self.jComboBox1.getSelectedItem()).to_s
+                    percentAsFloat = Float(java_outer_self.floatPercentJTextField.getText())
                     imageProcessorInput = java_outer_self.getImageProcessorInput()
                     files = imageProcessorInput.getFiles()
                     generatedBufferedImageArray = nil
@@ -97,8 +97,8 @@ class ResizeImageJPanel < JPanel
                     elsif percent.to_i != -1
                         generatedBufferedImageArray = imageUtil.createBufferedImageForResize(imageProcessorInput.getBufferedImageArray(), percent, true)
                     else
-                        width = (@jTextField1.getText()).to_s
-                        height = (@jTextField2.getText()).to_s
+                        width = (java_outer_self.jTextField1.getText()).to_s
+                        height = (java_outer_self.jTextField2.getText()).to_s
                         generatedBufferedImageArray = imageUtil.createBufferedImage3(imageProcessorInput.getBufferedImageArray(), width, height, true)
                     end
                     araster = generatedBufferedImageArray[0].getAlphaRaster()
@@ -139,8 +139,8 @@ class ResizeImageJPanel < JPanel
                     index = 0
                     while index < size
                         bufferedImage = bufferedImageArray[0]
-                        @jTextField1.setText((bufferedImage.getWidth()).to_s)
-                        @jTextField2.setText((bufferedImage.getHeight()).to_s)
+                        java_outer_self.jTextField1.setText((bufferedImage.getWidth()).to_s)
+                        java_outer_self.jTextField2.setText((bufferedImage.getHeight()).to_s)
                         index += 1
                     end
                     java_outer_self.getParent().repaint()
@@ -169,8 +169,8 @@ class ResizeImageJPanel < JPanel
                     index = 0
                     while index < size
                         bufferedImage = bufferedImageArray[0]
-                        @jTextField1.setText(((bufferedImage.getWidth()).java_div(16) * 16).to_s)
-                        @jTextField2.setText(((bufferedImage.getHeight()).java_div(16) * 16).to_s)
+                        java_outer_self.jTextField1.setText(((bufferedImage.getWidth()).java_div(16) * 16).to_s)
+                        java_outer_self.jTextField2.setText(((bufferedImage.getHeight()).java_div(16) * 16).to_s)
                         index += 1
                     end
                     java_outer_self.getParent().repaint()
@@ -199,8 +199,8 @@ class ResizeImageJPanel < JPanel
                     index = 0
                     while index < size
                         bufferedImage = bufferedImageArray[0]
-                        @jTextField1.setText(((((bufferedImage.getWidth()).java_div(16)) + 1) * 16).to_s)
-                        @jTextField2.setText(((((bufferedImage.getHeight()).java_div(16)) + 1) * 16).to_s)
+                        java_outer_self.jTextField1.setText(((((bufferedImage.getWidth()).java_div(16)) + 1) * 16).to_s)
+                        java_outer_self.jTextField2.setText(((((bufferedImage.getHeight()).java_div(16)) + 1) * 16).to_s)
                         index += 1
                     end
                     java_outer_self.getParent().repaint()
@@ -223,7 +223,7 @@ class ResizeImageJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
+    java_overload :setImageProcessorInput, 1, -> { [::Org::Allbinary::Media::Image::ImageProcessorInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
     
 
     def initComponents()
@@ -295,25 +295,25 @@ class ResizeImageJPanel < JPanel
     def aboveJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :aboveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :aboveJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def updateJButtonActionPerformed(evt)
         self.update()
     end
-    java_overload :updateJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :updateJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def adjustFor16AboveJButtonActionPerformed(evt)
         self.updateFor16Above()
     end
-    java_overload :adjustFor16AboveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :adjustFor16AboveJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def adjustFor16BelowJButtonActionPerformed(evt)
         self.updateFor16Below()
     end
-    java_overload :adjustFor16BelowJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :adjustFor16BelowJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::JavaRuntime; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end

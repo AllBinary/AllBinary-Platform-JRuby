@@ -54,31 +54,31 @@ class RectangleAdjustedAnimation < ::Org::Allbinary::Animation::Animation
         @basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         graphics.drawRect(((((x + @offsetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @offsetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @width, @height)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def setWidth(width)
         @width = width
     end
-    java_overload :setWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setWidth, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setHeight(height)
         @height = height
     end
-    java_overload :setHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setHeight, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setOffsetX(offsetX)
         @offsetX = offsetX
     end
-    java_overload :setOffsetX, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setOffsetX, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setOffsetY(offsetY)
         @offsetY = offsetY
     end
-    java_overload :setOffsetY, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setOffsetY, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getBasicColorP()
@@ -90,7 +90,7 @@ class RectangleAdjustedAnimation < ::Org::Allbinary::Animation::Animation
     def setBasicColorP(basicColor)
         RectangleAdjustedAnimation.superclass.java_super_method(:setBasicColorP, 1).bind(self).call(basicColor)
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

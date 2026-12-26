@@ -23,6 +23,7 @@ class RatioProcessor
     
 
     def setCustom(width, height, ratio)
+        ratio = ratio.to_f
     end
 end
 

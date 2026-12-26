@@ -15,6 +15,7 @@
 # package javax.microedition.lcdui
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Javax; module Microedition; module Lcdui

@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 
@@ -61,6 +62,7 @@ class ImageCopyUtil
 
     # throws Exception
     def createImageScale(originalImage, canvasScale, resize)
+        canvasScale = canvasScale.to_f
         newWidth = (((originalImage.getWidth() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         newHeight = (((originalImage.getHeight() * canvasScale)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         if resize

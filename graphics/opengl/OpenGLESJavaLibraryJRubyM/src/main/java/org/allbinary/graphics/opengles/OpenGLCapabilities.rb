@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -91,12 +92,12 @@ class OpenGLCapabilities
                 @glShaderVersionString = @stringUtil.EMPTY_STRING
             end
             begin
-                if @glShaderVersionString != nil && (@glShaderVersionString.index(".") || -1) >= 0
-                    startIndex = (@glShaderVersionString.rindex(" ") || -1)
+                if @glShaderVersionString != nil && @glShaderVersionString.indexOf(".") >= 0
+                    startIndex = @glShaderVersionString.lastIndexOf(" ")
                     if startIndex >= 0
                         @glShaderVersionString = @glShaderVersionString[((((startIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
                     end
-                    @shaderVersion = Integer(@glShaderVersionString.gsub(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING), 10)
+                    @shaderVersion = JavaSemanticsText.parse_int(@glShaderVersionString.gsub(::Org::Allbinary::StringPackage::CommonSeps.getInstance().PERIOD, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING), 10, 32)
                 end
             rescue StandardError => e
                 commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
@@ -105,12 +106,12 @@ class OpenGLCapabilities
             @glRenderer = gl.glGetString(::Javax::Microedition::Khronos::Opengles::GL10::GL_RENDERER)
             @glVendor = gl.glGetString(::Javax::Microedition::Khronos::Opengles::GL10::GL_VENDOR)
             @glExtensions = gl.glGetString(::Javax::Microedition::Khronos::Opengles::GL10::GL_EXTENSIONS)
-            if (@glExtensions.index(@GL_EXT_GPU_SHADER_100) || -1) >= 0
+            if @glExtensions.indexOf(@GL_EXT_GPU_SHADER_100) >= 0
                 @glExtensionGPUShader100 = true
             else
                 @glExtensionGPUShader100 = false
             end
-            if (@glExtensions.index(@GL_EXT_GPU_SHADER4) || -1) >= 0
+            if @glExtensions.indexOf(@GL_EXT_GPU_SHADER4) >= 0
                 @glExtensionGPUShader4 = true
             else
                 @glExtensionGPUShader4 = false
@@ -194,7 +195,7 @@ class OpenGLCapabilities
     
 
     def isExtension(gameFeature)
-        index = (@glExtensions.index(gameFeature.getName()) || -1)
+        index = @glExtensions.indexOf(gameFeature.getName())
         if index >= 0
             return true
         else

@@ -15,6 +15,7 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 

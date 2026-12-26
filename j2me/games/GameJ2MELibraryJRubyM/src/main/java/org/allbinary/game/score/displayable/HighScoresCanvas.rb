@@ -68,7 +68,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
         self.addCommand(::Org::Allbinary::Game::Commands::GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
+    java_overload :initCommands, 1, -> { [::Javax::Microedition::Lcdui::CommandListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def open()
@@ -95,7 +95,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
         HighScoresCanvas.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
         @hasPainted = true
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def executeUpdate()
@@ -128,7 +128,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.UPDATE, e)
         end
     end
-    java_overload :setHighScoresArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
+    java_overload :setHighScoresArray, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     # throws Exception
@@ -159,7 +159,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
         self.open()
         @repaintBehavior.onChangeRepaint(self)
     end
-    java_overload :updateCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
+    java_overload :updateCommand, 1, -> { [::Javax::Microedition::Lcdui::Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
     
 
     def getGameInfo()
@@ -172,7 +172,7 @@ class HighScoresCanvas < ::Org::Allbinary::Game::Displayable::Canvas::GameComman
         @paintable = paintable
         @repaintBehavior.onChangeRepaint(self)
     end
-    java_overload :setPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::Paintable)) end
+    java_overload :setPaintable, 1, -> { [::Org::Allbinary::Graphics::Paint::Paintable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Paint::Paintable)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

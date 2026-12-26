@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.dhtml.style.css.property
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Style; module Css; module Property

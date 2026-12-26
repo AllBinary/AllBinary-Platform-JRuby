@@ -40,7 +40,20 @@ class UserEmailEventsConfigurationView
     end
 
     def jnew_org_allbinary_logic_communication_smtp_configuration_user_event_UserEmailEventsConfigurationView_1(*java_overload_args)
-        return jnew_org_allbinary_logic_communication_smtp_configuration_user_event_UserEmailEventsConfigurationView_1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(UserEmailEventsConfigurationInterface))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_logic_communication_smtp_configuration_user_event_UserEmailEventsConfigurationView_1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::W3c::Dom::Node]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node))
+                java_p = JavaOverloadPick.better(java_p, 2, [UserEmailEventsConfigurationInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(UserEmailEventsConfigurationInterface))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_logic_communication_smtp_configuration_user_event_UserEmailEventsConfigurationView_1_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_logic_communication_smtp_configuration_user_event_UserEmailEventsConfigurationView_1_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_logic_communication_smtp_configuration_user_event_UserEmailEventsConfigurationView_1_2(*java_overload_args)
     end
     

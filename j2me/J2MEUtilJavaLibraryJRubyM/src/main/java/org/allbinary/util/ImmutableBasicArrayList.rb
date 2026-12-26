@@ -41,13 +41,13 @@ class ImmutableBasicArrayList < BasicArrayListS
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(@name, self)
         return true
     end
-    java_overload :add, 1 do |java_overload_args| true end
+    java_overload :add, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def addAt(index, element)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(@name, self)
     end
-    java_overload :addAt, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :addAt, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def toString()

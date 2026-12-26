@@ -120,7 +120,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
         end
         ::Org::Allbinary::Input::AllBinarySensorManager.getInstance().shutdown()
     end
-    java_overload :pauseAppBackground, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :pauseAppBackground, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def unPauseApp()
@@ -141,7 +141,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
             @logUtil.putF("<<<<<< Null", self, @UN_PAUSE_APP_BACKGROUND)
         end
     end
-    java_overload :unPauseAppBackground, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :unPauseAppBackground, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def destroyAppInRunnable(unconditional, isProgress)
@@ -155,7 +155,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
             progressCanvas.end_()
         end
     end
-    java_overload :destroyAppInRunnable, 2 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) && (java_overload_args[1] == true || java_overload_args[1] == false) end
+    java_overload :destroyAppInRunnable, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     def destroyApp(unconditional)
@@ -178,7 +178,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
         end
         @logUtil.putF(@commonStrings.END_, self, _METHOD_NAME)
     end
-    java_overload :destroyApp, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :destroyApp, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws MIDletStateChangeException
@@ -442,7 +442,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
         end
         end
     end
-    java_overload :commandAction, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Displayable)) end
+    java_overload :commandAction, 2, -> { [::Javax::Microedition::Lcdui::Command, ::Javax::Microedition::Lcdui::Displayable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Displayable)) end
     
 
     def updateFullScreen()
@@ -460,7 +460,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -543,7 +543,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
     def setGameCanvasRunnableInterface(gameCanvasRunnableInterface)
         @allbinaryGameCanvasRunnableInterface = gameCanvasRunnableInterface
     end
-    java_overload :setGameCanvasRunnableInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Displayable::Canvas::GameCanvasRunnableInterface)) end
+    java_overload :setGameCanvasRunnableInterface, 1, -> { [::Org::Allbinary::Game::Displayable::Canvas::GameCanvasRunnableInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Displayable::Canvas::GameCanvasRunnableInterface)) end
     
 
     def createGameLayerManager()
@@ -590,7 +590,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
     def setLoadGameForm(loadGameForm)
         @loadGameForm = loadGameForm
     end
-    java_overload :setLoadGameForm, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::LoadGameForm)) end
+    java_overload :setLoadGameForm, 1, -> { [::Org::Allbinary::Game::Configuration::LoadGameForm] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::LoadGameForm)) end
     
 
     def getLoadGameForm()
@@ -602,7 +602,7 @@ class GameMidlet < ::Org::Allbinary::Midlet::ProgressMidlet
     def setResized(resized)
         @resized = resized
     end
-    java_overload :setResized, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setResized, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isResized()

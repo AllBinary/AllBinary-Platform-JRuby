@@ -115,6 +115,7 @@ class SWTJOGLProcessor
     
 
     def setCustom(width, height, ratio)
+        ratio = ratio.to_f
     end
     java_overload :setCustom, 3
     

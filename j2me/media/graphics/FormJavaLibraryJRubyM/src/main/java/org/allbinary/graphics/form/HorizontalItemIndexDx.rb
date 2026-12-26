@@ -40,7 +40,7 @@ class HorizontalItemIndexDx < ItemIndexDx
     def getDx(index, item, dx, dy)
         return @scrollCurrentSelectionForm.getXHorizontalForm(index, item, dx, dy)
     end
-    java_overload :getDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :getDx, 4, -> { [nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item; autoload :ABCustomItem, "org/allbinary/graphics/form/item/ABCustomItem" unless const_defined?(:ABCustomItem, false); end; end; end; end; end

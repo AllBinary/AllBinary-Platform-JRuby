@@ -32,7 +32,7 @@ class CollidableAlwaysPickupNeverCollideBehavior < CollidableNeverCollideBehavio
     def getCollisionTypeWith(layerInterface)
         return CollisionTypeFactory.getInstance().PICKUP
     end
-    java_overload :getCollisionTypeWith, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
+    java_overload :getCollisionTypeWith, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 end
 
 module ::Org; module Allbinary; module Layer; autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false); end; end; end

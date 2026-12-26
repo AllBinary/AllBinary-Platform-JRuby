@@ -44,7 +44,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
             indexedAnimation.setFrame(frameIndex)
         end
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFrame()
@@ -74,7 +74,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :setSequence, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -101,7 +101,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
             index += 1
         end
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintThreedXYZ(graphics, x, y, z)
@@ -112,7 +112,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
             index += 1
         end
     end
-    java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :paintThreedXYZ, 4, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getAnimationInterfaceArray()
@@ -124,7 +124,7 @@ class SimultaneousCompoundIndexedAnimation < ::Org::Allbinary::Animation::Indexe
     def setAnimationInterfaceArray(animationInterfaceArray)
         @animationInterfaceArray = animationInterfaceArray
     end
-    java_overload :setAnimationInterfaceArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
+    java_overload :setAnimationInterfaceArray, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

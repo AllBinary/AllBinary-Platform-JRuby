@@ -89,7 +89,7 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
             index += 1
         end
     end
-    java_overload :visit, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Mapeditor::Core::TiledMap)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) end
+    java_overload :visit, 2, -> { [::Org::Mapeditor::Core::TiledMap, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Mapeditor::Core::TiledMap)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) end
     
 
     def visit2(mapArray, mapData, index, index2)
@@ -128,7 +128,7 @@ class PropsTileMapPlacementVisitor < TileMapPlacementVisitor
             index4 -= 1
         end
     end
-    java_overload :visit2, 4 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || (java_overload_args[0][0].nil? || java_overload_args[0][0].is_a?(::Array))))) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :visit2, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || (java_overload_args[0][0].nil? || java_overload_args[0][0].is_a?(::Array))))) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Game; module Rand; autoload :MyRandomFactory, "org/allbinary/game/rand/MyRandomFactory" unless const_defined?(:MyRandomFactory, false); end; end; end; end

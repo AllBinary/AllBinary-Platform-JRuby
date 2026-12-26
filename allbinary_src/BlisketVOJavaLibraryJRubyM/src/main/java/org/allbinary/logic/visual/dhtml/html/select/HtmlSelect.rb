@@ -60,7 +60,7 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def addOption(key)
         @options.add(key)
     end
-    java_overload :addOption, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :addOption, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def addOptions(fileName)
@@ -74,13 +74,13 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
             self.addOption("Error")
         end
     end
-    java_overload :addOptions, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :addOptions, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSelected(selected)
         @selected = selected
     end
-    java_overload :setSelected, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSelected, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def isMultiple()
@@ -92,7 +92,7 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def setMultiple(value)
         @isMultipleSelect = value
     end
-    java_overload :setMultiple, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setMultiple, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getOptions()
@@ -104,10 +104,10 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         while i < optionsSize
             value = optionsArray[i]
             if value != nil && value.compareTo(stringUtil.EMPTY_STRING) != 0
-                result += (@STARTOPTION).java_text
-                result += (@END).java_text
-                result += (value).java_text
-                result += (@ENDOPTION).java_text
+                result = (result).java_text + (@STARTOPTION).java_text
+                result = (result).java_text + (@END).java_text
+                result = (result).java_text + (value).java_text
+                result = (result).java_text + (@ENDOPTION).java_text
             end
             i += 1
         end
@@ -122,32 +122,32 @@ class HtmlSelect < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         attributeKeys = @otherAttributes.keySet().toArray()
         attributeSize = attributeKeys.length
         result = @before
-        result += (@STARTSELECT).java_text
-        result += (@NAME).java_text
-        result += (@name).java_text
-        result += ("\" ").java_text
-        result += (@SIZE).java_text
-        result += (@size).java_text
-        result += ("\" ").java_text
+        result = (result).java_text + (@STARTSELECT).java_text
+        result = (result).java_text + (@NAME).java_text
+        result = (result).java_text + (@name).java_text
+        result = (result).java_text + ("\" ").java_text
+        result = (result).java_text + (@SIZE).java_text
+        result = (result).java_text + (@size).java_text
+        result = (result).java_text + ("\" ").java_text
         i = 0
         while i < attributeSize
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && value.compareTo(stringUtil.EMPTY_STRING) != 0
-                result += (key).java_text
-                result += ("=\"").java_text
-                result += (value).java_text
-                result += ("\" ").java_text
+                result = (result).java_text + (key).java_text
+                result = (result).java_text + ("=\"").java_text
+                result = (result).java_text + (value).java_text
+                result = (result).java_text + ("\" ").java_text
             end
             i += 1
         end
         if self.isMultiple()
-            result += (" " + (@multiple).java_text + " ").java_text
+            result = (result).java_text + (" " + (@multiple).java_text + " ").java_text
         end
-        result += (@END).java_text
-        result += (self.getOptions()).java_text
-        result += (@ENDSELECT).java_text
-        result += (@after).java_text
+        result = (result).java_text + (@END).java_text
+        result = (result).java_text + (self.getOptions()).java_text
+        result = (result).java_text + (@ENDSELECT).java_text
+        result = (result).java_text + (@after).java_text
         return result
     end
     java_overload :toString, 0

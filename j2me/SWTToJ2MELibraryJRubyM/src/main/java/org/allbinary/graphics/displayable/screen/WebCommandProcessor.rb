@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.displayable.screen
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Desktop"
 # require "java/net/URI"

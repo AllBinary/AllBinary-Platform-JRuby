@@ -19,12 +19,12 @@ class NullCanvas < Canvas
 
     def setFullScreenMode(mode)
     end
-    java_overload :setFullScreenMode, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setFullScreenMode, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def sizeChanged(w, h)
     end
-    java_overload :sizeChanged, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :sizeChanged, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getCommandStack()
@@ -36,17 +36,17 @@ class NullCanvas < Canvas
     def isCommand(command)
         raise RuntimeError.new()
     end
-    java_overload :isCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Command)) end
+    java_overload :isCommand, 1, -> { [Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Command)) end
     
 
     def addCommand(command)
     end
-    java_overload :addCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Command)) end
+    java_overload :addCommand, 1, -> { [Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Command)) end
     
 
     def removeCommand(command)
     end
-    java_overload :removeCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Command)) end
+    java_overload :removeCommand, 1, -> { [Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Command)) end
     
 
     def removeAllCommands()
@@ -56,7 +56,7 @@ class NullCanvas < Canvas
 
     def setCommandListener(l)
     end
-    java_overload :setCommandListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CommandListener)) end
+    java_overload :setCommandListener, 1, -> { [CommandListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CommandListener)) end
     
 
     def getCustomCommandListener()
@@ -94,7 +94,7 @@ class NullCanvas < Canvas
 
     def paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Graphics)) end
+    java_overload :paint, 1, -> { [Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Graphics)) end
     
 
     def destroy()
@@ -105,22 +105,22 @@ class NullCanvas < Canvas
     def setPaused(isPaused)
         raise RuntimeError.new()
     end
-    java_overload :setPaused, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setPaused, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def pointerDragged(x, y)
     end
-    java_overload :pointerDragged, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :pointerDragged, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def pointerPressed(x, y)
     end
-    java_overload :pointerPressed, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :pointerPressed, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def pointerReleased(x, y)
     end
-    java_overload :pointerReleased, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :pointerReleased, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

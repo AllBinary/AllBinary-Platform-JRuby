@@ -49,7 +49,7 @@ class AppRendererShaderUpdaterFactory < ShaderUpdater
 
     def setShaderComposite(object3d)
     end
-    java_overload :setShaderComposite, 1 do |java_overload_args| true end
+    java_overload :setShaderComposite, 1, -> { [nil] } do |java_overload_args| true end
 
     def self.instanceC()
         AppRendererShaderUpdaterFactory.java_static_fields unless @java_static_fields_started

@@ -55,7 +55,7 @@ class IndexedAnimation < Animation
 
     def setFrame(index)
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFrame()
@@ -94,7 +94,7 @@ class IndexedAnimation < Animation
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :setSequence, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -108,7 +108,7 @@ class IndexedAnimation < Animation
         self.setDx(indexedAnimation.getDx())
         self.setDy(indexedAnimation.getDy())
     end
-    java_overload :setState, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(IndexedAnimation)) end
+    java_overload :setState, 1, -> { [IndexedAnimation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(IndexedAnimation)) end
     
 
     def getWidth()

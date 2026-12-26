@@ -23,7 +23,7 @@ class AndroidInfoFactory
     attr_accessor :version
 
     def jfields_org_allbinary_android_AndroidInfoFactory
-        @version = Integer(::Android::Os::Build::VERSION.SDK, 10)
+        @version = JavaSemanticsText.parse_int(::Android::Os::Build::VERSION.SDK, 10, 32)
     end
 
     def initialize

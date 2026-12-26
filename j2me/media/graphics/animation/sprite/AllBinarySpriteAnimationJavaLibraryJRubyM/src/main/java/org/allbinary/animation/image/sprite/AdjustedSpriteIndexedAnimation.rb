@@ -43,21 +43,21 @@ class AdjustedSpriteIndexedAnimation < SpriteIndexedAnimation
         @sprite.setPosition(((((x + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         AdjustedSpriteIndexedAnimation.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paintFrame, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :paintFrame, 4, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def paintXY(g, x, y)
         @sprite.setPosition(((((x + @dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         AdjustedSpriteIndexedAnimation.superclass.java_super_method(:paint, 1).bind(self).call(g)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paint(g)
         @sprite.setPosition(@dx, @dy)
         AdjustedSpriteIndexedAnimation.superclass.java_super_method(:paint, 1).bind(self).call(g)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

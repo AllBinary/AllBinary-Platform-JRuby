@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.robot
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 # require "java/awt/Color"
@@ -140,6 +141,7 @@ module InputRobotInterface
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:mouseMove_j1) { [nil] }
 
     def mouseMove(*java_overload_args)
         return mouseMove_j2(*java_overload_args) if java_overload_args.length == 2
@@ -153,6 +155,7 @@ module InputRobotInterface
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:mouseMoveToTarget_j1) { [nil] }
     
 
     # throws Exception
@@ -160,6 +163,7 @@ module InputRobotInterface
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:mouseMoveToTarget_j3) { [nil, nil, nil] }
 
     def mouseMoveToTarget(*java_overload_args)
         return mouseMoveToTarget_j1(*java_overload_args) if java_overload_args.length == 1

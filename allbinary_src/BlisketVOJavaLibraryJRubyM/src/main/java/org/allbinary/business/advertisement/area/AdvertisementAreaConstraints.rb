@@ -48,6 +48,7 @@ class AdvertisementAreaConstraints
     def getTwoDimensionContraints_j1(twoDimensionConstraintsInterface)
         @twoDimensionConstraintsInterface = twoDimensionConstraintsInterface
     end
+    java_overload_classes(:getTwoDimensionContraints_j1) { [::Org::Allbinary::Logic::ControlPackage::Contraints::Size::TwoDimensionalConstraintInterface] }
     
 
     def getDisplayInBrowserContraints()

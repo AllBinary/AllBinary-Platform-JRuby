@@ -99,7 +99,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         UnitLayer.superclass.java_super_method(:setAllBinaryGameLayerManager, 1).bind(self).call(allBinaryGameLayerManager)
         @initPathAnimation.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
     end
-    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
+    java_overload :setAllBinaryGameLayerManager, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -115,7 +115,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         UnitLayer.superclass.java_super_method(:updateWaypointBehavior, 1).bind(self).call(geographicMapInterface)
         self.initRangeHack()
     end
-    java_overload :updateWaypointBehavior, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
+    java_overload :updateWaypointBehavior, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     # throws Exception
@@ -128,7 +128,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         self.updateSensorGeographicMapCellPositionList()
         self.getUnitWaypointBehavior().setLastPathGeographicMapCellPosition(self.getUnitWaypointBehavior().getCurrentPathGeographicMapCellPosition())
     end
-    java_overload :construct, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) end
+    java_overload :construct, 1, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) end
     
 
     # throws Exception
@@ -212,7 +212,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             @rtsLayer2LogHelper = ::Org::Allbinary::Game::Layer::RTSLayer2LogHelper.getInstance()
         end
     end
-    java_overload :setSelected, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setSelected, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     # throws Exception
@@ -238,14 +238,14 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             self.teleportTo(geographicMapCellPosition)
         end
     end
-    java_overload :setClosestGeographicMapCellHistory, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :setClosestGeographicMapCellHistory, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
     def init(geographicMapCellHistory, geographicMapCellPositionBasicArrayList)
         geographicMapCellHistory.trackAll(geographicMapCellPositionBasicArrayList)
     end
-    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :init, 2, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellHistory)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def onMovement(trackingEvent)
@@ -259,7 +259,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             @logUtil.put(@commonStrings.EXCEPTION, self, "onMovement", e)
         end
     end
-    java_overload :onMovement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
+    java_overload :onMovement, 1, -> { [::Org::Allbinary::Game::Tracking::TrackingEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
     
 
     # throws Exception
@@ -269,7 +269,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             self.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface)
         end
     end
-    java_overload :onMovementFound, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
+    java_overload :onMovementFound, 1, -> { [::Org::Allbinary::Game::Tracking::TrackingEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
     
 
     def initRangeHack()
@@ -311,14 +311,14 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         @captionAnimationHelper.tick()
         self.getUnitWaypointBehavior().processTick(allBinaryLayerManager)
     end
-    java_overload :processBuiltTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processBuiltTick, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def teleportTo(geographicMapCellPosition)
         point = geographicMapCellPosition.getMidPoint()
         self.setPosition(point.getX() - self.getHalfWidth(), point.getY() - self.getHalfHeight(), @z)
     end
-    java_overload :teleportTo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :teleportTo, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -343,7 +343,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             self.reload()
         end
     end
-    java_overload :fire, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :fire, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     # throws Exception
@@ -409,13 +409,13 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         self.groundFriction()
         self.move()
     end
-    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processInput, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def accelerate(accelerate)
         self.getVehicleProperties().getVelocityProperties().addVelocityi(accelerate.getUnscaled(), ((@rotationAnimationInterfaceP.getAngleInfoP().getAngle()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }), 90)
     end
-    java_overload :accelerate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
+    java_overload :accelerate, 1, -> { [::Org::Allbinary::Logic::MathPackage::BasicDecimal] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
     
 
     # throws Exception
@@ -426,7 +426,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         salvoInterface = self.getPartInterfaceArray()[0]
         salvoInterface.process(layerManager, (((angle).to_i + 32768) % 65536 - 32768), (((90).to_i + 32768) % 65536 - 32768))
     end
-    java_overload :fireAll, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :fireAll, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def downgrade()
@@ -461,7 +461,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         @rtsLogHelper.trackTo(self, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
         self.trackToDXY(dx, dy)
     end
-    java_overload :trackTo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :trackTo, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -469,7 +469,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         angleOfTarget = 0
         self.trackToDXYTargetAngle(dx, dy, angleOfTarget)
     end
-    java_overload :trackToDXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :trackToDXY, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -539,7 +539,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             return false
         end
     end
-    java_overload :turnTo, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :turnTo, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def handleDeltalX(dx, dy)
@@ -554,7 +554,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         end
         @rtsLogHelper.handle(self, @movementAngle)
     end
-    java_overload :handleDeltalX, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :handleDeltalX, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def handleDeltalY(dx, dy)
@@ -569,7 +569,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         end
         @rtsLogHelper.handle(self, @movementAngle)
     end
-    java_overload :handleDeltalY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :handleDeltalY, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -590,7 +590,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             self.fireOrMove()
         end
     end
-    java_overload :trackToDXYTargetAngle, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :trackToDXYTargetAngle, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -678,7 +678,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             @resourceAnimation.paintXY(graphics, viewX, viewY)
         end
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -686,7 +686,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         buildingLayer = event.getRtsLayer()
         self.getUnitWaypointBehavior().moveAwayFromBuilding(buildingLayer)
     end
-    java_overload :onBuildingEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayerEvent)) end
+    java_overload :onBuildingEvent, 1, -> { [::Org::Allbinary::Game::Layer::RTSLayerEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayerEvent)) end
     
 
     def getVehicleProperties()
@@ -703,14 +703,14 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             self.getHealthInterface().damage(damage)
         end
     end
-    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :damage, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
     def getDamage(damageType)
         return 0
     end
-    java_overload :getDamage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getDamage, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -739,7 +739,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             end
         end
     end
-    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setDestroyed, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getLoad()
@@ -764,13 +764,13 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         end
         @resourceLoad = resource
     end
-    java_overload :setLoad, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setLoad, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def addLoad(resource)
         @resourceLoad = ((((@resourceLoad + resource) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :addLoad, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :addLoad, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -781,7 +781,7 @@ class UnitLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             self.setLoad(0)
         end
     end
-    java_overload :handleCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :handleCost, 1, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def createHudPaintable()

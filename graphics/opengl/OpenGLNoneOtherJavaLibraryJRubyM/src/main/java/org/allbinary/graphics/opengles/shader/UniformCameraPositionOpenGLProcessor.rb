@@ -31,7 +31,7 @@ class UniformCameraPositionOpenGLProcessor < OpenGLObject3dProcessor
 
     def process(gl, anyType)
     end
-    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
+    java_overload :process, 2, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL10, "javax/microedition/khronos/opengles/GL10" unless const_defined?(:GL10, false); end; end; end; end

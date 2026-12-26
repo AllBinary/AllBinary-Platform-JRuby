@@ -57,14 +57,14 @@ class OwnershipPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @beginWidth = (font.stringWidth(@COPYRIGHT) >> 1)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setBasicColorP(basicColor)
         @basicColor = basicColor
         @color = basicColor.to_i
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getBasicColorP()
@@ -80,7 +80,7 @@ class OwnershipPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         height = @displayInfo.getLastHeight()
         graphics.drawString(@COPYRIGHT, ((((halfWidth - @beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((height - @COPYRIGHT_Y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

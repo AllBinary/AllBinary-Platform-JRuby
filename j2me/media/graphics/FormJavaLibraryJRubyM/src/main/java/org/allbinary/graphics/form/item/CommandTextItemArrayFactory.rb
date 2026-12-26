@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.form.item
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item

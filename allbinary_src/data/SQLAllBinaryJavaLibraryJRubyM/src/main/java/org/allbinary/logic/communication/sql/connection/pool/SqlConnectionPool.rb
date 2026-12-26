@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.sql.connection.pool
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/sql/Connection"
 # require "java/sql/DriverManager"

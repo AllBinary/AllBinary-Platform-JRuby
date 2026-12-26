@@ -1,0 +1,6 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingNoneM/pom.xml own artifactId LoggingNone (mvn dependency:build-classpath)
+junit
+Log
+CommonJavaLibrary
+LogJ2MEJavaLibrary
+J2MEExceptionLibrary

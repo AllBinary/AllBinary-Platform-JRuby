@@ -29,7 +29,7 @@ module BoundsChangeEventListener
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onBoundsChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BoundsChangeEvent)) end
+    java_overload :onBoundsChangeEvent, 1, -> { [BoundsChangeEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BoundsChangeEvent)) end
 end
 
 autoload :BoundsChangeEvent, "org/allbinary/bounds/event/BoundsChangeEvent" unless const_defined?(:BoundsChangeEvent, false)

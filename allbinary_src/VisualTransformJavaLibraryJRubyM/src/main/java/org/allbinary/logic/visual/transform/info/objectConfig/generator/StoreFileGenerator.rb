@@ -89,7 +89,7 @@ class StoreFileGenerator < TransformInfoObjectConfigGenerator
             @file.createNewFile()
         end
         if @file.exists()
-            inputStream = ::JavaRuntime::Io::ByteArrayInputStream.new(input.bytes)
+            inputStream = ::JavaRuntime::Io::ByteArrayInputStream.new(input.unpack("c*"))
             ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().write(inputStream, @file)
         else
             raise StandardError.new("Could Not Create: " + (@fileAbPath.to_s).java_text)
@@ -99,7 +99,7 @@ class StoreFileGenerator < TransformInfoObjectConfigGenerator
         end
         return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :process, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::JavaRuntime; module Io; autoload :ByteArrayInputStream, "java/io/ByteArrayInputStream" unless const_defined?(:ByteArrayInputStream, false); end; end

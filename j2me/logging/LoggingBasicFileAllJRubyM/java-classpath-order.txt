@@ -1,0 +1,7 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingBasicFileAllM/pom.xml own artifactId LoggingBasicFileAll (mvn dependency:build-classpath)
+junit
+Log
+CommonJavaLibrary
+LogJ2SEJavaLibrary
+J2SEExceptionLibrary
+BasicFileLogging

@@ -15,6 +15,7 @@
 # package org.allbinary.animation
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
@@ -81,6 +82,7 @@ class VectorMirrorGenerator
         graphicsPipe.mirror(width)
         return graphicsPipe.getMatrix()
     end
+    java_overload_classes(:getInstance_j2_2) { [::Org::Allbinary::Util::BasicArrayList, nil] }
 
     def getInstance(*java_overload_args)
         return getInstance_j2(*java_overload_args) if java_overload_args.length == 2

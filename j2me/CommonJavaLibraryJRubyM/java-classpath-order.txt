@@ -1,0 +1,2 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/CommonJavaLibraryM/pom.xml own artifactId CommonJavaLibrary (mvn dependency:build-classpath)
+J2MEJsInteropCompatibilityJavaLibrary

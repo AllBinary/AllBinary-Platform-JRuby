@@ -40,7 +40,7 @@ class GameInitializedEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEven
         @level = level
         @resourceLoadingLevel = ::Org::Allbinary::Game::Resource::ResourceLoadingLevelFactory.getInstance().LEVEL
     end
-    java_overload :setLevel, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setLevel, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getLevel()
@@ -53,7 +53,7 @@ class GameInitializedEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEven
         @resourceLoadingLevel = resourceLoadingLevel
         @level = @resourceLoadingLevel.getLevel()
     end
-    java_overload :setResourceLoadingLevel, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Resource::ResourceLoadingLevel)) end
+    java_overload :setResourceLoadingLevel, 1, -> { [::Org::Allbinary::Game::Resource::ResourceLoadingLevel] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Resource::ResourceLoadingLevel)) end
     
 
     def getResourceLoadingLevel()

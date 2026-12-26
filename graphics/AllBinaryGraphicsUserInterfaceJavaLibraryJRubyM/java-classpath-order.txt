@@ -1,0 +1,9 @@
+# Java class path order of G:/mnt/bc/mydev/working/graphics/AllBinaryGraphicsUserInterfaceJavaLibraryM/pom.xml own artifactId AllBinaryGraphicsUserInterfaceJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+GUILogging
+swing-layout

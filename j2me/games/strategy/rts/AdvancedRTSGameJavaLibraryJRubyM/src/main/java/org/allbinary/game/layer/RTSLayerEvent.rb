@@ -54,7 +54,7 @@ class RTSLayerEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setRtsLayer(rtsLayer)
         @rtsLayer = rtsLayer
     end
-    java_overload :setRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :setRtsLayer, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end

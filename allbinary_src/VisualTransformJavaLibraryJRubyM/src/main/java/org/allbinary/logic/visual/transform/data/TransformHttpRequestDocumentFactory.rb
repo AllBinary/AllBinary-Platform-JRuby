@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.transform.data
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 

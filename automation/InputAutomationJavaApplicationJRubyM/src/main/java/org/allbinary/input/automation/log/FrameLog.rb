@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.log
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module Log
@@ -65,13 +66,13 @@ class FrameLog
         filePath = filePathStringBuffer.to_s
         fileOutputStream = ::JavaRuntime::Io::FileOutputStream.new(::JavaRuntime::Io::File.new(filePath))
         fileOutputStream.write(@@frameBytes)
-        fileOutputStream.write(getFrame().to_s.bytes)
+        fileOutputStream.write(getFrame().to_s.unpack("c*"))
         fileOutputStream.write("\n")
         fileOutputStream.write(@@info)
-        fileOutputStream.write(@infoStringBuffer.to_s.bytes)
+        fileOutputStream.write(@infoStringBuffer.to_s.unpack("c*"))
         fileOutputStream.write("\n")
         fileOutputStream.write(@@actions)
-        fileOutputStream.write(@actionsStringBuffer.to_s.bytes)
+        fileOutputStream.write(@actionsStringBuffer.to_s.unpack("c*"))
         fileOutputStream.close()
     end
     
@@ -114,9 +115,9 @@ class FrameLog
         return if @java_static_fields_started
         @java_static_fields_started = true
         begin
-            @@frameBytes = String.new("Frame: ").bytes
-            @@info = String.new("Info: \n").bytes
-            @@actions = String.new("Actions: \n").bytes
+            @@frameBytes = String.new("Frame: ").unpack("c*")
+            @@info = String.new("Info: \n").unpack("c*")
+            @@actions = String.new("Actions: \n").unpack("c*")
         rescue StandardError
             @java_static_fields_started = false
             raise

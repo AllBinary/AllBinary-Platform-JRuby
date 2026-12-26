@@ -59,6 +59,7 @@ class ColorAverage
     
 
     def setAvgRed(avgRed)
+        avgRed = avgRed.to_f
         @avgRed = avgRed
     end
     
@@ -69,6 +70,7 @@ class ColorAverage
     
 
     def setAvgGreen(avgGreen)
+        avgGreen = avgGreen.to_f
         @avgGreen = avgGreen
     end
     
@@ -79,6 +81,7 @@ class ColorAverage
     
 
     def setAvgBlue(avgBlue)
+        avgBlue = avgBlue.to_f
         @avgBlue = avgBlue
     end
 end

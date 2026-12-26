@@ -350,7 +350,7 @@ class AbFile
     
 
     def hashCode()
-        return @file.hash
+        return @file.hashCode()
     end
     java_overload :hashCode, 0
     alias_method :hash, :hashCode

@@ -48,13 +48,13 @@ class LapWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         stringBuffer.appendint(((lapInfo.getTotalLaps()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i }))
         @string = stringBuffer.to_s
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Hud::LapInfo)) end
+    java_overload :update, 1, -> { [::Org::Allbinary::Game::Layer::Hud::LapInfo] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Hud::LapInfo)) end
     
 
     def paint(graphics)
         LapWidget.superclass.java_super_method(:paintString, 2).bind(self).call(graphics, @string)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

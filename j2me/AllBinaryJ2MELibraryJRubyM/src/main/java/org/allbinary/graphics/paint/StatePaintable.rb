@@ -33,7 +33,7 @@ class StatePaintable < Paintable
 
     def setState(state)
     end
-    java_overload :setState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setState, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 end; end; end; end

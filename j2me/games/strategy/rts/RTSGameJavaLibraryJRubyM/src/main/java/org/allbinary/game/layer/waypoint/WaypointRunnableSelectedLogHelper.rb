@@ -44,13 +44,13 @@ class WaypointRunnableSelectedLogHelper < WaypointRunnableLogHelper
     def start(pathFindingLayerInterface)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(pathFindingLayerInterface.getName()).append(@commonStrings.START_RUNNABLE).to_s, self, @commonStrings.RUN)
     end
-    java_overload :start, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :start, 1, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def end_(pathFindingLayerInterface)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(pathFindingLayerInterface.getName()).append(@commonStrings.END_RUNNABLE).to_s, self, @commonStrings.RUN)
     end
-    java_overload :end_, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :end_, 1, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
 
     def self.instanceC()
         WaypointRunnableSelectedLogHelper.java_static_fields unless @java_static_fields_started

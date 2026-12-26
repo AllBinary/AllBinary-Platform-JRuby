@@ -15,6 +15,7 @@
 # package org.allbinary.data.tree.dom.document
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "javax/xml/transform/Transformer"

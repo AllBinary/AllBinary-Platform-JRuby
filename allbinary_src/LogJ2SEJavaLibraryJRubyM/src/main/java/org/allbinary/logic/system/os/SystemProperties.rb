@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.os
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 

@@ -71,7 +71,7 @@ class BasicTransformer < AbTransformer
             @streamUtil.close(inputStream)
         end
     end
-    java_overload :setEncryptedTemplateFileAsInputStream, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) end
+    java_overload :setEncryptedTemplateFileAsInputStream, 1, -> { [::Org::Allbinary::Logic::Io::FilePackage::AbFile] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile)) end
     
 
     # throws Exception

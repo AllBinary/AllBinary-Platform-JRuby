@@ -44,7 +44,7 @@ class BasicArrayListPool < AbstractArrayListPool
             return @cacheableInterfaceFactoryInterface.getInstance(key)
         end
     end
-    java_overload :remove, 1 do |java_overload_args| true end
+    java_overload :remove, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
@@ -56,7 +56,7 @@ class BasicArrayListPool < AbstractArrayListPool
         end
         usedList.clear()
     end
-    java_overload :addAll, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :addAll, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -70,7 +70,7 @@ class BasicArrayListPool < AbstractArrayListPool
             end
         end
     end
-    java_overload :releaseUsedBackToPool, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :releaseUsedBackToPool, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

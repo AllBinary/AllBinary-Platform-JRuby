@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.draw
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Draw
@@ -45,7 +46,9 @@ class DrawVerticalStringUtil
         font = graphics.getFont()
         @charHeight = font.getHeight()
         @offsetY = 0
-        if ::Org::Allbinary::J2MEUtil.isHTML()
+        isExact = !(::Org::Allbinary::Animation::Text::TextAnimation.isFontTextureOffset())
+        if isExact
+        elsif ::Org::Allbinary::J2MEUtil.isHTML()
             @charHeight = ((((@charHeight + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         elsif openGLFeatureUtil.isAnyThreed()
             @charHeight = ((((@charHeight + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -60,7 +63,9 @@ class DrawVerticalStringUtil
         index = ((((size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while index >= 0
             aChar = string[index]
-            if openGLFeatureUtil.isAnyThreed()
+            if isExact
+                offsetXArray[index] = -font.charWidth(aChar) >> 1
+            elsif openGLFeatureUtil.isAnyThreed()
                 offsetXArray[index] = (font.charWidth(aChar)).java_div(2)
             end
             index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -163,6 +168,7 @@ module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microe
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end
 module ::Org; module Allbinary; autoload :AndroidUtil, "org/allbinary/AndroidUtil" unless const_defined?(:AndroidUtil, false); end; end
 module ::Org; module Allbinary; autoload :J2MEUtil, "org/allbinary/J2MEUtil" unless const_defined?(:J2MEUtil, false); end; end
+module ::Org; module Allbinary; module Animation; module Text; autoload :TextAnimation, "org/allbinary/animation/text/TextAnimation" unless const_defined?(:TextAnimation, false); end; end; end; end
 module ::Org; module Allbinary; module Graphics; autoload :Anchor, "org/allbinary/graphics/Anchor" unless const_defined?(:Anchor, false); end; end; end
 module ::Org; module Allbinary; module Graphics; module Opengles; autoload :OpenGLFeatureUtil, "org/allbinary/graphics/opengles/OpenGLFeatureUtil" unless const_defined?(:OpenGLFeatureUtil, false); end; end; end; end
 module ::Org; module Allbinary; module Logic; autoload :NullUtil, "org/allbinary/logic/NullUtil" unless const_defined?(:NullUtil, false); end; end; end

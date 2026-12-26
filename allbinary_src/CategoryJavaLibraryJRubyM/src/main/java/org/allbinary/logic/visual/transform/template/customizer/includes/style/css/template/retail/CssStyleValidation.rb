@@ -40,7 +40,20 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
     end
 
     def jnew_org_allbinary_logic_visual_transform_template_customizer_includes_style_css_template_retail_CssStyleValidation_1(*java_overload_args)
-        return jnew_org_allbinary_logic_visual_transform_template_customizer_includes_style_css_template_retail_CssStyleValidation_1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_logic_visual_transform_template_customizer_includes_style_css_template_retail_CssStyleValidation_1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::W3c::Dom::Document]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+                java_p = JavaOverloadPick.better(java_p, 2, [::JavaRuntime::Util::HashMap]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_logic_visual_transform_template_customizer_includes_style_css_template_retail_CssStyleValidation_1_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_logic_visual_transform_template_customizer_includes_style_css_template_retail_CssStyleValidation_1_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_logic_visual_transform_template_customizer_includes_style_css_template_retail_CssStyleValidation_1_2(*java_overload_args)
     end
     
@@ -118,7 +131,7 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toValidationInfoNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -135,7 +148,7 @@ class CssStyleValidation < ::Org::Allbinary::Logic::ControlPackage::Validate::Va
         end
         return node
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

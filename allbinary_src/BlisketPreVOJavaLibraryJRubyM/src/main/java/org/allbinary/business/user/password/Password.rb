@@ -15,6 +15,7 @@
 # package org.allbinary.business.user.password
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Password

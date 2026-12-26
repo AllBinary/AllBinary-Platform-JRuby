@@ -15,6 +15,7 @@
 # package org.allbinary.image.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image; module Opengles
@@ -28,21 +29,30 @@ class OpenGLESImageProcessor
     
 
     def translate(gl, translateX, translateY)
+        translateX = translateX.to_f
+        translateY = translateY.to_f
         gl.glTranslatef(translateX, translateY, 0)
     end
     
 
     def rotate(gl, angle)
+        angle = angle.to_f
         gl.glRotatef(-angle, 0, 0, 1)
     end
     
 
     def scale(gl, scaleX, scaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
         gl.glScalef(scaleX, scaleY, 1)
     end
     
 
     def colorMask(gl, red, green, blue, alpha)
+        red = red.to_f
+        green = green.to_f
+        blue = blue.to_f
+        alpha = alpha.to_f
     end
 
     def self.instance()

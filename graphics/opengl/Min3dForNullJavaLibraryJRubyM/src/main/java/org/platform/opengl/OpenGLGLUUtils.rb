@@ -3,6 +3,7 @@
 # package org.platform.opengl
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/nio/ByteBuffer"
 
@@ -24,11 +25,13 @@ class OpenGLGLUUtils
     def texImage2D_j8_1(gl, glVersion, target, level, generateMipMap, openGLESImage, border, flip)
         raise RuntimeError.new()
     end
+    java_overload_classes(:texImage2D_j8_1) { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil, nil, ::Org::Allbinary::Image::Opengles::OpenGLESImage, nil, nil] }
     
 
     def texImage2D_j8_2(gl, glVersion, target, level, generateMipMap, bitmap, border, flip)
         raise RuntimeError.new()
     end
+    java_overload_classes(:texImage2D_j8_2) { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil, nil, ::Org::Allbinary::Graphics::OpenGLBitmap, nil, nil] }
 
     def texImage2D(*java_overload_args)
         return texImage2D_j8(*java_overload_args) if java_overload_args.length == 8
@@ -36,7 +39,20 @@ class OpenGLGLUUtils
     end
 
     def texImage2D_j8(*java_overload_args)
-        return texImage2D_j8_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::Image::Opengles::OpenGLESImage)) && java_overload_args[6].is_a?(::Integer) && (java_overload_args[7] == true || java_overload_args[7] == false)
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::Image::Opengles::OpenGLESImage)) && java_overload_args[6].is_a?(::Integer) && (java_overload_args[7] == true || java_overload_args[7] == false)
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::Graphics::OpenGLBitmap)) && java_overload_args[6].is_a?(::Integer) && (java_overload_args[7] == true || java_overload_args[7] == false)
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :texImage2D_j8, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil, nil, ::Org::Allbinary::Image::Opengles::OpenGLESImage, nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::Image::Opengles::OpenGLESImage)) && java_overload_args[6].is_a?(::Integer) && (java_overload_args[7] == true || java_overload_args[7] == false)
+                java_p = JavaOverloadPick.better(java_p, 2, [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil, nil, ::Org::Allbinary::Graphics::OpenGLBitmap, nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::Graphics::OpenGLBitmap)) && java_overload_args[6].is_a?(::Integer) && (java_overload_args[7] == true || java_overload_args[7] == false)
+                java_p[0]
+            end
+        end
+        return texImage2D_j8_1(*java_overload_args) if java_m == 1
+        return texImage2D_j8_2(*java_overload_args) if java_m == 2
         return texImage2D_j8_2(*java_overload_args)
     end
 

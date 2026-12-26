@@ -69,12 +69,13 @@ class StreetAddressesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSql
             end
         end
     end
-    java_overload :remove, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :remove, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def add_j1(address)
         self.add(address, ::Org::Allbinary::DataPackage::Tables::TableDataFactory.getInstance().INTEGER_MAX_VALUE_STRING)
     end
+    java_overload_classes(:add_j1) { [::Org::Allbinary::Business::User::Address::StreetAddress] }
     
 
     def add_j2(address, index)
@@ -90,7 +91,7 @@ class StreetAddressesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSql
             values.add(address.getCode())
             values.add(address.getCountry())
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             values.add(time)
             StreetAddressesEntity.superclass.java_super_method(:insert, 1).bind(self).call(values)
             self.setDefault(getLastId())
@@ -103,6 +104,7 @@ class StreetAddressesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSql
             end
         end
     end
+    java_overload_classes(:add_j2) { [::Org::Allbinary::Business::User::Address::StreetAddress, nil] }
 
     def add(*java_overload_args)
         return add_j1(*java_overload_args) if java_overload_args.length == 1
@@ -130,7 +132,7 @@ class StreetAddressesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSql
             end
         end
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
+    java_overload :update, 1, -> { [::Org::Allbinary::Business::User::Address::StreetAddress] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
     
 
     def getLastId()
@@ -245,7 +247,7 @@ class StreetAddressesEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSql
             end
         end
     end
-    java_overload :setDefault, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setDefault, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getUserName()

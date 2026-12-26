@@ -45,14 +45,14 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
         @unitsList.add(rtsLayer)
         @rtsLayerList.add(rtsLayer)
     end
-    java_overload :addUnit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :addUnit, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def addWaypoint(rtsLayer)
         @waypointsList.add(rtsLayer)
         @rtsLayerList.add(rtsLayer)
     end
-    java_overload :addWaypoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :addWaypoint, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def addBase(rtsLayer)
@@ -60,7 +60,7 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
         @buildingList.add(rtsLayer)
         @rtsLayerList.add(rtsLayer)
     end
-    java_overload :addBase, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :addBase, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def addGarrison(rtsLayer)
@@ -68,7 +68,7 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
         @buildingList.add(rtsLayer)
         @rtsLayerList.add(rtsLayer)
     end
-    java_overload :addGarrison, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :addGarrison, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def addHouse(rtsLayer)
@@ -76,7 +76,7 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
         @buildingList.add(rtsLayer)
         @rtsLayerList.add(rtsLayer)
     end
-    java_overload :addHouse, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :addHouse, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def addLab(rtsLayer)
@@ -84,7 +84,7 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
         @buildingList.add(rtsLayer)
         @rtsLayerList.add(rtsLayer)
     end
-    java_overload :addLab, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :addLab, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def addFactory(rtsLayer)
@@ -92,21 +92,21 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
         @buildingList.add(rtsLayer)
         @rtsLayerList.add(rtsLayer)
     end
-    java_overload :addFactory, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :addFactory, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def removeUnit(gameLayer)
         @unitsList.remove(gameLayer)
         @rtsLayerList.remove(gameLayer)
     end
-    java_overload :removeUnit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayer)) end
+    java_overload :removeUnit, 1, -> { [AllBinaryGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayer)) end
     
 
     def removeWaypoint(gameLayer)
         @waypointsList.remove(gameLayer)
         @rtsLayerList.remove(gameLayer)
     end
-    java_overload :removeWaypoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayer)) end
+    java_overload :removeWaypoint, 1, -> { [AllBinaryGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayer)) end
     
 
     def getUnitsList()
@@ -171,7 +171,7 @@ class AdvancedPlayerOwnedRTSLayers < PlayerOwnedRTSLayers
             @rtsLayerList.remove(layerInterface)
         end
     end
-    java_overload :removeBuilding, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayer)) end
+    java_overload :removeBuilding, 1, -> { [AllBinaryGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameLayer)) end
     
 
     def toString()

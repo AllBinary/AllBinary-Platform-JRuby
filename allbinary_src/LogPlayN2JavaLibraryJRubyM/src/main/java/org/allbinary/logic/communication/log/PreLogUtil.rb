@@ -16,6 +16,7 @@
 
 module ::JavaRuntime; module Lang; autoload :JavaNative, "java/lang/JavaNative"; end; end
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 

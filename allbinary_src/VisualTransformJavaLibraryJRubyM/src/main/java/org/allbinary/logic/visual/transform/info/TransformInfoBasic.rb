@@ -55,7 +55,7 @@ class TransformInfoBasic < ::Org::Allbinary::Business::Context::AbContext
 
     def override(hashMap)
     end
-    java_overload :override, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :override, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def getName()
@@ -84,7 +84,7 @@ class TransformInfoBasic < ::Org::Allbinary::Business::Context::AbContext
 
     def setObjectConfigInterface(transformInfoObjectConfigInterface)
     end
-    java_overload :setObjectConfigInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigInterface)) end
+    java_overload :setObjectConfigInterface, 1, -> { [::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigInterface)) end
     
 
     def getTemplateFilePath()
@@ -126,47 +126,47 @@ class TransformInfoBasic < ::Org::Allbinary::Business::Context::AbContext
 
     def setName(value)
     end
-    java_overload :setName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setStoreName(value)
     end
-    java_overload :setStoreName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setStoreName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setObjectFile(value)
     end
-    java_overload :setObjectFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setObjectFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setObject(anyType)
     end
-    java_overload :setObject, 1 do |java_overload_args| true end
+    java_overload :setObject, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def setObjectConfigFile(value)
     end
-    java_overload :setObjectConfigFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setObjectConfigFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTemplateFile(value)
     end
-    java_overload :setTemplateFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTemplateFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTemplate(value)
     end
-    java_overload :setTemplate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTemplate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDataFile(value)
     end
-    java_overload :setDataFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setDataFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setData(value)
     end
-    java_overload :setData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setData, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setChild()
@@ -188,7 +188,7 @@ class TransformInfoBasic < ::Org::Allbinary::Business::Context::AbContext
 
     def setImportUriPath(importUriPath)
     end
-    java_overload :setImportUriPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setImportUriPath, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception

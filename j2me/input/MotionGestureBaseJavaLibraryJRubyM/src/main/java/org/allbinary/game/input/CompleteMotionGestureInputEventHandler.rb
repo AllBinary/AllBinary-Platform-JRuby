@@ -45,7 +45,7 @@ class CompleteMotionGestureInputEventHandler < ::Org::Allbinary::Logic::Util::Ev
             @list.add(completeMotionGestureInputEventListener)
         end
     end
-    java_overload :addListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CompleteMotionGestureInputEventListener)) end
+    java_overload :addListener, 1, -> { [CompleteMotionGestureInputEventListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CompleteMotionGestureInputEventListener)) end
     
 
     def removeAllListeners()
@@ -59,7 +59,7 @@ class CompleteMotionGestureInputEventHandler < ::Org::Allbinary::Logic::Util::Ev
         @list.remove(eventListenerInterface)
         CompleteMotionGestureInputEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
     end
-    java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
+    java_overload :removeListener, 1, -> { [::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     # throws Exception
@@ -75,7 +75,7 @@ class CompleteMotionGestureInputEventHandler < ::Org::Allbinary::Logic::Util::Ev
         end
         CompleteMotionGestureInputEventHandler.superclass.java_super_method(:fireEvent, 1).bind(self).call(eventObject)
     end
-    java_overload :fireEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :fireEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -83,7 +83,7 @@ class CompleteMotionGestureInputEventHandler < ::Org::Allbinary::Logic::Util::Ev
         completeMotionGestureInputEventListenerInterface = eventListenerInterface
         completeMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent(eventObject)
     end
-    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
+    java_overload :process, 2, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject, ::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

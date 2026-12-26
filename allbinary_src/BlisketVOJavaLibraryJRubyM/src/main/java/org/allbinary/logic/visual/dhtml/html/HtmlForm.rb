@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.dhtml.html
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Dhtml; module Html
@@ -72,20 +73,20 @@ class HtmlForm
         inputArray = @inputs.toArray()
         inputSize = inputArray.length
         result = @FORMBEGIN
-        result += (@METHOD).java_text
-        result += (@method).java_text
-        result += ("\" ").java_text
-        result += (@ACTION).java_text
-        result += (@action).java_text
-        result += ("\" ").java_text
-        result += (@END).java_text
+        result = (result).java_text + (@METHOD).java_text
+        result = (result).java_text + (@method).java_text
+        result = (result).java_text + ("\" ").java_text
+        result = (result).java_text + (@ACTION).java_text
+        result = (result).java_text + (@action).java_text
+        result = (result).java_text + ("\" ").java_text
+        result = (result).java_text + (@END).java_text
         i = 0
         while i < inputSize
-            result += (inputArray[i].to_s).java_text
-            result += (" ").java_text
+            result = (result).java_text + (inputArray[i].to_s).java_text
+            result = (result).java_text + (" ").java_text
             i += 1
         end
-        result += (@FORMEND).java_text
+        result = (result).java_text + (@FORMEND).java_text
         return result
     end
     alias_method :to_s, :toString

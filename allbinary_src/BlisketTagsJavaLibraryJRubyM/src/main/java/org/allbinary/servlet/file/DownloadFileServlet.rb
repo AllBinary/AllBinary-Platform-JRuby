@@ -52,7 +52,7 @@ class DownloadFileServlet < HttpServlet
                 response.sendError(HttpServletResponse::SC_NOT_FOUND)
                 return
             end
-            beginIndex = (requestPath.index(@DOWNLOAD) || -1)
+            beginIndex = requestPath.indexOf(@DOWNLOAD)
             filePath = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
             if beginIndex >= 0
                 filePath = requestPath[((((beginIndex + @DOWNLOAD.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
@@ -100,21 +100,21 @@ class DownloadFileServlet < HttpServlet
             end
         end
     end
-    java_overload :processRequest, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
+    java_overload :processRequest, 2, -> { [nil, nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     # throws ServletException, IOException
     def doGet(request, response)
         self.processRequest(request, response)
     end
-    java_overload :doGet, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
+    java_overload :doGet, 2, -> { [nil, nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     # throws ServletException, IOException
     def doPost(request, response)
         self.processRequest(request, response)
     end
-    java_overload :doPost, 2 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
+    java_overload :doPost, 2, -> { [nil, nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) end
     
 
     def getServletInfo()

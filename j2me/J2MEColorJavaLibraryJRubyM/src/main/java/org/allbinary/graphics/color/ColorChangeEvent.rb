@@ -38,7 +38,7 @@ class ColorChangeEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObj
     def setBasicColorP(basicColor)
         @basicColor = basicColor
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicColor)) end
     
 
     def getBasicColorP()

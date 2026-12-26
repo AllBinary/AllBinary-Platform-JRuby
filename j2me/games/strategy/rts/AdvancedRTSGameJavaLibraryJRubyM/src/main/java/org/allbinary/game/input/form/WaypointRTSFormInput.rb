@@ -65,7 +65,7 @@ class WaypointRTSFormInput < RTSFormInput
         @newWaypointGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         @noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
+    java_overload :setAllBinaryGameLayerManager, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -91,7 +91,7 @@ class WaypointRTSFormInput < RTSFormInput
             end
         end
     end
-    java_overload :processAtPoint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::GPoint)) end
+    java_overload :processAtPoint, 4, -> { [::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer, ::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Graphics::GPoint] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::GPoint)) end
     
 
     # throws Exception
@@ -109,7 +109,7 @@ class WaypointRTSFormInput < RTSFormInput
         end
         self.attemptBuild(rtsPlayerLayerInterface, layerManager, @newUnconstructedRTSLayerInterfaceArray[itemIndex], itemIndex)
     end
-    java_overload :processCellPosition, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :processCellPosition, 3, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -121,7 +121,7 @@ class WaypointRTSFormInput < RTSFormInput
         @stickyAssociatedRtsLayer = associatedRtsLayer
         self.getHashtable().put(::Org::Allbinary::Layer::Layer::ID, associatedRtsLayer)
     end
-    java_overload :processStickyGameSpecific, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :processStickyGameSpecific, 5, -> { [::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer, ::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[4].is_a?(::Integer) end
     
 
     # throws Exception
@@ -192,7 +192,7 @@ class WaypointRTSFormInput < RTSFormInput
             return false
         end
     end
-    java_overload :attemptBuild, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :attemptBuild, 4, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Game::Layer::RTSLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -207,7 +207,7 @@ class WaypointRTSFormInput < RTSFormInput
         @WAYPOINT_EVENT.setRtsLayer(layerInterface)
         ::Org::Allbinary::Game::Layer::Waypoint::Event::WaypointEventHandlerFactory.getInstance(layerInterface.getGroupInterface()[0]).fireEvent(@WAYPOINT_EVENT)
     end
-    java_overload :addWayPoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Waypoint::WaypointLayer)) end
+    java_overload :addWayPoint, 1, -> { [::Org::Allbinary::Game::Layer::Waypoint::WaypointLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Waypoint::WaypointLayer)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringMaker, "org/allbinary/logic/string/StringMaker" unless const_defined?(:StringMaker, false); end; end; end; end

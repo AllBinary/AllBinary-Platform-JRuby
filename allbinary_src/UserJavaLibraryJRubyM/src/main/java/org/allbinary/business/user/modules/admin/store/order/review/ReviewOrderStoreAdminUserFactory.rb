@@ -39,6 +39,7 @@ class ReviewOrderStoreAdminUserFactory
     def getInstance_j1(hashMap)
         return ReviewOrderStoreAdminUser.new(hashMap)
     end
+    java_overload_classes(:getInstance_j1) { [::JavaRuntime::Util::HashMap] }
 
     def getInstance(*java_overload_args)
         return getInstance_j0(*java_overload_args) if java_overload_args.length == 0

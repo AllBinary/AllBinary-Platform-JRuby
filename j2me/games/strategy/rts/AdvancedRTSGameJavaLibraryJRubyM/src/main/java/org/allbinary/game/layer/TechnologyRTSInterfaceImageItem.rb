@@ -68,7 +68,7 @@ class TechnologyRTSInterfaceImageItem < ::Org::Allbinary::Graphics::Form::Item::
         @adjustedLevelX = ((((2 + (@LEVEL.length * (fontHeight - 1))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getRtsInterface()
@@ -94,7 +94,7 @@ class TechnologyRTSInterfaceImageItem < ::Org::Allbinary::Graphics::Form::Item::
         graphics.drawString(@LEVEL, xa, ((((y + @adjustedLevelY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
         graphics.drawChars(@levelString, 0, @levelLength, ((((x + @adjustedLevelX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @adjustedLevelY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

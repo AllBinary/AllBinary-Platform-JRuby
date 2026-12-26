@@ -116,6 +116,7 @@ class LinesGraphicItem
     
 
     def setRotate(theta)
+        theta = theta.to_f
         while theta > 2 * Math::PI
             theta -= 2 * Math::PI
         end
@@ -128,18 +129,21 @@ class LinesGraphicItem
     
 
     def addRotate(theta)
+        theta = theta.to_f
         self.setRotate(@theta + theta)
     end
     java_overload :addRotate, 1
     
 
     def setAngle(angle)
+        angle = angle.to_f
         self.setRotate(((angle) * Math::PI / 180))
     end
     java_overload :setAngle, 1
     
 
     def addAngle(angle)
+        angle = angle.to_f
         self.setRotate(@theta + ((angle) * Math::PI / 180))
     end
     java_overload :addAngle, 1
@@ -176,6 +180,7 @@ class LinesGraphicItem
         self.addPoint(point)
         end
     end
+    java_overload_classes(:addPoint_j1_1) { [::Org::W3c::Dom::NodeList] }
     
 
     def addPoint_j1_2(point)
@@ -186,6 +191,7 @@ class LinesGraphicItem
         @treeNode.add(@pointTreeNodeVector.get(((((@pointTreeNodeVector.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         end
     end
+    java_overload_classes(:addPoint_j1_2) { [::Org::Allbinary::Graphics::GPoint] }
 
     def addPoint(*java_overload_args)
         return addPoint_j1(*java_overload_args) if java_overload_args.length == 1
@@ -193,7 +199,20 @@ class LinesGraphicItem
     end
 
     def addPoint_j1(*java_overload_args)
-        return addPoint_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::NodeList))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::NodeList))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :addPoint_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::W3c::Dom::NodeList]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::NodeList))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Graphics::GPoint]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint))
+                java_p[0]
+            end
+        end
+        return addPoint_j1_1(*java_overload_args) if java_m == 1
+        return addPoint_j1_2(*java_overload_args) if java_m == 2
         return addPoint_j1_2(*java_overload_args)
     end
     

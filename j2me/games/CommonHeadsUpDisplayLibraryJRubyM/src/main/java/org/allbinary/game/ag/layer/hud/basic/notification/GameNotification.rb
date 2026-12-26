@@ -15,6 +15,7 @@
 # package org.allbinary.game.ag.layer.hud.basic.notification
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Ag; module Layer; module Hud; module Basic; module Notification

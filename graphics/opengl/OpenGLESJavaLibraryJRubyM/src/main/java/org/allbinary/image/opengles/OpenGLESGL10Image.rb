@@ -35,16 +35,20 @@ class OpenGLESGL10Image < OpenGLESImage
             super(*java_arguments)
             @glUtil = ::Org::Allbinary::Opengles::GLUtil.getInstance()
             @displayInfoSingleton = ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance()
-            @textureVertexFloatBuffer = @textureVertexFloatBuffer
+            @textureVertexFloatBuffer = java_outer_self.textureVertexFloatBuffer
             @regionTextureRectangleFloatArray = (Array.new(8, 0.0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :F) }
             @regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
             @regionRectangleFloatArray = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
             @regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer()
-            @openGLESImageProperties = @openGLESImageProperties
+            @openGLESImageProperties = java_outer_self.openGLESImageProperties
         end
         
 
         define_method(:drawRegion) do |gl, viewHeight, x_src, y_src, width, height, x, y, z|
+            x_src = x_src.to_f
+            y_src = y_src.to_f
+            width = width.to_f
+            height = height.to_f
             imageWidth = java_outer_self.getWidth()
             imageHeight = java_outer_self.getHeight()
             @regionRectangleFloatArray[7] = (viewHeight).to_f
@@ -65,11 +69,11 @@ class OpenGLESGL10Image < OpenGLESImage
             v_center = (@regionTextureRectangleFloatArray[5] + @regionTextureRectangleFloatArray[1]) / 2.0
             @glUtil.rotateUVs(@regionTextureRectangleFloatArray, (((((-@openGLESImageProperties.angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f, u_center, v_center)
             gl.glPushMatrix()
-            imageProcessor = @imageProcessor
-            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f)
+            imageProcessor = java_outer_self.imageProcessor
+            java_outer_self.openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f)
             imageProcessor.scale(gl, @openGLESImageProperties.scaleX, @openGLESImageProperties.scaleY)
             imageProcessor.colorMask(gl, @openGLESImageProperties.redf, @openGLESImageProperties.greenf, @openGLESImageProperties.bluef, @openGLESImageProperties.alphaf)
-            @openGLESImageTranslate.translate2(gl, java_outer_self)
+            java_outer_self.openGLESImageTranslate.translate2(gl, java_outer_self)
             @regionRectangleVertexFloatBuffer.put(@regionRectangleFloatArray)
             @glUtil.position(@regionRectangleVertexFloatBuffer, 0)
             gl.glVertexPointer(3, ::Javax::Microedition::Khronos::Opengles::GL10::GL_FLOAT, 0, @regionRectangleVertexFloatBuffer)
@@ -107,11 +111,11 @@ class OpenGLESGL10Image < OpenGLESImage
             @regionTextureRectangleFloatArray[6] = 1.0
             @regionTextureRectangleFloatArray[7] = 0.0
             gl.glPushMatrix()
-            @openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f)
-            imageProcessor = @imageProcessor
+            java_outer_self.openGLESImageTranslate.translate(gl, java_outer_self, (x).to_f, (((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).to_f)
+            imageProcessor = java_outer_self.imageProcessor
             imageProcessor.scale(gl, @openGLESImageProperties.scaleX, @openGLESImageProperties.scaleY)
             imageProcessor.colorMask(gl, @openGLESImageProperties.redf, @openGLESImageProperties.greenf, @openGLESImageProperties.bluef, @openGLESImageProperties.alphaf)
-            @openGLESImageTranslate.translate2(gl, java_outer_self)
+            java_outer_self.openGLESImageTranslate.translate2(gl, java_outer_self)
             @regionRectangleVertexFloatBuffer.put(@regionRectangleFloatArray)
             @glUtil.position(@regionRectangleVertexFloatBuffer, 0)
             gl.glVertexPointer(3, ::Javax::Microedition::Khronos::Opengles::GL10::GL_FLOAT, 0, @regionRectangleVertexFloatBuffer)
@@ -166,19 +170,23 @@ class OpenGLESGL10Image < OpenGLESImage
             ::Org::Allbinary::Graphics::Opengles::OpenGLLogUtil.getInstance().logError(gl10, self)
         end
     end
-    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
+    java_overload :set, 1, -> { [::Javax::Microedition::Khronos::Opengles::GL] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
     
 
     def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
+        x_src = x_src.to_f
+        y_src = y_src.to_f
+        width = width.to_f
+        height = height.to_f
         @openGLESImageDraw.drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
     end
-    java_overload :drawRegion, 9 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && java_overload_args[8].is_a?(::Integer) end
+    java_overload :drawRegion, 9, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && java_overload_args[8].is_a?(::Integer) end
     
 
     def draw(gl, x, y, z)
         @openGLESImageDraw.draw(gl, x, y, z)
     end
-    java_overload :draw, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :draw, 4, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end

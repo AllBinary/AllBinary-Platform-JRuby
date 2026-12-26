@@ -44,7 +44,7 @@ class CollidableRTSBehavior < ::Org::Allbinary::Game::Layer::Special::Collidable
         end
         return false
     end
-    java_overload :isCollision, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
+    java_overload :isCollision, 2, -> { [CollidableCompositeLayer, CollidableCompositeLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -58,13 +58,13 @@ class CollidableRTSBehavior < ::Org::Allbinary::Game::Layer::Special::Collidable
             self.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
         end
     end
-    java_overload :collide, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
+    java_overload :collide, 2, -> { [CollidableCompositeLayer, CollidableCompositeLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
     
 
     # throws Exception
     def collideNone(ownerLayer, collidableInterface)
     end
-    java_overload :collideNone, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
+    java_overload :collideNone, 2, -> { [CollidableCompositeLayer, CollidableCompositeLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Collision; autoload :CollisionType, "org/allbinary/game/collision/CollisionType" unless const_defined?(:CollisionType, false); end; end; end; end

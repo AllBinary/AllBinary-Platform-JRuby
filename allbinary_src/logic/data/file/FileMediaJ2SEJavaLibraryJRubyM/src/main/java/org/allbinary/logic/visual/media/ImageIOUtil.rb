@@ -3,6 +3,7 @@
 # package org.allbinary.logic.visual.media
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/awt/image/RenderedImage"

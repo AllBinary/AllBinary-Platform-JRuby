@@ -36,12 +36,12 @@ class NoScoreable < Scoreable
 
     def addPoints(points)
     end
-    java_overload :addPoints, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :addPoints, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def removePoints(points)
     end
-    java_overload :removePoints, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :removePoints, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

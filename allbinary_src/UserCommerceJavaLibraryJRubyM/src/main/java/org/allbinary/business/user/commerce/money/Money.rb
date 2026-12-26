@@ -15,6 +15,7 @@
 # package org.allbinary.business.user.commerce.money
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money
@@ -80,6 +81,7 @@ class Money
     def add_j1_1(moreMoney)
         self.add(moreMoney.to_s)
     end
+    java_overload_classes(:add_j1_1) { [Money] }
     
 
     def add_j1_2(usDollarStr)
@@ -140,16 +142,16 @@ class Money
 
     def convertUsdToUnits(usDollarStr)
         localUnit = 0
-        index = (usDollarStr.index(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP) || -1)
+        index = usDollarStr.indexOf(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().EXTENSION_SEP)
         stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
         dollarStr = stringUtil.EMPTY_STRING
         centsStr = stringUtil.EMPTY_STRING
         if index < 1
-            dollarStr = String.new(usDollarStr)
+            dollarStr = JavaSemanticsText.new_string(usDollarStr)
             centsStr = "00"
         else
-            dollarStr = String.new(usDollarStr[0...index])
-            centsStr = String.new(usDollarStr[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..])
+            dollarStr = JavaSemanticsText.new_string(usDollarStr[0...index])
+            centsStr = JavaSemanticsText.new_string(usDollarStr[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..])
         end
         localUnit = ((jw = (dollarStr.to_i * 100)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808).to_i
         localUnit = ((jw = (localUnit + centsStr.to_i)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
@@ -168,7 +170,7 @@ class Money
     
 
     def toString()
-        return String.new(convertUnitsTo(@DEFAULT_CURRENCY))
+        return JavaSemanticsText.new_string(convertUnitsTo(@DEFAULT_CURRENCY))
     end
     alias_method :to_s, :toString
 end

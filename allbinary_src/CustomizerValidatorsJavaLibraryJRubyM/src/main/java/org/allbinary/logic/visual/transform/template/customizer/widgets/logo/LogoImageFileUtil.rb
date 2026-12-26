@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Visual; module Transform; module Template; module Customizer; module Widgets; module Logo

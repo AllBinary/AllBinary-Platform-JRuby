@@ -45,7 +45,7 @@ class ImageComparisonResultsEvent < ::Org::Allbinary::Logic::Util::Event::AllBin
     def setImageComparisonResult(imageComparisonResult)
         @imageComparisonResult = imageComparisonResult
     end
-    java_overload :setImageComparisonResult, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageComparisonResult)) end
+    java_overload :setImageComparisonResult, 1, -> { [ImageComparisonResult] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageComparisonResult)) end
 end
 
 autoload :ImageComparisonResult, "org/allbinary/media/image/comparison/ImageComparisonResult" unless const_defined?(:ImageComparisonResult, false)

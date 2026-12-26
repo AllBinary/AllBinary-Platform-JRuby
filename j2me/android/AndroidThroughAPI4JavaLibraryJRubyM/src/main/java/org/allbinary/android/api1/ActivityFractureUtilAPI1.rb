@@ -32,13 +32,13 @@ class ActivityFractureUtilAPI1 < ::Org::Allbinary::Android::ActivityFractureUtil
     # throws Exception
     def process(activity)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :process, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def setFullScreen(activity)
         activity.getWindow().setFlags(::Android::View::WindowManager::LayoutParams.FLAG_FULLSCREEN, ::Android::View::WindowManager::LayoutParams.FLAG_FULLSCREEN)
     end
-    java_overload :setFullScreen, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :setFullScreen, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
 
     def self.instance()
         ActivityFractureUtilAPI1.java_static_fields unless @java_static_fields_started

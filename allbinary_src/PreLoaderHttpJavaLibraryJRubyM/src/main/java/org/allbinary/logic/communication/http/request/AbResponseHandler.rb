@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http.request
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/servlet/RequestDispatcher"
 # require "javax/servlet/ServletException"

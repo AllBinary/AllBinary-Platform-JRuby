@@ -35,7 +35,7 @@ class AbFileUpload < ::Org::Apache::Commons::Fileupload::FileUpload
     def getItemIterator(request)
         return AbFileUpload.superclass.java_super_method(:getItemIterator, 1).bind(self).call(::Org::Apache::Commons::Fileupload::Servlet::ServletRequestContext.new(request))
     end
-    java_overload :getItemIterator, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :getItemIterator, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Apache; module Commons; module Fileupload; autoload :FileItemFactory, "org/apache/commons/fileupload/FileItemFactory" unless const_defined?(:FileItemFactory, false); end; end; end; end

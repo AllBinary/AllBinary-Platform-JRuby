@@ -34,7 +34,7 @@ class ActivityFractureUtilAPI19 < ::Org::Allbinary::Android::Api5::ActivityFract
         visibility = ::Android::View::View::SYSTEM_UI_FLAG_IMMERSIVE_STICKY | ::Android::View::View::SYSTEM_UI_FLAG_HIDE_NAVIGATION | ::Android::View::View::SYSTEM_UI_FLAG_FULLSCREEN
         decorView.setSystemUiVisibility(visibility)
     end
-    java_overload :setFullScreen, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :setFullScreen, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
 
     def self.instance19()
         ActivityFractureUtilAPI19.java_static_fields unless @java_static_fields_started

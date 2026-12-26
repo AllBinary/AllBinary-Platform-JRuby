@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -44,12 +45,20 @@ class ImageScaleUtil
 
     # throws Exception
     def createImage2(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
     end
     
 
     # throws Exception
     def createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         if !(@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
             @logUtil.putF(@NO_COPY, self, @commonStrings.CONSTRUCTOR)
             return originalImage
@@ -65,12 +74,20 @@ class ImageScaleUtil
 
     # throws Exception
     def scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
         self.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
     end
     
 
     # throws Exception
     def scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, mutable)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
         width = originalImage.getWidth()
         height = originalImage.getHeight()
         scaledImage = @imageCopyUtil.createImageWH(originalImage, ((scaleX * (width).to_f)).java_d2i, ((scaleY * (height).to_f)).java_d2i, mutable)

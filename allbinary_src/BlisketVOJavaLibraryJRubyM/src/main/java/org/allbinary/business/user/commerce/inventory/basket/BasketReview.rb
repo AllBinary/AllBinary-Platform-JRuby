@@ -15,6 +15,7 @@
 # package org.allbinary.business.user.commerce.inventory.basket
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/util/Set"
 

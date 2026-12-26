@@ -43,7 +43,7 @@ class PathFindingInfoFactory < ::Org::Allbinary::Media::Graphics::Geography::Map
         self.init(geographicMapInterface, pathFindingInfo, graphArray)
         return pathFindingInfo
     end
-    java_overload :getInstancePathFindingInfo, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) end
+    java_overload :getInstancePathFindingInfo, 2, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || (java_overload_args[1][0].nil? || java_overload_args[1][0].is_a?(::Array))))) end
 
     def self.instance()
         PathFindingInfoFactory.java_static_fields unless @java_static_fields_started

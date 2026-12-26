@@ -46,7 +46,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
     def findLoadedClass1(name)
         return @@classes.get(name)
     end
-    java_overload :findLoadedClass1, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :findLoadedClass1, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws ClassNotFoundException
@@ -137,7 +137,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
         end
         return nil
     end
-    java_overload :loadClassBytesFromFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :loadClassBytesFromFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws ClassNotFoundException
@@ -191,7 +191,7 @@ class AbeClassLoader < ::JavaRuntime::Lang::ClassLoader
         end
         end
     end
-    java_overload :oldLoadClass, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1] == true || java_overload_args[1] == false) end
+    java_overload :oldLoadClass, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1] == true || java_overload_args[1] == false) end
 
     def self.classes()
         AbeClassLoader.java_static_fields unless @java_static_fields_started

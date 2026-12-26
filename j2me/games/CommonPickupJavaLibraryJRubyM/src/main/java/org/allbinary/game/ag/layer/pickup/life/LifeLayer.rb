@@ -33,13 +33,13 @@ class LifeLayer < ::Org::Allbinary::Layer::AllBinaryLayer
 
     def paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def visit(lifeInterface)
         lifeInterface.add((((1).to_i + 32768) % 65536 - 32768))
     end
-    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Ag::Life::Life)) end
+    java_overload :visit, 1, -> { [::Org::Allbinary::Game::Ag::Life::Life] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Ag::Life::Life)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

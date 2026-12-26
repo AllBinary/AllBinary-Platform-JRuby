@@ -44,13 +44,13 @@ class TouchButtonsListBuilder < BaseTouchInput
             index += 1
         end
     end
-    java_overload :addList, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :addList, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def add(baseTouchInput)
         @baseTouchInputList.add(baseTouchInput)
     end
-    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BaseTouchInput)) end
+    java_overload :add, 1, -> { [BaseTouchInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BaseTouchInput)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

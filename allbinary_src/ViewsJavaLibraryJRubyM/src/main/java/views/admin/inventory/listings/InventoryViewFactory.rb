@@ -15,6 +15,7 @@
 # package views.admin.inventory.listings
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Views; module Admin; module Inventory; module Listings

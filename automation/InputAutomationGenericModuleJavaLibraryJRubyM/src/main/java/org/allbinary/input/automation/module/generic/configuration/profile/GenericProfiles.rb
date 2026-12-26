@@ -47,7 +47,7 @@ class GenericProfiles
             idFile = ::JavaRuntime::Io::FileInputStream.new(fileName)
             length = idFile.read(bytes)
             data = bytes.pack("c*").force_encoding("UTF-8")
-            endIndex = (data.rindex(">") || -1)
+            endIndex = data.lastIndexOf(">")
             document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
             nodeList = document.getElementsByTagName(GenericProfilesData::NAME)
             @logUtil.putF("Number Of Profiles Specified: " + (nodeList.getLength()).java_text, self, "Contructor")

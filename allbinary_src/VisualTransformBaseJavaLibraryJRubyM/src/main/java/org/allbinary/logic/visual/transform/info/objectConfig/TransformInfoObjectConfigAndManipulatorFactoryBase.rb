@@ -38,18 +38,21 @@ class TransformInfoObjectConfigAndManipulatorFactoryBase
     def getInstance_j3_1(abeClientInformation, transformInfoInterface, objectConfigFileAbPath)
         raise RuntimeError.new()
     end
+    java_overload_classes(:getInstance_j3_1) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::Allbinary::Logic::Io::Path::AbPath] }
     
 
     # throws Exception
     def getInstance_j2(abeClientInformation, transformInfoInterface)
         raise RuntimeError.new()
     end
+    java_overload_classes(:getInstance_j2) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface] }
     
 
     # throws Exception
     def getInstance_j3_2(abeClientInformation, transformInfoInterface, document)
         raise RuntimeError.new()
     end
+    java_overload_classes(:getInstance_j3_2) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::W3c::Dom::Document] }
 
     def getInstance(*java_overload_args)
         return getInstance_j3(*java_overload_args) if java_overload_args.length == 3
@@ -58,7 +61,20 @@ class TransformInfoObjectConfigAndManipulatorFactoryBase
     end
 
     def getInstance_j3(*java_overload_args)
-        return getInstance_j3_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getInstance_j3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::Allbinary::Logic::Io::Path::AbPath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::W3c::Dom::Document]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document))
+                java_p[0]
+            end
+        end
+        return getInstance_j3_1(*java_overload_args) if java_m == 1
+        return getInstance_j3_2(*java_overload_args) if java_m == 2
         return getInstance_j3_2(*java_overload_args)
     end
 end

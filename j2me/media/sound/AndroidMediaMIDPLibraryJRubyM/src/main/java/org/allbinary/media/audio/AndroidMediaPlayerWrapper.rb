@@ -69,7 +69,7 @@ class AndroidMediaPlayerWrapper < BasicPlayer
             end
         end
     end
-    java_overload :setLoopCount, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setLoopCount, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def addPlayerListener(playerListener)
@@ -77,13 +77,13 @@ class AndroidMediaPlayerWrapper < BasicPlayer
         AndroidMediaPlayerWrapper.superclass.java_super_method(:addPlayerListener, 1).bind(self).call(playerListener)
         end
     end
-    java_overload :addPlayerListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Media::PlayerListener)) end
+    java_overload :addPlayerListener, 1, -> { [::Javax::Microedition::Media::PlayerListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Media::PlayerListener)) end
     
 
     def removePlayerListener(playerListener)
         AndroidMediaPlayerWrapper.superclass.java_super_method(:removePlayerListener, 1).bind(self).call(playerListener)
     end
-    java_overload :removePlayerListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Media::PlayerListener)) end
+    java_overload :removePlayerListener, 1, -> { [::Javax::Microedition::Media::PlayerListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Media::PlayerListener)) end
     
 
     def getState()
@@ -150,13 +150,13 @@ class AndroidMediaPlayerWrapper < BasicPlayer
             index += 1
         end
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :update, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setVolume(leftVolume, rightVolume)
         @mediaPlayer.setVolume(((leftVolume).to_f) / 100.0, ((rightVolume).to_f) / 100.0)
     end
-    java_overload :setVolume, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :setVolume, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getDuration()
@@ -168,7 +168,7 @@ class AndroidMediaPlayerWrapper < BasicPlayer
     def setMediaPlayer(mediaPlayer)
         @mediaPlayer = mediaPlayer
     end
-    java_overload :setMediaPlayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
+    java_overload :setMediaPlayer, 1, -> { [::Android::Media::MediaPlayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
     
 
     def getMediaPlayer()

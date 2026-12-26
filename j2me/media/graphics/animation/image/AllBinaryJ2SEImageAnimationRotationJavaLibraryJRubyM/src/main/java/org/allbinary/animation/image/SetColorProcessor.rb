@@ -32,7 +32,7 @@ class SetColorProcessor < ModifierBaseProcessor
     def updateColor(imageModifierUtil, originalImage, imageToShow, index, basicColor)
         imageModifierUtil.setColor(originalImage, imageToShow, index, basicColor)
     end
-    java_overload :updateColor, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageModifierUtil)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Javax::Microedition::Lcdui::Image)) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :updateColor, 5, -> { [::Org::Allbinary::Media::Image::ImageModifierUtil, ::Javax::Microedition::Lcdui::Image, ::Javax::Microedition::Lcdui::Image, nil, ::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageModifierUtil)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Javax::Microedition::Lcdui::Image)) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
 
     def self.instanceC()
         SetColorProcessor.java_static_fields unless @java_static_fields_started

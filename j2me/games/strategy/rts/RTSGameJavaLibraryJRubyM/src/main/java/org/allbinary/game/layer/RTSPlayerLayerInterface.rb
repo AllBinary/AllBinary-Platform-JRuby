@@ -53,7 +53,7 @@ module RTSPlayerLayerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Audio::Sound)) end
+    java_overload :add, 1, -> { [::Org::Allbinary::Media::Audio::Sound] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Audio::Sound)) end
     
 
     def getPlayerOwnedRTSLayers()

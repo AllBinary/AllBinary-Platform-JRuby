@@ -3,6 +3,7 @@
 # package org.allbinary.graphics.font
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Font
@@ -26,6 +27,7 @@ class FontDebugBase
     
 
     def debugMetrics(currentFont, convertedTextSize, displayMetrics, stringBuffer)
+        convertedTextSize = convertedTextSize.to_f
     end
     
 
@@ -34,6 +36,7 @@ class FontDebugBase
     
 
     def debugDimension(currentFont, convertedTextSize, longestDimensionTotalPixels, stringBuffer)
+        convertedTextSize = convertedTextSize.to_f
     end
 
     def self.instanceBase()

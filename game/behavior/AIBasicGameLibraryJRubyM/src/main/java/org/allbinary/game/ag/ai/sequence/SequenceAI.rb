@@ -39,7 +39,7 @@ class SequenceAI < ::Org::Allbinary::Game::Ag::Ai::ArrayAI
     def processAI(allBinaryLayerManager)
         self.getArtificialIntelligenceInterface()[@index].processAI(allBinaryLayerManager)
     end
-    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processAI, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def next_()
@@ -62,7 +62,7 @@ class SequenceAI < ::Org::Allbinary::Game::Ag::Ai::ArrayAI
     def setIndex(index)
         @index = index
     end
-    java_overload :setIndex, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setIndex, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getSelectedArtificialIntelligenceInterface()

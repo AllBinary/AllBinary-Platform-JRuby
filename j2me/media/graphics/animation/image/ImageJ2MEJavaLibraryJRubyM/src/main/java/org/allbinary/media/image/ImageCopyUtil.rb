@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -67,6 +68,7 @@ class ImageCopyUtil
 
     # throws Exception
     def createImageScale(originalImage, canvasScale, resize)
+        canvasScale = canvasScale.to_f
         if !(@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
             @logUtil.put(@NO_COPY, self, @commonStrings.CONSTRUCTOR, StandardError.new())
             return originalImage

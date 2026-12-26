@@ -46,11 +46,11 @@ class MeteredGameObject
         self.setMinX(minX)
         self.setMaxX(maxX)
         self.setY(y)
-        self.setSize(((((maxX - minX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.setSize((((((maxX).java_unbox - (minX).java_unbox) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         index = 0
         while index < bufferedImage.length
             nominator = GraphicsAnalysisUtil.getNominator(bufferedImage[index], self.getMinX(), self.getMaxX(), self.getY())
-            self.getRatios()[index] = nominator / (self.getSize()).to_f
+            (java_aN66301 = self.getRatios(); java_iN66301 = index; java_aN66301[java_iN66301] = nominator / (self.getSize()).to_f)
             index += 1
         end
         if self.getRatios()[bufferedImage.length - 1].to_f > 0.93

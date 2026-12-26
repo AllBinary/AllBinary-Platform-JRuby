@@ -47,7 +47,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
                 return ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
             end
         end
-        java_overload :visit, 1 do |java_overload_args| true end
+        java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
     end
 
     def jfields_org_allbinary_game_layer_unit_CollidableUnitBehavior
@@ -70,7 +70,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
             self.collideUnit(ownerLayer, rtsLayer)
         end
     end
-    java_overload :collideNone, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
+    java_overload :collideNone, 2, -> { [::Org::Allbinary::Game::Layer::CollidableCompositeLayer, ::Org::Allbinary::Game::Layer::CollidableCompositeLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -88,7 +88,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
         end
         raise StandardError.new("Error")
     end
-    java_overload :steer, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
+    java_overload :steer, 2, -> { [::Org::Allbinary::Game::Layer::CollidableCompositeLayer, ::Org::Allbinary::Game::Layer::CollidableCompositeLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -105,7 +105,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
             end
         end
     end
-    java_overload :chase, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
+    java_overload :chase, 2, -> { [::Org::Allbinary::Game::Layer::CollidableCompositeLayer, ::Org::Allbinary::Game::Layer::CollidableCompositeLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) end
     
 
     # throws Exception
@@ -157,7 +157,7 @@ class CollidableUnitBehavior < ::Org::Allbinary::Game::Layer::CollidableRTSBehav
             end
         end
     end
-    java_overload :collideUnit, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(UnitLayer)) end
+    java_overload :collideUnit, 2, -> { [::Org::Allbinary::Game::Layer::CollidableCompositeLayer, UnitLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(UnitLayer)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

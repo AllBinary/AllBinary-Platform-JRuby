@@ -59,7 +59,7 @@ class EditValidationView < DownloadableInventoryItemView
         if @itemInterface == nil
             return false
         end
-        downloadable = Integer(@itemInterface.getDownloads(), 10)
+        downloadable = JavaSemanticsText.parse_int(@itemInterface.getDownloads(), 10, 32)
         if downloadable != 0
             downloadItemsEntity = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::Downloads::DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance()
             vector = downloadItemsEntity.getForItem(@id, @downloadItemId)
@@ -84,7 +84,7 @@ class EditValidationView < DownloadableInventoryItemView
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toValidationInfoNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws MoneyException
@@ -96,7 +96,7 @@ class EditValidationView < DownloadableInventoryItemView
         if ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(@id) == nil
             stringBuffer.append("Item does not exist.<br />")
         end
-        downloadable = Integer(@itemInterface.getDownloads(), 10)
+        downloadable = JavaSemanticsText.parse_int(@itemInterface.getDownloads(), 10, 32)
         if downloadable != 0
             if @downloadableItem == nil
                 stringBuffer.append("DownloadableItem does not exist for item.<br />")

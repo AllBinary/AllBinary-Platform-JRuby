@@ -54,7 +54,7 @@ class KeyPressesAI < ::Org::Allbinary::Game::Ai::BasicAI
             end
         end
     end
-    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processAI, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
@@ -85,7 +85,7 @@ class KeyPressesAI < ::Org::Allbinary::Game::Ai::BasicAI
     def setOn(on)
         @on = on
     end
-    java_overload :setOn, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setOn, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isOn()

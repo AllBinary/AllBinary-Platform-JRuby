@@ -38,25 +38,25 @@ class PlayerTopViewCharacterBehavior < TopViewCharacterBehavior
     def terrainEvent(layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellPosition)
         ::Org::Allbinary::Game::Tracking::TrackingEventHandler.getInstance().fireEvent(::Org::Allbinary::Game::Tracking::TrackingEventCircularStaticPool.getInstance().getNextInstance(layer))
     end
-    java_overload :terrainEvent, 6 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Direction::Direction)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || (java_overload_args[4].is_a?(::Array) && (java_overload_args[4].empty? || !(java_overload_args[4][0].is_a?(::Numeric) || java_overload_args[4][0].is_a?(::String) || java_overload_args[4][0] == true || java_overload_args[4][0] == false)))) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :terrainEvent, 6, -> { [::Org::Allbinary::Layer::AllBinaryLayer, ::Org::Allbinary::Direction::Direction, nil, nil, nil, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Direction::Direction)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4].nil? || (java_overload_args[4].is_a?(::Array) && (java_overload_args[4].empty? || !(java_overload_args[4][0].is_a?(::Numeric) || java_overload_args[4][0].is_a?(::String) || java_overload_args[4][0] == true || java_overload_args[4][0] == false)))) && (java_overload_args[5].nil? || java_overload_args[5].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def terrainMove(layer, geographicMapInterfaceArray, x, y)
         basicGeographicMapUtil = ::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMapUtil.getInstance()
         basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y)
     end
-    java_overload :terrainMove, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || !(java_overload_args[1][0].is_a?(::Numeric) || java_overload_args[1][0].is_a?(::String) || java_overload_args[1][0] == true || java_overload_args[1][0] == false)))) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :terrainMove, 4, -> { [::Org::Allbinary::Layer::AllBinaryLayer, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].empty? || !(java_overload_args[1][0].is_a?(::Numeric) || java_overload_args[1][0].is_a?(::String) || java_overload_args[1][0] == true || java_overload_args[1][0] == false)))) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def moveIfOnScreen(layer, ax, ay)
     end
-    java_overload :moveIfOnScreen, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :moveIfOnScreen, 3, -> { [::Org::Allbinary::Layer::AllBinaryLayer, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def isTiledLayerMoveable(terrainTiledLayer, x, y)
         return (terrainTiledLayer.getXP() + ::Org::Allbinary::Graphics::Displayable::DisplayInfoSingleton.getInstance().getLastWidth() < terrainTiledLayer.getWidth() || x < 0) && (terrainTiledLayer.getXP() > 0 || x > 0)
     end
-    java_overload :isTiledLayerMoveable, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryTiledLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :isTiledLayerMoveable, 3, -> { [::Org::Allbinary::Game::Layer::AllBinaryTiledLayer, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryTiledLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Direction; autoload :Direction, "org/allbinary/direction/Direction" unless const_defined?(:Direction, false); end; end; end

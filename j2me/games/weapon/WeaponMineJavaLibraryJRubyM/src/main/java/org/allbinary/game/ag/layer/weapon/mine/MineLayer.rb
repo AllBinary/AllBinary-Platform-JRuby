@@ -40,20 +40,20 @@ class MineLayer < ::Org::Allbinary::Game::Layer::Weapon::SimpleWeaponLayer
         @viewPositionEventHandler.addListener(self)
         ::Org::Allbinary::Media::Audio::SecondaryPlayerQueueFactory.getInstance().add(::Org::Allbinary::Ag::Weapon::Media::Audio::DropWeaponSound.getInstance())
     end
-    java_overload :initXYZ, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :initXYZ, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def damage(damage, damageType)
         @totalDamage = self.getInitDamage() + 1
     end
-    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :damage, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getDamage(damageType)
         MineLayer.superclass.java_super_method(:getDamage, 1).bind(self).call(damageType)
         return self.getInitDamage()
     end
-    java_overload :getDamage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getDamage, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setDestroyed(destroyed)
@@ -62,7 +62,7 @@ class MineLayer < ::Org::Allbinary::Game::Layer::Weapon::SimpleWeaponLayer
             @viewPositionEventHandler.removeListener(self)
         end
     end
-    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setDestroyed, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
 
     def self.java_static_fields
         return if @java_static_fields_started

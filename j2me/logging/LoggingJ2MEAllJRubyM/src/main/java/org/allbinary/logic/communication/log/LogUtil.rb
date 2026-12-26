@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.log
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -52,7 +53,7 @@ class LogUtil
     def putF(specialMessage, anyType, functionName)
         className = ::Org::Allbinary::StringPackage::CommonStrings.getInstance().EMPTY
         if anyType.class.java_name != nil
-            className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(((::Org::Allbinary::TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF).to_s(16)).to_s)
+            className = JavaSemanticsText.new_string(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(((::Org::Allbinary::TsUtil.getInstance().hashCode(anyType)) & 0xFFFFFFFF).to_s(16)).to_s)
         end
         message = @logFormatUtil.getS(className, functionName, specialMessage)
         print((@LOG_SUCCESS).java_text)
@@ -72,7 +73,7 @@ class LogUtil
         if anyType.class.java_name != nil
             hashCodeValue = ::Org::Allbinary::TsUtil.getInstance().hashCode(anyType)
             hexString = ((hashCodeValue) & 0xFFFFFFFF).to_s(16)
-            className = String.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(hexString).to_s)
+            className = JavaSemanticsText.new_string(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(anyType.class.java_name).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON).append(hexString).to_s)
         end
         message = @logFormatUtil.get(className, functionName, specialMessage, exception)
         print((@LOG_SUCCESS).java_text)

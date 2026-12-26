@@ -87,7 +87,7 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
     def setIsOn(isOn)
         @isOn = isOn
     end
-    java_overload :setIsOn, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setIsOn, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def showDialog()
@@ -111,7 +111,7 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
         node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData::NAME, self.toHashMap()))
         return node
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -121,7 +121,7 @@ class AlwaysActionScriptCondition < BasicProfileActionScriptCondition
         end
         return false
     end
-    java_overload :shouldProcess, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :shouldProcess, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def log()

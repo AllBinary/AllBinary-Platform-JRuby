@@ -65,7 +65,7 @@ module PathFindingLayerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :handleCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :handleCost, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def getParentLayer()
@@ -87,7 +87,7 @@ module PathFindingLayerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTarget, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :setTarget, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

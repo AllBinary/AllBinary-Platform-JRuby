@@ -53,7 +53,7 @@ class CommonGameInitialization < BaseGameInitialization
         end
         CommonGameInitialization.superclass.java_super_method(:resourceInitialization, 1).bind(self).call(level)
     end
-    java_overload :init, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::CommandListener)) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :init, 3, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Javax::Microedition::Lcdui::CommandListener, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::CommandListener)) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception

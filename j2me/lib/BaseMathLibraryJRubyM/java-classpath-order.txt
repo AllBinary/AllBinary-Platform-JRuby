@@ -1,0 +1,9 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/lib/BaseMathLibraryM/pom.xml own artifactId BaseMathLibrary (mvn dependency:build-classpath)
+junit
+J2MEJsInteropCompatibilityJavaLibrary
+LoggingJ2MEException
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+TempBaseJavaLibrary

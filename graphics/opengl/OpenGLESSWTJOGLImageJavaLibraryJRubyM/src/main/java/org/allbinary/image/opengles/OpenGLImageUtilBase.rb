@@ -15,6 +15,7 @@
 # package org.allbinary.image.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/io/IOException"
 
@@ -26,11 +27,13 @@ class OpenGLImageUtilBase
     def paint_j3(alphaBitmap, originalBitmap, index)
         raise RuntimeError.new()
     end
+    java_overload_classes(:paint_j3) { [::Org::Allbinary::Graphics::OpenGLBitmap, ::Org::Allbinary::Graphics::OpenGLBitmap, nil] }
     
 
     def paint_j4(colorBitmap, originalBitmap, alpha, basicColor)
         raise RuntimeError.new()
     end
+    java_overload_classes(:paint_j4) { [::Org::Allbinary::Graphics::OpenGLBitmap, ::Org::Allbinary::Graphics::OpenGLBitmap, nil, ::Org::Allbinary::Graphics::Color::BasicColor] }
 
     def paint(*java_overload_args)
         return paint_j3(*java_overload_args) if java_overload_args.length == 3

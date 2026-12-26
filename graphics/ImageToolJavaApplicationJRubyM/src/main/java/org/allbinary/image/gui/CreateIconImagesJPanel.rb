@@ -91,7 +91,7 @@ class CreateIconImagesJPanel < JPanel
                         index = 0
                         while index < generatedBufferedImageArray.length
                             filePath = files[index].getAbsolutePath()
-                            endIndex = (filePath.rindex("\\") || -1)
+                            endIndex = filePath.lastIndexOf("\\")
                             path = filePath[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
                             stringMaker.delete(0, stringMaker.length())
                             stringMaker.append(path).append(_ANDROID).appendint(width).append(::Org::Allbinary::Graphics::Displayable::CanvasStrings.getInstance()._PNG)
@@ -125,7 +125,7 @@ class CreateIconImagesJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
+    java_overload :setImageProcessorInput, 1, -> { [::Org::Allbinary::Media::Image::ImageProcessorInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
     
 
     def initComponents()
@@ -151,7 +151,7 @@ class CreateIconImagesJPanel < JPanel
     def aboveJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :aboveJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :aboveJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::JavaRuntime; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end

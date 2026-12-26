@@ -36,7 +36,7 @@ class PointsLayerCircularStaticPool < ::Org::Allbinary::Layer::AllBinaryLayerCir
         scoreableInterface = sourceLayerInterface
         pointsLayer.visit(scoreableInterface)
     end
-    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
+    java_overload :visit, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Score; autoload :ScoreableInterface, "org/allbinary/game/score/ScoreableInterface" unless const_defined?(:ScoreableInterface, false); end; end; end; end

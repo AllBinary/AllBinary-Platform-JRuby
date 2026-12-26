@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http.file.upload.media
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/util/Set"
@@ -124,6 +125,7 @@ class UploadMediaSingleton
             return false
         end
     end
+    java_overload_classes(:isMedia_j3) { [nil, nil, ::JavaRuntime::Util::HashMap] }
 
     def isMedia(*java_overload_args)
         return isMedia_j2(*java_overload_args) if java_overload_args.length == 2

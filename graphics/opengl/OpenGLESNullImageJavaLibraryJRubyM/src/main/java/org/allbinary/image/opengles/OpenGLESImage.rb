@@ -49,23 +49,27 @@ class OpenGLESImage < ::Javax::Microedition::Lcdui::Image
     def set(gl)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
+    java_overload :set, 1, -> { [::Javax::Microedition::Khronos::Opengles::GL] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
     
 
     def initTexture(gl)
         return false
     end
-    java_overload :initTexture, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
+    java_overload :initTexture, 1, -> { [::Javax::Microedition::Khronos::Opengles::GL10] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
     
 
     def drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
+        x_src = x_src.to_f
+        y_src = y_src.to_f
+        width = width.to_f
+        height = height.to_f
     end
-    java_overload :drawRegion, 9 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && java_overload_args[8].is_a?(::Integer) end
+    java_overload :drawRegion, 9, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && java_overload_args[8].is_a?(::Integer) end
     
 
     def draw(gl, x, y, z)
     end
-    java_overload :draw, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :draw, 4, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getType()

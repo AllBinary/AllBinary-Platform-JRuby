@@ -60,7 +60,7 @@ class PressStartMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @line = (4 * ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)) + (font.getHeight() >> 1)
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paint(graphics)
@@ -76,13 +76,13 @@ class PressStartMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
             graphics.drawString(@startString, @displayInfo.getLastHalfWidth() - @beginWidth, @displayInfo.getLastHeight() - @line, @anchor)
         end
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setFlash(flash)
         @flash = flash
     end
-    java_overload :setFlash, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setFlash, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isFlash()

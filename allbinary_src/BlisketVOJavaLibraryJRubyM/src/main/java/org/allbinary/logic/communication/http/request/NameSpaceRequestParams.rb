@@ -42,7 +42,20 @@ class NameSpaceRequestParams < RequestParams
     end
 
     def jnew_org_allbinary_logic_communication_http_request_NameSpaceRequestParams_1(*java_overload_args)
-        return jnew_org_allbinary_logic_communication_http_request_NameSpaceRequestParams_1_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_logic_communication_http_request_NameSpaceRequestParams_1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_logic_communication_http_request_NameSpaceRequestParams_1_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_logic_communication_http_request_NameSpaceRequestParams_1_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_logic_communication_http_request_NameSpaceRequestParams_1_2(*java_overload_args)
     end
     
@@ -90,12 +103,12 @@ class NameSpaceRequestParams < RequestParams
         end
         return node
     end
-    java_overload :createPackageNode, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :createPackageNode, 3, -> { [::Org::W3c::Dom::Document, nil, ::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     # throws Exception
     def createPackageMultiNode(document, nameSpaceRequestParam, packageName, packagePropertiesHashMap)
-        beginIndex = (packageName.index("[") || -1)
+        beginIndex = packageName.indexOf("[")
         indexValue = packageName[((((beginIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...((((packageName.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         multiElementPackage = packageName[0...beginIndex]
         selectedValue = nameSpaceRequestParam.getValue()
@@ -111,7 +124,7 @@ class NameSpaceRequestParams < RequestParams
         nextNode.appendChild(indexNode)
         return nextNode
     end
-    java_overload :createPackageMultiNode, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(NameSpaceRequestParam)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :createPackageMultiNode, 4, -> { [::Org::W3c::Dom::Document, NameSpaceRequestParam, nil, ::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(NameSpaceRequestParam)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     # throws Exception
@@ -134,7 +147,7 @@ class NameSpaceRequestParams < RequestParams
             return rootNode
         end
     end
-    java_overload :getRootNode, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :getRootNode, 3, -> { [nil, ::JavaRuntime::Util::HashMap, ::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -172,7 +185,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return node
     end
-    java_overload :addNewProperties, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :addNewProperties, 3, -> { [::Org::W3c::Dom::Document, ::Org::W3c::Dom::Node, ::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     # throws Exception
@@ -195,7 +208,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return false
     end
-    java_overload :isElementValueTextNodeEqual, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) end
+    java_overload :isElementValueTextNodeEqual, 2, -> { [::JavaRuntime::Util::HashMap, ::Org::W3c::Dom::Node] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) end
     
 
     # throws Exception
@@ -214,7 +227,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return -1
     end
-    java_overload :isElementValueTextNodeUnique, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :isElementValueTextNodeUnique, 2, -> { [::JavaRuntime::Util::HashMap, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -266,7 +279,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return document
     end
-    java_overload :addChildren, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(NameSpaceRequestParam)) end
+    java_overload :addChildren, 3, -> { [::Org::W3c::Dom::Document, ::Org::W3c::Dom::Node, NameSpaceRequestParam] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(NameSpaceRequestParam)) end
     
 
     # throws Exception
@@ -289,7 +302,7 @@ class NameSpaceRequestParams < RequestParams
         end
         return document
     end
-    java_overload :addNameSpace, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :addNameSpace, 3, -> { [nil, nil, ::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -312,23 +325,23 @@ class NameSpaceRequestParams < RequestParams
             end
             if self.getMap().get(key).is_a?(String)
                 value = self.getMap().get(key)
-                if (key.index(NameSpaceRequestParamData::NAME) || -1) < 0
+                if key.indexOf(NameSpaceRequestParamData::NAME) < 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
                         @logUtil.putF("Not NameSpace key: " + (key).java_text + " Value: " + (value).java_text, self, "toHashMap()")
                     end
-                    hashMap.put(String.new(key), String.new(value))
+                    hashMap.put(JavaSemanticsText.new_string(key), JavaSemanticsText.new_string(value))
                 else
-                    document = self.addNameSpace(String.new(key), String.new(value), document)
+                    document = self.addNameSpace(JavaSemanticsText.new_string(key), JavaSemanticsText.new_string(value), document)
                 end
             elsif self.getMap().get(key).is_a?(Array)
                 values = self.getMap().get(key)
-                if (key.index(NameSpaceRequestParamData::NAME) || -1) < 0
+                if key.indexOf(NameSpaceRequestParamData::NAME) < 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().HTTPREQUEST)
                         @logUtil.putF("Not NameSpace key: " + (key).java_text + " Value: " + (values[0]).java_text, self, "toHashMap()")
                     end
-                    hashMap.put(String.new(key), String.new(values[0]))
+                    hashMap.put(JavaSemanticsText.new_string(key), JavaSemanticsText.new_string(values[0]))
                 else
-                    document = self.addNameSpace(String.new(key), String.new(values[0]), document)
+                    document = self.addNameSpace(JavaSemanticsText.new_string(key), JavaSemanticsText.new_string(values[0]), document)
                 end
             end
             i += 1

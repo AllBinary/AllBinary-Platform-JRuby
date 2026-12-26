@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.module
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/swing/DefaultListModel"
 # require "javax/swing/ListModel"

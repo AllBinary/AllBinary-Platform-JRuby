@@ -1,0 +1,23 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/UserCommerceJavaLibraryM/pom.xml own artifactId UserCommerceJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+BasePreloaderFileJavaLibrary
+allbinary_src_designpatterns_src
+BasePreloaderJ2MEJavaLibrary
+SQLAllBinaryJavaLibrary
+PreLoaderJavaLibrary
+TokenizerJavaLibrary
+BasicSecurityJavaLibrary
+SimpleCryptLibrary
+FileJavaLibrary
+BasicLogConfigTypeJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+DataJavaLibrary
+BaseDataJavaLibrary
+JavaUtilLibrary
+DataTableInterfaces

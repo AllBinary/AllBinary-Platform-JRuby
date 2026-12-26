@@ -15,6 +15,7 @@
 # package org.allbinary.business.installer
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/util/Map"
@@ -72,7 +73,20 @@ class Initializer
     end
 
     def jnew_org_allbinary_business_installer_Initializer_1(*java_overload_args)
-        return jnew_org_allbinary_business_installer_Initializer_1_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_business_installer_Initializer_1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [::JavaRuntime::Util::HashMap]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_business_installer_Initializer_1_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_business_installer_Initializer_1_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_business_installer_Initializer_1_2(*java_overload_args)
     end
     
@@ -88,7 +102,7 @@ class Initializer
         while index < size
             key = keyArray[index]
             values = map.get(key)
-            hashMap.put(String.new(key), String.new(values[0]))
+            hashMap.put(JavaSemanticsText.new_string(key), JavaSemanticsText.new_string(values[0]))
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("key: ")
             stringBuffer.append(key)

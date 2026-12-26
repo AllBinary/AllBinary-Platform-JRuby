@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.actions.script.condition.processors
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Automation; module Actions; module Script; module Condition; module Processors

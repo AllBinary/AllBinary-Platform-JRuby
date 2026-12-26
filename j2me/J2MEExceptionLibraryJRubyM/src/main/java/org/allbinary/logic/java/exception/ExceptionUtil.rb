@@ -15,6 +15,7 @@
 # package org.allbinary.logic.java.exception
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Java; module ExceptionPackage
@@ -44,7 +45,7 @@ class ExceptionUtil
             bs = ::JavaRuntime::Io::ByteArrayOutputStream.new()
             puts(e.full_message)
             output = bs.to_s
-            return String.new(output)
+            return JavaSemanticsText.new_string(output)
         end
         return @NONE
     end

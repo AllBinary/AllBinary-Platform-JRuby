@@ -53,7 +53,7 @@ class ArcedMultiBeamWeaponPart < BasicWeaponPart
             index += 1
         end
     end
-    java_overload :processScore, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Game::Combat::Weapon::WeaponProperties)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Game::Score::ScoreableInterface)) end
+    java_overload :processScore, 5, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, nil, nil, ::Org::Allbinary::Game::Combat::Weapon::WeaponProperties, ::Org::Allbinary::Game::Score::ScoreableInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Game::Combat::Weapon::WeaponProperties)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Game::Score::ScoreableInterface)) end
 end
 
 module ::Org; module Allbinary; module Animation; autoload :Animation, "org/allbinary/animation/Animation" unless const_defined?(:Animation, false); end; end; end

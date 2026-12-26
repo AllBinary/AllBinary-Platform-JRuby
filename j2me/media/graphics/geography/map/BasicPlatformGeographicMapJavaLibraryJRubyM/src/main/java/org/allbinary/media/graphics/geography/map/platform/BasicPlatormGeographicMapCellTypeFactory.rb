@@ -97,7 +97,7 @@ class BasicPlatormGeographicMapCellTypeFactory < ::Org::Allbinary::Media::Graphi
         end
         return false
     end
-    java_overload :isPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellType)) end
+    java_overload :isPath, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellType)) end
 end
 
 module ::JavaRuntime; module Util; autoload :Enumeration, "java/util/Enumeration" unless const_defined?(:Enumeration, false); end; end

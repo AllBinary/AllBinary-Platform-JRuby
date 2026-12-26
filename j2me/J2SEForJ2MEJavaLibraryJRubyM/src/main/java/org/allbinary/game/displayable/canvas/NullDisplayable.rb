@@ -32,7 +32,7 @@ class NullDisplayable < ::Javax::Microedition::Lcdui::Canvas
     def paint(graphics)
         @baseGameStatistics.nextRefresh()
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

@@ -48,7 +48,7 @@ class NumberOnOwnGroupSequenceAI < ::Org::Allbinary::Game::Ag::Ai::Sequence::Seq
         end
         NumberOnOwnGroupSequenceAI.superclass.java_super_method(:processAI, 1).bind(self).call(allBinaryLayerManager)
     end
-    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processAI, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
 end
 
 module ::Org; module Allbinary; module Ai; autoload :ArtificialIntelligenceInterface, "org/allbinary/ai/ArtificialIntelligenceInterface" unless const_defined?(:ArtificialIntelligenceInterface, false); end; end; end

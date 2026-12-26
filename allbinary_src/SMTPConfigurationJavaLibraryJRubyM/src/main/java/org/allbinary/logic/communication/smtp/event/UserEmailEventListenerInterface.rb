@@ -30,7 +30,7 @@ module UserEmailEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onEmailSendRequest, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(EmailEvent)) end
+    java_overload :onEmailSendRequest, 1, -> { [EmailEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(EmailEvent)) end
 end
 
 autoload :EmailEvent, "org/allbinary/logic/communication/smtp/event/EmailEvent" unless const_defined?(:EmailEvent, false)

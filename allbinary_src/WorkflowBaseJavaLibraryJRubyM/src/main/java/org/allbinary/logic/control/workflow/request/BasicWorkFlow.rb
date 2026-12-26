@@ -15,6 +15,7 @@
 # package org.allbinary.logic.control.workflow.request
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/util/Set"
@@ -92,7 +93,7 @@ class BasicWorkFlow
         values.add(@storeName)
         values.add(::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(@workFlowDoc))
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         values.add(time)
         values.add(time)
         return values
@@ -106,7 +107,7 @@ class BasicWorkFlow
         hashMap.put(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME, @storeName)
         hashMap.put(::Org::Allbinary::Logic::ControlPackage::Workflow::WorkFlowData.getInstance().DATA, ::Org::Allbinary::DataPackage::Tree::Dom::Document::XmlDocumentHelper.toString(@workFlowDoc))
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         hashMap.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().LASTMODIFIED, time)
         return hashMap
     end

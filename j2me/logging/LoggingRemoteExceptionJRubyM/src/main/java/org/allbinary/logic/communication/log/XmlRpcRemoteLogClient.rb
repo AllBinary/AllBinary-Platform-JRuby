@@ -41,7 +41,7 @@ class XmlRpcRemoteLogClient < ::Org::Allbinary::Logic::Communication::Xmlrpc::Xm
         begin
             param = ::Org::Allbinary::Util::BasicArrayListD.new()
             serverUrl = getClientInfo().getLicenseServer(self.getServer())
-            index = (serverUrl.rindex("/") || -1)
+            index = serverUrl.lastIndexOf("/")
             serverUrl = serverUrl[0...((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] + "logservssl.php"
             xmlRpcClient = ::Org::Apache::Xmlrpc::XmlRpcClient.new(serverUrl)
             self.setClient(xmlRpcClient)
@@ -64,7 +64,7 @@ class XmlRpcRemoteLogClient < ::Org::Allbinary::Logic::Communication::Xmlrpc::Xm
             return self.tryAnother(anyType)
         end
     end
-    java_overload :get, 1 do |java_overload_args| true end
+    java_overload :get, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

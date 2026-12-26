@@ -68,7 +68,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
             logUtil.put(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
         end
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getPoint(x, y)
@@ -77,7 +77,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
         @point.setY(y)
         return @point
     end
-    java_overload :getPoint, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :getPoint, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def add(string, seconds, basicColor, permanent)
@@ -92,7 +92,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
             @gameNotification.add(string, seconds, basicColor)
         end
     end
-    java_overload :add, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) && (java_overload_args[3].nil? || java_overload_args[3] == true || java_overload_args[3] == false) end
+    java_overload :add, 4, -> { [nil, nil, ::Org::Allbinary::Graphics::Color::BasicColor, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) && (java_overload_args[3].nil? || java_overload_args[3] == true || java_overload_args[3] == false) end
     
 
     # throws Exception
@@ -176,7 +176,7 @@ class PlayerGameNotificationHud < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic:
         @myFontProcessor.process(graphics)
         PlayerGameNotificationHud.superclass.java_super_method(:paintString, 2).bind(self).call(graphics, @string)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

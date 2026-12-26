@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.transform.generator
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -50,6 +51,7 @@ class TransformsGeneratorUtil
         end
         return result
     end
+    java_overload_classes(:generateComponentsFromObjectConfig_j3) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, nil] }
     
 
     # throws Exception
@@ -85,6 +87,7 @@ class TransformsGeneratorUtil
         stringBuffer.append("-->")
         return stringBuffer.to_s
     end
+    java_overload_classes(:generateComponentsFromObjectConfig_j4) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, nil] }
 
     def generateComponentsFromObjectConfig(*java_overload_args)
         return generateComponentsFromObjectConfig_j3(*java_overload_args) if java_overload_args.length == 3

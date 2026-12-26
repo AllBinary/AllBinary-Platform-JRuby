@@ -59,28 +59,28 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         groupInterfaceArray = groupInterfaceCompositeInterface.getGroupInterface()
         return self.getGroupSize(groupInterfaceArray[0])
     end
-    java_overload :getGroupSizeFromInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::GroupInterfaceCompositeInterface)) end
+    java_overload :getGroupSizeFromInterface, 1, -> { [::Org::Allbinary::Game::Identification::GroupInterfaceCompositeInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::GroupInterfaceCompositeInterface)) end
     
 
     def getGroupSize(groupInterface)
         id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         return self.getGroupSizeById(id)
     end
-    java_overload :getGroupSize, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
+    java_overload :getGroupSize, 1, -> { [::Org::Allbinary::Game::Identification::Group] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
     
 
     def getList(groupInterface)
         id = ((groupInterface.getGroupId()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         return self.getListById(id)
     end
-    java_overload :getList, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
+    java_overload :getList, 1, -> { [::Org::Allbinary::Game::Identification::Group] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
     
 
     def getListById(groupId)
         groupList = @list.objectArray[groupId]
         return groupList
     end
-    java_overload :getListById, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getListById, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getGroupSizeById(groupId)
@@ -88,7 +88,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         size = groupList.size()
         return size
     end
-    java_overload :getGroupSizeById, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getGroupSizeById, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def areAllOtherGroupsEmpty(groupInterface)
@@ -107,7 +107,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         end
         return true
     end
-    java_overload :areAllOtherGroupsEmpty, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
+    java_overload :areAllOtherGroupsEmpty, 1, -> { [::Org::Allbinary::Game::Identification::Group] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Identification::Group)) end
     
 
     def isIdInList(id, excludeGroupList)
@@ -132,7 +132,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         end
         return false
     end
-    java_overload :isIdInList, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :isIdInList, 2, -> { [nil, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def areAllOtherGroupsLessThan(excludeGroupList, maxSize)
@@ -149,7 +149,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
         end
         return true
     end
-    java_overload :areAllOtherGroupsLessThan, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :areAllOtherGroupsLessThan, 2, -> { [::Org::Allbinary::Util::BasicArrayList, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def init(total)
@@ -157,13 +157,13 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
             @list.add(::Org::Allbinary::Util::BasicArrayListD.new())
         end
     end
-    java_overload :init, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :init, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -187,7 +187,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
             index += 1
         end
     end
-    java_overload :onCreateLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
+    java_overload :onCreateLayerManagerEvent, 1, -> { [::Org::Allbinary::Layer::Event::LayerManagerEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
     
 
     # throws Exception
@@ -205,7 +205,7 @@ class GroupLayerManagerListener < ::Org::Allbinary::Layer::Event::LayerManagerEv
             index += 1
         end
     end
-    java_overload :onDeleteLayerManagerEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
+    java_overload :onDeleteLayerManagerEvent, 1, -> { [::Org::Allbinary::Layer::Event::LayerManagerEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::Event::LayerManagerEvent)) end
     
 
     def log()

@@ -38,7 +38,7 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory < ::Org::Allb
     def init(level)
         self.initImageCache(::Org::Allbinary::Image::ImageCacheFactory.getInstance(), level)
     end
-    java_overload :init, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :init, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -118,7 +118,7 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory < ::Org::Allb
         end
         TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.superclass.java_super_method(:init, 1).bind(self).call(level)
     end
-    java_overload :initImageCache, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Image::ImageCache)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :initImageCache, 2, -> { [::Org::Allbinary::Image::ImageCache, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Image::ImageCache)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def isLoadingLevel(level)
@@ -129,7 +129,7 @@ class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory < ::Org::Allb
             return TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.superclass.java_super_method(:isLoadingLevel, 1).bind(self).call(level)
         end
     end
-    java_overload :isLoadingLevel, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :isLoadingLevel, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isFeature()

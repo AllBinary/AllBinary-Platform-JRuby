@@ -54,7 +54,7 @@ class VectorToImageArrayRotationAnimationFactory < BaseImageAnimationFactory
             return AdjustedImageArrayRotationAnimation.createAnimation(@imageArray, ::Org::Allbinary::MathPackage::AngleInfo.getInstance((((@angleIncrement).to_i + 32768) % 65536 - 32768)), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE, @animationBehaviorFactory.getOrCreateInstance())
         end
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getInstance, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getAngleIncrement()
@@ -65,7 +65,7 @@ class VectorToImageArrayRotationAnimationFactory < BaseImageAnimationFactory
 
     def setInitialScale(scaleProperties)
     end
-    java_overload :setInitialScale, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::ScaleProperties)) end
+    java_overload :setInitialScale, 1, -> { [::Org::Allbinary::Media::ScaleProperties] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::ScaleProperties)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end

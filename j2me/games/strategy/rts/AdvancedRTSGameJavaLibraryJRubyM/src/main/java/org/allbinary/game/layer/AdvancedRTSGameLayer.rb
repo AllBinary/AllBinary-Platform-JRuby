@@ -60,7 +60,7 @@ class AdvancedRTSGameLayer < RTSLayer
         AdvancedRTSGameLayer.superclass.java_super_method(:updateWaypointBehavior, 1).bind(self).call(geographicMapInterface)
         self.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(@allBinaryGameLayerManagerP)
     end
-    java_overload :updateWaypointBehavior, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
+    java_overload :updateWaypointBehavior, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     def initVisibility(rtsPlayerLayerInterface)
@@ -71,7 +71,7 @@ class AdvancedRTSGameLayer < RTSLayer
             self.setVisible(false)
         end
     end
-    java_overload :initVisibility, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSPlayerLayerInterface)) end
+    java_overload :initVisibility, 1, -> { [RTSPlayerLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSPlayerLayerInterface)) end
     
 
     # throws Exception
@@ -80,7 +80,7 @@ class AdvancedRTSGameLayer < RTSLayer
         self.initVisibility(rtsPlayerLayerInterface)
         ::Org::Allbinary::Game::Layer::Building::Event::BuildingEventHandler.getInstance().addListenerInterface(self.getWaypointBehavior().getWaypoint())
     end
-    java_overload :construct, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSPlayerLayerInterface)) end
+    java_overload :construct, 1, -> { [RTSPlayerLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSPlayerLayerInterface)) end
     
 
     # throws Exception
@@ -93,7 +93,7 @@ class AdvancedRTSGameLayer < RTSLayer
             RTSLayerUtil.getInstance().destroyAndClear(self.getWaypointBehavior().getOwnedWaypointList())
         end
     end
-    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setDestroyed, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getParentLayer()
@@ -105,7 +105,7 @@ class AdvancedRTSGameLayer < RTSLayer
     def setParentLayer(parentLayer)
         @parentLayer = parentLayer
     end
-    java_overload :setParentLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
+    java_overload :setParentLayer, 1, -> { [PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingLayerInterface)) end
     
 
     def getWaypointBehavior()
@@ -117,7 +117,7 @@ class AdvancedRTSGameLayer < RTSLayer
     def setWaypointBehavior(unitWaypointHelper)
         @waypointBehaviorBase = unitWaypointHelper
     end
-    java_overload :setWaypointBehavior, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(WaypointBehaviorBase)) end
+    java_overload :setWaypointBehavior, 1, -> { [WaypointBehaviorBase] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(WaypointBehaviorBase)) end
     
 
     def getWaypointLogHelper()
@@ -231,7 +231,7 @@ class AdvancedRTSGameLayer < RTSLayer
         end
         return false
     end
-    java_overload :buildingChase, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :buildingChase, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayer, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -258,7 +258,7 @@ class AdvancedRTSGameLayer < RTSLayer
             end
         end
     end
-    java_overload :setSelected, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setSelected, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def onDestroyed(destroyedEvent)
@@ -273,7 +273,7 @@ class AdvancedRTSGameLayer < RTSLayer
             @logUtil.put(@commonStrings.EXCEPTION, self, "onDestroyed", e)
         end
     end
-    java_overload :onDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
+    java_overload :onDestroyed, 1, -> { [::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

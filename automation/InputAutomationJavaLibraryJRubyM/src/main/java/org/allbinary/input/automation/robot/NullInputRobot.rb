@@ -63,13 +63,13 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def keyPress(keycode)
         @logUtil.putF("KeyCode: " + (keycode).to_s, self, "keyPress")
     end
-    java_overload :keyPress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :keyPress, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def keyRelease(keycode)
         @logUtil.putF("KeyCode: " + (keycode).to_s, self, "keyRelease")
     end
-    java_overload :keyRelease, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :keyRelease, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def mouseMove_j2(x, y)
@@ -80,24 +80,24 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def mousePress(buttons)
         @logUtil.putF("Buttons: " + (buttons).to_s, self, "mousePress")
     end
-    java_overload :mousePress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :mousePress, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def mouseRelease(buttons)
         @logUtil.putF("Buttons: " + (buttons).to_s, self, "mouseRelease")
     end
-    java_overload :mouseRelease, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :mouseRelease, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def createScreenCapture(screenRect)
         return nil
     end
-    java_overload :createScreenCapture, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :createScreenCapture, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def delay(ms)
     end
-    java_overload :delay, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :delay, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def getAutoDelay()
@@ -109,7 +109,7 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def getPixelColor(x, y)
         return nil
     end
-    java_overload :getPixelColor, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
+    java_overload :getPixelColor, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def isAutoWaitForIdle()
@@ -120,17 +120,17 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
 
     def mouseWheel(wheelAmt)
     end
-    java_overload :mouseWheel, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :mouseWheel, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def setAutoDelay(ms)
     end
-    java_overload :setAutoDelay, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :setAutoDelay, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def setAutoWaitForIdle(isOn)
     end
-    java_overload :setAutoWaitForIdle, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setAutoWaitForIdle, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def toString()
@@ -148,6 +148,7 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def mouseMove_j1(point)
         NullInputRobot.superclass.java_super_method(:mouseMove, 1).bind(self).call(point)
     end
+    java_overload_classes(:mouseMove_j1) { [nil] }
 
     def mouseMove(*java_overload_args)
         return mouseMove_j2(*java_overload_args) if java_overload_args.length == 2
@@ -162,12 +163,14 @@ class NullInputRobot < ::Org::Allbinary::Input::Automation::AbstractInputRobot
     def mouseMoveToTarget_j1(rectangle)
         NullInputRobot.superclass.java_super_method(:mouseMoveToTarget, 1).bind(self).call(rectangle)
     end
+    java_overload_classes(:mouseMoveToTarget_j1) { [nil] }
     
 
     # throws Exception
     def mouseMoveToTarget_j3(rectangle, x, y)
         NullInputRobot.superclass.java_super_method(:mouseMoveToTarget, 3).bind(self).call(rectangle, x, y)
     end
+    java_overload_classes(:mouseMoveToTarget_j3) { [nil, nil, nil] }
 
     def mouseMoveToTarget(*java_overload_args)
         return mouseMoveToTarget_j1(*java_overload_args) if java_overload_args.length == 1

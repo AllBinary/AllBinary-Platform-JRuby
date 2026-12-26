@@ -67,7 +67,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def initCommands(cmdListener)
         @logUtil.putF(@commonStrings.NOT_IMPLEMENTED, self, "initCommands")
     end
-    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
+    java_overload :initCommands, 1, -> { [::Javax::Microedition::Lcdui::CommandListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def isMainCanvas()
@@ -83,7 +83,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def setThread(thread)
         @thread = thread
     end
-    java_overload :setThread, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::JavaThread)) end
+    java_overload :setThread, 1, -> { [::JavaRuntime::Lang::JavaThread] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::JavaThread)) end
     
 
     def setRunning(running)
@@ -96,7 +96,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         end
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(@IS_RUNNING).appendboolean(@running).to_s, self, @SET_RUNNING)
     end
-    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setRunning, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isRunning()
@@ -132,7 +132,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         @pauseWait = ((jw = (wait * 3)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("setWait - delay: ").appendint(@loopTimeHelper.delay).to_s, self, @commonStrings.CONSTRUCTOR)
     end
-    java_overload :setWait, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setWait, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getWait()
@@ -186,7 +186,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
         end
         end
     end
-    java_overload :waitOnNotify, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :waitOnNotify, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -206,7 +206,7 @@ class RunnableCanvas < ::Org::Allbinary::Graphics::Displayable::MyCanvas
     def processGameSleep(sleep)
         sleep((sleep) / 1000.0)
     end
-    java_overload :processGameSleep, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :processGameSleep, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception

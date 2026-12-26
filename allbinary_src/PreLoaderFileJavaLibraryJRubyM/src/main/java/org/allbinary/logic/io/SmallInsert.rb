@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io
@@ -54,7 +55,7 @@ class SmallInsert
 
     def after(text, after)
         begin
-            index = (@string.index(after) || -1)
+            index = @string.indexOf(after)
             if index < 0
                 puts("No such start: " + (after).java_text + " in: " + (@string).java_text)
                 return false

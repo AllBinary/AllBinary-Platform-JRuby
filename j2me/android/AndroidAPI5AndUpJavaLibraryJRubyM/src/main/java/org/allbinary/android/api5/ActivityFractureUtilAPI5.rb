@@ -51,31 +51,31 @@ class ActivityFractureUtilAPI5 < ::Org::Allbinary::Android::Api1::ActivityFractu
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
         ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(touchScreenFactory.to_s, self, commonStrings.PROCESS)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :process, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isTouch(activity)
         return self.isFeature(activity, @FEATURE_TOUCHSCREEN)
     end
-    java_overload :isTouch, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :isTouch, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isMultiTouch(activity)
         return self.isFeature(activity, @FEATURE_TOUCHSCREEN_MULTITOUCH)
     end
-    java_overload :isMultiTouch, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :isMultiTouch, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isMultiTouchDistinct(activity)
         return self.isFeature(activity, @FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT)
     end
-    java_overload :isMultiTouchDistinct, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
+    java_overload :isMultiTouchDistinct, 1, -> { [::Android::App::Activity] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) end
     
 
     def isFeature(activity, property)
         return activity.getPackageManager().hasSystemFeature(property)
     end
-    java_overload :isFeature, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :isFeature, 2, -> { [::Android::App::Activity, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::App::Activity)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
 
     def self.instance5()
         ActivityFractureUtilAPI5.java_static_fields unless @java_static_fields_started

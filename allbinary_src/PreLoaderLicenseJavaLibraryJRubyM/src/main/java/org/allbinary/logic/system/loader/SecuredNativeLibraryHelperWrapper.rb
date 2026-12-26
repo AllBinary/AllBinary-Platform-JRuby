@@ -41,7 +41,7 @@ class SecuredNativeLibraryHelperWrapper < NativeLibraryHelperWrapper
     def unlock(abeClientInformation)
         return @securedNativeLibraryInterface.unlock(::Org::Allbinary::Logic::System::Security::AbKeys.getInstance().getKey(abeClientInformation, @securedNativeLibraryInterface.getName()))
     end
-    java_overload :unlock, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
+    java_overload :unlock, 1, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
 end
 
 module ::Org; module Allbinary; module Logic; module System; module Security; autoload :AbKeys, "org/allbinary/logic/system/security/AbKeys" unless const_defined?(:AbKeys, false); end; end; end; end; end

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.java.help
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Dimension"
@@ -70,6 +71,7 @@ class JavaHelpUtil
             return nil
         end
     end
+    java_overload_classes(:getHelpSet_j1_2) { [nil] }
 
     def getHelpSet(*java_overload_args)
         return getHelpSet_j1(*java_overload_args) if java_overload_args.length == 1

@@ -126,6 +126,7 @@ class MotionRectanglesImageInputOutput
             imagePersistanceUtil.saveWithImageIO(filePathStringBuffer3.to_s, bufferedImageCacheables[2].getBufferedImage())
         end
     end
+    java_overload_classes(:save_j2) { [MotionRectangles, nil] }
 
     def save(*java_overload_args)
         return save_j1(*java_overload_args) if java_overload_args.length == 1

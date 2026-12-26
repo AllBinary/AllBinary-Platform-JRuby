@@ -75,7 +75,7 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
     def addHighScore(newHighScore)
         RemoteHighScoresSubmissionProcessorFactory.getInstance().process(self, @abeClientInformation, newHighScore)
     end
-    java_overload :addHighScore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Score::HighScore)) end
+    java_overload :addHighScore, 1, -> { [::Org::Allbinary::Game::Score::HighScore] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Score::HighScore)) end
     
 
     def update(hashtable)
@@ -88,7 +88,7 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
                 highScoreVector = vector.get(index)
                 displayName = highScoreVector.get(0)
                 score = highScoreVector.get(1)
-                longScore = Integer(score, 10)
+                longScore = JavaSemanticsText.parse_int(score, 10, 64)
                 highScore = ::Org::Allbinary::Game::Score::HighScore.new(-1, displayName, nil, longScore)
                 self.getList().add(highScore)
                 index += 1
@@ -104,13 +104,13 @@ class RemoteHighScores < ::Org::Allbinary::Game::Score::HighScores
             end
         end
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) end
+    java_overload :update, 1, -> { [::Org::Allbinary::Util::ABHashtable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) end
     
 
     def setAscending(ascending)
         @ascending = ascending
     end
-    java_overload :setAscending, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setAscending, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def getAscending()

@@ -56,6 +56,7 @@ class CapturedImageInputOutput
         imagePersistanceUtil = ::Org::Allbinary::Media::Image::ImagePersistanceUtil.getInstance()
         imagePersistanceUtil.saveWithImageIO(filePath, bufferedImage)
     end
+    java_overload_classes(:save_j2) { [nil, nil] }
 
     def save(*java_overload_args)
         return save_j1(*java_overload_args) if java_overload_args.length == 1

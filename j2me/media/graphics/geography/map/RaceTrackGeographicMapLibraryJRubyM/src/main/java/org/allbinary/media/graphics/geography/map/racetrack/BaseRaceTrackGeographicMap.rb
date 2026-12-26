@@ -66,13 +66,13 @@ class BaseRaceTrackGeographicMap < ::Org::Allbinary::Media::Graphics::Geography:
     def setRaceTrackInfo(aRaceTrackInfo)
         @raceTrackInfo = aRaceTrackInfo
     end
-    java_overload :setRaceTrackInfo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackInfo)) end
+    java_overload :setRaceTrackInfo, 1, -> { [RaceTrackInfo] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackInfo)) end
     
 
     def setMiniBasicGeographicMap(miniBasicGeographicMap)
         @miniGeographicMap = miniBasicGeographicMap
     end
-    java_overload :setMiniBasicGeographicMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
+    java_overload :setMiniBasicGeographicMap, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     def getMiniBasicGeographicMap()
@@ -90,7 +90,7 @@ class BaseRaceTrackGeographicMap < ::Org::Allbinary::Media::Graphics::Geography:
     def setRaceTrackData(raceTrackData)
         @raceTrackData = raceTrackData
     end
-    java_overload :setRaceTrackData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackData)) end
+    java_overload :setRaceTrackData, 1, -> { [RaceTrackData] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackData)) end
     
 
     def getId()
@@ -120,14 +120,14 @@ class BaseRaceTrackGeographicMap < ::Org::Allbinary::Media::Graphics::Geography:
     def getCellTypeFromMapCellTypeInt(cellTypeId)
         return BaseRaceTrackGeographicMap.superclass.java_super_method(:getCellTypeFromMapCellTypeInt, 1).bind(self).call(cellTypeId)
     end
-    java_overload :getCellTypeFromMapCellTypeInt, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getCellTypeFromMapCellTypeInt, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def getCellTypeAt(cellPosition)
         return BaseRaceTrackGeographicMap.superclass.java_super_method(:getCellTypeAt, 1).bind(self).call(cellPosition)
     end
-    java_overload :getCellTypeAt, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :getCellTypeAt, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def getForegroundBasicColor()

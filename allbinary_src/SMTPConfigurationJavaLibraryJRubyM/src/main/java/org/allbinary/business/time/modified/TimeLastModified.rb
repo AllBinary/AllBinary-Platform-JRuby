@@ -37,7 +37,7 @@ class TimeLastModified < ::Org::Allbinary::Business::TimePackage::Time
     
 
     def jnew_org_allbinary_business_time_modified_TimeLastModified_1_1(time)
-        TimeLastModified.superclass.instance_method(:initialize).bind(self).call(Integer(time, 10))
+        TimeLastModified.superclass.instance_method(:initialize).bind(self).call(JavaSemanticsText.parse_int(time, 10, 64))
     end
     
 

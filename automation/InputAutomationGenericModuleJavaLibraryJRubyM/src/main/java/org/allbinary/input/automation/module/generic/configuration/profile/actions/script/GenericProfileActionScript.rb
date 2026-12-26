@@ -77,7 +77,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         self.getProfileActionConditionInterfaceVector().add(profileActionScriptNodeInterface)
         self.add(profileActionScriptNodeInterface)
     end
-    java_overload :addCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
+    java_overload :addCondition, 1, -> { [::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
     
 
     def removeCondition(profileActionScriptNodeInterface)
@@ -85,7 +85,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         self.getProfileActionConditionInterfaceVector().remove(profileActionScriptNodeInterface)
         self.remove(profileActionScriptNodeInterface)
     end
-    java_overload :removeCondition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
+    java_overload :removeCondition, 1, -> { [::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::ProfileActionScriptNodeInterface)) end
     
 
     def toHashMap()
@@ -105,7 +105,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
     def setProfileActionConditionInterfaceVector(profileActionConditionInterfaceVector)
         @profileActionConditionInterfaceVector = profileActionConditionInterfaceVector
     end
-    java_overload :setProfileActionConditionInterfaceVector, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :setProfileActionConditionInterfaceVector, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -121,7 +121,7 @@ class GenericProfileActionScript < DefaultMutableTreeNode
         end
         return node
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

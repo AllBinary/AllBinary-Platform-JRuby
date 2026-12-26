@@ -1,0 +1,7 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingJ2MEAllM/pom.xml own artifactId LoggingJ2MEAll (mvn dependency:build-classpath)
+junit
+TempBaseJavaLibrary
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+Log

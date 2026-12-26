@@ -15,6 +15,7 @@
 # package org.allbinary.data.resource
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -53,7 +54,7 @@ class ResourceUtil
                 inputStream = self.getResourceAsStreamAtStart(resource, 1)
                 if inputStream == nil
                     stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-                    index = (resource.rindex("/") || -1)
+                    index = resource.lastIndexOf("/")
                     resourcePath = resource[((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
                     inputStream = resource.class.getResourceAsStream(resourcePath)
                     if inputStream == nil
@@ -106,7 +107,7 @@ class ResourceUtil
     # throws Exception
     def getResourceAsStreamAtStart(resource, startIndex)
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        index = (resource.index(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON) || -1)
+        index = resource.indexOf(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON)
         resourcePath = resource[((((index + startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         inputStream = resource.class.getResourceAsStream(resourcePath)
         if inputStream != nil

@@ -115,11 +115,15 @@ class Animation
     
 
     def setScale(scaleX, scaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
     end
     java_overload :setScale, 2
     
 
     def setMaxScale(maxScaleX, maxScaleY)
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
     end
     java_overload :setMaxScale, 2
     

@@ -43,7 +43,7 @@ class OrderItemsTag < TableTag
     def setStatus(value)
         @status = value
     end
-    java_overload :setStatus, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setStatus, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws LicensingException

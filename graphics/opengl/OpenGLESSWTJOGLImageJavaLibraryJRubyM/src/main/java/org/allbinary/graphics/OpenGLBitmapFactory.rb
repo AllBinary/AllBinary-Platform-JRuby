@@ -31,18 +31,20 @@ class OpenGLBitmapFactory < ::Org::Allbinary::Platform::Graphics::PlatformBitmap
     def createBitmap_j3(width, height, config)
         return OpenGLBitmap.new(::Javax::Microedition::Lcdui::Image.createImageWH(width, height))
     end
+    java_overload_classes(:createBitmap_j3) { [nil, nil, OpenGLBitmapConfig] }
     
 
     # throws Exception
     def decodeStream(inputStream)
         return OpenGLBitmap.new(::Org::Allbinary::Image::ImageFactory.getInstance().createImageFromInputStream(inputStream))
     end
-    java_overload :decodeStream, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) end
+    java_overload :decodeStream, 1, -> { [::JavaRuntime::Io::InputStream] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) end
     
 
     def createBitmap_j1(image)
         return OpenGLBitmap.new(image)
     end
+    java_overload_classes(:createBitmap_j1) { [::Javax::Microedition::Lcdui::Image] }
 
     def createBitmap(*java_overload_args)
         return createBitmap_j3(*java_overload_args) if java_overload_args.length == 3

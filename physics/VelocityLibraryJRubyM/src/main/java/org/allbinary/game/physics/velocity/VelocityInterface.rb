@@ -64,21 +64,21 @@ module VelocityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :limitMaxXYVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :limitMaxXYVelocity, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setMaxForwardVelocity(maxForwardVelocity)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setMaxForwardVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setMaxForwardVelocity, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setMaxReverseVelocity(maxReverseVelocity)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setMaxReverseVelocity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setMaxReverseVelocity, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 end; end; end; end; end

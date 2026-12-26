@@ -25,11 +25,13 @@ class FixedPoint
     
 
     def toFixed_j1_1(val)
+        val = val.to_f
         return ((val * 65536.0)).java_d2i
     end
     
 
     def toFixed_j1_2(val)
+        val = val.to_f
         return ((val * 65536.0)).java_d2i
     end
 

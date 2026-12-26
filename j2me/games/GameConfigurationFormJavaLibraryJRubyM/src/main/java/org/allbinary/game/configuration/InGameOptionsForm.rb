@@ -40,7 +40,7 @@ class InGameOptionsForm < ::Org::Allbinary::Graphics::Displayable::Screen::Comma
         self.addCommand(InGameOptionsForm::DEFAULT)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
+    java_overload :initCommands, 1, -> { [::Javax::Microedition::Lcdui::CommandListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

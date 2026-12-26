@@ -45,7 +45,7 @@ class ImageComparisonSearchResultsEvent < ::Org::Allbinary::Logic::Util::Event::
     def setImageComparisonSearch(imageComparisonSearch)
         @imageComparisonSearch = imageComparisonSearch
     end
-    java_overload :setImageComparisonSearch, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageComparisonSearch)) end
+    java_overload :setImageComparisonSearch, 1, -> { [ImageComparisonSearch] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageComparisonSearch)) end
 end
 
 autoload :ImageComparisonSearch, "org/allbinary/media/image/search/ImageComparisonSearch" unless const_defined?(:ImageComparisonSearch, false)

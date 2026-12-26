@@ -15,6 +15,7 @@
 # package org.allbinary.emulator.swt
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Emulator; module Swt

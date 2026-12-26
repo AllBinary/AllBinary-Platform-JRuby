@@ -63,7 +63,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         @noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         @downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
+    java_overload :setAllBinaryGameLayerManager, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     def isSelected(rtsLayer)
@@ -73,7 +73,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
             return false
         end
     end
-    java_overload :isSelected, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
+    java_overload :isSelected, 1, -> { [::Org::Allbinary::Game::Layer::RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     # throws Exception
@@ -150,7 +150,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
             @inputProcessorArray[key].processEvent(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager.getNullInstance(), ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
         end
     end
-    java_overload :processInputKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :processInputKey, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -174,7 +174,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
             @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.PROCESS_INPUT, e)
         end
     end
-    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processInput, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def getSelectedBasicArrayList()
@@ -195,7 +195,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         end
         @paintSelectedRTSLayersList = @selectedRTSLayersList
     end
-    java_overload :addSelectedRTSLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
+    java_overload :addSelectedRTSLayer, 1, -> { [::Org::Allbinary::Game::Layer::RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     def setSelectedRTSLayer(selectedLayer)
@@ -220,7 +220,7 @@ class SelectedRTSLayersPlayerGameInput < PlayerGameInput
         end
         @paintSelectedRTSLayersList = @selectedRTSLayersList
     end
-    java_overload :setSelectedRTSLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) end
+    java_overload :setSelectedRTSLayer, 1, -> { [::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) end
     
 
     def getLastSelectedRtsLayer()

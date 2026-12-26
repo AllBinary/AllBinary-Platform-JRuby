@@ -42,7 +42,7 @@ class PopupMenuInputProcessor < BasicMenuInputProcessor
     def init(rectangle)
         @rectangle = rectangle
     end
-    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) end
+    java_overload :init, 1, -> { [::Org::Allbinary::Graphics::Rectangle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) end
     
 
     # throws Exception
@@ -54,7 +54,7 @@ class PopupMenuInputProcessor < BasicMenuInputProcessor
         end
         return 0
     end
-    java_overload :processInput, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :processInput, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -122,7 +122,7 @@ class PopupMenuInputProcessor < BasicMenuInputProcessor
             end
         end
     end
-    java_overload :processMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
+    java_overload :processMotionInput, 1, -> { [::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

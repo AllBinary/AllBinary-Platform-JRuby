@@ -7,6 +7,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 # require "java/io/IOException"
@@ -53,6 +54,7 @@ class ImagePersistanceUtil
     def saveWithImageIO_j2_1(filePath, bufferedImage)
         self.saveWithImageIO(::JavaRuntime::Io::File.new(filePath), bufferedImage)
     end
+    java_overload_classes(:saveWithImageIO_j2_1) { [nil, nil] }
     
 
     def saveWithImageIO_j2_2(file, bufferedImage)
@@ -95,6 +97,7 @@ class ImagePersistanceUtil
             end
         end
     end
+    java_overload_classes(:saveWithImageIO_j2_2) { [::JavaRuntime::Io::File, nil] }
 
     def saveWithImageIO(*java_overload_args)
         return saveWithImageIO_j2(*java_overload_args) if java_overload_args.length == 2
@@ -102,7 +105,20 @@ class ImagePersistanceUtil
     end
 
     def saveWithImageIO_j2(*java_overload_args)
-        return saveWithImageIO_j2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::File)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :saveWithImageIO_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [::JavaRuntime::Io::File, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::File)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return saveWithImageIO_j2_1(*java_overload_args) if java_m == 1
+        return saveWithImageIO_j2_2(*java_overload_args) if java_m == 2
         return saveWithImageIO_j2_2(*java_overload_args)
     end
 

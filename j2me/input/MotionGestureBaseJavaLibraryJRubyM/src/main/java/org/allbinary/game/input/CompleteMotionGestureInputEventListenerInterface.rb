@@ -29,7 +29,7 @@ module CompleteMotionGestureInputEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onCompleteMotionGestureInputEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CompleteMotionGestureInputEvent)) end
+    java_overload :onCompleteMotionGestureInputEvent, 1, -> { [CompleteMotionGestureInputEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CompleteMotionGestureInputEvent)) end
 end
 
 autoload :CompleteMotionGestureInputEvent, "org/allbinary/game/input/CompleteMotionGestureInputEvent" unless const_defined?(:CompleteMotionGestureInputEvent, false)

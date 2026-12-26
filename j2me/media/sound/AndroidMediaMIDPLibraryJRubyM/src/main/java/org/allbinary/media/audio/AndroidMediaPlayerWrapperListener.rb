@@ -65,7 +65,7 @@ class AndroidMediaPlayerWrapperListener
             logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("Update buffer: ").appendint(i).append("%").to_s, self, @ON_BUFFERING_UPDATE)
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::DEVICE_UNAVAILABLE)
         end
-        java_overload :onBufferingUpdate, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) && java_overload_args[1].is_a?(::Integer) end
+        java_overload :onBufferingUpdate, 2, -> { [::Android::Media::MediaPlayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) && java_overload_args[1].is_a?(::Integer) end
     end
     class AndroidMediaPlayerOnPreparedListener < MediaPlayerOnPreparedListener
         attr_accessor :ON_PREPARE, :androidMediaPlayerWrapperListener
@@ -89,7 +89,7 @@ class AndroidMediaPlayerWrapperListener
             logUtil.putF(commonStrings.START, self, @ON_PREPARE)
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::DEVICE_AVAILABLE)
         end
-        java_overload :onPrepared, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
+        java_overload :onPrepared, 1, -> { [::Android::Media::MediaPlayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
     end
     class AndroidMediaPlayerOnErrorListener < MediaPlayerOnErrorListener
         attr_accessor :ON_ERROR, :androidMediaPlayerWrapperListener
@@ -113,7 +113,7 @@ class AndroidMediaPlayerWrapperListener
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::ERROR)
             return true
         end
-        java_overload :onError, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+        java_overload :onError, 3, -> { [::Android::Media::MediaPlayer, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     end
     class AndroidMediaPlayerOnCompletionListener < MediaPlayerOnCompletionListener
         attr_accessor :ON_COMPLETE, :androidMediaPlayerWrapperListener
@@ -137,7 +137,7 @@ class AndroidMediaPlayerWrapperListener
             logUtil.putF(commonStrings.START, self, @ON_COMPLETE)
             @androidMediaPlayerWrapperListener.androidMediaPlayerWrapper.update(::Javax::Microedition::Media::PlayerListener::END_OF_MEDIA)
         end
-        java_overload :onCompletion, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
+        java_overload :onCompletion, 1, -> { [::Android::Media::MediaPlayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Media::MediaPlayer)) end
     end
 
     def jfields_org_allbinary_media_audio_AndroidMediaPlayerWrapperListener

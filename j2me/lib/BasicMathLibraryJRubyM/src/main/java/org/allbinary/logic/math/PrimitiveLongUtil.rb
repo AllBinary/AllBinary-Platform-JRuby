@@ -70,7 +70,7 @@ class PrimitiveLongUtil
             if digit >= 0 && digit < 10
                 if digit == 0 && index == 0
                 else
-                    @charArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit]
+                    (java_aN66938 = @charArray; java_iN66938 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN66938[java_iN66938] = @primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit])
                 end
                 lastValue = ((((lastValue + digit * div) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             end

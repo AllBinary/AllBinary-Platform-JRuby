@@ -3,6 +3,7 @@
 # package org.allbinary.graphics.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles
@@ -45,6 +46,7 @@ class OpenGLLogUtil
             end
         end
     end
+    java_overload_classes(:logError_j1) { [::Javax::Microedition::Khronos::Opengles::GL10] }
     
 
     def logError_j2(gl, image)
@@ -64,6 +66,7 @@ class OpenGLLogUtil
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.put(stringBuffer.to_s, self, @LOG_ERROR)
         end
     end
+    java_overload_classes(:logError_j2) { [::Javax::Microedition::Khronos::Opengles::GL10, ::Javax::Microedition::Lcdui::Image] }
 
     def logError(*java_overload_args)
         return logError_j1(*java_overload_args) if java_overload_args.length == 1

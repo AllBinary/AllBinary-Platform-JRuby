@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.j2me.workarea.tools
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools
@@ -63,6 +64,7 @@ class GraphicItemFactory
         end
         return graphicItemHashMap
     end
+    java_overload_classes(:getInstance_j1_2) { [::Org::Allbinary::Util::BasicArrayList] }
 
     def getInstance(*java_overload_args)
         return getInstance_j1(*java_overload_args) if java_overload_args.length == 1

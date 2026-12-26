@@ -15,6 +15,7 @@
 # package org.allbinary.animation.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation; module Image
@@ -28,6 +29,10 @@ class ScaleBaseProcessor
     
 
     def update(originalImage, originalImageArray, imageToShowArray, index, scaleX, scaleY, maxScaleX, maxScaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
     end
 
     def self.instance()

@@ -32,7 +32,7 @@ class ChangedGameFeatureListener < BaseChangedGameFeatureListener
     def isChangedGameConfiguration(gameConfiguration)
         return @list.contains(gameConfiguration)
     end
-    java_overload :isChangedGameConfiguration, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::GameConfiguration)) end
+    java_overload :isChangedGameConfiguration, 1, -> { [::Org::Allbinary::Game::Configuration::GameConfiguration] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::GameConfiguration)) end
 
     def self.gameFeatureListener()
         ChangedGameFeatureListener.java_static_fields unless @java_static_fields_started

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.java.help
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/net/URL"
 # require "javax/help/HelpSet"

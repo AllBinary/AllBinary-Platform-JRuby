@@ -53,7 +53,7 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def delete(value)
@@ -68,7 +68,7 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :delete, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -93,7 +93,7 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
         end
         return itemVector
     end
-    java_overload :getItems, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
+    java_overload :getItems, 1, -> { [::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
     
 
     # throws MoneyException
@@ -107,13 +107,13 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return nil
         end
     end
-    java_overload :getItem, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getItem, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getWeight(id)
         return InventoryEntity.superclass.java_super_method(:getField, 3).bind(self).call(@basicItemData.ID, id, @basicItemData.WEIGHT)
     end
-    java_overload :getWeight, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getWeight, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -196,7 +196,7 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def update(updatedValues)
         InventoryEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(@basicItemData.ID, updatedValues.get(@basicItemData.ID), updatedValues)
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def dropTable()
@@ -208,7 +208,7 @@ class InventoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def deleteWhere(key, value)
         InventoryEntity.superclass.java_super_method(:deleteWhere, 2).bind(self).call(key, value)
     end
-    java_overload :deleteWhere, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :deleteWhere, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

@@ -15,6 +15,7 @@
 # package org.allbinary.data.resource
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Resource

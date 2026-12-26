@@ -15,6 +15,7 @@
 # package org.allbinary.logic.string.tokens
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage; module Tokens
@@ -70,11 +71,11 @@ class UniqueTokens
                 while forIndex < keywordVector.size()
                     cleanString = keywordVector.get(forIndex)
                     cleanString = cleanString.strip
-                    if (cleanString.index("-") || -1) != -1
+                    if cleanString.indexOf("-") != -1
                         cleanString = ::Org::Allbinary::Logic::StringPackage::Regex::Replace::Replace.new("-", commonSeps.SPACE).all(cleanString)
                     end
                     hashSet.add(cleanString)
-                    if (cleanString.index(" ") || -1) != -1
+                    if cleanString.indexOf(" ") != -1
                         spaceTokenizer = Tokenizer.new(commonSeps.SPACE)
                         subKeywordVector = spaceTokenizer.getTokensFromString(cleanString, ::Org::Allbinary::Util::BasicArrayListD.new())
                         spaceIndex = 0
@@ -99,7 +100,7 @@ class UniqueTokens
 
     def numberOnly(subCleaningString)
         begin
-            Integer(subCleaningString, 10)
+            JavaSemanticsText.parse_int(subCleaningString, 10, 32)
             return true
         rescue ArgumentError => e
             return false

@@ -74,7 +74,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
-    java_overload :getDoc, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
+    java_overload :getDoc, 1, -> { [::Org::Allbinary::Business::Category::CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) end
     
 
     def get_j1_1(categoryInterface)
@@ -91,6 +91,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
+    java_overload_classes(:get_j1_1) { [::Org::Allbinary::Business::Category::CategoryInterface] }
     
 
     def get_j1_2(document)
@@ -107,6 +108,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
+    java_overload_classes(:get_j1_2) { [::Org::W3c::Dom::Document] }
 
     def get(*java_overload_args)
         return get_j1(*java_overload_args) if java_overload_args.length == 1
@@ -116,7 +118,20 @@ class CategoryLoader < CategoryModifierTree
     end
 
     def get_j1(*java_overload_args)
-        return get_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :get_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Business::Category::CategoryInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::W3c::Dom::Document]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+                java_p[0]
+            end
+        end
+        return get_j1_1(*java_overload_args) if java_m == 1
+        return get_j1_2(*java_overload_args) if java_m == 2
         return get_j1_2(*java_overload_args)
     end
     
@@ -134,6 +149,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
+    java_overload_classes(:getAll_j1_1) { [::Org::Allbinary::Business::Category::CategoryInterface] }
     
 
     def getAll_j1_2(document)
@@ -150,6 +166,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
+    java_overload_classes(:getAll_j1_2) { [::Org::W3c::Dom::Document] }
     
 
     def getAll_j2(parentCategoryInterface, categoryNodeList)
@@ -175,6 +192,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
+    java_overload_classes(:getAll_j2) { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::W3c::Dom::NodeList] }
 
     def getAll(*java_overload_args)
         return getAll_j1(*java_overload_args) if java_overload_args.length == 1
@@ -185,7 +203,20 @@ class CategoryLoader < CategoryModifierTree
     end
 
     def getAll_j1(*java_overload_args)
-        return getAll_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getAll_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Business::Category::CategoryInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::W3c::Dom::Document]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+                java_p[0]
+            end
+        end
+        return getAll_j1_1(*java_overload_args) if java_m == 1
+        return getAll_j1_2(*java_overload_args) if java_m == 2
         return getAll_j1_2(*java_overload_args)
     end
     
@@ -213,7 +244,7 @@ class CategoryLoader < CategoryModifierTree
         end
         end
     end
-    java_overload :addProperties, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::NodeList)) end
+    java_overload :addProperties, 2, -> { [::Org::Allbinary::Business::Category::CategoryInterface, ::Org::W3c::Dom::NodeList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::NodeList)) end
 end
 
 module ::Org; module Allbinary; module Business; module Category; autoload :CategoryData, "org/allbinary/business/category/CategoryData" unless const_defined?(:CategoryData, false); end; end; end; end

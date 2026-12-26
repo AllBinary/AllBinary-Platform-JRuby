@@ -1,0 +1,2 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/games/LifeOrDeathDataJavaLibraryM/pom.xml own artifactId LifeOrDeathDataJavaLibrary (mvn dependency:build-classpath)
+junit

@@ -59,6 +59,7 @@ class RootCategoryPropertiesAbstract
     def setRootFilePath_j1_1(value)
         raise RuntimeError.new()
     end
+    java_overload_classes(:setRootFilePath_j1_1) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
     
 
     # throws Exception

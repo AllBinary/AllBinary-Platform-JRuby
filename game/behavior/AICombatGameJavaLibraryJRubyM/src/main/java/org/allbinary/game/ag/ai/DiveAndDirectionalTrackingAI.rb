@@ -76,7 +76,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
         end
         @list.clear()
     end
-    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processAI, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def init()
@@ -132,7 +132,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
             end
         end
     end
-    java_overload :target, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :target, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
@@ -148,7 +148,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
             self.setDive()
         end
     end
-    java_overload :verticalTargeting, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :verticalTargeting, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -164,7 +164,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
             self.setDive()
         end
     end
-    java_overload :horizontalTargeting, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :horizontalTargeting, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setDive()
@@ -271,13 +271,13 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onMovement(trackingEvent)
         @list.add(trackingEvent)
     end
-    java_overload :onMovement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
+    java_overload :onMovement, 1, -> { [::Org::Allbinary::Game::Tracking::TrackingEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
     
 
     def onDestroyed(destroyedEvent)
@@ -287,7 +287,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
             @list.clear()
         end
     end
-    java_overload :onDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
+    java_overload :onDestroyed, 1, -> { [::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
     
 
     def setLastDirection(lastDirection)
@@ -297,7 +297,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
             DiveAndDirectionalTrackingAI.superclass.java_super_method(:setLastKey, 1).bind(self).call(@directionToKeyMap[value])
         end
     end
-    java_overload :setLastDirection, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Direction::Direction)) end
+    java_overload :setLastDirection, 1, -> { [::Org::Allbinary::Direction::Direction] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Direction::Direction)) end
     
 
     def setLastKey(lastKey)
@@ -312,7 +312,7 @@ class DiveAndDirectionalTrackingAI < ::Org::Allbinary::Game::Ai::BasicAI
             @lastDirection = ::Org::Allbinary::Direction::DirectionFactory.getInstance().RIGHT
         end
     end
-    java_overload :setLastKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setLastKey, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getLastDirection()

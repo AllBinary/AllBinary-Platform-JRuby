@@ -58,7 +58,7 @@ class RTSLayerHudPaintable < SelectionHudPaintable
             @costY = (((((@y + ((@weaponProperties.length + 2) * @fontHeight)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def updateSelectionInfo()
@@ -79,13 +79,13 @@ class RTSLayerHudPaintable < SelectionHudPaintable
             index += 1
         end
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setRtsLayer(rtsLayer)
         @rtsLayer = rtsLayer
     end
-    java_overload :setRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :setRtsLayer, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def getRtsLayer()

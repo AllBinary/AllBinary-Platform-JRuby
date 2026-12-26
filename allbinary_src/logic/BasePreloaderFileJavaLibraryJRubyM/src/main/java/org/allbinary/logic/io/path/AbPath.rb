@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.path
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module Path
@@ -69,7 +70,7 @@ class AbPath
     
 
     def getSchema(aPath)
-        beginIndex = (aPath.index(@commonSeps.COLON) || -1)
+        beginIndex = aPath.indexOf(@commonSeps.COLON)
         if beginIndex >= 0
             @hasSchemaP = true
             return aPath[0...beginIndex]
@@ -91,7 +92,7 @@ class AbPath
         if !(self.hasSchema())
             tempPath = @abPathUtil.adjustStart(tempPath)
         else
-            beginIndex = (tempPath.index(@commonSeps.COLON) || -1)
+            beginIndex = tempPath.indexOf(@commonSeps.COLON)
             if beginIndex >= 0
                 beginIndex = ((((beginIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 while tempPath[beginIndex] == @abPathData.SEPARATORCHAR || tempPath[beginIndex] == filePathData.SEPARATORCHAR

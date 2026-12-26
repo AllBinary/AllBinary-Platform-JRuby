@@ -52,7 +52,7 @@ class HighScoresCanvasInputProcessor < ::Org::Allbinary::Game::Input::PlayerGame
         self.update()
         end
     end
-    java_overload :onPressGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onPressGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onDownGameKeyEvent(gameKeyEvent)
@@ -61,7 +61,7 @@ class HighScoresCanvasInputProcessor < ::Org::Allbinary::Game::Input::PlayerGame
         self.update()
         end
     end
-    java_overload :onDownGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onDownGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onUpGameKeyEvent(gameKeyEvent)
@@ -70,12 +70,12 @@ class HighScoresCanvasInputProcessor < ::Org::Allbinary::Game::Input::PlayerGame
         self.update()
         end
     end
-    java_overload :onUpGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onUpGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def getHighScoresCanvas()

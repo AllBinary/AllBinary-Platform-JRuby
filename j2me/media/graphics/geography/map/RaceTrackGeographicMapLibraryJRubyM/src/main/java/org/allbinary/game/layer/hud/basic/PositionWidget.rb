@@ -49,13 +49,13 @@ class PositionWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @position = position
         @positionString = PositionWidget.toString(self.get())
     end
-    java_overload :set, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :set, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint(graphics)
         PositionWidget.superclass.java_super_method(:paintString, 2).bind(self).call(graphics, @positionString)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def self.toString(position)

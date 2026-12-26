@@ -41,7 +41,20 @@ class StoreThemeCategory < ::Org::Allbinary::Business::Category::Category
     end
 
     def jnew_org_allbinary_business_category_store_theme_StoreThemeCategory_4(*java_overload_args)
-        return jnew_org_allbinary_business_category_store_theme_StoreThemeCategory_4_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesFactoryInterface))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesFactoryInterface))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesFactoryInterface)) && java_overload_args[3].is_a?(::Integer)
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_business_category_store_theme_StoreThemeCategory_4, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::CategoryInterface, ::Org::Allbinary::Business::Category::Properties::CategoryPropertiesFactoryInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Business::Category::CategoryInterface)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesFactoryInterface))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::W3c::Dom::Node, ::Org::Allbinary::Business::Category::Properties::CategoryPropertiesFactoryInterface, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesFactoryInterface)) && java_overload_args[3].is_a?(::Integer)
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_business_category_store_theme_StoreThemeCategory_4_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_business_category_store_theme_StoreThemeCategory_4_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_business_category_store_theme_StoreThemeCategory_4_2(*java_overload_args)
     end
     
@@ -99,13 +112,13 @@ class StoreThemeCategory < ::Org::Allbinary::Business::Category::Category
             index += 1
         end
     end
-    java_overload :addThemes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
+    java_overload :addThemes, 1, -> { [::Org::W3c::Dom::Node] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
     
 
     def addTheme(themeValidation)
         @themeVector.add(themeValidation)
     end
-    java_overload :addTheme, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Theme::ThemeValidation)) end
+    java_overload :addTheme, 1, -> { [::Org::Allbinary::Logic::Visual::Theme::ThemeValidation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Theme::ThemeValidation)) end
     
 
     def getThemes()

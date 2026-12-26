@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image
@@ -52,6 +53,7 @@ class ImageSwtRotationUtil
     
 
     def getRotatedImage2(bufferedImage, newBufferedImage, gc, angle)
+        angle = angle.to_f
         if !(@features.isFeature(@gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION))
             @logUtil.putF(@NO_COPY, self, @commonStrings.CONSTRUCTOR)
             return bufferedImage

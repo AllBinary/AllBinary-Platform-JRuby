@@ -36,43 +36,43 @@ class PathFinderGraphHackVisitor < BasePathFinderGraphVisitor
         self.fixEnd(graph, endPathFindingNodeList)
         self.fixOverPassEdges(graph)
     end
-    java_overload :visit, 3 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :visit, 3, -> { [nil, ::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
     def fixStart(graph, startPathFindingNodeList)
     end
-    java_overload :fixStart, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :fixStart, 2, -> { [nil, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
     def fixEnd(graph, endPathFindingNodeList)
     end
-    java_overload :fixEnd, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :fixEnd, 2, -> { [nil, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
     def fixOverPassEdges(graph)
     end
-    java_overload :fixOverPassEdges, 1 do |java_overload_args| true end
+    java_overload :fixOverPassEdges, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
     def fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
     end
-    java_overload :fixPath, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :fixPath, 3, -> { [::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
     def removeOverPassEdges(pathList)
     end
-    java_overload :removeOverPassEdges, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :removeOverPassEdges, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def isValid(graphPath)
         return false
     end
-    java_overload :isValid, 1 do |java_overload_args| true end
+    java_overload :isValid, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

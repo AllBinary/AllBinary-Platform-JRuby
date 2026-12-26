@@ -1,0 +1,4 @@
+# Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/OpenGLJ2MENoneJavaLibraryM/pom.xml own artifactId OpenGLJ2MENoneJavaLibrary (mvn dependency:build-classpath)
+CommonJavaLibrary
+microemu-midp
+microemu-cldc

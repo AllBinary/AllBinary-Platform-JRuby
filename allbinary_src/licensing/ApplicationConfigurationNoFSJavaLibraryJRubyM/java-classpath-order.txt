@@ -1,0 +1,21 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryM/pom.xml own artifactId ApplicationConfigurationNoFSJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+GameConfigurationJavaLibrary
+ClientInfoBaseJavaLibrary
+BaseHardwareJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+BaseSystemJavaLibrary
+BaseOperatingSystemJavaLibrary
+EventJ2MELibrary
+BaseCacheJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BasicMathLibrary
+ApplicationStatisticsJavaLibrary
+TimeJavaLibrary
+allbinary_src_designpatterns_src

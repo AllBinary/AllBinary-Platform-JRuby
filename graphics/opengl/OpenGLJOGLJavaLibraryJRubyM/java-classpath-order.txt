@@ -1,0 +1,4 @@
+# Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/OpenGLJOGLJavaLibraryM/pom.xml own artifactId OpenGLJOGLJavaLibrary (mvn dependency:build-classpath)
+junit
+CommonJavaLibrary
+jogl-all-noawt

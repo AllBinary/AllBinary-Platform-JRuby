@@ -1,0 +1,9 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingHTMLExceptionM/pom.xml own artifactId LoggingHTMLException (mvn dependency:build-classpath)
+junit
+Log
+CommonJavaLibrary
+LogPlayNJavaLibrary
+ExceptionHTMLJavaLibrary
+playn-core
+playn-glyph-font-core
+pythagoras

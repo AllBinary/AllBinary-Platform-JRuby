@@ -40,7 +40,7 @@ class ImageCache < ImageCacheBase
 
     def addListener(renderer)
     end
-    java_overload :addListener, 1 do |java_overload_args| true end
+    java_overload :addListener, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def getIndex(key)
@@ -57,7 +57,7 @@ class ImageCache < ImageCacheBase
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
     end
-    java_overload :getIndex, 1 do |java_overload_args| true end
+    java_overload :getIndex, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
@@ -81,7 +81,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :get, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :get, 3, -> { [nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -108,7 +108,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :getWithKey, 1 do |java_overload_args| true end
+    java_overload :getWithKey, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def runTask()

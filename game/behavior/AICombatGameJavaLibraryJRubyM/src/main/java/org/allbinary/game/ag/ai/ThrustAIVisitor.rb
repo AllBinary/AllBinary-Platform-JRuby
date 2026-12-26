@@ -46,7 +46,7 @@ class ThrustAIVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
         end
         return @TRUE
     end
-    java_overload :visit, 1 do |java_overload_args| true end
+    java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

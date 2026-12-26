@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -46,12 +47,20 @@ class ImageScaleUtil
 
     # throws Exception
     def createImage2(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
     end
     
 
     # throws Exception
     def createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         scaleX = scaleNominatorX / scaleDenominatorX
         scaleY = scaleNominatorY / scaleDenominatorY
         return self.createImage(imageCache, originalImage, scaleX, scaleY, cached)
@@ -60,6 +69,8 @@ class ImageScaleUtil
 
     # throws Exception
     def createImage(imageCache, originalImage, scaleX, scaleY, cached)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
         originalAndroidImage = originalImage
         originalBitmap = originalAndroidImage.getBitmap()
         width = (((originalBitmap.getWidth() * scaleX)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
@@ -90,6 +101,8 @@ class ImageScaleUtil
 
     # throws Exception
     def getScaledImage(imageCache, originalImage, scaleX, scaleY, width, height, cached)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
         image = ::Javax::Microedition::Lcdui::NullImage::NULL_IMAGE
         if cached
             image = imageCache.get(self.class.java_name, width, height)
@@ -108,6 +121,8 @@ class ImageScaleUtil
     
 
     def scale(image, matrix, scaleX, scaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
         matrix.setScale(scaleX, scaleY)
         canvas = (image).getCanvas()
         canvas.concat(matrix)

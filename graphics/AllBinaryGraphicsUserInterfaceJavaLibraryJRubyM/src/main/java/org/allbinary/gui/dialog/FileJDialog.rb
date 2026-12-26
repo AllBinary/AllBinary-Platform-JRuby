@@ -65,7 +65,7 @@ class FileJDialog < JDialog
     def addFinishedListener(finishedListenerInterface)
         @finishedListenerInterface = finishedListenerInterface
     end
-    java_overload :addFinishedListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(FileJDialogListenerInterface)) end
+    java_overload :addFinishedListener, 1, -> { [FileJDialogListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(FileJDialogListenerInterface)) end
     
 
     def initComponents()
@@ -101,7 +101,7 @@ class FileJDialog < JDialog
             end
         end
     end
-    java_overload :jFileChooser1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :jFileChooser1ActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def self.main(args)
@@ -126,7 +126,7 @@ class FileJDialog < JDialog
     def setJFileChooser1(jFileChooser1)
         @jFileChooser1 = jFileChooser1
     end
-    java_overload :setJFileChooser1, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setJFileChooser1, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module ThreadPackage; autoload :ARunnable, "org/allbinary/thread/ARunnable" unless const_defined?(:ARunnable, false); end; end; end

@@ -29,7 +29,7 @@ module TransformInfoHttpStoreInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setStoreName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setStoreName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getStoreName()

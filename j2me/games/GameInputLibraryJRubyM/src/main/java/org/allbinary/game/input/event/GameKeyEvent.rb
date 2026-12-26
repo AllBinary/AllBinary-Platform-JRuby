@@ -52,13 +52,13 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def init(anyType)
         self.setSource(anyType)
     end
-    java_overload :init, 1 do |java_overload_args| true end
+    java_overload :init, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def setRepeatEvents(repeated)
         @repeated = repeated
     end
-    java_overload :setRepeatEvents, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setRepeatEvents, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def hasRepeatEvents()
@@ -92,7 +92,7 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setOriginalKey(originalKey)
         @originalKey = originalKey
     end
-    java_overload :setOriginalKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setOriginalKey, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getGameActionKey()
@@ -104,7 +104,7 @@ class GameKeyEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject
     def setGameActionKey(gameActionKey)
         @gameActionKey = gameActionKey
     end
-    java_overload :setGameActionKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setGameActionKey, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getSourceId()

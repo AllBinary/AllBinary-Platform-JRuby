@@ -56,13 +56,13 @@ class LogTableEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def deleteWhere(key, value)
         LogTableEntity.superclass.java_super_method(:deleteWhere, 2).bind(self).call(key, value)
     end
-    java_overload :deleteWhere, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :deleteWhere, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def insert(values)
         LogTableEntity.superclass.java_super_method(:insert, 1).bind(self).call(values)
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def dropTable()

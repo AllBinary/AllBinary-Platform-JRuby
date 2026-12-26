@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.log
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -66,7 +67,7 @@ class LogUtil
     def put(specialMessage, anyType, functionName, exception)
         className = ::Org::Allbinary::StringPackage::CommonStrings.getInstance().EMPTY
         if anyType.class.java_name != nil
-            className = String.new(anyType.class.java_name)
+            className = JavaSemanticsText.new_string(anyType.class.java_name)
         end
         message = @logFormatUtil.get(className, functionName, specialMessage, exception)
         print((@LOG_SUCCESS).java_text)

@@ -44,7 +44,7 @@ class PaintableForm < ABCustomForm
         @y = point.getY()
         @formType = formType
     end
-    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(FormType)) end
+    java_overload :init, 2, -> { [::Org::Allbinary::Graphics::Rectangle, FormType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(FormType)) end
     
 
     def getWidth()

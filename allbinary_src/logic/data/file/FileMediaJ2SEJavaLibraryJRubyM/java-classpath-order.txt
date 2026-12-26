@@ -1,0 +1,25 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/logic/data/file/FileMediaJ2SEJavaLibraryM/pom.xml own artifactId FileMediaJ2SEJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2SEJavaLibrary
+CommonJavaLibrary
+J2SEExceptionLibrary
+InitInfoJavaLibrary
+DataTableInterfaces
+DocumentObjectModelJavaLibrary
+JavaUtilLibrary
+BasePreloaderFileJavaLibrary
+allbinary_src_designpatterns_src
+BasePreloaderJ2MEJavaLibrary
+LogConfigTypeFreeblisketJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BasePreloaderJavaLibrary
+DataJavaLibrary
+BaseDataJavaLibrary
+FileJ2SEJavaLibrary
+FileJavaLibrary
+ImageJ2SEJavaLibrary
+commons-fileupload
+commons-io

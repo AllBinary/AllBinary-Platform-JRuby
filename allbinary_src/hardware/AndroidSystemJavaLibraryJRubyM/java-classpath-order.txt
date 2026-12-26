@@ -1,0 +1,27 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/hardware/AndroidSystemJavaLibraryM/pom.xml own artifactId AndroidSystemJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+J2MEOnlyJavaLibrary
+AndroidResourceLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+DebugJavaLibrary
+BaseSystemJavaLibrary
+BaseHardwareJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+BaseOperatingSystemJavaLibrary
+FileJavaLibrary
+android
+commons-logging
+httpclient
+httpcore
+commons-codec
+opengl-api
+xmlParserAPIs
+xpp3
+android

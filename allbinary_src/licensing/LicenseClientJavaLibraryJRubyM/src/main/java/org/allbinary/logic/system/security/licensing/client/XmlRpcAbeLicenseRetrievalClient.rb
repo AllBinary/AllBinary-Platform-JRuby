@@ -62,7 +62,7 @@ class XmlRpcAbeLicenseRetrievalClient < ::Org::Allbinary::Logic::Communication::
             end
             abeLicenseInterface = ::Org::Allbinary::Logic::System::Security::Licensing::AbeClientLicense.new(resultHashtable)
             @logUtil.putF((@commonStrings.END_).java_text + (stringBuffer.to_s).java_text, self, @commonStrings.GET)
-            @isOnline = true
+            XmlRpcAbeLicenseRetrievalClient.isOnline = true
             return abeLicenseInterface
         rescue IOError => e
             @logUtil.put(EXCEPTION_IN_CLIENT, self, @commonStrings.GET, e)
@@ -70,7 +70,7 @@ class XmlRpcAbeLicenseRetrievalClient < ::Org::Allbinary::Logic::Communication::
             if !(e.message.startsWith(HOST_NOT_RESOLVED))
                 return self.tryAnother(anyType)
             else
-                @isOnline = false
+                XmlRpcAbeLicenseRetrievalClient.isOnline = false
                 raise StandardError.new(HOST_NOT_RESOLVED_MSG)
             end
         rescue ::Org::Apache::Xmlrpc::XmlRpcException => e
@@ -81,7 +81,7 @@ class XmlRpcAbeLicenseRetrievalClient < ::Org::Allbinary::Logic::Communication::
             return self.tryAnother(anyType)
         end
     end
-    java_overload :get, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
+    java_overload :get, 2, -> { [nil, ::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

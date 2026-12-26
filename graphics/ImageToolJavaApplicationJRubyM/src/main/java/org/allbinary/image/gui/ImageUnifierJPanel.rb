@@ -125,7 +125,7 @@ class ImageUnifierJPanel < JPanel
                 tempBufferedImageArray[index] = bufferedImage
                 index += 1
             end
-            totalImages = ((((@imageUnifierProperties.getRows() * @imageUnifierProperties.getColumns()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            totalImages = (((((@imageUnifierProperties.getRows()).java_unbox * (@imageUnifierProperties.getColumns()).java_unbox) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             averageRatio = @imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
             averageRatioString = averageRatio.to_s
             if averageRatioString.length > 4
@@ -156,7 +156,7 @@ class ImageUnifierJPanel < JPanel
                 tempBufferedImageArray[index] = bufferedImage
                 index += 1
             end
-            totalImages = ((((@imageUnifierProperties.getRows() * @imageUnifierProperties.getColumns()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            totalImages = (((((@imageUnifierProperties.getRows()).java_unbox * (@imageUnifierProperties.getColumns()).java_unbox) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             averageRatio = @imagesRatioUtil.getAverage(tempBufferedImageArray, totalImages)
             fudgedBufferedImageArray = @imagesRatioUtil.fudge(tempBufferedImageArray, totalImages, averageRatio)
             self.updateImage(fudgedBufferedImageArray)
@@ -378,52 +378,52 @@ class ImageUnifierJPanel < JPanel
     def jButton2ActionPerformed(evt)
         self.updateOnPropertiesChange()
     end
-    java_overload :jButton2ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :jButton2ActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def columnsJTextFieldKeyPressed(evt)
     end
-    java_overload :columnsJTextFieldKeyPressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :columnsJTextFieldKeyPressed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def columnsJTextFieldKeyTyped(evt)
     end
-    java_overload :columnsJTextFieldKeyTyped, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :columnsJTextFieldKeyTyped, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def columnsJTextFieldPropertyChange(evt)
     end
-    java_overload :columnsJTextFieldPropertyChange, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :columnsJTextFieldPropertyChange, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def fudgeItJButtonActionPerformed(evt)
         self.updateImageWithFudgedImages()
     end
-    java_overload :fudgeItJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :fudgeItJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def cellHeightJTextFieldActionPerformed(evt)
         self.updateOnPropertiesChange()
     end
-    java_overload :cellHeightJTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :cellHeightJTextFieldActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def cellWidthJTextFieldActionPerformed(evt)
         self.updateOnPropertiesChange()
     end
-    java_overload :cellWidthJTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :cellWidthJTextFieldActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def columnsJTextFieldActionPerformed(evt)
         self.updateOnPropertiesChange()
     end
-    java_overload :columnsJTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :columnsJTextFieldActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def rowsJTextFieldActionPerformed(evt)
         self.updateOnPropertiesChange()
     end
-    java_overload :rowsJTextFieldActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :rowsJTextFieldActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def jButton1ActionPerformed(evt)
@@ -431,7 +431,7 @@ class ImageUnifierJPanel < JPanel
             fileArray = @imageProcessorInput.getFiles()
             file = fileArray[0]
             filePath = file.getAbsolutePath()
-            extensionIndex = (filePath.index(@imageStrings.PNG_EXTENSION) || -1)
+            extensionIndex = filePath.indexOf(@imageStrings.PNG_EXTENSION)
             filePath = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(filePath[0...extensionIndex]).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).appendint(@imageUnifierProperties.getColumns()).append("_By_").appendint(@imageUnifierProperties.getRows()).append("_Unified").append(@imageStrings.PNG_EXTENSION).to_s
             @logUtil.putF("New File Path: " + (filePath).java_text, self, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
             outputFile = ::JavaRuntime::Io::File.new(filePath)
@@ -440,7 +440,7 @@ class ImageUnifierJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "jButton1ActionPerformed", e)
         end
     end
-    java_overload :jButton1ActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :jButton1ActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def downJButtonActionPerformed(evt)
@@ -453,7 +453,7 @@ class ImageUnifierJPanel < JPanel
             self.updateImage()
         end
     end
-    java_overload :downJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :downJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def upJButtonActionPerformed(evt)
@@ -466,7 +466,7 @@ class ImageUnifierJPanel < JPanel
             self.updateImage()
         end
     end
-    java_overload :upJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :upJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def jButtonOrderActionPerformed(evt)
@@ -484,7 +484,7 @@ class ImageUnifierJPanel < JPanel
             self.updateImage()
         end
     end
-    java_overload :jButtonOrderActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :jButtonOrderActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getImageProcessorInput()
@@ -497,7 +497,7 @@ class ImageUnifierJPanel < JPanel
         @imageProcessorInput = imageProcessorInput
         self.init()
     end
-    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
+    java_overload :setImageProcessorInput, 1, -> { [::Org::Allbinary::Media::Image::ImageProcessorInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
 end
 
 module ::JavaRuntime; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end

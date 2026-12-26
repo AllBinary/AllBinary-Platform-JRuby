@@ -1,0 +1,23 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/data/SQLAllBinaryJavaLibraryM/pom.xml own artifactId SQLAllBinaryJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2SEJavaLibrary
+CommonJavaLibrary
+J2SEExceptionLibrary
+LogConfigTypeFreeblisketJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+PreLoaderJavaLibrary
+TokenizerJavaLibrary
+BasicSecurityJavaLibrary
+SimpleCryptLibrary
+FileJavaLibrary
+BasicLogConfigTypeJavaLibrary
+DataJavaLibrary
+BaseDataJavaLibrary
+BasePreloaderFileJavaLibrary
+JavaUtilLibrary
+DataTableInterfaces

@@ -59,7 +59,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
                 return ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
             end
         end
-        java_overload :visit, 1 do |java_overload_args| true end
+        java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
         
 
         def getPositionList()
@@ -104,7 +104,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
         @sensorRange = ((((weaponRange * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange(@associatedAdvancedRTSGameLayer, @closeRange, @sensorRange)
     end
-    java_overload :initRange, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :initRange, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getNextUnvisitedPathGeographicMapCellPosition()
@@ -156,7 +156,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             return
         end
     end
-    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processTick, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
@@ -168,7 +168,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             self.processPossibleTarget(layerInterface, anotherTargetDistance)
         end
     end
-    java_overload :onEnemyMovement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
+    java_overload :onEnemyMovement, 1, -> { [::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
     
 
     # throws Exception
@@ -184,7 +184,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             self.setTarget(layerInterface, anotherTargetDistance)
         end
     end
-    java_overload :processPossibleTarget, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :processPossibleTarget, 2, -> { [::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -224,7 +224,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             end
         end
     end
-    java_overload :setTarget, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :setTarget, 2, -> { [::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -252,7 +252,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
         @nextUnvisitedPathGeographicMapCellPosition = ::Org::Allbinary::Media::Graphics::Geography::Map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION
         UnitWaypointBehavior2.superclass.java_super_method(:setGeographicMapCellHistoryPath, 1).bind(self).call(geographicMapCellPositionBasicArrayList)
     end
-    java_overload :setGeographicMapCellHistoryPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :setGeographicMapCellHistoryPath, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -342,7 +342,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
         end
         return false
     end
-    java_overload :visitIfAtMidPoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :visitIfAtMidPoint, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
@@ -430,7 +430,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             self.removeWaypoint(waypointLayer, @unitWaypointStrings.ALREADY_THERE)
         end
     end
-    java_overload :setWaypointPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
+    java_overload :setWaypointPath, 1, -> { [::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
     
 
     # throws Exception
@@ -444,7 +444,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
         @waypointPathRunnable.setTargetLayer(waypointLayer)
         @pathFindingThreadPool.runTask(@waypointPathRunnable)
     end
-    java_overload :runWaypointPathTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
+    java_overload :runWaypointPathTask, 1, -> { [::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
     
 
     # throws Exception
@@ -457,7 +457,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             self.clearTarget()
         end
     end
-    java_overload :removeWaypoint, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :removeWaypoint, 2, -> { [::Org::Allbinary::Game::Layer::RTSLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -493,13 +493,13 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
     def isCloseRange(layerInterface, targetDistance)
         return targetDistance < @closeRange + layerInterface.getHalfHeight()
     end
-    java_overload :isCloseRange, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :isCloseRange, 2, -> { [::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def isInSensorRange(layerInterface, targetDistance)
         return targetDistance < @sensorRange + layerInterface.getHalfHeight()
     end
-    java_overload :isInSensorRange, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :isInSensorRange, 2, -> { [::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getCurrentTargetingStateString()
@@ -528,7 +528,7 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
         @targetList.add(advancedRTSGameLayer)
         self.clearTarget()
     end
-    java_overload :addWaypointFromUser, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
+    java_overload :addWaypointFromUser, 1, -> { [::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer)) end
     
 
     # throws Exception
@@ -541,14 +541,14 @@ class UnitWaypointBehavior2 < UnitWaypointBehavior
             self.getSteeringVisitorList().add(@buildingSteeringVisitor)
         end
     end
-    java_overload :addBuildingChase, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :addBuildingChase, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayer, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     # throws Exception
     def buildingChase(allbinaryLayer, cellPosition)
         return @associatedAdvancedRTSGameLayer.buildingChase(allbinaryLayer, cellPosition)
     end
-    java_overload :buildingChase, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :buildingChase, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayer, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
 
     def self.runningWaypointPathList()
         UnitWaypointBehavior2.java_static_fields unless @java_static_fields_started

@@ -52,7 +52,7 @@ class GameKeyCompleteMotionGestureInputEvent < ::Org::Allbinary::Game::Input::Co
     def setGameKeyEvent(gameKeyEvent)
         @gameKeyEvent = gameKeyEvent
     end
-    java_overload :setGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :setGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def getGameKeyEvent()
@@ -64,7 +64,7 @@ class GameKeyCompleteMotionGestureInputEvent < ::Org::Allbinary::Game::Input::Co
     def setGameKey(gameKey)
         @gameKey = gameKey
     end
-    java_overload :setGameKey, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) end
+    java_overload :setGameKey, 1, -> { [::Org::Allbinary::Game::Input::GameKey] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) end
     
 
     def getGameKey()

@@ -1,0 +1,11 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/hardware/BaseSystemJavaLibraryM/pom.xml own artifactId BaseSystemJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+BaseHardwareJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+CommonJavaLibrary
+BaseOperatingSystemJavaLibrary
+NoSystemJavaLibrary
+NoHardwareJavaLibrary

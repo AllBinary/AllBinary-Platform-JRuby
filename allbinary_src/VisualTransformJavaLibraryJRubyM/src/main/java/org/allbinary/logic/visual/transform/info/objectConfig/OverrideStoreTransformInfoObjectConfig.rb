@@ -55,7 +55,7 @@ class OverrideStoreTransformInfoObjectConfig < GenericStoreTransformInfoObjectCo
         newObjectConfigDocument = OverrideStoreTransformInfoObjectConfig.superclass.java_super_method(:generate, 1).bind(self).call(objectConfigDocument)
         return newObjectConfigDocument
     end
-    java_overload :generate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :generate, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
 end
 
 module ::Org; module Allbinary; module Logic; module System; module Security; module Licensing; autoload :AbeClientInformationInterface, "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface" unless const_defined?(:AbeClientInformationInterface, false); end; end; end; end; end; end

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.java.exception
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 

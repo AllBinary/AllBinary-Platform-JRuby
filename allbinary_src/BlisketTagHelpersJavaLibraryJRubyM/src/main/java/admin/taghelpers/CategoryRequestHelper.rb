@@ -130,7 +130,7 @@ class CategoryRequestHelper < ModifyTable
             end
         end
     end
-    java_overload :setCategoryLoader, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
+    java_overload :setCategoryLoader, 1, -> { [::Org::W3c::Dom::Node] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node)) end
     
 
     def insert()

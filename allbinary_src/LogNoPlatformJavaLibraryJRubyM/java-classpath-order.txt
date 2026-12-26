@@ -1,0 +1,4 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/LogNoPlatformJavaLibraryM/pom.xml own artifactId LogNoPlatformJavaLibrary (mvn dependency:build-classpath)
+junit
+CommonJavaLibrary
+J2MEExceptionLibrary

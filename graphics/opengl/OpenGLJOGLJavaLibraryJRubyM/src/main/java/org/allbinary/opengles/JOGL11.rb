@@ -58,19 +58,19 @@ class JOGL11 < JOGL10
     def glBindBuffer(target, buffer)
         @gl11.glBindBuffer(target, buffer)
     end
-    java_overload :glBindBuffer, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :glBindBuffer, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def glBufferData(target, size, data, usage)
         @gl11.glBufferData(target, size, data, usage)
     end
-    java_overload :glBufferData, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glBufferData, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glBufferSubData(target, offset, size, data)
         @gl11.glBufferSubData(target, offset, size, data)
     end
-    java_overload :glBufferSubData, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glBufferSubData, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
     
 
     def glClipPlanef_j3(plane, equation, offset)
@@ -81,6 +81,7 @@ class JOGL11 < JOGL10
     def glClipPlanef_j2(plane, equation)
         @gl11.glClipPlanef(plane, equation)
     end
+    java_overload_classes(:glClipPlanef_j2) { [nil, nil] }
 
     def glClipPlanef(*java_overload_args)
         return glClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
@@ -94,13 +95,13 @@ class JOGL11 < JOGL10
     def glColor4ub(red, green, blue, alpha)
         @gl11.glColor4ub(red, green, blue, alpha)
     end
-    java_overload :glColor4ub, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glColor4ub, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glColorPointer(size, type, stride, offset)
         @gl11.glColorPointer(size, type, stride, offset)
     end
-    java_overload :glColorPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glColorPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glDeleteBuffers_j3(n, buffers, offset)
@@ -111,6 +112,7 @@ class JOGL11 < JOGL10
     def glDeleteBuffers_j2(n, buffers)
         @gl11.glDeleteBuffers(n, buffers)
     end
+    java_overload_classes(:glDeleteBuffers_j2) { [nil, nil] }
 
     def glDeleteBuffers(*java_overload_args)
         return glDeleteBuffers_j3(*java_overload_args) if java_overload_args.length == 3
@@ -124,7 +126,7 @@ class JOGL11 < JOGL10
     def glDrawElements(mode, count, type, offset)
         @gl11.glDrawElements(mode, count, type, offset)
     end
-    java_overload :glDrawElements, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glDrawElements, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glGenBuffers_j3(n, buffers, offset)
@@ -135,6 +137,7 @@ class JOGL11 < JOGL10
     def glGenBuffers_j2(n, buffers)
         @gl11.glGenBuffers(n, buffers)
     end
+    java_overload_classes(:glGenBuffers_j2) { [nil, nil] }
 
     def glGenBuffers(*java_overload_args)
         return glGenBuffers_j3(*java_overload_args) if java_overload_args.length == 3
@@ -153,6 +156,7 @@ class JOGL11 < JOGL10
     def glGetBufferParameteriv_j3(target, pname, params)
         @gl11.glGetBufferParameteriv(target, pname, params)
     end
+    java_overload_classes(:glGetBufferParameteriv_j3) { [nil, nil, nil] }
 
     def glGetBufferParameteriv(*java_overload_args)
         return glGetBufferParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -171,6 +175,7 @@ class JOGL11 < JOGL10
     def glGetClipPlanef_j2(pname, eqn)
         @gl11.glGetClipPlanef(pname, eqn)
     end
+    java_overload_classes(:glGetClipPlanef_j2) { [nil, nil] }
 
     def glGetClipPlanef(*java_overload_args)
         return glGetClipPlanef_j3(*java_overload_args) if java_overload_args.length == 3
@@ -189,6 +194,7 @@ class JOGL11 < JOGL10
     def glGetFloatv_j2(pname, params)
         @gl11.glGetFloatv(pname, params)
     end
+    java_overload_classes(:glGetFloatv_j2) { [nil, nil] }
 
     def glGetFloatv(*java_overload_args)
         return glGetFloatv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -207,6 +213,7 @@ class JOGL11 < JOGL10
     def glGetLightfv_j3(light, pname, params)
         @gl11.glGetLightfv(light, pname, params)
     end
+    java_overload_classes(:glGetLightfv_j3) { [nil, nil, nil] }
 
     def glGetLightfv(*java_overload_args)
         return glGetLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -225,6 +232,7 @@ class JOGL11 < JOGL10
     def glGetMaterialfv_j3(face, pname, params)
         @gl11.glGetMaterialfv(face, pname, params)
     end
+    java_overload_classes(:glGetMaterialfv_j3) { [nil, nil, nil] }
 
     def glGetMaterialfv(*java_overload_args)
         return glGetMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -243,6 +251,7 @@ class JOGL11 < JOGL10
     def glGetTexEnviv_j3(env, pname, params)
         @gl11.glGetTexEnviv(env, pname, params)
     end
+    java_overload_classes(:glGetTexEnviv_j3) { [nil, nil, nil] }
 
     def glGetTexEnviv(*java_overload_args)
         return glGetTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -261,6 +270,7 @@ class JOGL11 < JOGL10
     def glGetTexParameterfv_j3(target, pname, params)
         @gl11.glGetTexParameterfv(target, pname, params)
     end
+    java_overload_classes(:glGetTexParameterfv_j3) { [nil, nil, nil] }
 
     def glGetTexParameterfv(*java_overload_args)
         return glGetTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -279,6 +289,7 @@ class JOGL11 < JOGL10
     def glGetTexParameteriv_j3(target, pname, params)
         @gl11.glGetTexParameteriv(target, pname, params)
     end
+    java_overload_classes(:glGetTexParameteriv_j3) { [nil, nil, nil] }
 
     def glGetTexParameteriv(*java_overload_args)
         return glGetTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -292,31 +303,32 @@ class JOGL11 < JOGL10
     def glIsBuffer(buffer)
         return @gl11.glIsBuffer(buffer)
     end
-    java_overload :glIsBuffer, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glIsBuffer, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glIsEnabled(cap)
         return @gl11.glIsEnabled(cap)
     end
-    java_overload :glIsEnabled, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glIsEnabled, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glIsTexture(texture)
         return @gl11.glIsTexture(texture)
     end
-    java_overload :glIsTexture, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glIsTexture, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glNormalPointer(type, stride, offset)
         @gl11.glNormalPointer(type, stride, offset)
     end
-    java_overload :glNormalPointer, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glNormalPointer, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glPointParameterf(pname, param)
+        param = param.to_f
         @gl11.glPointParameterf(pname, param)
     end
-    java_overload :glPointParameterf, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :glPointParameterf, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def glPointParameterfv_j3(pname, params, offset)
@@ -327,6 +339,7 @@ class JOGL11 < JOGL10
     def glPointParameterfv_j2(pname, params)
         @gl11.glPointParameterfv(pname, params)
     end
+    java_overload_classes(:glPointParameterfv_j2) { [nil, nil] }
 
     def glPointParameterfv(*java_overload_args)
         return glPointParameterfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -340,13 +353,13 @@ class JOGL11 < JOGL10
     def glTexCoordPointer(size, type, stride, offset)
         @gl11.glTexCoordPointer(size, type, stride, offset)
     end
-    java_overload :glTexCoordPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glTexCoordPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glTexEnvi(target, pname, param)
         @gl11.glTexEnvi(target, pname, param)
     end
-    java_overload :glTexEnvi, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glTexEnvi, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glTexEnviv_j4(target, pname, params, offset)
@@ -357,6 +370,7 @@ class JOGL11 < JOGL10
     def glTexEnviv_j3(target, pname, params)
         @gl11.glTexEnviv(target, pname, params)
     end
+    java_overload_classes(:glTexEnviv_j3) { [nil, nil, nil] }
 
     def glTexEnviv(*java_overload_args)
         return glTexEnviv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -375,6 +389,7 @@ class JOGL11 < JOGL10
     def glTexParameterfv_j3(target, pname, params)
         @gl11.glTexParameterfv(target, pname, params)
     end
+    java_overload_classes(:glTexParameterfv_j3) { [nil, nil, nil] }
 
     def glTexParameterfv(*java_overload_args)
         return glTexParameterfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -388,7 +403,7 @@ class JOGL11 < JOGL10
     def glTexParameteri(target, pname, param)
         @gl11.glTexParameteri(target, pname, param)
     end
-    java_overload :glTexParameteri, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glTexParameteri, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glTexParameteriv_j4(target, pname, params, offset)
@@ -399,6 +414,7 @@ class JOGL11 < JOGL10
     def glTexParameteriv_j3(target, pname, params)
         @gl11.glTexParameteriv(target, pname, params)
     end
+    java_overload_classes(:glTexParameteriv_j3) { [nil, nil, nil] }
 
     def glTexParameteriv(*java_overload_args)
         return glTexParameteriv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -412,13 +428,13 @@ class JOGL11 < JOGL10
     def glTexParameterxv(target, pname, params, offset)
         @gl11.glTexParameteriv(target, pname, params, offset)
     end
-    java_overload :glTexParameterxv, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[2].empty? || java_overload_args[2][0].is_a?(::Integer)))) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glTexParameterxv, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || (java_overload_args[2].is_a?(::Array) && (java_overload_args[2].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[2].empty? || java_overload_args[2][0].is_a?(::Integer)))) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glVertexPointer(size, type, stride, offset)
         @gl11.glVertexPointer(size, type, stride, offset)
     end
-    java_overload :glVertexPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glVertexPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Com; module Jogamp; module Opengl; autoload :GL, "com/jogamp/opengl/GL" unless const_defined?(:GL, false); end; end; end

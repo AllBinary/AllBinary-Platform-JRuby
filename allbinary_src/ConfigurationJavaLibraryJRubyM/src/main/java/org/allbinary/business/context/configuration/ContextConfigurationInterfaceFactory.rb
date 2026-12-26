@@ -15,6 +15,7 @@
 # package org.allbinary.business.context.configuration
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Context; module Configuration
@@ -37,6 +38,7 @@ class ContextConfigurationInterfaceFactory
         contextConfigurationNode = ::Org::Allbinary::DataPackage::Tree::Dom::DomSearchHelper.getNode(contextConfigurationData.NAME, document.getChildNodes())
         return ContextConfigurationView.new(contextConfigurationNode).getContextConfigurationInterface()
     end
+    java_overload_classes(:getInstance_j1_1) { [::Org::W3c::Dom::Document] }
     
 
     # throws Exception

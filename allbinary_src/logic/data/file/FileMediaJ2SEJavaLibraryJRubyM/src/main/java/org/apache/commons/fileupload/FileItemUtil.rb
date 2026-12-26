@@ -3,6 +3,7 @@
 # package org.apache.commons.fileupload
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -28,7 +29,7 @@ class FileItemUtil
 
     # throws Exception
     def getString_j1_1(byteArray)
-        return byteArray, @DEFAULT_CHARSET.pack("c*").force_encoding("UTF-8")
+        return (byteArray).pack("c*").force_encoding("UTF-8")
     end
     
 
@@ -36,6 +37,7 @@ class FileItemUtil
     def getString_j1_2(fileItem)
         return String.new(self.getBytes(fileItem), @DEFAULT_CHARSET)
     end
+    java_overload_classes(:getString_j1_2) { [nil] }
 
     def getString(*java_overload_args)
         return getString_j1(*java_overload_args) if java_overload_args.length == 1

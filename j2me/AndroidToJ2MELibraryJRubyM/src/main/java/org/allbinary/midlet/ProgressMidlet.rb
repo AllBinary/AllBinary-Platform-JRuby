@@ -59,7 +59,7 @@ class ProgressMidlet < AllBinaryMidlet
             end
         end
     end
-    java_overload :exitProgress, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :exitProgress, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
 end
 
 module ::Org; module Allbinary; autoload :TsUtil, "org/allbinary/TsUtil" unless const_defined?(:TsUtil, false); end; end

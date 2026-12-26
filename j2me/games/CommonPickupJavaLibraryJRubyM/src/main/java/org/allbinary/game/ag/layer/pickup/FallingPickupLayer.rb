@@ -34,7 +34,7 @@ class FallingPickupLayer < ::Org::Allbinary::Game::Layer::Pickup::PickupLayer
     def processTick(allBinaryLayerManager)
         self.setPosition(@x, ((((@y + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @z)
     end
-    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processTick, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def implmentsTickableInterface()

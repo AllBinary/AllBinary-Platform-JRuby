@@ -34,7 +34,7 @@ class SingleLayerLayerProcessor < LayerProcessor
         layerManager = self.getLayerManager()
         self.processAt(allBinaryLayerManager, layerManager.getLayerAt(0), 0)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayerManager)) end
+    java_overload :process, 1, -> { [AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayerManager)) end
 end
 
 autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false)

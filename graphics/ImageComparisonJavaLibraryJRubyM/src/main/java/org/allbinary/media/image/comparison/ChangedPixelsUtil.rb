@@ -15,6 +15,7 @@
 # package org.allbinary.media.image.comparison
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/image/BufferedImage"
 

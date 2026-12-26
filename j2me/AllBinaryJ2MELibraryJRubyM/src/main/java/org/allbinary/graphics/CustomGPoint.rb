@@ -50,7 +50,7 @@ class CustomGPoint < GPoint
     def setX(x)
         @cx = x
     end
-    java_overload :setX, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setX, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getX()
@@ -62,7 +62,7 @@ class CustomGPoint < GPoint
     def setY(y)
         @cy = y
     end
-    java_overload :setY, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setY, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getY()
@@ -74,7 +74,7 @@ class CustomGPoint < GPoint
     def setZ(z)
         @cz = z
     end
-    java_overload :setZ, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setZ, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getZ()

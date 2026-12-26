@@ -45,7 +45,7 @@ class GeographicMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler:
             @list.add(gameLayer)
         end
     end
-    java_overload :addListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
+    java_overload :addListener, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
     
 
     def removeAllListeners()
@@ -59,7 +59,7 @@ class GeographicMapEventHandler < ::Org::Allbinary::Logic::Util::Event::Handler:
         @list.remove(eventListenerInterface)
         GeographicMapEventHandler.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
     end
-    java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
+    java_overload :removeListener, 1, -> { [::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     def fireEvent()

@@ -1,0 +1,4 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/LogiOSJavaLibraryM/pom.xml own artifactId LogiOSJavaLibrary (mvn dependency:build-classpath)
+junit
+CommonJavaLibrary
+J2MEExceptionLibrary

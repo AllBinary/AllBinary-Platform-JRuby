@@ -54,13 +54,13 @@ class PathFindingNodeCost < PathFindingNode
     def setPathFindingNodeCostInfo(pathFindingNodeCostInfo)
         @pathFindingNodeCostInfoP = pathFindingNodeCostInfo
     end
-    java_overload :setPathFindingNodeCostInfo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNodeCostInfo)) end
+    java_overload :setPathFindingNodeCostInfo, 1, -> { [PathFindingNodeCostInfo] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNodeCostInfo)) end
     
 
     def compareTo(pathFindingNodeCost)
         return @pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
     end
-    java_overload :compareTo, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNodeCost)) end
+    java_overload :compareTo, 1, -> { [PathFindingNodeCost] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PathFindingNodeCost)) end
     
 
     def toString()

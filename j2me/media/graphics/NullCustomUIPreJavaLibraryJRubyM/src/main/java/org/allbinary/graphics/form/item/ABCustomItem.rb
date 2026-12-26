@@ -3,6 +3,7 @@
 # package org.allbinary.graphics.form.item
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item
@@ -63,6 +64,7 @@ class ABCustomItem
     
 
     def setValue(value)
+        value = value.to_f
     end
     
 

@@ -39,12 +39,12 @@ class MultiPlayerGameLayer < ::Org::Allbinary::Game::Layer::Special::CollidableD
 
     def setPingInfo(show)
     end
-    java_overload :setPingInfo, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setPingInfo, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def setFiring(firing)
     end
-    java_overload :setFiring, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFiring, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFiring()

@@ -15,6 +15,7 @@
 # package org.allbinary.data.resource
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -66,7 +67,7 @@ class ResourceUtil
     # throws Exception
     def getResourceAsStreamAtStart(resource, startIndex)
         commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
-        index = (resource.index(commonSeps.COLON) || -1)
+        index = resource.indexOf(commonSeps.COLON)
         resourcePath = resource[((((index + startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]
         inputStream = resource.class.getResourceAsStream(resourcePath)
         if inputStream != nil

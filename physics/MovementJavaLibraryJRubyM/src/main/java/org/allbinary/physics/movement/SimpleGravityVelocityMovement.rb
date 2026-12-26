@@ -40,7 +40,7 @@ class SimpleGravityVelocityMovement < BasicConstantVelocityMovement
         @gravityUtil.process(self.getVelocityProperties(), @gravityUtil.GAME_GRAVITY_VELOCITY)
         SimpleGravityVelocityMovement.superclass.java_super_method(:process, 1).bind(self).call(layer)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
+    java_overload :process, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :AllBinaryGameLayer, "org/allbinary/game/layer/AllBinaryGameLayer" unless const_defined?(:AllBinaryGameLayer, false); end; end; end; end

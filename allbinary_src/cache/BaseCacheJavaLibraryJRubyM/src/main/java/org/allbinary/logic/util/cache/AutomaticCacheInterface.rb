@@ -30,7 +30,7 @@ module AutomaticCacheInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :get, 1 do |java_overload_args| true end
+    java_overload :get, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 autoload :CacheableInterface, "org/allbinary/logic/util/cache/CacheableInterface" unless const_defined?(:CacheableInterface, false)

@@ -102,7 +102,7 @@ class BasicOptionItemsRequestHelper < ModifyTable
         values.put(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Option::BasicOptionItemData::OPTION_ONE_NINE_ITEM, @optionItem.get(8))
         values.put(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Option::BasicOptionItemData::OPTION_ONE_NINE_VALUE, @optionValue.get(8))
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         values.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().LASTMODIFIED, time)
         return values
     end
@@ -112,7 +112,7 @@ class BasicOptionItemsRequestHelper < ModifyTable
     def insert()
         begin
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             values = ::Org::Allbinary::Util::BasicArrayListD.new()
             values.add(@id)
             size = @optionValue.size()

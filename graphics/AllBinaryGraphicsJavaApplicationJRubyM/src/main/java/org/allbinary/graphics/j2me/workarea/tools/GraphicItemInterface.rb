@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.j2me.workarea.tools
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/Graphics"

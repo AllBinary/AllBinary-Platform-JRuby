@@ -29,7 +29,7 @@ module GameFeatureListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onGameFeatureChange, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameFeatureEvent)) end
+    java_overload :onGameFeatureChange, 1, -> { [GameFeatureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameFeatureEvent)) end
 end
 
 autoload :GameFeatureEvent, "org/allbinary/game/configuration/event/GameFeatureEvent" unless const_defined?(:GameFeatureEvent, false)

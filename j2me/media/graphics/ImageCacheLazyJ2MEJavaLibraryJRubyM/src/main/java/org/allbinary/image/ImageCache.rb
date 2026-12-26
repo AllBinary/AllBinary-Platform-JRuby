@@ -53,7 +53,7 @@ class ImageCache < ImageCacheBase
             elsif @java_enclosing_instance.totalLoaded > (size).java_div(12)
                 progressCanvas = ::Org::Allbinary::Graphics::Canvas::Transition::Progress::ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-                @java_enclosing_instance.endProcessor = NotHTMLEndProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize) }
+                @java_enclosing_instance.endProcessor = NotHTMLEndProcessor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, @java_enclosing_instance); java_inner.__send__(:initialize) }
             end
         end
         java_overload :process, 0
@@ -117,7 +117,7 @@ class ImageCache < ImageCacheBase
 
     def addListener(renderer)
     end
-    java_overload :addListener, 1 do |java_overload_args| true end
+    java_overload :addListener, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
@@ -239,7 +239,7 @@ class ImageCache < ImageCacheBase
         end
         return false
     end
-    java_overload :loadImageForLazyAnimation, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
+    java_overload :loadImageForLazyAnimation, 1, -> { [::Org::Allbinary::Animation::Image::LazyImageRotationAnimation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     # throws Exception
@@ -281,14 +281,14 @@ class ImageCache < ImageCacheBase
         end
         return false
     end
-    java_overload :loadImage, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) end
+    java_overload :loadImage, 1, -> { [::Javax::Microedition::Lcdui::Image] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) end
     
 
     # throws Exception
     def init(image, image2)
         image.init(image2.getImage())
     end
-    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Image)) end
+    java_overload :init, 2, -> { [::Javax::Microedition::Lcdui::Image, ::Javax::Microedition::Lcdui::Image] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Image)) end
     
 
     # throws Exception
@@ -298,7 +298,7 @@ class ImageCache < ImageCacheBase
         image.setName(key)
         return image
     end
-    java_overload :creatImage, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :creatImage, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -324,7 +324,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :get, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :get, 3, -> { [nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
@@ -347,7 +347,7 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :getWithKey, 1 do |java_overload_args| true end
+    java_overload :getWithKey, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def getIndex(key)
@@ -364,7 +364,7 @@ class ImageCache < ImageCacheBase
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
     end
-    java_overload :getIndex, 1 do |java_overload_args| true end
+    java_overload :getIndex, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
@@ -389,14 +389,14 @@ class ImageCache < ImageCacheBase
         end
         return image
     end
-    java_overload :createImageFromInputStream, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::InputStream)) end
+    java_overload :createImageFromInputStream, 2, -> { [nil, ::JavaRuntime::Io::InputStream] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::InputStream)) end
     
 
     # throws Exception
     def createImageLater(key, width, height)
         return ::Javax::Microedition::Lcdui::Image.createImageLater(key, width, height)
     end
-    java_overload :createImageLater, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :createImageLater, 3, -> { [nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getAssociated(lazyImageRotationAnimation)
@@ -421,7 +421,7 @@ class ImageCache < ImageCacheBase
         end
         return list
     end
-    java_overload :getAssociated, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
+    java_overload :getAssociated, 1, -> { [::Org::Allbinary::Animation::Image::LazyImageRotationAnimation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     def add(lazyImageRotationAnimation)
@@ -429,7 +429,7 @@ class ImageCache < ImageCacheBase
             @loadAfterList.add(lazyImageRotationAnimation)
         end
     end
-    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
+    java_overload :add, 1, -> { [::Org::Allbinary::Animation::Image::LazyImageRotationAnimation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     # throws Exception
@@ -443,7 +443,7 @@ class ImageCache < ImageCacheBase
         end
         self.runTask()
     end
-    java_overload :insertFirst, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
+    java_overload :insertFirst, 1, -> { [::Org::Allbinary::Animation::Image::LazyImageRotationAnimation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Image::LazyImageRotationAnimation)) end
     
 
     def progressEnded()

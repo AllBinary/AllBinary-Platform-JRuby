@@ -46,17 +46,17 @@ class ImageThreadPool < ThreadPool
         ImageThreadPool.superclass.java_super_method(:runTask, 1).bind(self).call(task)
         end
     end
-    java_overload :runTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
+    java_overload :runTask, 1, -> { [::JavaRuntime::Lang::Runnable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
     
 
     def startTask(task)
     end
-    java_overload :startTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
+    java_overload :startTask, 1, -> { [::JavaRuntime::Lang::Runnable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
     
 
     def completedTask(task)
     end
-    java_overload :completedTask, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
+    java_overload :completedTask, 1, -> { [::JavaRuntime::Lang::Runnable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Lang::Runnable)) end
 
     def self.instance()
         ImageThreadPool.java_static_fields unless @java_static_fields_started

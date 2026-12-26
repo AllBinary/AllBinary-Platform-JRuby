@@ -30,7 +30,7 @@ module GameNotificationListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onGameNotificationEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameNotificationEvent)) end
+    java_overload :onGameNotificationEvent, 1, -> { [GameNotificationEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameNotificationEvent)) end
 end
 
 autoload :GameNotificationEvent, "org/allbinary/game/layer/hud/event/GameNotificationEvent" unless const_defined?(:GameNotificationEvent, false)

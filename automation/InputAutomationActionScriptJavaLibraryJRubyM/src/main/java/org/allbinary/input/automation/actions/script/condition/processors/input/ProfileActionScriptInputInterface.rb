@@ -29,7 +29,7 @@ module ProfileActionScriptInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setInputRobotInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::InputRobotInterface)) end
+    java_overload :setInputRobotInterface, 1, -> { [::Org::Allbinary::Input::Automation::Robot::InputRobotInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::InputRobotInterface)) end
     
 
     def getInputRobotInterface()
@@ -50,7 +50,7 @@ module ProfileActionScriptInputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setTime, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module Robot; autoload :InputRobotInterface, "org/allbinary/input/automation/robot/InputRobotInterface" unless const_defined?(:InputRobotInterface, false); end; end; end; end; end

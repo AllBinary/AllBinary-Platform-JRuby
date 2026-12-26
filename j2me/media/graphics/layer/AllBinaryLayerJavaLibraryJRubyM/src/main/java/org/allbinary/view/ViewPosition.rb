@@ -79,7 +79,7 @@ class ViewPosition < ViewPositionBase
     def setAllbinaryLayer(allbinaryLayer)
         @allbinaryLayer = allbinaryLayer
     end
-    java_overload :setAllbinaryLayer, 1 do |java_overload_args| true end
+    java_overload :setAllbinaryLayer, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Layer; autoload :AllBinaryLayer, "org/allbinary/layer/AllBinaryLayer" unless const_defined?(:AllBinaryLayer, false); end; end; end

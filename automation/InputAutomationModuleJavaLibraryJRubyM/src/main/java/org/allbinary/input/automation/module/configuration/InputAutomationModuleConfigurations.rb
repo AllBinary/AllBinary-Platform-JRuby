@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.module.configuration
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/util/List"
 
@@ -38,7 +39,20 @@ class InputAutomationModuleConfigurations
     end
 
     def jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2(*java_overload_args)
-        return jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::File))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::File))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Document))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::JavaRuntime::Io::File]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::File))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::W3c::Dom::Document]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Document))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_input_automation_module_configuration_InputAutomationModuleConfigurations_2_2(*java_overload_args)
     end
     
@@ -50,7 +64,7 @@ class InputAutomationModuleConfigurations
         idFile = ::JavaRuntime::Io::FileInputStream.new(file)
         length = idFile.read(bytes)
         data = bytes.pack("c*").force_encoding("UTF-8")
-        endIndex = (data.rindex(">") || -1)
+        endIndex = data.lastIndexOf(">")
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
         nodeList = document.getElementsByTagName(::Org::Allbinary::Input::Automation::ModulePackage::NewInputAutomationModulesData::NAME)
         if nodeList.getLength() > 0

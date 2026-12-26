@@ -50,7 +50,7 @@ class ImmediateCommandFormInputProcessor < CommandFormInputProcessor
         end
         end
     end
-    java_overload :onPressGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onPressGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onDownGameKeyEvent(gameKeyEvent)
@@ -66,7 +66,7 @@ class ImmediateCommandFormInputProcessor < CommandFormInputProcessor
         end
         end
     end
-    java_overload :onDownGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onDownGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onUpGameKeyEvent(gameKeyEvent)
@@ -82,7 +82,7 @@ class ImmediateCommandFormInputProcessor < CommandFormInputProcessor
         end
         end
     end
-    java_overload :onUpGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
+    java_overload :onUpGameKeyEvent, 1, -> { [::Org::Allbinary::Game::Input::Event::GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Event::GameKeyEvent)) end
     
 
     def onMotionGestureEvent(motionGestureEvent)
@@ -96,7 +96,7 @@ class ImmediateCommandFormInputProcessor < CommandFormInputProcessor
             @logUtil.put(@commonStrings.EXCEPTION, self, "onMotionGestureEvent", e)
         end
     end
-    java_overload :onMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
+    java_overload :onMotionGestureEvent, 1, -> { [::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; module Event; autoload :GameKeyEvent, "org/allbinary/game/input/event/GameKeyEvent" unless const_defined?(:GameKeyEvent, false); end; end; end; end; end

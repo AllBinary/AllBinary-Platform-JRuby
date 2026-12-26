@@ -126,7 +126,7 @@ class StoreFrontsHelper < BasicTable
                 storeSelect.addOption(storeName)
                 index += 1
             end
-            success += (storeSelect).java_text
+            success = (success).java_text + (storeSelect).java_text
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLTAGS)
                 @logUtil.putF(success, self, "generateSelect()")
             end

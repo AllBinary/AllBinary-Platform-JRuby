@@ -75,7 +75,7 @@ class InputToGameKeyMapping < InputMapping
             index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
-    java_overload :addMapping, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(InputToGameKeyMapping)) end
+    java_overload :addMapping, 1, -> { [InputToGameKeyMapping] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(InputToGameKeyMapping)) end
     
 
     def addAll(input, list)
@@ -86,14 +86,14 @@ class InputToGameKeyMapping < InputMapping
             index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
-    java_overload :addAll, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :addAll, 2, -> { [::Org::Allbinary::Game::Input::Input, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def add(input, mappedToInput)
         InputToGameKeyMapping.superclass.java_super_method(:add, 2).bind(self).call(input, mappedToInput)
         self.set(input, mappedToInput)
     end
-    java_overload :add, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
+    java_overload :add, 2, -> { [::Org::Allbinary::Game::Input::Input, ::Org::Allbinary::Game::Input::Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     def remove(input, mappedToInput)
@@ -101,7 +101,7 @@ class InputToGameKeyMapping < InputMapping
         InputToGameKeyMapping.superclass.java_super_method(:remove, 2).bind(self).call(input, mappedToInput)
         self.set(input, @gameKeyFactory.NONE)
     end
-    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
+    java_overload :remove, 2, -> { [::Org::Allbinary::Game::Input::Input, ::Org::Allbinary::Game::Input::Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     def set(input, mappedToInput)
@@ -110,7 +110,7 @@ class InputToGameKeyMapping < InputMapping
             @platformToGameKeyMapping[id] = input
         end
     end
-    java_overload :set, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
+    java_overload :set, 2, -> { [::Org::Allbinary::Game::Input::Input, ::Org::Allbinary::Game::Input::Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::Input)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     def getMaxMappable()
@@ -134,7 +134,7 @@ class InputToGameKeyMapping < InputMapping
         end
         return list
     end
-    java_overload :getReverseInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getReverseInstance, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -150,7 +150,7 @@ class InputToGameKeyMapping < InputMapping
             ::Org::Allbinary::Logic::Communication::Log::PreLogUtil.putOE(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(gameKey.to_s).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().COLON_SEP).appendint(key).to_s, self, @commonStrings.INIT, StandardError.new())
         end
     end
-    java_overload :initGameKey, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::GameKey)) end
+    java_overload :initGameKey, 2, -> { [::Javax::Microedition::Lcdui::Canvas, ::Org::Allbinary::Game::Input::GameKey] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::GameKey)) end
     
 
     # throws Exception
@@ -166,7 +166,7 @@ class InputToGameKeyMapping < InputMapping
         end
         return smallestKey
     end
-    java_overload :getSmallestCanvasGameKeyCode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
+    java_overload :getSmallestCanvasGameKeyCode, 1, -> { [::Javax::Microedition::Lcdui::Canvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
     
 
     def init(canvas)
@@ -193,7 +193,7 @@ class InputToGameKeyMapping < InputMapping
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.INIT, t)
         end
     end
-    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
+    java_overload :init, 1, -> { [::Javax::Microedition::Lcdui::Canvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
     
 
     def getInstanceForCanvas(canvas, id)
@@ -205,7 +205,7 @@ class InputToGameKeyMapping < InputMapping
             return @gameKeyFactory.NONE
         end
     end
-    java_overload :getInstanceForCanvas, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :getInstanceForCanvas, 2, -> { [::Javax::Microedition::Lcdui::Canvas, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getInstance(id)
@@ -217,7 +217,7 @@ class InputToGameKeyMapping < InputMapping
             return @gameKeyFactory.NONE
         end
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getInstance, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 
     def self.instance()
         InputToGameKeyMapping.java_static_fields unless @java_static_fields_started

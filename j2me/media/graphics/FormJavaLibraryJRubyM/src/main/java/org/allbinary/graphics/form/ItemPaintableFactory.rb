@@ -33,7 +33,7 @@ class ItemPaintableFactory < ItemPaintable
     def getInstanceItemPaintable(paintableForm)
         return @@jfields_org_allbinary_graphics_form_ItemPaintableFactory_instance
     end
-    java_overload :getInstanceItemPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PaintableForm)) end
+    java_overload :getInstanceItemPaintable, 1, -> { [PaintableForm] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(PaintableForm)) end
 
     def self.instance()
         ItemPaintableFactory.java_static_fields unless @java_static_fields_started

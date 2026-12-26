@@ -15,6 +15,7 @@
 # package org.allbinary.business.user.modules.configuration
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Modules; module Configuration
@@ -54,7 +55,20 @@ class UserConfigurationInterfaceFactory
     end
 
     def self.getInstance_j1(*java_overload_args)
-        return getInstance_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Role::UserRole))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getInstance_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::W3c::Dom::Document]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Business::User::Role::UserRole]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Role::UserRole))
+                java_p[0]
+            end
+        end
+        return getInstance_j1_1(*java_overload_args) if java_m == 1
+        return getInstance_j1_2(*java_overload_args) if java_m == 2
         return getInstance_j1_2(*java_overload_args)
     end
 

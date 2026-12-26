@@ -49,7 +49,7 @@ class SecretComposite < BaseSecretComposite
         @cipher.init(Cipher::ENCRYPT_MODE, @secretKey)
         return @cipher.doFinal(array)
     end
-    java_overload :encrypt, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :B) == :B && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :encrypt, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :B) == :B && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     # throws Exception
@@ -57,7 +57,7 @@ class SecretComposite < BaseSecretComposite
         @cipher.init(Cipher::DECRYPT_MODE, @secretKey)
         return self.mutilate(@cipher.doFinal(array))
     end
-    java_overload :decrypt, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :B) == :B && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :decrypt, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :B) == :B && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def mutilate(array)
@@ -71,7 +71,7 @@ class SecretComposite < BaseSecretComposite
         end
         return array
     end
-    java_overload :mutilate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :B) == :B && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :mutilate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :B) == :B && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
 end
 
 module ::Org; module Allbinary; module Logic; module Java; module Byteutil; autoload :ByteUtil, "org/allbinary/logic/java/byteutil/ByteUtil" unless const_defined?(:ByteUtil, false); end; end; end; end; end

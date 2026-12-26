@@ -49,7 +49,7 @@ class BasicAI < ::Org::Allbinary::Ai::ArtificialIntelligence
     def processAI(allBinaryLayerManager)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
-    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processAI, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     # throws Exception
@@ -58,13 +58,13 @@ class BasicAI < ::Org::Allbinary::Ai::ArtificialIntelligence
             @gameInput.add(@gameKeyEventFactory.getInstanceForKey(self, key))
         end
     end
-    java_overload :processKeyAI, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :processKeyAI, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setLastKey(lastKey)
         @lastKey = lastKey
     end
-    java_overload :setLastKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setLastKey, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getLastKey()

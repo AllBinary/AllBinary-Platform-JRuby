@@ -3,6 +3,7 @@
 # package org.allbinary.game.configuration.feature
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Configuration; module Feature

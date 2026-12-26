@@ -46,7 +46,7 @@ class BasePathFinderGraphVisitor < ::Org::Allbinary::Media::Graphics::Geography:
     # throws Exception
     def visit(graph, startPathFindingNodeList, endPathFindingNodeList)
     end
-    java_overload :visit, 3 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :visit, 3, -> { [nil, ::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -60,19 +60,19 @@ class BasePathFinderGraphVisitor < ::Org::Allbinary::Media::Graphics::Geography:
             index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
-    java_overload :fixPath, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :fixPath, 3, -> { [::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def isValid(graphPath)
         return false
     end
-    java_overload :isValid, 1 do |java_overload_args| true end
+    java_overload :isValid, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def getInvalidReason(graphPath)
         return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
-    java_overload :getInvalidReason, 1 do |java_overload_args| true end
+    java_overload :getInvalidReason, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

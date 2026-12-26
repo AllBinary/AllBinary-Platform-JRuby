@@ -67,7 +67,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             vector.add(userName)
             vector.add(order.getStoreName())
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             vector.add(_ZERO)
             vector.add(time)
             vector.add(_ZERO)
@@ -138,6 +138,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
+    java_overload_classes(:insert_j2) { [nil, ::Org::Allbinary::Business::User::Commerce::Inventory::Order::Order] }
     
 
     def insert_j1(values)
@@ -152,6 +153,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
+    java_overload_classes(:insert_j1) { [::Org::Allbinary::Util::BasicArrayList] }
 
     def insert(*java_overload_args)
         return insert_j2(*java_overload_args) if java_overload_args.length == 2
@@ -165,7 +167,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
     def setStatus(orderId, status)
         begin
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             updateHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             updateHashMap.put(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::STATUS, status)
             if (status <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::CANCELLED) == 0
@@ -180,13 +182,13 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :setStatus, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :setStatus, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def setPaymentMethod(orderId, paymentMethod)
         begin
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             updateHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             updateHashMap.put(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentData::METHOD, paymentMethod)
             updateHashMap.put(::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::TRANSDATE, time)
@@ -197,7 +199,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :setPaymentMethod, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :setPaymentMethod, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -216,7 +218,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
         end
         return orderReviewVector
     end
-    java_overload :getStoreOrders, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
+    java_overload :getStoreOrders, 1, -> { [::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontInterface)) end
     
 
     # throws Exception
@@ -292,7 +294,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             return nil
         end
     end
-    java_overload :getOrder, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getOrder, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -403,7 +405,7 @@ class OrderHistoryEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             raise e
         end
     end
-    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 2, -> { [::JavaRuntime::Util::HashMap, ::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) end
 end
 
 module ::JavaRuntime; module Util; autoload :Calendar, "java/util/Calendar" unless const_defined?(:Calendar, false); end; end

@@ -46,7 +46,7 @@ class ImageIconUnique < ImageIcon
     def setId(id)
         @id = id
     end
-    java_overload :setId, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setId, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 end; end; end; end

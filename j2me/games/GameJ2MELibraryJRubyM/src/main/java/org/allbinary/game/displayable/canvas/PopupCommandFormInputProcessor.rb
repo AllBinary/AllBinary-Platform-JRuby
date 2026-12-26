@@ -33,14 +33,14 @@ class PopupCommandFormInputProcessor < CommandFormInputProcessor
     def processInput(key)
         return PopupCommandFormInputProcessor.superclass.java_super_method(:processInput, 1).bind(self).call(key)
     end
-    java_overload :processInput, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :processInput, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def processMotionInput(motionGestureEvent)
         PopupCommandFormInputProcessor.superclass.java_super_method(:processMotionInput, 1).bind(self).call(motionGestureEvent)
     end
-    java_overload :processMotionInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
+    java_overload :processMotionInput, 1, -> { [::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Motion::Gesture::Observer::MotionGestureEvent)) end
 end
 
 module ::Org; module Allbinary; module Graphics; module Displayable; autoload :MyCanvas, "org/allbinary/graphics/displayable/MyCanvas" unless const_defined?(:MyCanvas, false); end; end; end; end

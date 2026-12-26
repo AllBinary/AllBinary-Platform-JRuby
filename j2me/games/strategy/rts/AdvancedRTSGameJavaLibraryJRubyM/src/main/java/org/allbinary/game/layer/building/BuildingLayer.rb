@@ -80,7 +80,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         end
         BuildingLayer.superclass.java_super_method(:initVisibility, 1).bind(self).call(rtsPlayerLayerInterface)
     end
-    java_overload :initVisibility, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) end
+    java_overload :initVisibility, 1, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) end
     
 
     # throws Exception
@@ -88,7 +88,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         BuildingLayer.superclass.java_super_method(:construct, 1).bind(self).call(rtsPlayerLayerInterface)
         ::Org::Allbinary::Game::Tracking::TrackingEventHandler.getInstance().addListenerInterface(self)
     end
-    java_overload :construct, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) end
+    java_overload :construct, 1, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) end
     
 
     def onMovement(trackingEvent)
@@ -101,7 +101,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             @logUtil.put(@commonStrings.EXCEPTION, self, "onMovement", e)
         end
     end
-    java_overload :onMovement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
+    java_overload :onMovement, 1, -> { [::Org::Allbinary::Game::Tracking::TrackingEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Tracking::TrackingEvent)) end
     
 
     # throws Exception
@@ -133,7 +133,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         end
         @indexedButShouldBeRotationAnimationInterface.nextFrame()
     end
-    java_overload :processBuiltTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processBuiltTick, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def calculateEfficiency()
@@ -191,7 +191,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def setBuildingLevelCost(buildingLevelCost)
         @buildingLevelCost = buildingLevelCost
     end
-    java_overload :setBuildingLevelCost, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setBuildingLevelCost, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getProductivity()
@@ -203,7 +203,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def setProductivity(productivity)
         @productivity = productivity
     end
-    java_overload :setProductivity, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setProductivity, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getEfficiency()
@@ -215,7 +215,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def setEfficiency(efficiency)
         @efficiency = efficiency
     end
-    java_overload :setEfficiency, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setEfficiency, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -253,7 +253,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
         pathsList = @pathsHashtable.get(geographicMapCellPosition)
         return pathsList
     end
-    java_overload :getMoveOutOfBuildAreaPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :getMoveOutOfBuildAreaPath, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def getEndGeographicMapCellPositionList()
@@ -275,7 +275,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             @healthBar.paint(graphics)
         end
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -286,14 +286,14 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             self.getHealthInterface().damage(damage)
         end
     end
-    java_overload :damage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :damage, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
     def getDamage(damageType)
         return 0
     end
-    java_overload :getDamage, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getDamage, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def addVisibility()
@@ -342,7 +342,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
             end
         end
     end
-    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setDestroyed, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def createHudPaintable()
@@ -381,7 +381,7 @@ class BuildingLayer < ::Org::Allbinary::Game::Layer::AdvancedRTSGameLayer
     def setFrame(index)
         BuildingLayer.superclass.java_super_method(:setFrame, 1).bind(self).call(index)
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

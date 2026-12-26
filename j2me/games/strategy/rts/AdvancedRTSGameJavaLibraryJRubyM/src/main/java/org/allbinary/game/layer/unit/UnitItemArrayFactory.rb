@@ -41,7 +41,7 @@ class UnitItemArrayFactory
     # throws Exception
     def createFlagItem(flagResources, layerInterfaceFactoryInterface)
         name = flagResources.NAME
-        index = (name.index(@commonSeps.SPACE) || -1)
+        index = name.indexOf(@commonSeps.SPACE)
         if index >= 0
             name = name[index..]
         end

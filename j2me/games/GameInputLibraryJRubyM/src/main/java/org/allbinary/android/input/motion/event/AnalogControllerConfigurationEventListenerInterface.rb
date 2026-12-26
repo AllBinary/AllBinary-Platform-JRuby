@@ -30,7 +30,7 @@ module AnalogControllerConfigurationEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onAnalogControllerConfigurationEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AnalogControllerConfigurationEvent)) end
+    java_overload :onAnalogControllerConfigurationEvent, 1, -> { [AnalogControllerConfigurationEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AnalogControllerConfigurationEvent)) end
 end
 
 autoload :AnalogControllerConfigurationEvent, "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent" unless const_defined?(:AnalogControllerConfigurationEvent, false)

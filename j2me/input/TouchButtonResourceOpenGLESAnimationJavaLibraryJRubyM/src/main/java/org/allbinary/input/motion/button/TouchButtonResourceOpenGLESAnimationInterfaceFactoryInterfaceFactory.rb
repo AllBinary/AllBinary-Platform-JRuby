@@ -33,7 +33,7 @@ class TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory < Tou
     def init(level)
         TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.superclass.java_super_method(:initImageCache, 2).bind(self).call(::Org::Allbinary::Image::Opengles::OpenGLImageCacheFactory.getInstance(), level)
     end
-    java_overload :init, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :init, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isFeature()

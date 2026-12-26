@@ -51,7 +51,7 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -66,13 +66,13 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             return nil
         end
     end
-    java_overload :get, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :get, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getIds(userName)
         return QuoteRequestEntity.superclass.java_super_method(:getColumnWhere, 3).bind(self).call(::Org::Allbinary::Business::Quoterequest::QuoteRequestData.getInstance().ID, ::Org::Allbinary::Business::User::UserData::USERNAME, userName)
     end
-    java_overload :getIds, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getIds, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def deleteWhere(key, value)
@@ -87,7 +87,7 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :deleteWhere, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :deleteWhere, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -126,7 +126,7 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
     
 
     def dropTable()
-        result = String.new(QuoteRequestEntity.superclass.java_super_method(:dropTable, 0).bind(self).call())
+        result = JavaSemanticsText.new_string(QuoteRequestEntity.superclass.java_super_method(:dropTable, 0).bind(self).call())
         return result
     end
     java_overload :dropTable, 0
@@ -135,7 +135,7 @@ class QuoteRequestEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
     def update(userName, updatedValues)
         QuoteRequestEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Business::User::UserData::USERNAME, userName, updatedValues)
     end
-    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 2, -> { [nil, ::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

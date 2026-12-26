@@ -59,7 +59,7 @@ class WeaponProperties < SimpleWeaponProperties
     def setReloadTime(reloadTime)
         @reloadTime = reloadTime
     end
-    java_overload :setReloadTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setReloadTime, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getReloadTime()
@@ -71,7 +71,7 @@ class WeaponProperties < SimpleWeaponProperties
     def setTargetingTime(targetingTime)
         @targetingTime = targetingTime
     end
-    java_overload :setTargetingTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setTargetingTime, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getTargetingTime()
@@ -89,24 +89,24 @@ class WeaponProperties < SimpleWeaponProperties
     def setSpeed(speed)
         @speed = speed
     end
-    java_overload :setSpeed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
+    java_overload :setSpeed, 1, -> { [::Org::Allbinary::Logic::MathPackage::BasicDecimal] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
     
 
     def getDamageI(range)
         return self.getDamage() - (((self.getDissipation() * range)).java_div(@speed.getScaled()))
     end
-    java_overload :getDamageI, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getDamageI, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def toStringArray()
         index = 0
         stringArray = Array.new(3, nil)
         stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
-        stringArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = stringBuffer.append(DAMAGE).appendint(((self.getDamage()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s
+        (java_aN67582 = stringArray; java_iN67582 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67582[java_iN67582] = stringBuffer.append(DAMAGE).appendint(((self.getDamage()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s)
         stringBuffer.delete(0, stringBuffer.length())
-        stringArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = stringBuffer.append(RANGE).appendint(((self.getRange()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s
+        (java_aN67724 = stringArray; java_iN67724 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67724[java_iN67724] = stringBuffer.append(RANGE).appendint(((self.getRange()).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).to_s)
         stringBuffer.delete(0, stringBuffer.length())
-        stringArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = stringBuffer.append(RELOAD).appendlong(self.getReloadTime()).to_s
+        (java_aN67870 = stringArray; java_iN67870 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67870[java_iN67870] = stringBuffer.append(RELOAD).appendlong(self.getReloadTime()).to_s)
         return stringArray
     end
     java_overload :toStringArray, 0

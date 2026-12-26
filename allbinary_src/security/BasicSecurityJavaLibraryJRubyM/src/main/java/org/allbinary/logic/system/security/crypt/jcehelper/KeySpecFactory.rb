@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/security/spec/KeySpec"
 # require "javax/crypto/spec/DESKeySpec"

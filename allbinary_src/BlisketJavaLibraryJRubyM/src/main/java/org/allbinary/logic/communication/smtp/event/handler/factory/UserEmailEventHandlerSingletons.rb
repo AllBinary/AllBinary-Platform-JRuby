@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.smtp.event.handler.factory
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; module Handler; module Factory

@@ -1,0 +1,4 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/LogJ2SEJavaLibraryM/pom.xml own artifactId LogJ2SEJavaLibrary (mvn dependency:build-classpath)
+junit
+CommonJavaLibrary
+J2SEExceptionLibrary

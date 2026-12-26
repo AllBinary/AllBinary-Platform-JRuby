@@ -1,0 +1,2 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/ExceptioniOSLibraryM/pom.xml own artifactId ExceptioniOSLibrary (mvn dependency:build-classpath)
+junit

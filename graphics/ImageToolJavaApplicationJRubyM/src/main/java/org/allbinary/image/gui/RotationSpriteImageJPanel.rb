@@ -77,20 +77,20 @@ class RotationSpriteImageJPanel < JPanel
                     bufferedImageArray = imageProcessorInput.getBufferedImageArray()
                     index = 0
                     while index < bufferedImageArray.length
-                        totalFrames = (@totalFramesJComboBox.getSelectedItem()).to_s
-                        totalAngle = (@totalAngleJComboBox.getSelectedItem()).to_s
+                        totalFrames = (java_outer_self.totalFramesJComboBox.getSelectedItem()).to_s
+                        totalAngle = (java_outer_self.totalAngleJComboBox.getSelectedItem()).to_s
                         generatedBufferedImageArray = ::Org::Allbinary::Media::Image::ImageJ2SERotationUtil.getInstance().getRotatedImages(bufferedImageArray[index], totalFrames, totalAngle)
-                        @result = ::Org::Allbinary::Media::Image::ImageJ2SERotationUtil.getInstance().createSpriteImage(generatedBufferedImageArray)
+                        java_outer_self.result = ::Org::Allbinary::Media::Image::ImageJ2SERotationUtil.getInstance().createSpriteImage(generatedBufferedImageArray)
                         java_outer_self.getParent().repaint()
                         file = imageProcessorInput.getFiles()[index]
-                        if !(@writeOverOriginalJCheckBox.isSelected())
+                        if !(java_outer_self.writeOverOriginalJCheckBox.isSelected())
                             filePath = file.getAbsolutePath()
-                            extensionIndex = (filePath.index(java_outer_self.imageStrings.PNG_EXTENSION) || -1)
+                            extensionIndex = filePath.indexOf(java_outer_self.imageStrings.PNG_EXTENSION)
                             filePath = ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(filePath[0...extensionIndex]).append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).append("sprite").append(java_outer_self.imageStrings.PNG_EXTENSION).to_s
                             logUtil.putF("New File Path: " + (filePath).java_text, self, java_outer_self.commonStrings.RUN)
                             file = ::JavaRuntime::Io::File.new(filePath)
                         end
-                        isWritten = ImageIO.write(@result, java_outer_self.imageStrings.PNG, file)
+                        isWritten = ImageIO.write(java_outer_self.result, java_outer_self.imageStrings.PNG, file)
                         logUtil.putF("File: " + (file).java_text + " Wrote: " + (isWritten).to_s, self, java_outer_self.commonStrings.RUN)
                         index += 1
                     end
@@ -110,8 +110,8 @@ class RotationSpriteImageJPanel < JPanel
             
 
             define_method(:paint) do |graphics|
-                if @result != nil
-                    graphics.drawImage(@result, 0, 0, @result.getWidth(nil), @result.getHeight(nil), nil)
+                if java_outer_self.result != nil
+                    graphics.drawImage(java_outer_self.result, 0, 0, java_outer_self.result.getWidth(nil), java_outer_self.result.getHeight(nil), nil)
                 end
             end
             java_overload :paint, 1
@@ -173,12 +173,12 @@ class RotationSpriteImageJPanel < JPanel
     def generateJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :generateJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :generateJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def totalAngleJComboBoxActionPerformed(evt)
     end
-    java_overload :totalAngleJComboBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :totalAngleJComboBoxActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getImageProcessorInput()
@@ -190,7 +190,7 @@ class RotationSpriteImageJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
+    java_overload :setImageProcessorInput, 1, -> { [::Org::Allbinary::Media::Image::ImageProcessorInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
 end
 
 module ::JavaRuntime; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end

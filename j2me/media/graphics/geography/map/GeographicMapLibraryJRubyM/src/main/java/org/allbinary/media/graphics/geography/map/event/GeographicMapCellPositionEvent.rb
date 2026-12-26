@@ -39,13 +39,13 @@ class GeographicMapCellPositionEvent < ::Org::Allbinary::Logic::Util::Event::All
     def init(anyType)
         self.setSource(anyType)
     end
-    java_overload :init, 1 do |java_overload_args| true end
+    java_overload :init, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def setGeographicMapCellPosition(geographicMapCellPosition)
         @geographicMapCellPosition = geographicMapCellPosition
     end
-    java_overload :setGeographicMapCellPosition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :setGeographicMapCellPosition, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def getGeographicMapCellPosition()

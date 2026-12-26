@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.smtp.event.handler
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Smtp; module Event; module Handler
@@ -56,6 +57,7 @@ class UserEmailEventHandler
         end
         end
     end
+    java_overload_classes(:addListener_j1_1) { [::Org::Allbinary::Util::BasicArrayList] }
     
 
     def addListener_j1_2(emailEventListenerInterface)
@@ -63,6 +65,7 @@ class UserEmailEventHandler
         @emailVector.add(emailEventListenerInterface)
         end
     end
+    java_overload_classes(:addListener_j1_2) { [::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventListenerInterface] }
 
     def addListener(*java_overload_args)
         return addListener_j1(*java_overload_args) if java_overload_args.length == 1
@@ -70,7 +73,20 @@ class UserEmailEventHandler
     end
 
     def addListener_j1(*java_overload_args)
-        return addListener_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventListenerInterface))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :addListener_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Util::BasicArrayList]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventListenerInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Smtp::Event::UserEmailEventListenerInterface))
+                java_p[0]
+            end
+        end
+        return addListener_j1_1(*java_overload_args) if java_m == 1
+        return addListener_j1_2(*java_overload_args) if java_m == 2
         return addListener_j1_2(*java_overload_args)
     end
     

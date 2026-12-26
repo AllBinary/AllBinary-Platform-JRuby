@@ -39,17 +39,17 @@ class HtmlLengthInput < HtmlValueInput
     
 
     def setMaxLength(length)
-        self.length = String.new(length)
+        self.length = JavaSemanticsText.new_string(length)
         addAttribute(@MAXLENGTH, self.length)
     end
-    java_overload :setMaxLength, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :setMaxLength, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def setSize(size)
-        @size = String.new(size)
+        @size = JavaSemanticsText.new_string(size)
         addAttribute(@MAXLENGTH, @size)
     end
-    java_overload :setSize, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :setSize, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
 end
 
 end; end; end; end; end; end; end

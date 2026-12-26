@@ -108,14 +108,14 @@ class ImageCache < ImageCacheBase
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("unable to find key: ").append(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().toString(key)).to_s, self, @commonStrings.RUN)
         raise RuntimeError.new()
     end
-    java_overload :getIndex, 1 do |java_overload_args| true end
+    java_overload :getIndex, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
     def createImage(key, inputStream)
         return ::Javax::Microedition::Lcdui::Image.createImageLater(key, -1, -1)
     end
-    java_overload :createImage, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::InputStream)) end
+    java_overload :createImage, 2, -> { [nil, ::JavaRuntime::Io::InputStream] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::InputStream)) end
     
 
     def isLazy()

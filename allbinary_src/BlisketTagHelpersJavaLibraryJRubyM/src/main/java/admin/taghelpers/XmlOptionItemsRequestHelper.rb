@@ -62,7 +62,7 @@ class XmlOptionItemsRequestHelper < ModifyTable
         values.put(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Option::XmlOptionItemData::XML_FILE_STATUS, @xmlFileStatus)
         values.put(::Org::Allbinary::Business::User::Commerce::Inventory::Item::Option::XmlOptionItemData::OPTION_XML_FILE, @optionXmlFile)
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         values.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().LASTMODIFIED, time)
         return values
     end
@@ -72,7 +72,7 @@ class XmlOptionItemsRequestHelper < ModifyTable
     def insert()
         begin
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             values = ::Org::Allbinary::Util::BasicArrayListD.new()
             values.add(@id)
             values.add(@xmlFileStatus)

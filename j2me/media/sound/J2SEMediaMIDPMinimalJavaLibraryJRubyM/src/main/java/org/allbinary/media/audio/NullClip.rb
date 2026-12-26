@@ -31,11 +31,13 @@ class NullClip
     # throws LineUnavailableException
     def open_j4(format, data, offset, bufferSize)
     end
+    java_overload_classes(:open_j4) { [::Javax::Sound::Sampled::AudioFormat, nil, nil, nil] }
     
 
     # throws LineUnavailableException, IOException
     def open_j1(stream)
     end
+    java_overload_classes(:open_j1) { [::Javax::Sound::Sampled::AudioInputStream] }
     
 
     def getFrameLength()

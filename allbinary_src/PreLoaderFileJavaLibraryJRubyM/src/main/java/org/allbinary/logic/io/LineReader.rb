@@ -51,7 +51,7 @@ class LineReader
 
     def hasNext()
         begin
-            nextIndex = (@string.index(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE, @index) || -1)
+            nextIndex = @string.indexOf(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE, @index)
             if nextIndex == -1
                 return false
             end
@@ -68,7 +68,7 @@ class LineReader
     # throws Exception
     def next_()
         begin
-            nextIndex = (@string.index(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE, @index) || -1)
+            nextIndex = @string.indexOf(::Org::Allbinary::StringPackage::CommonSeps.getInstance().NEW_LINE, @index)
             if nextIndex == -1
                 raise StandardError.new("next() should have been called first")
             end

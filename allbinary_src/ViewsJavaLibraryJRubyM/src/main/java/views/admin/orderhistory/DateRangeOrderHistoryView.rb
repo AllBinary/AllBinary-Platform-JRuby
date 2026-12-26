@@ -199,7 +199,7 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
             return nil
         end
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def isValid()
@@ -230,7 +230,7 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
                     end
                     rangeDateLong = rangeDate.to_i
                     @fromDate = ((jw = (currentTime - rangeDateLong)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808).to_s
-                    time = String.new(currentTime.to_s)
+                    time = JavaSemanticsText.new_string(currentTime.to_s)
                     @toDate = time
                 elsif (@dateType <=> ::Org::Allbinary::Business::User::Commerce::Inventory::Order::OrderHistoryData::TYPECAESAR) == 0
                     calendar = ::JavaRuntime::Util::Calendar.getInstance()
@@ -275,7 +275,7 @@ class DateRangeOrderHistoryView < ::Views::Business::Context::Modules::Storefron
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toValidationInfoNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception

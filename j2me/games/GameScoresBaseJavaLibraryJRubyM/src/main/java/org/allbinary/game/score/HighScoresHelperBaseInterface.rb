@@ -29,7 +29,7 @@ module HighScoresHelperBaseInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSelectedHighScores, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScores)) end
+    java_overload :setSelectedHighScores, 1, -> { [HighScores] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScores)) end
     
 
     def getHighScoresArray()

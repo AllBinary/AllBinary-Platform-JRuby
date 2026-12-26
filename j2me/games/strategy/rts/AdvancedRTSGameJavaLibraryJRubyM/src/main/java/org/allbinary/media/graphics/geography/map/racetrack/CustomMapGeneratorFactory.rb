@@ -28,7 +28,7 @@ class CustomMapGeneratorFactory < CustomMapGeneratorBaseFactory
     def create(raceTrackGeographicMap)
         return CustomMapGenerator.new(raceTrackGeographicMap)
     end
-    java_overload :create, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackGeographicMap)) end
+    java_overload :create, 1, -> { [RaceTrackGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RaceTrackGeographicMap)) end
 end
 
 autoload :CustomMapGenerator, "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator" unless const_defined?(:CustomMapGenerator, false)

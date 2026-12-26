@@ -99,7 +99,7 @@ class UpdateFileValidationView < InventoryItemView
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toValidationInfoNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
@@ -191,6 +191,7 @@ class UpdateFileValidationView < InventoryItemView
             end
         end
     end
+    java_overload_classes(:validationInfo_j4) { [::Org::Allbinary::Logic::StringPackage::StringMaker, nil, nil, nil] }
 
     def validationInfo(*java_overload_args)
         return validationInfo_j0(*java_overload_args) if java_overload_args.length == 0

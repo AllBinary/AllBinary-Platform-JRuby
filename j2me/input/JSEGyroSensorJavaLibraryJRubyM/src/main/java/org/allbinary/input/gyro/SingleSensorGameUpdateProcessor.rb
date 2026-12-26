@@ -39,13 +39,13 @@ class SingleSensorGameUpdateProcessor < SensorGameUpdateProcessor
     def process(anyType)
         self.setNoSensors()
     end
-    java_overload :process, 1 do |java_overload_args| true end
+    java_overload :process, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
     def sendNotifications(anyType)
     end
-    java_overload :sendNotifications, 1 do |java_overload_args| true end
+    java_overload :sendNotifications, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Canvas; autoload :Processor, "org/allbinary/canvas/Processor" unless const_defined?(:Processor, false); end; end; end

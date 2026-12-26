@@ -43,7 +43,7 @@ class AbSqlTable < AbSqlBasic
     def setTableName(tableName)
         @tableName = tableName
     end
-    java_overload :setTableName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTableName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getTableName()
@@ -68,7 +68,7 @@ class AbSqlTable < AbSqlBasic
         end
         end
     end
-    java_overload :createTable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :createTable, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def dropTable()

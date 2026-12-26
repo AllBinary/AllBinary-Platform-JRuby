@@ -31,6 +31,7 @@ class GraphicsPipeline < BasicGraphicsPipeline
 
     # throws Exception
     def rotateTheta(aTheta)
+        aTheta = aTheta.to_f
         newVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         size = @pointBasicArrayList.size()
         index = 0
@@ -44,7 +45,7 @@ class GraphicsPipeline < BasicGraphicsPipeline
         end
         @pointBasicArrayList = newVector
     end
-    java_overload :rotateTheta, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
+    java_overload :rotateTheta, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
 end
 
 module ::Org; module Allbinary; module Graphics; autoload :GPoint, "org/allbinary/graphics/GPoint" unless const_defined?(:GPoint, false); end; end; end

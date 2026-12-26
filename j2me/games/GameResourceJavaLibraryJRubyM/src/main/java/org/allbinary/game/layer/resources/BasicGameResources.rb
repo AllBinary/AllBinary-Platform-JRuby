@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer.resources
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 

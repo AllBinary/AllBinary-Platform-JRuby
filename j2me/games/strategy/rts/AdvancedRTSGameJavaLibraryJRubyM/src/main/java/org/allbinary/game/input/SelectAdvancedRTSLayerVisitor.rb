@@ -57,7 +57,7 @@ class SelectAdvancedRTSLayerVisitor < ::Org::Allbinary::Logic::Util::Visitor::Vi
         end
         return ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
     end
-    java_overload :visit, 1 do |java_overload_args| true end
+    java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Game; module Input; module Form; autoload :AssignWaypointsUtil, "org/allbinary/game/input/form/AssignWaypointsUtil" unless const_defined?(:AssignWaypointsUtil, false); end; end; end; end; end

@@ -31,7 +31,7 @@ class OpenGLTextureFactory < ::Org::Allbinary::Platform::Opengles::PlatformTextu
     def load(gl, target, level, image, border, flip)
         raise RuntimeError.new()
     end
-    java_overload :load, 6 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Javax::Microedition::Lcdui::Image)) && java_overload_args[4].is_a?(::Integer) && (java_overload_args[5] == true || java_overload_args[5] == false) end
+    java_overload :load, 6, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, ::Javax::Microedition::Lcdui::Image, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Javax::Microedition::Lcdui::Image)) && java_overload_args[4].is_a?(::Integer) && (java_overload_args[5] == true || java_overload_args[5] == false) end
 
     def self.instance()
         OpenGLTextureFactory.java_static_fields unless @java_static_fields_started

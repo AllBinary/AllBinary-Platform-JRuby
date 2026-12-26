@@ -49,7 +49,7 @@ class BasicHighScoresFactory < HighScoresBase
         @logUtil.putF("Getting Remote/Local HighScores", self, @FETCH)
         self.fetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
     end
-    java_overload :fetchHighScores, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) end
+    java_overload :fetchHighScores, 2, -> { [::Org::Allbinary::Game::GameInfo, HighScoresResultsListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) end
     
 
     def fetchHighScoresPreload(gameInfo, highScoresResultsListener, preload)
@@ -60,7 +60,7 @@ class BasicHighScoresFactory < HighScoresBase
             define_method(:run) do ||
                 logUtil = ::Org::Allbinary::Logic::Communication::Log::LogUtil.getInstance()
                 begin
-                    logUtil.putF(@commonStrings.START, self, java_outer_self.FETCH)
+                    logUtil.putF(java_outer_self.commonStrings.START, self, java_outer_self.FETCH)
                     java_outer_self.highScoresArray[0] = RecordStoreHighScores.getInstance(java_outer_self.abeClientInformation, gameInfo, java_outer_self.TOP, java_outer_self.PERSONAL_HIGH_SCORES, java_outer_self.SCORES, ScoreComparator.new(true))
                     gameType = gameInfo.getGameType()
                     gameTypeFactory = ::Org::Allbinary::Game::GameTypeFactory.getInstance()
@@ -71,7 +71,7 @@ class BasicHighScoresFactory < HighScoresBase
                         gameInfo2 = ::Org::Allbinary::Game::BasicHighScoresGameInfoFactory.getInstance().MULTI_PLAYER_SERVER
                     end
                     java_outer_self.highScoresArray[1] = ::Org::Allbinary::Game::Score::Remote::RemoteHighScores.getInstancePreload(java_outer_self.abeClientInformation, java_outer_self.softwareInformation, gameInfo2, java_outer_self.WORLD_TOP_SCORES, java_outer_self.SCORES, ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().FALSE, preload)
-                    logUtil.putF(@commonStrings.END_, self, java_outer_self.FETCH)
+                    logUtil.putF(java_outer_self.commonStrings.END_, self, java_outer_self.FETCH)
                     LastFetchHighScoresFactory.getInstance().highScoresArray = java_outer_self.highScoresArray
                     highScoresResultsListener.setHighScoresArray(java_outer_self.highScoresArray)
                 rescue StandardError => e
@@ -81,7 +81,7 @@ class BasicHighScoresFactory < HighScoresBase
             java_overload :run, 0
         end.new() }.call(self))
     end
-    java_overload :fetchHighScoresPreload, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) && (java_overload_args[2] == true || java_overload_args[2] == false) end
+    java_overload :fetchHighScoresPreload, 3, -> { [::Org::Allbinary::Game::GameInfo, HighScoresResultsListener, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) && (java_overload_args[2] == true || java_overload_args[2] == false) end
     
 
     def createHighScoresHelper()

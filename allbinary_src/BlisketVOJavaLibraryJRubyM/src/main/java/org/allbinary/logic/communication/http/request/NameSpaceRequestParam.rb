@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http.request
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module Request
@@ -35,7 +36,7 @@ class NameSpaceRequestParam
         @nameSpaceVector = ::Org::Allbinary::Util::BasicArrayListD.new()
         @nameSpacePropertiesHashMap = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
         @value = value
-        beginIndex = (nameSpace.index(NameSpaceRequestParamData::NAME) || -1)
+        beginIndex = nameSpace.indexOf(NameSpaceRequestParamData::NAME)
         if beginIndex < 0
             raise StandardError.new("Not a NameSpaceRequest")
         end

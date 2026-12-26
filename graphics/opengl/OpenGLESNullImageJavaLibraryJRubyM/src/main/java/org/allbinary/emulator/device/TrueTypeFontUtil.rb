@@ -43,19 +43,19 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
     def getAsTextureSize(textureSize)
         raise RuntimeError.new()
     end
-    java_overload :getAsTextureSize, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getAsTextureSize, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getCellSize(cellSize)
         raise RuntimeError.new()
     end
-    java_overload :getCellSize, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getCellSize, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFontBitmap(filename, fontSize, cellSize, basicColor)
         raise RuntimeError.new()
     end
-    java_overload :getFontBitmap, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :getFontBitmap, 4, -> { [nil, nil, nil, ::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def saveFontAtlasAsFile()
@@ -66,13 +66,13 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
     def getFontBitmapGL(gl, filename, cellSize, basicColor)
         raise RuntimeError.new()
     end
-    java_overload :getFontBitmapGL, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :getFontBitmapGL, 4, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, ::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getFontWidths(filename, fontSize)
         raise RuntimeError.new()
     end
-    java_overload :getFontWidths, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :getFontWidths, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.instance()
         TrueTypeFontUtil.java_static_fields unless @java_static_fields_started

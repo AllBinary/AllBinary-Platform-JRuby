@@ -15,6 +15,7 @@
 # package org.allbinary.data.tables.user.address.billing
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tables; module User; module Address; module Billing

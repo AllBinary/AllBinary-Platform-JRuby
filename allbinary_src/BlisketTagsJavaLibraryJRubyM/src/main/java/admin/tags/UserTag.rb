@@ -43,14 +43,14 @@ class UserTag < TableTag
         @role = value
         self.getPropertiesHashMap().put(::Org::Allbinary::Business::User::Role::UserRoleData::NAME, @role)
     end
-    java_overload :setRole, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setRole, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setEnable(value)
         @enable = value
         self.getPropertiesHashMap().put(::Org::Allbinary::Business::Entry::EntryData.getInstance().ENABLE, @enable)
     end
-    java_overload :setEnable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setEnable, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws JspTagException

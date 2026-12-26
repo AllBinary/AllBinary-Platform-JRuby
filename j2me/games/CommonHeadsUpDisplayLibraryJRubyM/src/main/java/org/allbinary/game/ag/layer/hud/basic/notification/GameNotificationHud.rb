@@ -41,7 +41,7 @@ class GameNotificationHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -52,12 +52,12 @@ class GameNotificationHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         end
         self.add(gameNotificationEvent.getString(), gameNotificationEvent.getSeconds(), gameNotificationEvent.getBasicColorP(), gameNotificationEvent.getPermanent())
     end
-    java_overload :onGameNotificationEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEvent)) end
+    java_overload :onGameNotificationEvent, 1, -> { [::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEvent)) end
     
 
     def add(string, seconds, basicColor, permanent)
     end
-    java_overload :add, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) && (java_overload_args[3].nil? || java_overload_args[3] == true || java_overload_args[3] == false) end
+    java_overload :add, 4, -> { [nil, nil, ::Org::Allbinary::Graphics::Color::BasicColor, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) && (java_overload_args[3].nil? || java_overload_args[3] == true || java_overload_args[3] == false) end
     
 
     # throws Exception
@@ -68,7 +68,7 @@ class GameNotificationHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
 
     def paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def clear()

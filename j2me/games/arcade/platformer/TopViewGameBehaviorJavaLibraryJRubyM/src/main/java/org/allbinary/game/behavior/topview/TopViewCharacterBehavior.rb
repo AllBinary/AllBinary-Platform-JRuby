@@ -15,6 +15,7 @@
 # package org.allbinary.game.behavior.topview
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Behavior; module Topview

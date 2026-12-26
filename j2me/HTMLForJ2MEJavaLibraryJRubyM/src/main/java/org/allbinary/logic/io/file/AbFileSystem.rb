@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage

@@ -15,6 +15,7 @@
 # package org.allbinary.media.graphics.geography.map
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map
@@ -99,7 +100,7 @@ class BasicGeographicMapUtil
         index = ((((size + startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >= startIndex
             geographicMapInterface = geographicMapInterfaceArray[index]
-            tiledLayerArray[(jp = count; count = ((((count + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = geographicMapInterface.getAllBinaryTiledLayer()
+            (java_aN67169 = tiledLayerArray; java_iN67169 = (jp = count; count = ((((count + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67169[java_iN67169] = geographicMapInterface.getAllBinaryTiledLayer())
         end
         return tiledLayerArray
     end

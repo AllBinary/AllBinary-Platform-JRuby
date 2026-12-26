@@ -42,7 +42,7 @@ class ImageWaitCompleteUtil < ImageCompleteUtil
         @timeDelayHelper.setStartTimeTNT()
         self.waitForATime(image, name, @timeDelayHelper)
     end
-    java_overload :waitForImage, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :waitForImage, 2, -> { [::Javax::Microedition::Lcdui::Image, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
@@ -51,7 +51,7 @@ class ImageWaitCompleteUtil < ImageCompleteUtil
             raise StandardError.new("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " + (name).java_text)
         end
     end
-    java_overload :handleTimeout, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :handleTimeout, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -67,7 +67,7 @@ class ImageWaitCompleteUtil < ImageCompleteUtil
             image.init(image.getImage())
         end
     end
-    java_overload :waitForATime, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::TimePackage::TimeDelayHelper)) end
+    java_overload :waitForATime, 3, -> { [::Javax::Microedition::Lcdui::Image, nil, ::Org::Allbinary::TimePackage::TimeDelayHelper] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::TimePackage::TimeDelayHelper)) end
     
 
     # throws Exception

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage
@@ -37,6 +38,7 @@ class FileFactory
     def getInstance_j2(file, childFilePath)
         return AbFile.createAbFileWithChild(file, childFilePath)
     end
+    java_overload_classes(:getInstance_j2) { [AbFile, nil] }
 
     def getInstance(*java_overload_args)
         return getInstance_j1(*java_overload_args) if java_overload_args.length == 1

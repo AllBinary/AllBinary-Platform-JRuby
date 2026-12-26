@@ -1,0 +1,15 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/licensing/ClientInfoBaseJavaLibraryM/pom.xml own artifactId ClientInfoBaseJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+J2MEOnlyJavaLibrary
+BaseHardwareJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+BaseSystemJavaLibrary
+BaseOperatingSystemJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary

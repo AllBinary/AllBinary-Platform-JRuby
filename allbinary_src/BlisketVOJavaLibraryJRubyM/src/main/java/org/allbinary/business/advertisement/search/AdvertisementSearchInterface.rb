@@ -15,6 +15,7 @@
 # package org.allbinary.business.advertisement.search
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Advertisement; module Search

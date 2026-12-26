@@ -46,7 +46,7 @@ class NoZBasicConstantVelocityMovement < Movement
         angleFactory = ::Org::Allbinary::MathPackage::AngleFactory.getInstance()
         @velocityProperties.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory.getAt(angle), angleFactory.getAt(otherAngle))
     end
-    java_overload :init, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :init, 3, -> { [::Org::Allbinary::Logic::MathPackage::BasicDecimal, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def moveOutsideRadius(layer, radius, angle, otherAngle)
@@ -55,14 +55,14 @@ class NoZBasicConstantVelocityMovement < Movement
         yVector = ((((@axisMathVectorUtil.calculateY(radius, angle)).java_div(scaleFactorValue))).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })
         layer.moveDXYZ(xVector, yVector, 0)
     end
-    java_overload :moveOutsideRadius, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :moveOutsideRadius, 4, -> { [::Org::Allbinary::Layer::AllBinaryLayer, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
     def process(layer)
         layer.moveDXYZ(@velocityProperties.getVelocityXBasicDecimalP().getScaled(), @velocityProperties.getVelocityYBasicDecimalP().getScaled(), 0)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
+    java_overload :process, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayer)) end
     
 
     def toString()
@@ -87,13 +87,13 @@ class NoZBasicConstantVelocityMovement < Movement
     def setVelocityProperties(velocityProperties)
         @velocityProperties = velocityProperties
     end
-    java_overload :setVelocityProperties, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::BasicVelocityProperties)) end
+    java_overload :setVelocityProperties, 1, -> { [::Org::Allbinary::Game::Physics::Velocity::BasicVelocityProperties] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Physics::Velocity::BasicVelocityProperties)) end
     
 
     def setSpeedBasicDecimal(speedBasicDecimal)
         @speedBasicDecimal = speedBasicDecimal
     end
-    java_overload :setSpeedBasicDecimal, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
+    java_overload :setSpeedBasicDecimal, 1, -> { [::Org::Allbinary::Logic::MathPackage::BasicDecimal] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::MathPackage::BasicDecimal)) end
     
 
     def getSpeedBasicDecimal()

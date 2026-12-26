@@ -33,7 +33,7 @@ class PreGameScrollSelectionForm < ::Org::Allbinary::Graphics::Form::ScrollCurre
     def init(rectangle)
         PreGameScrollSelectionForm.superclass.java_super_method(:init, 2).bind(self).call(rectangle, ::Org::Allbinary::Graphics::Form::FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM)
     end
-    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) end
+    java_overload :init, 1, -> { [::Org::Allbinary::Graphics::Rectangle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) end
 end
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item; autoload :ABCustomItem, "org/allbinary/graphics/form/item/ABCustomItem" unless const_defined?(:ABCustomItem, false); end; end; end; end; end

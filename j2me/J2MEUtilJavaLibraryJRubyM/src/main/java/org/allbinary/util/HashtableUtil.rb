@@ -15,6 +15,7 @@
 # package org.allbinary.util
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 
@@ -57,7 +58,7 @@ class HashtableUtil
         index = 0
         enumeration = hashtable.keys()
         while @enumerationUtil.hasMoreElements(enumeration)
-            objectArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = @enumerationUtil.nextElement(enumeration)
+            (java_aN66373 = objectArray; java_iN66373 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN66373[java_iN66373] = @enumerationUtil.nextElement(enumeration))
         end
         return objectArray
     end

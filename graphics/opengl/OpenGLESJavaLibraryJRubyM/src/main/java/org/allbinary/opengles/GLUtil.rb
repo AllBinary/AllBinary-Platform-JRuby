@@ -15,6 +15,7 @@
 # package org.allbinary.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/nio/Buffer"
 # require "java/nio/ByteBuffer"
@@ -42,6 +43,9 @@ class GLUtil
     
 
     def makeFloatBuffer3(p_a, p_b, p_c)
+        p_a = p_a.to_f
+        p_b = p_b.to_f
+        p_c = p_c.to_f
         b = ByteBuffer.allocateDirect(((((3 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         b.order(ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
@@ -54,6 +58,10 @@ class GLUtil
     
 
     def makeFloatBuffer4(p_a, p_b, p_c, p_d)
+        p_a = p_a.to_f
+        p_b = p_b.to_f
+        p_c = p_c.to_f
+        p_d = p_d.to_f
         b = ByteBuffer.allocateDirect(((((4 * @BYTES_PER_FLOAT) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         b.order(ByteOrder.nativeOrder())
         buffer = b.asFloatBuffer()
@@ -88,6 +96,9 @@ class GLUtil
     
 
     def rotateUVs(uvs, angleDegrees, pivotU, pivotV)
+        angleDegrees = angleDegrees.to_f
+        pivotU = pivotU.to_f
+        pivotV = pivotV.to_f
         angleRad = ((angleDegrees) * Math::PI / 180)
         cosA = Math.cos(angleRad)
         sinA = Math.sin(angleRad)

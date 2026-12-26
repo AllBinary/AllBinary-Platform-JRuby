@@ -35,6 +35,7 @@ class IncludeFileExtensionsBooleanFileVisitor < BooleanFileVisitor
         end
         return IncludeFileExtensionsBooleanFileVisitor.superclass.java_super_method(:visit, 1).bind(self).call(file)
     end
+    java_overload_classes(:visit_j1) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     def visit_j2(file, fileNameString)
@@ -48,6 +49,7 @@ class IncludeFileExtensionsBooleanFileVisitor < BooleanFileVisitor
         end
         return false
     end
+    java_overload_classes(:visit_j2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
 
     def visit(*java_overload_args)
         return visit_j1(*java_overload_args) if java_overload_args.length == 1

@@ -30,7 +30,7 @@ module VirtualKeyboardEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onVirtualKeyboardEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(VirtualKeyboardEvent)) end
+    java_overload :onVirtualKeyboardEvent, 1, -> { [VirtualKeyboardEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(VirtualKeyboardEvent)) end
 end
 
 autoload :VirtualKeyboardEvent, "org/allbinary/input/event/VirtualKeyboardEvent" unless const_defined?(:VirtualKeyboardEvent, false)

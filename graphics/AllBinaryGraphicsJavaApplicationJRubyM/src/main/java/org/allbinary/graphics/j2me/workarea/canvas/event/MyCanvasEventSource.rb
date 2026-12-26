@@ -46,6 +46,7 @@ class MyCanvasEventSource
     
 
     def jnew_org_allbinary_graphics_j2me_workarea_canvas_event_MyCanvasEventSource_3(command, angle, treeNode)
+        angle = angle.to_f
         jfields_org_allbinary_graphics_j2me_workarea_canvas_event_MyCanvasEventSource
         @command = command
         @treeNode = treeNode
@@ -69,6 +70,7 @@ class MyCanvasEventSource
     
 
     def setAngle(angle)
+        angle = angle.to_f
         @angle = angle
     end
 end

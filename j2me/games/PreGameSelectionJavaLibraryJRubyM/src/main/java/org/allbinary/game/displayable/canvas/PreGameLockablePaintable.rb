@@ -43,7 +43,7 @@ class PreGameLockablePaintable < ::Org::Allbinary::Graphics::Form::LockablePaint
             self.getAnimation().paintXY(graphics, self.getPaintableForm().getDx() - @halfWidth, self.getPaintableForm().getDy() + 34)
         end
     end
-    java_overload :paint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :paint, 4, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getPaintableForm()

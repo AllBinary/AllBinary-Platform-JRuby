@@ -82,7 +82,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
             raise RuntimeError.new()
         end
     end
-    java_overload :getFontBitmapGL, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :getFontBitmapGL, 4, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, ::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def saveFontAtlasAsFile()
@@ -163,7 +163,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         end
         return image
     end
-    java_overload :getFontBitmap, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :getFontBitmap, 3, -> { [nil, nil, ::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getFontWidths(filename, fontSize)
@@ -201,7 +201,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         end
         return @_characterWidth
     end
-    java_overload :getFontWidths, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :getFontWidths, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.instance()
         TrueTypeFontUtil.java_static_fields unless @java_static_fields_started

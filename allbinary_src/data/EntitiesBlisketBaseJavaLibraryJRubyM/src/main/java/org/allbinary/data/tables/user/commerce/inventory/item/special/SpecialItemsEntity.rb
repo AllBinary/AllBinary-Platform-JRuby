@@ -52,7 +52,7 @@ class SpecialItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def delete(value)
@@ -67,7 +67,7 @@ class SpecialItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
             end
         end
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :delete, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -87,7 +87,7 @@ class SpecialItemsEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBea
     def update(updatedValues)
         SpecialItemsEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(@basicItemData.ID, updatedValues.get(@basicItemData.ID), updatedValues)
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def dropTable()

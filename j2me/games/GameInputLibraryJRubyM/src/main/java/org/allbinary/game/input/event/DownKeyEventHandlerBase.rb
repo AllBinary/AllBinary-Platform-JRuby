@@ -40,7 +40,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
             @list.add(playerGameInput)
         end
     end
-    java_overload :addListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::PlayerGameInput)) end
+    java_overload :addListener, 1, -> { [::Org::Allbinary::Game::Input::PlayerGameInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::PlayerGameInput)) end
     
 
     def removeAllListeners()
@@ -54,7 +54,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
         @list.remove(eventListenerInterface)
         DownKeyEventHandlerBase.superclass.java_super_method(:removeListenerSingleThreaded, 1).bind(self).call(eventListenerInterface)
     end
-    java_overload :removeListenerSingleThreaded, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
+    java_overload :removeListenerSingleThreaded, 1, -> { [::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     def removeListener(eventListenerInterface)
@@ -63,7 +63,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
         DownKeyEventHandlerBase.superclass.java_super_method(:removeListener, 1).bind(self).call(eventListenerInterface)
         end
     end
-    java_overload :removeListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
+    java_overload :removeListener, 1, -> { [::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     # throws Exception
@@ -89,7 +89,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
             index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
-    java_overload :fireEventI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :fireEventI, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     # throws Exception
@@ -116,7 +116,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
             index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
-    java_overload :fireEventForGameKeyEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameKeyEvent)) end
+    java_overload :fireEventForGameKeyEvent, 1, -> { [GameKeyEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameKeyEvent)) end
     
 
     # throws Exception
@@ -124,7 +124,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
         downKeyEventListenerInterface = eventListenerInterface
         downKeyEventListenerInterface.onDownKey(eventObject)
     end
-    java_overload :processI, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
+    java_overload :processI, 2, -> { [nil, ::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     # throws Exception
@@ -132,7 +132,7 @@ class DownKeyEventHandlerBase < ::Org::Allbinary::Logic::Util::Event::Handler::B
         downKeyEventListenerInterface = eventListenerInterface
         downKeyEventListenerInterface.onDownKeyEvent(eventObject)
     end
-    java_overload :processEvent, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameKeyEvent)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
+    java_overload :processEvent, 2, -> { [GameKeyEvent, ::Org::Allbinary::Logic::Util::Event::EventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GameKeyEvent)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Util::Event::EventListenerInterface)) end
     
 
     def toString()

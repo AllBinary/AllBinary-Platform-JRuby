@@ -15,6 +15,7 @@
 # package org.allbinary.init.crypt.jcehelper
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Init; module Crypt; module Jcehelper
@@ -51,7 +52,7 @@ class BasicCryptUtil
         end
         decrypted = cryptInterface.decrypt(buffer.toByteArray())
         decryptedString = decrypted.pack("c*").force_encoding("UTF-8")
-        index = (decryptedString.index(@XML_START) || -1)
+        index = decryptedString.indexOf(@XML_START)
         if index > 0
             decryptedString = decryptedString[index..]
         end

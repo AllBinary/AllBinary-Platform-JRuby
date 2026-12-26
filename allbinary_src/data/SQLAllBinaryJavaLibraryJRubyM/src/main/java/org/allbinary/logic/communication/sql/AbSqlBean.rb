@@ -93,7 +93,7 @@ class AbSqlBean < AbSqlRow
             i = 0
             while i < size
                 key = keyArray[i]
-                value = String.new(keysAndValues.get(key))
+                value = JavaSemanticsText.new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(@sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(value)
@@ -126,6 +126,7 @@ class AbSqlBean < AbSqlRow
             return (@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text
         end
     end
+    java_overload_classes(:getField_j2) { [::JavaRuntime::Util::HashMap, nil] }
 
     def getField(*java_overload_args)
         return getField_j3(*java_overload_args) if java_overload_args.length == 3
@@ -187,7 +188,7 @@ class AbSqlBean < AbSqlRow
             return (@FAILED_SQL_STATEMENT).java_text + (sqlStatement).java_text
         end
     end
-    java_overload :isSubsetOfEntry, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :isSubsetOfEntry, 3, -> { [nil, nil, ::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

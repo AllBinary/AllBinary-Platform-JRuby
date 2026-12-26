@@ -1,0 +1,4 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/ExceptionHTMLJavaLibraryM/pom.xml own artifactId ExceptionHTMLJavaLibrary (mvn dependency:build-classpath)
+junit
+J2MEJsInteropCompatibilityJavaLibrary
+CommonJavaLibrary

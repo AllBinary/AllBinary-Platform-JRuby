@@ -29,35 +29,35 @@ module PaymentGatewayEntityInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getPaymentGatewayInterface, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
+    java_overload :getPaymentGatewayInterface, 2, -> { [nil, ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
     
 
     def findPaymentTypeVectorByStore(storeName)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :findPaymentTypeVectorByStore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :findPaymentTypeVectorByStore, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def remove(storeName, paymentType)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
+    java_overload :remove, 2, -> { [nil, ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
     
 
     def add(paymentGatewayInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
+    java_overload :add, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
     
 
     def update(paymentGatewayInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
+    java_overload :update, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

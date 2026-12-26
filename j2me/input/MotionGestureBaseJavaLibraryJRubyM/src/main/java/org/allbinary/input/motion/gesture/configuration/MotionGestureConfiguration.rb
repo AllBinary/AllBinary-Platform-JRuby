@@ -15,6 +15,7 @@
 # package org.allbinary.input.motion.gesture.configuration
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Input; module Motion; module Gesture; module Configuration

@@ -37,7 +37,7 @@ class SWTRunnableProcessor < SWTProcessor
     def process(display)
         @runnable.run()
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Eclipse::Swt::Widgets::Display)) end
+    java_overload :process, 1, -> { [::Org::Eclipse::Swt::Widgets::Display] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Eclipse::Swt::Widgets::Display)) end
 
     def self.instanceR()
         SWTRunnableProcessor.java_static_fields unless @java_static_fields_started

@@ -141,11 +141,11 @@ class MouseActionScriptInputJPanel < JPanel
         end
         mouseXString = @mouseXJTextField.getText()
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(mouseXString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(mouseXString)
-            @mouseActionScriptInputInterface.getPoint().x = Integer(mouseXString, 10)
+            (java_oN68763 = @mouseActionScriptInputInterface.getPoint(); java_oN68763.x = JavaSemanticsText.parse_int(mouseXString, 10, 32))
         end
         mouseYString = @mouseYJTextField.getText()
         if !(::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(mouseYString)) && ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isNumber(mouseYString)
-            @mouseActionScriptInputInterface.getPoint().y = Integer(mouseYString, 10)
+            (java_oN68963 = @mouseActionScriptInputInterface.getPoint(); java_oN68963.y = JavaSemanticsText.parse_int(mouseYString, 10, 32))
         end
         @mouseActionScriptInputInterface.log()
     end
@@ -161,7 +161,7 @@ class MouseActionScriptInputJPanel < JPanel
     def setMouseActionJDialog(mouseActionJDialog)
         @mouseActionJDialog = mouseActionJDialog
     end
-    java_overload :setMouseActionJDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setMouseActionJDialog, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -244,7 +244,7 @@ class MouseActionScriptInputJPanel < JPanel
 
     def button2JCheckBoxActionPerformed(evt)
     end
-    java_overload :button2JCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :button2JCheckBoxActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def okJButtonActionPerformed(evt)
@@ -255,13 +255,13 @@ class MouseActionScriptInputJPanel < JPanel
             @logUtil.put(@commonStrings.EXCEPTION, self, "okButtonActionPerformed", e)
         end
     end
-    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :okJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def mouseActionJButtonActionPerformed(evt)
         self.getMouseActionJDialog().setVisible(true)
     end
-    java_overload :mouseActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :mouseActionJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module Robot; autoload :InputRobot, "org/allbinary/input/automation/robot/InputRobot" unless const_defined?(:InputRobot, false); end; end; end; end; end

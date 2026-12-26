@@ -1,0 +1,10 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/GroupLibraryM/pom.xml own artifactId GroupLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+BasicMathLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary

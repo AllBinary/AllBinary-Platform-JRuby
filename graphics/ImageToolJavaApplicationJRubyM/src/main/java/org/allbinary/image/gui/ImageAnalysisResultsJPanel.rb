@@ -147,7 +147,7 @@ class ImageAnalysisResultsJPanel < JPanel
         @maxGreenJTextField.setText(imageColorResults.getColorRange().getMaxGreen().to_s)
         @maxBlueJTextField.setText(imageColorResults.getColorRange().getMaxBlue().to_s)
     end
-    java_overload :updateImageColorRangeResults, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Analysis::ImageAnalysisResults)) end
+    java_overload :updateImageColorRangeResults, 1, -> { [::Org::Allbinary::Media::Image::Analysis::ImageAnalysisResults] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::Analysis::ImageAnalysisResults)) end
 end
 
 module ::Org; module Allbinary; module Media; module Image; module Analysis; autoload :ImageAnalysisResults, "org/allbinary/media/image/analysis/ImageAnalysisResults" unless const_defined?(:ImageAnalysisResults, false); end; end; end; end; end

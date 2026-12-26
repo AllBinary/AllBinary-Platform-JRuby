@@ -66,7 +66,7 @@ class RecordStoreHighScores < HighScores
     def getRecordId(abeClientInformation)
         return @platformRecordIdUtil.getRecordId(abeClientInformation, ::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(::Org::Allbinary::StringPackage::CommonSeps.getInstance().UNDERSCORE).append(self.getName()).append(@RECORD_ID).to_s)
     end
-    java_overload :getRecordId, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
+    java_overload :getRecordId, 1, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     def addHighScore(newHighScore)
@@ -100,7 +100,7 @@ class RecordStoreHighScores < HighScores
         end
         end
     end
-    java_overload :addHighScore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
+    java_overload :addHighScore, 1, -> { [HighScore] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
     
 
     def removeLowestHighScore()
@@ -248,7 +248,7 @@ class RecordStoreHighScores < HighScores
         end
         end
     end
-    java_overload :isBestScore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
+    java_overload :isBestScore, 1, -> { [HighScore] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HighScore)) end
     
 
     def toString()

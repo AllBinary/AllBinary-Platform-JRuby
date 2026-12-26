@@ -70,13 +70,13 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
         MyCanvas.superclass.java_super_method(:setFullScreenMode, 1).bind(self).call(mode)
         @displayInfo.update(self, @canvasStrings.SET_FULL_SCREEN_MODE)
     end
-    java_overload :setFullScreenMode, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setFullScreenMode, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def sizeChanged(w, h)
         @displayInfo.update(self, @canvasStrings.SIZE_CHANGED)
     end
-    java_overload :sizeChanged, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :sizeChanged, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getCommandStack()
@@ -90,7 +90,7 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
         return @commandStack.contains(command)
         end
     end
-    java_overload :isCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
+    java_overload :isCommand, 1, -> { [::Javax::Microedition::Lcdui::Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
     
 
     def addCommand(command)
@@ -101,7 +101,7 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
         end
         end
     end
-    java_overload :addCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
+    java_overload :addCommand, 1, -> { [::Javax::Microedition::Lcdui::Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
     
 
     def removeCommand(command)
@@ -110,7 +110,7 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
         MyCanvas.superclass.java_super_method(:removeCommand, 1).bind(self).call(command)
         end
     end
-    java_overload :removeCommand, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
+    java_overload :removeCommand, 1, -> { [::Javax::Microedition::Lcdui::Command] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Command)) end
     
 
     def removeAllCommands()
@@ -130,7 +130,7 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
         MyCanvas.superclass.java_super_method(:setCommandListener, 1).bind(self).call(l)
         @commandListener = l
     end
-    java_overload :setCommandListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
+    java_overload :setCommandListener, 1, -> { [::Javax::Microedition::Lcdui::CommandListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def getCustomCommandListener()
@@ -184,18 +184,18 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
 
     def paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def draw(graphics)
     end
-    java_overload :draw, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :draw, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def hasChild(displayable)
         return @childNameList.contains(displayable.name)
     end
-    java_overload :hasChild, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MyCanvas)) end
+    java_overload :hasChild, 1, -> { [MyCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MyCanvas)) end
     
 
     def destroy()
@@ -207,45 +207,45 @@ class MyCanvas < ::Javax::Microedition::Lcdui::Canvas
     def setPaused(isPaused)
         @paused = isPaused
     end
-    java_overload :setPaused, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setPaused, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def keyPressedByDevice(keyCode, deviceId)
     end
-    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :keyPressedByDevice, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyRepeatedByDevice(keyCode, deviceId)
     end
-    java_overload :keyRepeatedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :keyRepeatedByDevice, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def keyReleasedByDevice(keyCode, deviceId)
     end
-    java_overload :keyReleasedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :keyReleasedByDevice, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def pointerDragged(x, y)
         @touchME.pointerDragged(x, y)
     end
-    java_overload :pointerDragged, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :pointerDragged, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def pointerPressed(x, y)
         @touchME.pointerPressed(x, y)
     end
-    java_overload :pointerPressed, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :pointerPressed, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def pointerReleased(x, y)
         @touchME.pointerReleased(x, y)
     end
-    java_overload :pointerReleased, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :pointerReleased, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def nextSong(nextSongSound, leftVolume, rightVolume)
     end
-    java_overload :nextSong, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Audio::Sound)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :nextSong, 3, -> { [::Org::Allbinary::Media::Audio::Sound, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Audio::Sound)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Command, "javax/microedition/lcdui/Command" unless const_defined?(:Command, false); end; end; end

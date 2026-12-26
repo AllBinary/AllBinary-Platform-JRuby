@@ -50,7 +50,7 @@ class AndroidGameStatistics < BaseGameStatistics
         @view = ::Org::Allbinary::Android::View::ViewWrapper.new(view)
         @totalOnDraws = 0
     end
-    java_overload :initView, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::View)) end
+    java_overload :initView, 1, -> { [::Android::View::View] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::View)) end
     
 
     def process()

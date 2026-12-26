@@ -1,0 +1,5 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/lib/MathVectorLibraryM/pom.xml own artifactId MathVectorLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEException
+Log
+CommonJavaLibrary

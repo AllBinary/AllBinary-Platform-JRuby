@@ -40,7 +40,7 @@ class PreGameLockableFormPaintableFactory < ::Org::Allbinary::Graphics::Form::It
     def getInstanceItemPaintable(paintableForm)
         return PreGameLockablePaintable.new(paintableForm, @lockedIndex)
     end
-    java_overload :getInstanceItemPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::PaintableForm)) end
+    java_overload :getInstanceItemPaintable, 1, -> { [::Org::Allbinary::Graphics::Form::PaintableForm] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::PaintableForm)) end
 end
 
 module ::Org; module Allbinary; module Graphics; module Form; autoload :ItemPaintable, "org/allbinary/graphics/form/ItemPaintable" unless const_defined?(:ItemPaintable, false); end; end; end; end

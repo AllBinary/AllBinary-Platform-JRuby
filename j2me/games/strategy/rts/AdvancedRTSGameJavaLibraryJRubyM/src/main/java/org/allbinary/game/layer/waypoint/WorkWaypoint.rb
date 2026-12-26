@@ -70,7 +70,7 @@ class WorkWaypoint < Waypoint
             end
         end
     end
-    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Unit::UnitLayer)) end
+    java_overload :visit, 1, -> { [::Org::Allbinary::Game::Layer::Unit::UnitLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Unit::UnitLayer)) end
     
 
     def getType()

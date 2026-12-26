@@ -73,7 +73,7 @@ class BuildingRTSFormInput < RTSFormInput
         @buildingGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         @mapEdgeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
+    java_overload :setAllBinaryGameLayerManager, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     # throws Exception
@@ -81,7 +81,7 @@ class BuildingRTSFormInput < RTSFormInput
         BuildingRTSFormInput.superclass.java_super_method(:process, 1).bind(self).call(layerManager)
         self.buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
     end
-    java_overload :processGameSpecific, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :processGameSpecific, 5, -> { [::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer, ::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[4].is_a?(::Integer) end
     
 
     def isPositionBlocked()
@@ -99,7 +99,7 @@ class BuildingRTSFormInput < RTSFormInput
             return false
         end
     end
-    java_overload :isDemoLocked, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
+    java_overload :isDemoLocked, 1, -> { [::Org::Allbinary::Graphics::Form::Item::ABCustomItem] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     # throws Exception
@@ -151,7 +151,7 @@ class BuildingRTSFormInput < RTSFormInput
             end
         end
     end
-    java_overload :buildFromMotionInput, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :buildFromMotionInput, 4, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -202,7 +202,7 @@ class BuildingRTSFormInput < RTSFormInput
             return false
         end
     end
-    java_overload :attemptBuild, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :attemptBuild, 4, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Game::Layer::RTSLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) && java_overload_args[3].is_a?(::Integer) end
     
 
     # throws Exception
@@ -233,7 +233,7 @@ class BuildingRTSFormInput < RTSFormInput
         end
         return true
     end
-    java_overload :isBuildAttemptValid, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
+    java_overload :isBuildAttemptValid, 2, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Game::Layer::RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     # throws Exception
@@ -249,7 +249,7 @@ class BuildingRTSFormInput < RTSFormInput
             ::Org::Allbinary::Game::Layer::Hud::Event::GameNotificationEventHandler.getInstance().fireEvent(@buildingGameNotificationEvent)
         end
     end
-    java_overload :add, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
+    java_overload :add, 3, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Game::Layer::RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     def isSurroundingCellsOffMap(layerInterface)
@@ -278,7 +278,7 @@ class BuildingRTSFormInput < RTSFormInput
             return false
         end
     end
-    java_overload :isSurroundingCellsOffMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
+    java_overload :isSurroundingCellsOffMap, 1, -> { [::Org::Allbinary::Game::Layer::RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Input; autoload :RTSPlayerGameInput, "org/allbinary/game/input/RTSPlayerGameInput" unless const_defined?(:RTSPlayerGameInput, false); end; end; end; end

@@ -45,7 +45,7 @@ class TimedFireAI < ::Org::Allbinary::Game::Ai::BasicAI
             @maxFireDelayTimeHelper.delay = @delay
         end
     end
-    java_overload :processAI, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processAI, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

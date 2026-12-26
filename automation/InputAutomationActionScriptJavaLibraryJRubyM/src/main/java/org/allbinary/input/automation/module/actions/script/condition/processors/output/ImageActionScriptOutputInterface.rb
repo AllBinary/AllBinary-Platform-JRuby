@@ -36,7 +36,7 @@ module ImageActionScriptOutputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setImageTypes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageTypes)) end
+    java_overload :setImageTypes, 1, -> { [ImageTypes] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageTypes)) end
     
 
     def isSaved()
@@ -50,7 +50,7 @@ module ImageActionScriptOutputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSaved, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setSaved, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isDisplay()
@@ -64,7 +64,7 @@ module ImageActionScriptOutputInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setDisplay, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setDisplay, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def log()

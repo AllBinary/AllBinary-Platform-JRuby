@@ -54,7 +54,7 @@ class BasketView < ::Views::Business::Context::Modules::Storefront::HttpStoreCom
             size = productArray.length
             index = 0
             while index < size
-                product = String.new(productArray[index])
+                product = JavaSemanticsText.new_string(productArray[index])
                 itemInterface = inventoryEntity.getItem(product)
                 if itemInterface != nil
                     basicItemView = ::Org::Allbinary::Business::User::Commerce::Inventory::Item::BasicItemView.new(itemInterface, ::Org::Allbinary::Util::BasicArrayListD.new())
@@ -92,7 +92,7 @@ class BasketView < ::Views::Business::Context::Modules::Storefront::HttpStoreCom
             raise e
         end
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def addDomNodeInterfaces()

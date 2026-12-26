@@ -31,147 +31,147 @@ module UserInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setUserName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setUserName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPrefixName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPrefixName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setPrefixName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFirstName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setFirstName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setFirstName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setLastName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setLastName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setLastName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setMiddleName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setMiddleName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setMiddleName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSuffixName(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSuffixName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSuffixName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setCompany(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setCompany, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setCompany, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPositionAtCompany(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPositionAtCompany, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setPositionAtCompany, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setMainEmail(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setMainEmail, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setMainEmail, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSecondaryEmail(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSecondaryEmail, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSecondaryEmail, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setHomePhone(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setHomePhone, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setHomePhone, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setCellPhone(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setCellPhone, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setCellPhone, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setWorkPhone(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setWorkPhone, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setWorkPhone, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setOtherContact(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setOtherContact, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setOtherContact, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setElectronicContact(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setElectronicContact, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setElectronicContact, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFax(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setFax, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setFax, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setRole(aRole)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setRole, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Role::UserRole)) end
+    java_overload :setRole, 1, -> { [::Org::Allbinary::Business::User::Role::UserRole] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Role::UserRole)) end
     
 
     def setEncryption(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setEncryption, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setEncryption, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setSecret(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSecret, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSecret, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPassword(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPassword, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setPassword, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setPermissions(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setPermissions, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setPermissions, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def enable()
@@ -185,7 +185,7 @@ module UserInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setEnable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setEnable, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getUserName()
@@ -346,7 +346,7 @@ module UserInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setUserConfigurationInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Modules::Configuration::UserConfigurationInterface)) end
+    java_overload :setUserConfigurationInterface, 1, -> { [::Org::Allbinary::Business::User::Modules::Configuration::UserConfigurationInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Modules::Configuration::UserConfigurationInterface)) end
     
 
     def toPasswordHashMap()
@@ -360,14 +360,14 @@ module UserInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :validateSession, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
+    java_overload :validateSession, 1, -> { [::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
     
 
     def updateSession(weblisketSession)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :updateSession, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
+    java_overload :updateSession, 1, -> { [::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
     
 
     def isSessionValid()

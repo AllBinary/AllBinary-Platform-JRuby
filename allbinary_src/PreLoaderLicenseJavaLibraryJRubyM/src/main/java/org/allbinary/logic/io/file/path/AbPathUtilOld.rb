@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file.path
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module FilePackage; module Path
@@ -44,12 +45,14 @@ class AbPathUtilOld
     def getExtension_j1_1(abFilePath)
         return self.getExtension(abFilePath.to_s)
     end
+    java_overload_classes(:getExtension_j1_1) { [::Org::Allbinary::Logic::Io::Path::AbFilePath] }
     
 
     # throws Exception
     def getExtension_j1_2(abPath)
         return self.getExtension(abPath.to_s)
     end
+    java_overload_classes(:getExtension_j1_2) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
     
 
     # throws Exception
@@ -71,8 +74,23 @@ class AbPathUtilOld
     end
 
     def getExtension_j1(*java_overload_args)
-        return getExtension_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbFilePath))
-        return getExtension_j1_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbFilePath))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getExtension_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::Io::Path::AbFilePath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbFilePath))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Io::Path::AbPath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+                java_p = JavaOverloadPick.better(java_p, 3, [nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String))
+                java_p[0]
+            end
+        end
+        return getExtension_j1_1(*java_overload_args) if java_m == 1
+        return getExtension_j1_2(*java_overload_args) if java_m == 2
+        return getExtension_j1_3(*java_overload_args) if java_m == 3
         return getExtension_j1_3(*java_overload_args)
     end
     
@@ -81,12 +99,14 @@ class AbPathUtilOld
     def getWithoutExtension_j1_1(abFilePath)
         return self.getWithoutExtension(abFilePath.to_s)
     end
+    java_overload_classes(:getWithoutExtension_j1_1) { [::Org::Allbinary::Logic::Io::Path::AbFilePath] }
     
 
     # throws Exception
     def getWithoutExtension_j1_2(abPath)
         return self.getWithoutExtension(abPath.to_s)
     end
+    java_overload_classes(:getWithoutExtension_j1_2) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
     
 
     # throws Exception
@@ -108,8 +128,23 @@ class AbPathUtilOld
     end
 
     def getWithoutExtension_j1(*java_overload_args)
-        return getWithoutExtension_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbFilePath))
-        return getWithoutExtension_j1_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbFilePath))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getWithoutExtension_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::Io::Path::AbFilePath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbFilePath))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Io::Path::AbPath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+                java_p = JavaOverloadPick.better(java_p, 3, [nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String))
+                java_p[0]
+            end
+        end
+        return getWithoutExtension_j1_1(*java_overload_args) if java_m == 1
+        return getWithoutExtension_j1_2(*java_overload_args) if java_m == 2
+        return getWithoutExtension_j1_3(*java_overload_args) if java_m == 3
         return getWithoutExtension_j1_3(*java_overload_args)
     end
     
@@ -174,9 +209,9 @@ class AbPathUtilOld
 
     def getNameFromPath(categoryPath)
         java_monitor.synchronize do
-        endIndex = (categoryPath.rindex(@abPathData.SEPARATOR) || -1)
+        endIndex = categoryPath.lastIndexOf(@abPathData.SEPARATOR)
         if endIndex < 0
-            endIndex = (categoryPath.rindex(@filePathData.SEPARATORCHAR) || -1)
+            endIndex = categoryPath.lastIndexOf(@filePathData.SEPARATORCHAR)
         end
         if endIndex < 0
             return categoryPath
@@ -195,9 +230,9 @@ class AbPathUtilOld
     # throws Exception
     def removeNameFromPath(categoryPath)
         java_monitor.synchronize do
-        endIndex = (categoryPath.rindex(@abPathData.SEPARATOR) || -1)
+        endIndex = categoryPath.lastIndexOf(@abPathData.SEPARATOR)
         if endIndex < 0
-            endIndex = (categoryPath.rindex(@filePathData.SEPARATORCHAR) || -1)
+            endIndex = categoryPath.lastIndexOf(@filePathData.SEPARATORCHAR)
         end
         if endIndex < 0
             return ::Org::Allbinary::Logic::Io::Path::AbPath.createAbPath()

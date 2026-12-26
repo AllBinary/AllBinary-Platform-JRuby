@@ -74,7 +74,7 @@ class ConstrainedMotionRectangles < MotionRectangles
         end
         self.setVector(vector)
     end
-    java_overload :applyMotionRectangleConstraints, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangles)) end
+    java_overload :applyMotionRectangleConstraints, 1, -> { [MotionRectangles] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangles)) end
     
 
     def getMotionRectangleConstraintsInterface()
@@ -86,7 +86,7 @@ class ConstrainedMotionRectangles < MotionRectangles
     def setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
         @motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
     end
-    java_overload :setMotionRectangleConstraintsInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangleConstraintsInterface)) end
+    java_overload :setMotionRectangleConstraintsInterface, 1, -> { [MotionRectangleConstraintsInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangleConstraintsInterface)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

@@ -28,8 +28,8 @@ class EarlySoundsFactory < BaseSoundsFactory
     def getSoundInterfaceArray()
         soundInterfaceArray = Array.new(2, nil)
         index = 0
-        soundInterfaceArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = SelectSound.getInstance()
-        soundInterfaceArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = ErrorSound.getInstance()
+        (java_aN65738 = soundInterfaceArray; java_iN65738 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN65738[java_iN65738] = SelectSound.getInstance())
+        (java_aN65788 = soundInterfaceArray; java_iN65788 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN65788[java_iN65788] = ErrorSound.getInstance())
         return soundInterfaceArray
     end
     java_overload :getSoundInterfaceArray, 0

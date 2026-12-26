@@ -39,7 +39,7 @@ class ComparisonImageInputOutput
     # throws Exception
     def save_j1(frame)
         commonStrings = ::Org::Allbinary::StringPackage::CommonStrings.getInstance()
-        if frame > 0
+        if (frame).java_unbox > 0
             imageComparisonResultFrameCacheable = (ImageComparisonResultCacheSingleton.getInstance()).get(frame)
             if imageComparisonResultFrameCacheable != nil
                 imageComparisonResult = imageComparisonResultFrameCacheable.getImageComparisonResult()
@@ -80,6 +80,7 @@ class ComparisonImageInputOutput
         imagePersistanceUtil.saveWithImageIO(filePath1, bufferedImageArray[0])
         imagePersistanceUtil.saveWithImageIO(filePath2, bufferedImageArray[1])
     end
+    java_overload_classes(:save_j2) { [ImageComparisonResult, nil] }
 
     def save(*java_overload_args)
         return save_j1(*java_overload_args) if java_overload_args.length == 1

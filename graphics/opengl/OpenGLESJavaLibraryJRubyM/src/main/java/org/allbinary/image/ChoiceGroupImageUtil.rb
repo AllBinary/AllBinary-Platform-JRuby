@@ -15,6 +15,7 @@
 # package org.allbinary.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
@@ -59,6 +60,7 @@ class ChoiceGroupImageUtil
         end
         choiceGroupFactory.init(imageArray)
     end
+    java_overload_classes(:update_j1_1) { [::Javax::Microedition::Khronos::Opengles::GL] }
     
 
     def update_j1_2(graphics)
@@ -76,6 +78,7 @@ class ChoiceGroupImageUtil
         end
         choiceGroupFactory.init(imageArray)
     end
+    java_overload_classes(:update_j1_2) { [::Javax::Microedition::Lcdui::Graphics] }
 
     def update(*java_overload_args)
         return update_j1(*java_overload_args) if java_overload_args.length == 1
@@ -83,7 +86,20 @@ class ChoiceGroupImageUtil
     end
 
     def update_j1(*java_overload_args)
-        return update_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :update_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Javax::Microedition::Khronos::Opengles::GL]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Javax::Microedition::Lcdui::Graphics]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics))
+                java_p[0]
+            end
+        end
+        return update_j1_1(*java_overload_args) if java_m == 1
+        return update_j1_2(*java_overload_args) if java_m == 2
         return update_j1_2(*java_overload_args)
     end
 

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http.file.upload
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -103,7 +104,20 @@ class HttpFileUploadUtil
     end
 
     def self.log_j1(*java_overload_args)
-        return log_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItemStream))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItemStream))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :log_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Apache::Commons::Fileupload::FileItemStream]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItemStream))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Apache::Commons::Fileupload::FileItem]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem))
+                java_p[0]
+            end
+        end
+        return log_j1_1(*java_overload_args) if java_m == 1
+        return log_j1_2(*java_overload_args) if java_m == 2
         return log_j1_2(*java_overload_args)
     end
 

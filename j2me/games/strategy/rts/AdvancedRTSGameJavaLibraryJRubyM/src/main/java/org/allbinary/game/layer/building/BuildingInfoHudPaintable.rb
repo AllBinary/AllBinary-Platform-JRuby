@@ -50,16 +50,16 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
 
         def updateMeasurement(graphics)
             if !(@positionBeforeMeasurement)
-                BuildingInfoHudPaintable.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
+                BuildingNumberHud.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
             end
             font = graphics.getFont()
             @updateMaxWidth = @baseTextX + @prefixLength * font.getHeight()
             @updateMaxHeight = @baseY + @row * font.getHeight()
             if @positionBeforeMeasurement
-                BuildingInfoHudPaintable.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
+                BuildingNumberHud.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
             end
         end
-        java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+        java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     end
 
     def jfields_org_allbinary_game_layer_building_BuildingInfoHudPaintable
@@ -113,7 +113,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         @maxHealthHud.setX(@textX + ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultStringWidth(font, totalLength))
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setBasicColorP(basicColor)
@@ -123,7 +123,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         @healthHud.setBasicColorP(basicColor)
         @maxHealthHud.setBasicColorP(basicColor)
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def paint(graphics)
@@ -135,7 +135,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
         @maxHealthHud.paint(graphics)
         self.getAnimationInterface().paintXY(graphics, @imageX, @y)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def updateSelectionInfo()
@@ -155,7 +155,7 @@ class BuildingInfoHudPaintable < ::Org::Allbinary::Game::Layer::SelectionHudPain
     def setRtsLayer(rtsLayer)
         @rtsLayer = rtsLayer
     end
-    java_overload :setRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :setRtsLayer, 1, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
 
     def self.instance()
         BuildingInfoHudPaintable.java_static_fields unless @java_static_fields_started

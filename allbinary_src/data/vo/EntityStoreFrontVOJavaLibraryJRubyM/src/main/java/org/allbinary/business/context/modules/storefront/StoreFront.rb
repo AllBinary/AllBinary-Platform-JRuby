@@ -77,7 +77,20 @@ class StoreFront
     end
 
     def jnew_org_allbinary_business_context_modules_storefront_StoreFront_1(*java_overload_args)
-        return jnew_org_allbinary_business_context_modules_storefront_StoreFront_1_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_business_context_modules_storefront_StoreFront_1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [::JavaRuntime::Util::HashMap]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_business_context_modules_storefront_StoreFront_1_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_business_context_modules_storefront_StoreFront_1_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_business_context_modules_storefront_StoreFront_1_2(*java_overload_args)
     end
     
@@ -123,12 +136,14 @@ class StoreFront
     def createPath_j2(key, hashMap)
         return ::Org::Allbinary::Logic::Io::Path::AbPath.new(self.create(@EMPTY_STRING, key, hashMap), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
     end
+    java_overload_classes(:createPath_j2) { [nil, ::JavaRuntime::Util::HashMap] }
     
 
     # throws Exception
     def createPath_j3(append, key, hashMap)
         return ::Org::Allbinary::Logic::Io::Path::AbPath.new(self.create(append, key, hashMap), ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
     end
+    java_overload_classes(:createPath_j3) { [nil, nil, ::JavaRuntime::Util::HashMap] }
 
     def createPath(*java_overload_args)
         return createPath_j2(*java_overload_args) if java_overload_args.length == 2
@@ -959,7 +974,7 @@ class StoreFront
         dataVector.add(@testFtpUserName)
         dataVector.add(@testFtpPassword)
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         dataVector.add(time)
         dataVector.add(time)
         return dataVector
@@ -998,7 +1013,7 @@ class StoreFront
         dataHashMap.put(storeFrontData.TESTFTPUSERNAME, @testFtpUserName)
         dataHashMap.put(storeFrontData.TESTFTPPASSWORD, @testFtpPassword)
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         dataHashMap.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().LASTMODIFIED, time)
         return dataHashMap
     end

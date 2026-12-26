@@ -15,6 +15,7 @@
 # package org.allbinary.image.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image; module Opengles
@@ -28,6 +29,8 @@ class OpenGLESImageTranslate
     
 
     def translate(gl, openGLESImage, x, y)
+        x = x.to_f
+        y = y.to_f
     end
     
 

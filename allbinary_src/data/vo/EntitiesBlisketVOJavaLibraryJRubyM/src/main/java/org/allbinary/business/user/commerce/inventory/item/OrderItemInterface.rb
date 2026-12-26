@@ -29,42 +29,42 @@ module OrderItemInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setGroup, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setGroup, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTax(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTax, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTax, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setShippingType(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setShippingType, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setShippingType, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setShippingCost(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setShippingCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setShippingCost, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setShippingAddress(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setShippingAddress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
+    java_overload :setShippingAddress, 1, -> { [::Org::Allbinary::Business::User::Address::StreetAddress] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
     
 
     def setSpecial(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setSpecial, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSpecial, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getGroup()

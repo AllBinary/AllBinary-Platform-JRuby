@@ -153,13 +153,13 @@ class AndroidKeyFactory < ::Org::Allbinary::Android::ActivityFractureUtil
         end
         return false
     end
-    java_overload :isSubmission, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isSubmission, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isDelete(input)
         return false
     end
-    java_overload :isDelete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isDelete, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isBackSpace(input)
@@ -168,7 +168,7 @@ class AndroidKeyFactory < ::Org::Allbinary::Android::ActivityFractureUtil
         end
         return false
     end
-    java_overload :isBackSpace, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isBackSpace, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isLeft(input)
@@ -177,7 +177,7 @@ class AndroidKeyFactory < ::Org::Allbinary::Android::ActivityFractureUtil
         end
         return false
     end
-    java_overload :isLeft, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isLeft, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isRight(input)
@@ -186,7 +186,7 @@ class AndroidKeyFactory < ::Org::Allbinary::Android::ActivityFractureUtil
         end
         return false
     end
-    java_overload :isRight, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isRight, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isUp(input)
@@ -195,7 +195,7 @@ class AndroidKeyFactory < ::Org::Allbinary::Android::ActivityFractureUtil
         end
         return false
     end
-    java_overload :isUp, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isUp, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isDown(input)
@@ -204,7 +204,7 @@ class AndroidKeyFactory < ::Org::Allbinary::Android::ActivityFractureUtil
         end
         return false
     end
-    java_overload :isDown, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isDown, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
     
 
     def isEnter(input)
@@ -217,7 +217,7 @@ class AndroidKeyFactory < ::Org::Allbinary::Android::ActivityFractureUtil
         end
         return false
     end
-    java_overload :isEnter, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
+    java_overload :isEnter, 1, -> { [Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(Input)) end
 end
 
 module ::Android; module View; autoload :KeyEvent, "android/view/KeyEvent" unless const_defined?(:KeyEvent, false); end; end

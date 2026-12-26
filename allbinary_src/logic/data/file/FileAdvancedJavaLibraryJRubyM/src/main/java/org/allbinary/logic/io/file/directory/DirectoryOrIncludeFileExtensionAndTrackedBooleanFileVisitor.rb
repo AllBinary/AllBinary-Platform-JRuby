@@ -63,6 +63,7 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor < ::Org::Allbi
             return false
         end
     end
+    java_overload_classes(:visit_j1) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
     
 
     def visit_j2(file, fileNameString)
@@ -81,6 +82,7 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor < ::Org::Allbi
         end
         return false
     end
+    java_overload_classes(:visit_j2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile, nil] }
 
     def visit(*java_overload_args)
         return visit_j1(*java_overload_args) if java_overload_args.length == 1
@@ -96,7 +98,7 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor < ::Org::Allbi
         list = ::Org::Allbinary::Util::BasicArrayListD.new()
         list.add(commonFileStrings.JAVA)
         filePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java"
-        result = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.new(list).visit(::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromRawPath(filePath))
+        result = (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.new(list).visit(::Org::Allbinary::Logic::Io::FilePackage::AbFile.createAbFileFromRawPath(filePath))).java_unbox
         puts((filePath).java_text + " is Tracked: " + (result).to_s)
     end
 end

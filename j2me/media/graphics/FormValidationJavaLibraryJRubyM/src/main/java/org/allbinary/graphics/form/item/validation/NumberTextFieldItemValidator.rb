@@ -45,13 +45,13 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
     def isNumberValid(value)
         return ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().TRUE
     end
-    java_overload :isNumberValid, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :isNumberValid, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def toNumberVector(value)
         return ::Org::Allbinary::Util::BasicArrayListD.new()
     end
-    java_overload :toNumberVector, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :toNumberVector, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def isValid()
@@ -60,7 +60,7 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
         textLength = string.length
         if textLength > 0 && textLength < @maxChars
             begin
-                Integer(@textFieldItem.getString(), 10)
+                JavaSemanticsText.parse_int(@textFieldItem.getString(), 10, 32)
             rescue ArgumentError => e
                 result = ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().FALSE
             end
@@ -86,7 +86,7 @@ class NumberTextFieldItemValidator < ::Org::Allbinary::Logic::ControlPackage::Va
         stringMaker = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
         if textLength > 0 && textLength < @maxChars
             begin
-                number = smallIntegerSingletonFactory.createInstance(Integer(@textFieldItem.getString(), 10))
+                number = smallIntegerSingletonFactory.createInstance(JavaSemanticsText.parse_int(@textFieldItem.getString(), 10, 32))
                 if number.to_i > @min
                     stringMaker.delete(0, stringMaker.length())
                     list.add(stringMaker.append(name).append(" is to small").to_s)

@@ -37,7 +37,7 @@ class TimeCreated < ::Org::Allbinary::Business::TimePackage::Time
     
 
     def jnew_org_allbinary_business_time_created_TimeCreated_1_1(time)
-        TimeCreated.superclass.instance_method(:initialize).bind(self).call(Integer(time, 10))
+        TimeCreated.superclass.instance_method(:initialize).bind(self).call(JavaSemanticsText.parse_int(time, 10, 64))
     end
     
 

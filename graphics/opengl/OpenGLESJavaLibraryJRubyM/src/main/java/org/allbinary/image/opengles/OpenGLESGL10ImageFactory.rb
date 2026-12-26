@@ -27,7 +27,7 @@ class OpenGLESGL10ImageFactory < OpenGLImageFactory
     def getInstance(image, bitmapFactory, textureFactory)
         return OpenGLESGL10Image.new(image, bitmapFactory, textureFactory)
     end
-    java_overload :getInstance, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Platform::Graphics::PlatformBitmapBaseFactory)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Platform::Opengles::PlatformTextureBaseFactory)) end
+    java_overload :getInstance, 3, -> { [::Javax::Microedition::Lcdui::Image, ::Org::Allbinary::Platform::Graphics::PlatformBitmapBaseFactory, ::Org::Allbinary::Platform::Opengles::PlatformTextureBaseFactory] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Image)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Platform::Graphics::PlatformBitmapBaseFactory)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Platform::Opengles::PlatformTextureBaseFactory)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end

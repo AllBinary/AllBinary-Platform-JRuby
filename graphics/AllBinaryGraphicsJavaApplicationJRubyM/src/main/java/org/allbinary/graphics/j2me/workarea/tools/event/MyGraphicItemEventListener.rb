@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.j2me.workarea.tools.event
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module J2me; module Workarea; module Tools; module Event

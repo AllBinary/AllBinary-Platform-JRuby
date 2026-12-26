@@ -1,0 +1,19 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/games/GameSoundsJavaLibraryM/pom.xml own artifactId GameSoundsJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+BasicPlayerJavaLibrary
+TimeJavaLibrary
+allbinary_src_designpatterns_src
+SoundJ2MELibrary
+BasicMathLibrary
+NoPlayerJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+NotDeviceSpecificNoMediaMIDP1Library
+microemu-jsr-135
+microemu-midp
+microemu-cldc

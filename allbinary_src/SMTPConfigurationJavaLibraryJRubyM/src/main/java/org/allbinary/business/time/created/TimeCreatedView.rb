@@ -37,7 +37,20 @@ class TimeCreatedView
     end
 
     def jnew_org_allbinary_business_time_created_TimeCreatedView_1(*java_overload_args)
-        return jnew_org_allbinary_business_time_created_TimeCreatedView_1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TimeCreated))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TimeCreated))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_business_time_created_TimeCreatedView_1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [TimeCreated]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TimeCreated))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::W3c::Dom::Node]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Node))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_business_time_created_TimeCreatedView_1_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_business_time_created_TimeCreatedView_1_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_business_time_created_TimeCreatedView_1_2(*java_overload_args)
     end
     

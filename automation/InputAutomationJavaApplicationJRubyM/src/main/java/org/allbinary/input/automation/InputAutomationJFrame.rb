@@ -109,13 +109,13 @@ class InputAutomationJFrame < JFrame
     def helpSetAdded(helpSetEvent)
         @helpSet.add(helpSetEvent.getHelpSet())
     end
-    java_overload :helpSetAdded, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :helpSetAdded, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def helpSetRemoved(helpSetEvent)
         @helpSet.remove(helpSetEvent.getHelpSet())
     end
-    java_overload :helpSetRemoved, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :helpSetRemoved, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     # throws Exception
@@ -339,7 +339,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "subscriptionJMenuItemActionPerformed", e)
         end
     end
-    java_overload :subscriptionJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :subscriptionJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def updatesJMenuItemActionPerformed(evt)
@@ -349,7 +349,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "updatesJMenuItemActionPerformed", e)
         end
     end
-    java_overload :updatesJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :updatesJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def aboutJMenuItemActionPerformed(evt)
@@ -357,7 +357,7 @@ class InputAutomationJFrame < JFrame
         textJDialog.setVisible(true)
         textJDialog.setLocationRelativeTo(self)
     end
-    java_overload :aboutJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :aboutJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def modulesJMenuItemActionPerformed(evt)
@@ -367,29 +367,29 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "modulesJMenuItemActionPerformed", e)
         end
     end
-    java_overload :modulesJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :modulesJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def helpJMenuItemActionPerformed(evt)
         ::Org::Allbinary::Logic::Java::Help::JavaHelpUtil.getInstance().show(@helpSet)
     end
-    java_overload :helpJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :helpJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
     end
-    java_overload :stopOnFocusJCheckBoxMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :stopOnFocusJCheckBoxMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def optionsJMenuActionPerformed(evt)
     end
-    java_overload :optionsJMenuActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :optionsJMenuActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def formWindowLostFocus(evt)
         @logUtil.putF("Nothing", self, "focusLost")
     end
-    java_overload :formWindowLostFocus, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :formWindowLostFocus, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def formWindowGainedFocus(evt)
@@ -400,17 +400,17 @@ class InputAutomationJFrame < JFrame
             end
         end
     end
-    java_overload :formWindowGainedFocus, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :formWindowGainedFocus, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def formFocusLost(evt)
     end
-    java_overload :formFocusLost, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :formFocusLost, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def formFocusGained(evt)
     end
-    java_overload :formFocusGained, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :formFocusGained, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def inputAutomationModuleJListValueChanged(evt)
@@ -432,7 +432,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "gameAutomationRobotModuleJListValueChanged", e)
         end
     end
-    java_overload :inputAutomationModuleJListValueChanged, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :inputAutomationModuleJListValueChanged, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def stopJMenuItemActionPerformed(evt)
@@ -443,7 +443,7 @@ class InputAutomationJFrame < JFrame
             @noModuleSelectedJDialog.setLocationRelativeTo(self)
         end
     end
-    java_overload :stopJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :stopJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def startJMenuItemActionPerformed(evt)
@@ -469,7 +469,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "startJMenuItemActionPerformed", e)
         end
     end
-    java_overload :startJMenuItemActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :startJMenuItemActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def self.getInstance()
@@ -528,7 +528,7 @@ class InputAutomationJFrame < JFrame
     def setAutomationModuleConfigurationJPanel(automationModuleConfigurationJPanel)
         @automationModuleConfigurationJPanel = automationModuleConfigurationJPanel
     end
-    java_overload :setAutomationModuleConfigurationJPanel, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setAutomationModuleConfigurationJPanel, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def onAdd_j1_1(inputAutomationRobotChangeEvent)
@@ -539,6 +539,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "onAdd", e)
         end
     end
+    java_overload_classes(:onAdd_j1_1) { [::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent] }
     
 
     def onRemove_j1_1(inputAutomationRobotChangeEvent)
@@ -549,6 +550,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "onRemove", e)
         end
     end
+    java_overload_classes(:onRemove_j1_1) { [::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent] }
     
 
     def onAdd_j1_2(inputAutomationConfigurationChangeEvent)
@@ -560,6 +562,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "onAdd", e)
         end
     end
+    java_overload_classes(:onAdd_j1_2) { [::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent] }
 
     def onAdd(*java_overload_args)
         return onAdd_j1(*java_overload_args) if java_overload_args.length == 1
@@ -569,7 +572,20 @@ class InputAutomationJFrame < JFrame
     end
 
     def onAdd_j1(*java_overload_args)
-        return onAdd_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :onAdd_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent))
+                java_p[0]
+            end
+        end
+        return onAdd_j1_1(*java_overload_args) if java_m == 1
+        return onAdd_j1_2(*java_overload_args) if java_m == 2
         return onAdd_j1_2(*java_overload_args)
     end
     
@@ -592,6 +608,7 @@ class InputAutomationJFrame < JFrame
             @logUtil.put(@commonStrings.EXCEPTION, self, "onRemove", e)
         end
     end
+    java_overload_classes(:onRemove_j1_2) { [::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent] }
 
     def onRemove(*java_overload_args)
         return onRemove_j1(*java_overload_args) if java_overload_args.length == 1
@@ -601,7 +618,20 @@ class InputAutomationJFrame < JFrame
     end
 
     def onRemove_j1(*java_overload_args)
-        return onRemove_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :onRemove_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Robot::Osgi::InputAutomationRobotChangeEvent))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Configuration::InputAutomationConfigurationModuleChangeEvent))
+                java_p[0]
+            end
+        end
+        return onRemove_j1_1(*java_overload_args) if java_m == 1
+        return onRemove_j1_2(*java_overload_args) if java_m == 2
         return onRemove_j1_2(*java_overload_args)
     end
 

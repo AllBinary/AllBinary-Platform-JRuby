@@ -28,16 +28,19 @@ class J2SEMath
     
 
     def round(value)
+        value = value.to_f
         return (value).java_round_i
     end
     
 
     def abs(value)
+        value = value.to_f
         return ((value < 0.0) ? -value : value)
     end
     
 
     def absdouble(value)
+        value = value.to_f
         return ((value < 0.0) ? -value : value)
     end
 

@@ -43,10 +43,10 @@ class HtmlCell < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def initialize(before, width, height, after)
         super()
         jfields_org_allbinary_logic_visual_dhtml_html_table_HtmlCell
-        @before = String.new(before)
-        @after = String.new(after)
-        @height = String.new(height)
-        @width = String.new(width)
+        @before = JavaSemanticsText.new_string(before)
+        @after = JavaSemanticsText.new_string(after)
+        @height = JavaSemanticsText.new_string(height)
+        @width = JavaSemanticsText.new_string(width)
         addAttribute(@HEIGHT, @height)
         addAttribute(@WIDTH, @width)
     end
@@ -55,7 +55,7 @@ class HtmlCell < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def addText(body)
         @body = body
     end
-    java_overload :addText, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :addText, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def toString()
@@ -64,24 +64,24 @@ class HtmlCell < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         attributeKeys = @otherAttributes.keySet().toArray()
         attributeSize = attributeKeys.length
         result = @before
-        result += (@START).java_text
-        result += (" ").java_text
+        result = (result).java_text + (@START).java_text
+        result = (result).java_text + (" ").java_text
         i = 0
         while i < attributeSize
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && (value <=> stringUtil.EMPTY_STRING) != 0
-                result += (key).java_text
-                result += ("=\"").java_text
-                result += (value).java_text
-                result += ("\" ").java_text
+                result = (result).java_text + (key).java_text
+                result = (result).java_text + ("=\"").java_text
+                result = (result).java_text + (value).java_text
+                result = (result).java_text + ("\" ").java_text
             end
             i += 1
         end
-        result += (@END).java_text
-        result += (@body).java_text
-        result += (@ENDTAG).java_text
-        result += (@after).java_text
+        result = (result).java_text + (@END).java_text
+        result = (result).java_text + (@body).java_text
+        result = (result).java_text + (@ENDTAG).java_text
+        result = (result).java_text + (@after).java_text
         return result
     end
     java_overload :toString, 0

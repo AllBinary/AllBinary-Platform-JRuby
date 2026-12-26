@@ -33,14 +33,14 @@ module ProfileActionScriptConditionInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :addProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface)) end
+    java_overload :addProcessor, 1, -> { [::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface)) end
     
 
     def removeProcessor(profileActionProcessorInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :removeProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface)) end
+    java_overload :removeProcessor, 1, -> { [::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::Actions::Script::Condition::Processors::ProfileActionScriptProcessorInterface)) end
     
 
     # throws Exception
@@ -48,7 +48,7 @@ module ProfileActionScriptConditionInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :shouldProcess, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :shouldProcess, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module Actions; module Script; module Condition; module Processors; autoload :ProfileActionScriptProcessorInterface, "org/allbinary/input/automation/actions/script/condition/processors/ProfileActionScriptProcessorInterface" unless const_defined?(:ProfileActionScriptProcessorInterface, false); end; end; end; end; end; end; end; end

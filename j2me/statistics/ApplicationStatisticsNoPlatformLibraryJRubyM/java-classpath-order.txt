@@ -1,0 +1,9 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/statistics/ApplicationStatisticsNoPlatformLibraryM/pom.xml own artifactId ApplicationStatisticsNoPlatformLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+TimeJavaLibrary
+allbinary_src_designpatterns_src
+ApplicationStatisticsJavaLibrary
+BasicMathLibrary

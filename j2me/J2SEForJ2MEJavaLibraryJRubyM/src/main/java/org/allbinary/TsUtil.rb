@@ -15,6 +15,7 @@
 # package org.allbinary
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -40,7 +41,7 @@ class TsUtil
     
 
     def hashCode(anyType)
-        return anyType.hash
+        return anyType.hashCode()
     end
     
 
@@ -94,7 +95,7 @@ class TsUtil
     
 
     def getByteArray(string)
-        return string.bytes
+        return string.unpack("c*")
     end
     
 

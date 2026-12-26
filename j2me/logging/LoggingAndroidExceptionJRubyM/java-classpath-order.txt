@@ -1,0 +1,15 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingAndroidExceptionM/pom.xml own artifactId LoggingAndroidException (mvn dependency:build-classpath)
+junit
+Log
+CommonJavaLibrary
+LogAndroidJavaLibrary
+J2MEExceptionLibrary
+android
+commons-logging
+httpclient
+httpcore
+commons-codec
+opengl-api
+xmlParserAPIs
+xpp3
+android

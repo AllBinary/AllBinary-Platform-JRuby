@@ -86,7 +86,7 @@ class DirectionalAnalogLocationInputProcessor < ::Org::Allbinary::Android::Input
             @logUtil.put("Unable to process analog input", self, commonStrings.PROCESS, e)
         end
     end
-    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Analog::AnalogLocationInput)) end
+    java_overload :process, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Game::Input::Analog::AnalogLocationInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Analog::AnalogLocationInput)) end
     
 
     def getSourceId()

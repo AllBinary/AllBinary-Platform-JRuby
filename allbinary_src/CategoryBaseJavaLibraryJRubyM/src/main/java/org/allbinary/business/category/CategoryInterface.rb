@@ -38,21 +38,21 @@ module CategoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :addChildProperty, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesInterface)) end
+    java_overload :addChildProperty, 1, -> { [::Org::Allbinary::Business::Category::Properties::CategoryPropertiesInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesInterface)) end
     
 
     def addChild(categoryInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :addChild, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) end
+    java_overload :addChild, 1, -> { [CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) end
     
 
     def removeChild(categoryInterface)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :removeChild, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) end
+    java_overload :removeChild, 1, -> { [CategoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) end
     
 
     # throws Exception
@@ -74,7 +74,7 @@ module CategoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setProperties, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesInterface)) end
+    java_overload :setProperties, 1, -> { [::Org::Allbinary::Business::Category::Properties::CategoryPropertiesInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Properties::CategoryPropertiesInterface)) end
     
 
     def getHierarchy()
@@ -88,7 +88,7 @@ module CategoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setHierarchy, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Hierarchy::CategoryHierarchyInterface)) end
+    java_overload :setHierarchy, 1, -> { [::Org::Allbinary::Business::Category::Hierarchy::CategoryHierarchyInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::Category::Hierarchy::CategoryHierarchyInterface)) end
     
 
     # throws Exception

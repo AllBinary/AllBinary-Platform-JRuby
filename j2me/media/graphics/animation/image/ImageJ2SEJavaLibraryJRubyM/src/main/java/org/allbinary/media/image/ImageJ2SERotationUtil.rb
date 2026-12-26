@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
 # require "java/awt/Image"
@@ -48,12 +49,14 @@ class ImageJ2SERotationUtil
     
 
     def getRotatedImageRadians(bufferedImage, radians)
+        radians = radians.to_f
         newBufferedImage = @imageUtil.create(bufferedImage.getWidth(nil), bufferedImage.getHeight(nil))
         return self.drawRotatedImageRadians(bufferedImage, newBufferedImage, newBufferedImage.createGraphics(), radians)
     end
     
 
     def drawRotatedImageRadians(bufferedImage, newBufferedImage, g, radians)
+        radians = radians.to_f
         g.rotate(radians, (newBufferedImage.getWidth(nil)).java_div(2), (newBufferedImage.getHeight(nil)).java_div(2))
         g.drawImage(bufferedImage, 0, 0, bufferedImage.getWidth(nil), bufferedImage.getHeight(nil), nil)
         g.dispose()

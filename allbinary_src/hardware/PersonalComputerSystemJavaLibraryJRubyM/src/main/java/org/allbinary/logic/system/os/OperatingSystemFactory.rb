@@ -52,17 +52,17 @@ class OperatingSystemFactory
             if !(@hasDetected)
                 @logUtil.putF("osName: " + (osName).java_text, self, @commonStrings.GET_INSTANCE)
                 @hasDetected = true
-                if (osName.index(operatingSystems.LINUX) || -1) >= 0
+                if osName.indexOf(operatingSystems.LINUX) >= 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
                         @logUtil.putF("Found a Linux OS", self, @commonStrings.GET_INSTANCE)
                     end
                     @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Linux::LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                elsif (osName.index(operatingSystems.WINDOWS) || -1) >= 0
+                elsif osName.indexOf(operatingSystems.WINDOWS) >= 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
                         @logUtil.putF("Found a Windows OS", self, @commonStrings.GET_INSTANCE)
                     end
                     @genericOperatingSystem = ::Org::Allbinary::Logic::System::Os::Windows::WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance()
-                elsif (osName.index(operatingSystems.SOLARIS) || -1) >= 0
+                elsif osName.indexOf(operatingSystems.SOLARIS) >= 0
                     if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().FACTORYERROR)
                         @logUtil.putF("Found a Solaris OS", self, @commonStrings.GET_INSTANCE)
                     end

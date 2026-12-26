@@ -33,7 +33,7 @@ class AllBinaryOrientationSensor < ::Org::Allbinary::Input::AllBinarySensor
     def setCompleteMotionGestureInputEventListener(completeMotionGestureInputEventListenerInterface)
         @listener = completeMotionGestureInputEventListenerInterface
     end
-    java_overload :setCompleteMotionGestureInputEventListener, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::CompleteMotionGestureInputEventListenerInterface)) end
+    java_overload :setCompleteMotionGestureInputEventListener, 1, -> { [::Org::Allbinary::Game::Input::CompleteMotionGestureInputEventListenerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::CompleteMotionGestureInputEventListenerInterface)) end
     
 
     def initialize()

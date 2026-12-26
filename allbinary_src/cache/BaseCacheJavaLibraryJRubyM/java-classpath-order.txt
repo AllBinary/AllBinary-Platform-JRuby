@@ -1,0 +1,10 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/cache/BaseCacheJavaLibraryM/pom.xml own artifactId BaseCacheJavaLibrary (mvn dependency:build-classpath)
+junit
+J2MEJsInteropCompatibilityJavaLibrary
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary

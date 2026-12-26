@@ -15,6 +15,7 @@
 # package admin.taghelpers
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 # require "javax/servlet/jsp/PageContext"
@@ -152,7 +153,20 @@ class HelperFactory
     end
 
     def self.getInstance_j5(*java_overload_args)
-        return getInstance_j5_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[4].is_a?(::Numeric) || java_overload_args[4] == true || java_overload_args[4] == false || java_overload_args[4].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[4].is_a?(::Numeric) || java_overload_args[4] == true || java_overload_args[4] == false || java_overload_args[4].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[4].is_a?(::Numeric) || java_overload_args[4] == true || java_overload_args[4] == false || java_overload_args[4].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getInstance_j5, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, nil, nil, ::JavaRuntime::Util::HashMap, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[4].is_a?(::Numeric) || java_overload_args[4] == true || java_overload_args[4] == false || java_overload_args[4].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, nil, nil, ::JavaRuntime::Util::HashMap, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[4].is_a?(::Numeric) || java_overload_args[4] == true || java_overload_args[4] == false || java_overload_args[4].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return getInstance_j5_1(*java_overload_args) if java_m == 1
+        return getInstance_j5_2(*java_overload_args) if java_m == 2
         return getInstance_j5_2(*java_overload_args)
     end
 end

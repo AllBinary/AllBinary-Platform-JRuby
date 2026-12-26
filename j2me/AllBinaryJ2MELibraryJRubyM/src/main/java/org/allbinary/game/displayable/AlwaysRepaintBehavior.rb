@@ -49,12 +49,12 @@ class AlwaysRepaintBehavior < RepaintBehavior
             thread.start()
         end
     end
-    java_overload :repaint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
+    java_overload :repaint, 1, -> { [::Javax::Microedition::Lcdui::Canvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
     
 
     def onChangeRepaint(canvas)
     end
-    java_overload :onChangeRepaint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
+    java_overload :onChangeRepaint, 1, -> { [::Javax::Microedition::Lcdui::Canvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Canvas)) end
 
     def self.instanceC()
         AlwaysRepaintBehavior.java_static_fields unless @java_static_fields_started

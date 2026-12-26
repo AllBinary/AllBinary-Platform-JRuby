@@ -67,7 +67,7 @@ class AllBinaryArrayImageRotationAnimationFactory < BaseImageAnimationFactory
         @animationFactoryInitializationVisitor.originalDx = dx
         @animationFactoryInitializationVisitor.originalDy = dy
     end
-    java_overload :initDXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :initDXY, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -87,13 +87,13 @@ class AllBinaryArrayImageRotationAnimationFactory < BaseImageAnimationFactory
             return ImageArrayRotationAnimation.new(scaledImageArray, ::Org::Allbinary::MathPackage::AngleInfo.getInstance((((self.getAngleIncrement()).to_i + 32768) % 65536 - 32768)), ::Org::Allbinary::MathPackage::AngleFactory.getInstance().TOTAL_ANGLE, @animationBehaviorFactory.getOrCreateInstance())
         end
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getInstance, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setImageArray(imageArray)
         @imageArray = imageArray
     end
-    java_overload :setImageArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
+    java_overload :setImageArray, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def getAngleIncrement()

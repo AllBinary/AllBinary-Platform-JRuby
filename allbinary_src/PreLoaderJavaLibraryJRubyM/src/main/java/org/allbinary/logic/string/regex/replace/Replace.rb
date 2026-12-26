@@ -15,6 +15,7 @@
 # package org.allbinary.logic.string.regex.replace
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage; module Regex; module Replace
@@ -88,7 +89,7 @@ class Replace
             nextSecondKey = nil
             begin2 = 0
             while index < replace.length
-                begin_ = (replace.index(keys[0], index) || -1)
+                begin_ = replace.indexOf(keys[0], index)
                 if begin_ != -1
                     foundTotal = ((jw = (foundTotal + 1)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
                     if (foundTotal).remainder(100) == 0
@@ -104,7 +105,7 @@ class Replace
                     replace = newStringBuffer.to_s
                     if keys.length > 1
                         nextSecondKey = keys[1]
-                        begin2 = (replace.index(nextSecondKey, index) || -1)
+                        begin2 = replace.indexOf(nextSecondKey, index)
                         if begin2 != -1
                             end2 = ((((begin2 + nextSecondKey.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             newStringBuffer.delete(0, newStringBuffer.length())
@@ -148,10 +149,10 @@ class Replace
             index = 0
             while index < replace.length
                 newStringBuffer.delete(0, newStringBuffer.length())
-                begin_ = (replace.index(key, index) || -1)
+                begin_ = replace.indexOf(key, index)
                 if begin_ != -1
                     puts((@FOUND_KEY).java_text)
-                    end_ = (replace.index("\n", ((((begin_ + key.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) || -1) + 1
+                    end_ = replace.indexOf("\n", ((((begin_ + key.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 1
                     if end_ >= 0
                         newStringBuffer.append(replace[0...begin_])
                         index = newStringBuffer.length()

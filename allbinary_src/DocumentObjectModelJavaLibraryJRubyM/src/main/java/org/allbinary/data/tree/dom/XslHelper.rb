@@ -16,6 +16,7 @@
 
 require "java/lang/Object"
 require "java/lang/JavaLambda"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/io/StringBufferInputStream"
@@ -54,7 +55,7 @@ class XslHelper
 
         def self.named(name, factoryClass)
             return Processor.new(name, ::JavaRuntime::Lang::JavaLambda.new(lambda do ||
-                XslHelper.loadFactory(factoryClass)
+                Processor.loadFactory(factoryClass)
             end))
         end
         
@@ -69,7 +70,7 @@ class XslHelper
             if factoryClass.empty?
                 raise TransformerFactoryConfigurationError.new("QuiXSLT requires a JAXP adapter on the classpath. Set " + (QUIXSLT_FACTORY_PROPERTY).java_text + " to its TransformerFactory class name.")
             end
-            return XslHelper.loadFactory(factoryClass)
+            return Processor.loadFactory(factoryClass)
         end
         
 
@@ -88,11 +89,11 @@ class XslHelper
             @java_static_fields_started = true
             const_set(:QUIXSLT_FACTORY_PROPERTY, "allbinary.xslt.quixslt.factory")
             begin
-                const_set(:GAE, XslHelper.named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl"))
+                const_set(:GAE, Processor.named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl"))
                 const_set(:JAXP, Processor.new("JAXP", ::JavaRuntime::Lang::JavaLambda.reference(TransformerFactory, :newInstance)))
-                const_set(:JDK_XSLTC, XslHelper.named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl"))
-                const_set(:SAXON, XslHelper.named("SAXON", "net.sf.saxon.TransformerFactoryImpl"))
-                const_set(:XALAN, XslHelper.named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl"))
+                const_set(:JDK_XSLTC, Processor.named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl"))
+                const_set(:SAXON, Processor.named("SAXON", "net.sf.saxon.TransformerFactoryImpl"))
+                const_set(:XALAN, Processor.named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl"))
                 const_set(:QUIXSLT, Processor.new("QUIXSLT", ::JavaRuntime::Lang::JavaLambda.reference(Processor, :newQuiXsltFactory)))
             rescue StandardError
                 @java_static_fields_started = false
@@ -182,6 +183,7 @@ class XslHelper
             raise e
         end
     end
+    java_overload_classes(:translate_j3_1) { [nil, nil, nil] }
     
 
     # throws Exception
@@ -196,6 +198,7 @@ class XslHelper
             raise e
         end
     end
+    java_overload_classes(:translate_j4) { [nil, nil, nil, nil] }
     
 
     # throws Exception
@@ -220,6 +223,7 @@ class XslHelper
             raise e
         end
     end
+    java_overload_classes(:translate_j2_1) { [nil, ::Org::W3c::Dom::Document] }
     
 
     # throws Exception
@@ -231,6 +235,7 @@ class XslHelper
             raise e
         end
     end
+    java_overload_classes(:translate_j2_2) { [nil, nil] }
     
 
     # throws Exception
@@ -242,6 +247,7 @@ class XslHelper
             raise e
         end
     end
+    java_overload_classes(:translate_j3_2) { [nil, nil, nil] }
 
     def translate(*java_overload_args)
         return translate_j3(*java_overload_args) if java_overload_args.length == 3
@@ -251,12 +257,38 @@ class XslHelper
     end
 
     def translate_j3(*java_overload_args)
-        return translate_j3_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :translate_j3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil, nil, nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [nil, nil, nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return translate_j3_1(*java_overload_args) if java_m == 1
+        return translate_j3_2(*java_overload_args) if java_m == 2
         return translate_j3_2(*java_overload_args)
     end
 
     def translate_j2(*java_overload_args)
-        return translate_j2_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Document))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Document))
+        (java_n += 1; java_m = 2) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :translate_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil, ::Org::W3c::Dom::Document]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Document))
+                java_p = JavaOverloadPick.better(java_p, 2, [nil, nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) && !(java_overload_args[1].is_a?(::Numeric) || java_overload_args[1] == true || java_overload_args[1] == false || java_overload_args[1].is_a?(::Array))
+                java_p[0]
+            end
+        end
+        return translate_j2_1(*java_overload_args) if java_m == 1
+        return translate_j2_2(*java_overload_args) if java_m == 2
         return translate_j2_2(*java_overload_args)
     end
     

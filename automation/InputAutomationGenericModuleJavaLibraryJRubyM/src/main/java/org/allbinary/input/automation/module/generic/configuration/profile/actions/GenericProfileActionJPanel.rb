@@ -76,7 +76,7 @@ class GenericProfileActionJPanel < JPanel
     def setGenericProfileAction(genericProfileAction)
         @genericProfileAction = genericProfileAction
     end
-    java_overload :setGenericProfileAction, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileAction)) end
+    java_overload :setGenericProfileAction, 1, -> { [GenericProfileAction] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileAction)) end
     
 
     def getGenericProfileActionScriptJPanel()
@@ -88,7 +88,7 @@ class GenericProfileActionJPanel < JPanel
     def setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel)
         @genericProfileActionScriptJPanel = genericProfileActionScriptJPanel
     end
-    java_overload :setGenericProfileActionScriptJPanel, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::Script::GenericProfileActionScriptJPanel)) end
+    java_overload :setGenericProfileActionScriptJPanel, 1, -> { [::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::Script::GenericProfileActionScriptJPanel] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Automation::ModulePackage::Generic::Configuration::Profile::Actions::Script::GenericProfileActionScriptJPanel)) end
     
 
     def initComponents()
@@ -151,7 +151,7 @@ class GenericProfileActionJPanel < JPanel
         self.getGenericProfileAction().getGenericProfileActionScript().addCondition(::Org::Allbinary::Input::Automation::Actions::Script::Condition::TimeIntervalActionScriptCondition.new())
         self.updateProfileActionUI()
     end
-    java_overload :newTimeIntervalJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :newTimeIntervalJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def newAlwaysJButtonActionPerformed(evt)
@@ -159,7 +159,7 @@ class GenericProfileActionJPanel < JPanel
         self.getGenericProfileAction().getGenericProfileActionScript().addCondition(::Org::Allbinary::Input::Automation::Actions::Script::Condition::AlwaysActionScriptCondition.new())
         self.updateProfileActionUI()
     end
-    java_overload :newAlwaysJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :newAlwaysJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def newColorAtJButtonActionPerformed(evt)
@@ -167,7 +167,7 @@ class GenericProfileActionJPanel < JPanel
         self.getGenericProfileAction().getGenericProfileActionScript().addCondition(::Org::Allbinary::Input::Automation::Actions::Script::Condition::ColorAtActionScriptCondition.new())
         self.updateProfileActionUI()
     end
-    java_overload :newColorAtJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :newColorAtJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Input; module Automation; module Actions; module Script; autoload :JTreeInterfaceFactory, "org/allbinary/input/automation/actions/script/JTreeInterfaceFactory" unless const_defined?(:JTreeInterfaceFactory, false); end; end; end; end; end; end

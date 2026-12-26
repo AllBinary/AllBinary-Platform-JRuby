@@ -1,0 +1,2 @@
+# Java class path order of G:/mnt/bc/mydev/working/replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryM/pom.xml own artifactId NoneOnlyJavaLibrary (mvn dependency:build-classpath)
+junit

@@ -42,7 +42,7 @@ class ImageArrayRotationAnimationPool < ::Org::Allbinary::Logic::Util::Cache::Ba
         imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())
         return cacheableInterface
     end
-    java_overload :remove, 1 do |java_overload_args| true end
+    java_overload :remove, 1, -> { [nil] } do |java_overload_args| true end
 
     def self.java_static_fields
         return if @java_static_fields_started

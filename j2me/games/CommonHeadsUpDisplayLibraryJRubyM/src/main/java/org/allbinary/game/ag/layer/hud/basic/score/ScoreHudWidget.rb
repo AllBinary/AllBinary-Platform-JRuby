@@ -41,7 +41,7 @@ class ScoreHudWidget < ::Org::Allbinary::Game::Ag::Layer::Hud::Basic::NumberStri
         @updateMaxWidth = font.getSize() * 5
         ScoreHudWidget.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

@@ -30,9 +30,13 @@ class ModifierOpenGLESImageProcessor < OpenGLESImageProcessor
     
 
     def colorMask(gl, red, green, blue, alpha)
+        red = red.to_f
+        green = green.to_f
+        blue = blue.to_f
+        alpha = alpha.to_f
         gl.glColor4f(red, green, blue, alpha)
     end
-    java_overload :colorMask, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) end
+    java_overload :colorMask, 5, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) end
 
     def self.instanceC()
         ModifierOpenGLESImageProcessor.java_static_fields unless @java_static_fields_started

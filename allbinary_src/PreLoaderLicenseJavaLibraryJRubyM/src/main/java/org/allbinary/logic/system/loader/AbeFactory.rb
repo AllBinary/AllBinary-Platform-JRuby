@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.loader
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/lang/reflect/Constructor"
@@ -58,6 +59,7 @@ class AbeFactory
         end
         end
     end
+    java_overload_classes(:getInstance_j2) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, nil] }
     
 
     # throws LicensingException
@@ -99,6 +101,7 @@ class AbeFactory
         end
         end
     end
+    java_overload_classes(:getInstance_j4) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, nil, nil, nil] }
 
     def getInstance(*java_overload_args)
         return getInstance_j2(*java_overload_args) if java_overload_args.length == 2

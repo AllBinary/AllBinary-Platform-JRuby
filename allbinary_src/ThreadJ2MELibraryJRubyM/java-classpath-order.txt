@@ -1,0 +1,9 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/ThreadJ2MELibraryM/pom.xml own artifactId ThreadJ2MELibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+NoneOnlyJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BasicMathLibrary

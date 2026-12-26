@@ -15,6 +15,7 @@
 # package org.allbinary.media.image.analysis
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image; module Analysis

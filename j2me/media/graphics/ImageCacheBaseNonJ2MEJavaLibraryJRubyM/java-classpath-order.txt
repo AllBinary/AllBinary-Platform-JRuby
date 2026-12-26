@@ -1,0 +1,12 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/media/graphics/ImageCacheBaseNonJ2MEJavaLibraryM/pom.xml own artifactId ImageCacheBaseNonJ2MEJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+LogJ2MEJavaLibrary
+CommonJavaLibrary
+J2MEExceptionLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+NullJ2MELibrary
+microemu-midp
+microemu-cldc

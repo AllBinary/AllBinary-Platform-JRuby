@@ -15,6 +15,7 @@
 # package org.allbinary.game.input.event
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Event
@@ -27,7 +28,7 @@ class GameKeyEventFactory
         @TOUCH_BUTTON_SOURCE_ID = 2
         @MOTION_GESTURE_SOURCE_ID = 3
         @MAX_SOURCES = 4
-        @ARRAY = Array.new(@MAX_SOURCES) { Array.new(::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX, nil) }
+        @ARRAY = (java_d1 = @MAX_SOURCES; java_d2 = ::Org::Allbinary::Game::Input::InputFactory.getInstance().MAX; Array.new(java_d1) { Array.new(java_d2, nil) })
     end
     
 

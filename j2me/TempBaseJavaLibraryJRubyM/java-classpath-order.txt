@@ -1,0 +1,1 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/TempBaseJavaLibraryM/pom.xml own artifactId TempBaseJavaLibrary (mvn dependency:build-classpath)

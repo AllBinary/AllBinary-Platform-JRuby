@@ -41,6 +41,8 @@ class ImageCreationUtil
 
     # throws Exception
     def createImage(width, height, maxScaleX, maxScaleY)
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
         image = ::Org::Allbinary::Image::GameFeatureImageCacheFactory.getInstance().get(self.class.java_name, (((((((width).to_f * maxScaleX)).java_d2i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((((((height).to_f * maxScaleY)).java_d2i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         return image
     end

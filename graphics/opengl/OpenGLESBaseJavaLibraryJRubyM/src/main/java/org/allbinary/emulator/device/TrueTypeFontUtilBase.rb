@@ -30,7 +30,7 @@ class TrueTypeFontUtilBase
         @_characterWidth = (Array.new(@pattern.length, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :I) }
         @characterArray = (Array.new(1, "\0")).tap { |java_array| java_array.instance_variable_set(:@java_component, :C) }
         @size = @pattern.length
-        @lastCapIndex = (@pattern.index("Z") || -1)
+        @lastCapIndex = @pattern.indexOf("Z")
         @currentFont = ::Javax::Microedition::Lcdui::Font.getDefaultFont()
         @scale = 0 unless instance_variable_defined?(:@scale)
         @CELLS_PER_ROW = 0 unless instance_variable_defined?(:@CELLS_PER_ROW)

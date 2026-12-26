@@ -85,7 +85,7 @@ class InsertTemplateCustomizerTransformInfoObjectConfig < NoTemplateTransformInf
             parentComponentsNode.appendChild(transformInfoDomNodeView.toXmlNode(document))
         end
     end
-    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :set, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

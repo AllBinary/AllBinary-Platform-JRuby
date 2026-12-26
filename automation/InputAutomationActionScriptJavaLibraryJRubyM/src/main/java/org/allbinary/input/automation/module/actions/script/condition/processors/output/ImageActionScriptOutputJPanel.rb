@@ -75,7 +75,7 @@ class ImageActionScriptOutputJPanel < JPanel
         index = 0
         while index < size
             imageType = vector.get(index)
-            selectedArray[(jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = imageType.getIndex()
+            (java_aN66709 = selectedArray; java_iN66709 = (jp = index; index = ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN66709[java_iN66709] = imageType.getIndex())
             index += 1
         end
         @itemTypesJList.setSelectedIndices(selectedArray)
@@ -133,7 +133,7 @@ class ImageActionScriptOutputJPanel < JPanel
     def setCapturedImageActionJDialog(capturedImageActionJDialog)
         @capturedImageActionJDialog = capturedImageActionJDialog
     end
-    java_overload :setCapturedImageActionJDialog, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setCapturedImageActionJDialog, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def initComponents()
@@ -219,20 +219,20 @@ class ImageActionScriptOutputJPanel < JPanel
 
     def displayJCheckBoxActionPerformed(evt)
     end
-    java_overload :displayJCheckBoxActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :displayJCheckBoxActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def okJButtonActionPerformed(evt)
         self.update()
         self.getCapturedImageActionJDialog().setVisible(false)
     end
-    java_overload :okJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :okJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def capturedImageActionJButtonActionPerformed(evt)
         self.getCapturedImageActionJDialog().setVisible(true)
     end
-    java_overload :capturedImageActionJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :capturedImageActionJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :BasicArrayList, "org/allbinary/util/BasicArrayList" unless const_defined?(:BasicArrayList, false); end; end; end

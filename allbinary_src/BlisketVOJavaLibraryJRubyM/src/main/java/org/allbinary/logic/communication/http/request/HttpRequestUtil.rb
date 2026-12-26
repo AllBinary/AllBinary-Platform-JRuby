@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.http.request
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Communication; module Http; module Request
@@ -32,9 +33,9 @@ class HttpRequestUtil
     
 
     def getLastSeparatorIndex(requestPath)
-        beginIndex = (requestPath.rindex(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR) || -1)
+        beginIndex = requestPath.lastIndexOf(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
         if beginIndex < 0
-            beginIndex = (requestPath.rindex("\\") || -1)
+            beginIndex = requestPath.lastIndexOf("\\")
         end
         return beginIndex
     end

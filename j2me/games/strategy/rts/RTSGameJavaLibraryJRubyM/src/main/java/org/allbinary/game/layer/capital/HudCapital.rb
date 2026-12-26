@@ -40,7 +40,7 @@ class HudCapital < Capital
         HudCapital.superclass.java_super_method(:removeMoney, 1).bind(self).call(points)
         @capitalGraphic.reduce(points)
     end
-    java_overload :removeMoney, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :removeMoney, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getTotalMoney()
@@ -53,7 +53,7 @@ class HudCapital < Capital
         HudCapital.superclass.java_super_method(:addMoney, 1).bind(self).call(points)
         @capitalGraphic.add(points)
     end
-    java_overload :addMoney, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :addMoney, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Org; module Allbinary; module Game; module Ag; module Layer; module Hud; module Basic; autoload :NumberStringHud, "org/allbinary/game/ag/layer/hud/basic/NumberStringHud" unless const_defined?(:NumberStringHud, false); end; end; end; end; end; end; end

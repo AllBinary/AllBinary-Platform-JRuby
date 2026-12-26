@@ -71,7 +71,7 @@ class BaseMusicService < ::Android::App::Service
         @logUtil.putF(@commonStrings.START, self, @commonStateStrings.BIND)
         return nil
     end
-    java_overload :onBind, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) end
+    java_overload :onBind, 1, -> { [::Android::Content::Intent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) end
     
 
     def onCreate()
@@ -123,14 +123,14 @@ class BaseMusicService < ::Android::App::Service
         self.onStartCommandIntent(intent)
         @logUtil.putF(@commonStrings.START, self, @commonStateStrings.START)
     end
-    java_overload :onStart, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :onStart, 2, -> { [::Android::Content::Intent, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def onStartCommand(intent, flags, startId)
         self.onStartCommandIntent(intent)
         return ::Android::App::Service::START_STICKY
     end
-    java_overload :onStartCommand, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :onStartCommand, 3, -> { [::Android::Content::Intent, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def onStartCommandIntent(intent)
@@ -166,7 +166,7 @@ class BaseMusicService < ::Android::App::Service
             self.start()
         end
     end
-    java_overload :onStartCommandIntent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) end
+    java_overload :onStartCommandIntent, 1, -> { [::Android::Content::Intent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Intent)) end
 end
 
 module ::Android; module Content; autoload :Intent, "android/content/Intent" unless const_defined?(:Intent, false); end; end

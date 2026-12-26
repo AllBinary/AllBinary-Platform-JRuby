@@ -35,12 +35,14 @@ class CustomLoaderHelperFactory
         abeClientInformation = ::Org::Allbinary::Logic::System::Security::Licensing::ServiceClientInformationInterfaceFactory.getInstance()
         return HelperFactory.getInstance(abeClientInformation, FACTORYNAME, CLASSNAME, hashMap, pageContext)
     end
+    java_overload_classes(:getInstance_j2) { [::JavaRuntime::Util::HashMap, nil] }
     
 
     # throws LicensingException
     def getInstance_j1(abeClientInformation)
         return HelperFactory.getInstance(abeClientInformation, FACTORYNAME, CLASSNAME)
     end
+    java_overload_classes(:getInstance_j1) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface] }
 
     def getInstance(*java_overload_args)
         return getInstance_j2(*java_overload_args) if java_overload_args.length == 2

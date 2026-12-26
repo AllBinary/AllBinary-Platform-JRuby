@@ -29,7 +29,7 @@ module TransformInfoObjectConfigInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :containsView, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) end
+    java_overload :containsView, 1, -> { [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) end
     
 
     # throws Exception
@@ -45,7 +45,7 @@ module TransformInfoObjectConfigInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getTransformsGroup, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getTransformsGroup, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -84,7 +84,7 @@ module TransformInfoObjectConfigInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setOutputTypeName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setOutputTypeName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception

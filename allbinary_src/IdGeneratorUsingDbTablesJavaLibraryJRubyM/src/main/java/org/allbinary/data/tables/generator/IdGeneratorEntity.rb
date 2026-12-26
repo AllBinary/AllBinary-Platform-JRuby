@@ -52,9 +52,9 @@ class IdGeneratorEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             raise StandardError.new("results do not match")
         end
         value = hashMap.get(@VALUE)
-        return Integer(value, 10)
+        return JavaSemanticsText.parse_int(value, 10, 64)
     end
-    java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :get, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def insert(values)
@@ -65,7 +65,7 @@ class IdGeneratorEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             @logUtil.put(@commonStrings.FAILURE, self, INSERT, e)
         end
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def delete(value)
@@ -76,7 +76,7 @@ class IdGeneratorEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             @logUtil.put(@commonStrings.FAILURE, self, @commonStrings.delete, e)
         end
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :delete, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def update_j2(name, value)
@@ -90,6 +90,7 @@ class IdGeneratorEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def update_j1(hashMap)
         IdGeneratorEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(@NAME, hashMap.get(@NAME), hashMap)
     end
+    java_overload_classes(:update_j1) { [::JavaRuntime::Util::HashMap] }
 
     def update(*java_overload_args)
         return update_j2(*java_overload_args) if java_overload_args.length == 2
@@ -116,7 +117,7 @@ class IdGeneratorEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def deleteWhere(key, value)
         IdGeneratorEntity.superclass.java_super_method(:deleteWhere, 2).bind(self).call(key, value)
     end
-    java_overload :deleteWhere, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :deleteWhere, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

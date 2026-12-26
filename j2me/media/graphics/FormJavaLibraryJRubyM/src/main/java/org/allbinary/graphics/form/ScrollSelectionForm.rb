@@ -100,51 +100,51 @@ class ScrollSelectionForm < PaintableForm
             raise StandardError.new(formTypeFactory.UNK)
         end
     end
-    java_overload :init, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(FormType)) end
+    java_overload :init, 2, -> { [::Org::Allbinary::Graphics::Rectangle, FormType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(FormType)) end
     
 
     def paintItemHorizontal(graphics, index, item, x, y)
         width = item.getMinimumWidth()
         return ((((x + width + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :paintItemHorizontal, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :paintItemHorizontal, 5, -> { [::Javax::Microedition::Lcdui::Graphics, nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def paintItemVertical(graphics, index, item, x, y)
         height = item.getMinimumHeight()
         return ((((y + height + @border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :paintItemVertical, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :paintItemVertical, 5, -> { [::Javax::Microedition::Lcdui::Graphics, nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def paintItemTempHorizontal(graphics, index, item, x, y)
         return 0
     end
-    java_overload :paintItemTempHorizontal, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :paintItemTempHorizontal, 5, -> { [::Javax::Microedition::Lcdui::Graphics, nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def getSelectedIndexForPointHorizontalDx(index, item, dx, dy)
         return ((((dx - @halfBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :getSelectedIndexForPointHorizontalDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :getSelectedIndexForPointHorizontalDx, 4, -> { [nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getSelectedIndexForPointVerticalDx(index, item, dx, dy)
         return ((((dx + self.getDiffX(item)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :getSelectedIndexForPointVerticalDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :getSelectedIndexForPointVerticalDx, 4, -> { [nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def getSelectedIndexForPointTempHorizontalDx(index, item, dx, dy)
         return ((((dx + self.getDiffX(item)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :getSelectedIndexForPointTempHorizontalDx, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :getSelectedIndexForPointTempHorizontalDx, 4, -> { [nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def append(item)
         return ScrollSelectionForm.superclass.java_super_method(:append, 1).bind(self).call(item)
     end
-    java_overload :append, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
+    java_overload :append, 1, -> { [::Org::Allbinary::Graphics::Form::Item::ABCustomItem] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     # throws Exception
@@ -156,7 +156,7 @@ class ScrollSelectionForm < PaintableForm
             return ::Org::Allbinary::Graphics::Form::Item::ABCustomItem.getNullInstance()
         end
     end
-    java_overload :getSelectedItem, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
+    java_overload :getSelectedItem, 1, -> { [::Org::Allbinary::Graphics::GPoint] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
     
 
     # throws Exception
@@ -173,7 +173,7 @@ class ScrollSelectionForm < PaintableForm
         end
         return -1
     end
-    java_overload :getItemIndex, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
+    java_overload :getItemIndex, 1, -> { [::Org::Allbinary::Graphics::Form::Item::ABCustomItem] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def getStartIndex()
@@ -235,7 +235,7 @@ class ScrollSelectionForm < PaintableForm
         end
         return -1
     end
-    java_overload :getSelectedIndexForPoint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
+    java_overload :getSelectedIndexForPoint, 1, -> { [::Org::Allbinary::Graphics::GPoint] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
     
 
     # throws Exception
@@ -271,7 +271,7 @@ class ScrollSelectionForm < PaintableForm
         end
         return -1
     end
-    java_overload :processInputKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :processInputKey, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isInForm(point)
@@ -281,7 +281,7 @@ class ScrollSelectionForm < PaintableForm
         end
         return false
     end
-    java_overload :isInForm, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
+    java_overload :isInForm, 1, -> { [::Org::Allbinary::Graphics::GPoint] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint)) end
     
 
     # throws Exception
@@ -294,7 +294,7 @@ class ScrollSelectionForm < PaintableForm
         graphics.drawRect(((((x - @halfBorder - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y - @halfBorder - adjustedBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((width + @border + @adjustedExtraBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((height + @border + @adjustedExtraBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         return @scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
     end
-    java_overload :paintItem, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :paintItem, 5, -> { [::Javax::Microedition::Lcdui::Graphics, nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     # throws Exception
@@ -303,13 +303,13 @@ class ScrollSelectionForm < PaintableForm
         item.paintUnselected(graphics, x, y)
         return @scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y)
     end
-    java_overload :paintUnselectedItem, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
+    java_overload :paintUnselectedItem, 5, -> { [::Javax::Microedition::Lcdui::Graphics, nil, ::Org::Allbinary::Graphics::Form::Item::ABCustomItem, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) end
     
 
     def getDiffX(item)
         return 0
     end
-    java_overload :getDiffX, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
+    java_overload :getDiffX, 1, -> { [::Org::Allbinary::Graphics::Form::Item::ABCustomItem] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::Item::ABCustomItem)) end
     
 
     def getDx()
@@ -327,7 +327,7 @@ class ScrollSelectionForm < PaintableForm
     def setButtonBasicColor(buttonBasicColor)
         @buttonBasicColor = buttonBasicColor
     end
-    java_overload :setButtonBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setButtonBasicColor, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getButtonBasicColor()

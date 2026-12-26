@@ -54,13 +54,13 @@ class AllBinaryLayer < Layer
     def setPosition(x, y, z)
         AllBinaryLayer.superclass.java_super_method(:setPosition, 3).bind(self).call(x, y, z)
     end
-    java_overload :setPosition, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :setPosition, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def moveDXYZ(dx, dy, dz)
         AllBinaryLayer.superclass.java_super_method(:moveDXYZ, 3).bind(self).call(dx, dy, dz)
     end
-    java_overload :moveDXYZ, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :moveDXYZ, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getXP()
@@ -96,7 +96,7 @@ class AllBinaryLayer < Layer
     def setVisible(visible)
         AllBinaryLayer.superclass.java_super_method(:setVisible, 1).bind(self).call(visible)
     end
-    java_overload :setVisible, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setVisible, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isVisible()
@@ -108,18 +108,18 @@ class AllBinaryLayer < Layer
     def paint(graphics)
         AllBinaryLayer.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
     def onChangeEvent(layerManagerEvent)
     end
-    java_overload :onChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::View::Event::ViewPositionEvent)) end
+    java_overload :onChangeEvent, 1, -> { [::Org::Allbinary::View::Event::ViewPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::View::Event::ViewPositionEvent)) end
     
 
     def paintThreed(graphics)
     end
-    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paintThreed, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -155,7 +155,7 @@ class AllBinaryLayer < Layer
     def setHalfWidth(halfWidth)
         @halfWidth = halfWidth
     end
-    java_overload :setHalfWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setHalfWidth, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getHalfWidth()
@@ -167,7 +167,7 @@ class AllBinaryLayer < Layer
     def setHalfHeight(halfHeight)
         @halfHeight = halfHeight
     end
-    java_overload :setHalfHeight, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setHalfHeight, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getHalfHeight()
@@ -191,7 +191,7 @@ class AllBinaryLayer < Layer
     def setViewPosition(viewPosition)
         @viewPosition = viewPosition
     end
-    java_overload :setViewPosition, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::View::ViewPositionBase)) end
+    java_overload :setViewPosition, 1, -> { [::Org::Allbinary::View::ViewPositionBase] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::View::ViewPositionBase)) end
     
 
     def getGroupInterface()
@@ -266,7 +266,7 @@ class AllBinaryLayer < Layer
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
         stringBuffer.appendint(self.getHeight())
     end
-    java_overload :toStringAppend, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::StringPackage::StringMaker)) end
+    java_overload :toStringAppend, 1, -> { [::Org::Allbinary::Logic::StringPackage::StringMaker] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::StringPackage::StringMaker)) end
     
 
     def toString()

@@ -45,7 +45,7 @@ class BuildingAdvancedRTSFormInput < BuildingRTSFormInput
         geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         @atLeastOneHouseGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     end
-    java_overload :setAllBinaryGameLayerManager, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
+    java_overload :setAllBinaryGameLayerManager, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) end
     
 
     def isPositionBlocked()
@@ -72,7 +72,7 @@ class BuildingAdvancedRTSFormInput < BuildingRTSFormInput
         end
         return BuildingAdvancedRTSFormInput.superclass.java_super_method(:isBuildAttemptValid, 2).bind(self).call(rtsPlayerLayerInterface, layerInterface)
     end
-    java_overload :isBuildAttemptValid, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
+    java_overload :isBuildAttemptValid, 2, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Game::Layer::RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
     
 
     # throws Exception
@@ -84,7 +84,7 @@ class BuildingAdvancedRTSFormInput < BuildingRTSFormInput
         end
         BuildingAdvancedRTSFormInput.superclass.java_super_method(:add, 3).bind(self).call(rtsPlayerLayerInterface, layerManager, layerInterface)
     end
-    java_overload :add, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
+    java_overload :add, 3, -> { [::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface, ::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Game::Layer::RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::RTSPlayerLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::RTSLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; autoload :AdvancedPlayerOwnedRTSLayers, "org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers" unless const_defined?(:AdvancedPlayerOwnedRTSLayers, false); end; end; end; end

@@ -29,7 +29,7 @@ module CapturedImageWorkerResultsListener
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onCaptureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CapturedImageWorkerResultsEvent)) end
+    java_overload :onCaptureEvent, 1, -> { [CapturedImageWorkerResultsEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CapturedImageWorkerResultsEvent)) end
 end
 
 autoload :CapturedImageWorkerResultsEvent, "org/allbinary/input/media/image/capture/CapturedImageWorkerResultsEvent" unless const_defined?(:CapturedImageWorkerResultsEvent, false)

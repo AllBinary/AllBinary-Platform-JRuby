@@ -3,6 +3,7 @@
 # package org.osgi.framework
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/util/Dictionary"
 

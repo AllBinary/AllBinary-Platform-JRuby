@@ -33,40 +33,40 @@ class InGameMenuBehavior < BaseMenuBehavior
     def onDisplayChangeEvent(allBinaryGameCanvas, displayChangeEvent)
         allBinaryGameCanvas.updateMenuFromEvent(displayChangeEvent)
     end
-    java_overload :onDisplayChangeEvent, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
+    java_overload :onDisplayChangeEvent, 2, -> { [AllBinaryGameCanvas, ::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::Displayable::Event::DisplayChangeEvent)) end
     
 
     def initSpecialPaint(allBinaryGameCanvas)
         allBinaryGameCanvas.setNonBotPaintableP(GameCanvasNonBotPaintable.new(allBinaryGameCanvas))
     end
-    java_overload :initSpecialPaint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :initSpecialPaint, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def initMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.initMenu2()
     end
-    java_overload :initMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :initMenu, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def updateMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.initMenu2()
     end
-    java_overload :updateMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :updateMenu, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def popupMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.popupMenu2()
     end
-    java_overload :popupMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :popupMenu, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     def closeMenu(allBinaryGameCanvas)
         allBinaryGameCanvas.closeMenu2()
     end
-    java_overload :closeMenu, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :closeMenu, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
 
     def self.instanceC()
         InGameMenuBehavior.java_static_fields unless @java_static_fields_started

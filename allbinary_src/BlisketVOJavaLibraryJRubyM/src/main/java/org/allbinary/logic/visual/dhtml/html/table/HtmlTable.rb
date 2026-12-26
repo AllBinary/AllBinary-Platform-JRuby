@@ -77,7 +77,7 @@ class HtmlTable < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         end
         @htmlRowsVector.add(htmlRow)
     end
-    java_overload :addRow, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HtmlRow)) end
+    java_overload :addRow, 1, -> { [HtmlRow] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HtmlRow)) end
     
 
     def toString()
@@ -85,30 +85,30 @@ class HtmlTable < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         result = stringUtil.EMPTY_STRING
         attributeKeys = @otherAttributes.keySet().toArray()
         result = @before
-        result += (@START).java_text
-        result += (" ").java_text
+        result = (result).java_text + (@START).java_text
+        result = (result).java_text + (" ").java_text
         i = 0
         while i < attributeKeys.length
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && (value <=> stringUtil.EMPTY_STRING) != 0
-                result += (key).java_text
-                result += ("=\"").java_text
-                result += (value).java_text
-                result += ("\" ").java_text
+                result = (result).java_text + (key).java_text
+                result = (result).java_text + ("=\"").java_text
+                result = (result).java_text + (value).java_text
+                result = (result).java_text + ("\" ").java_text
             end
             i += 1
         end
-        result += (@END).java_text
+        result = (result).java_text + (@END).java_text
         size = @htmlRowsVector.size()
         i = 0
         while i < size
-            result += (@htmlRowsVector.get(i).to_s).java_text
-            result += (" ").java_text
+            result = (result).java_text + (@htmlRowsVector.get(i).to_s).java_text
+            result = (result).java_text + (" ").java_text
             i += 1
         end
-        result += (@ENDTAG).java_text
-        result += (@after).java_text
+        result = (result).java_text + (@ENDTAG).java_text
+        result = (result).java_text + (@after).java_text
         return result
     end
     java_overload :toString, 0

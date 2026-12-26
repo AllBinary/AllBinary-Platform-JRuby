@@ -15,6 +15,7 @@
 # package org.allbinary.media.image.io
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Image; module Io

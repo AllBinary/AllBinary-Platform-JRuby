@@ -49,7 +49,7 @@ class CustomizersView < ::Views::Business::Context::Modules::Storefront::HttpSto
             index = 0
             while index < size
                 viewName = @customizersVector.get(index)
-                if (viewName.index(::Org::Allbinary::Logic::Visual::Transform::Info::CustomizerTransformInfoData::NAME) || -1) > 0 && (viewName.index(::Org::Allbinary::Globals::GLOBALS2::EDIT) || -1) > 0 && (viewName.index(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().VIEWNAMEKEY) || -1) > 0 && (viewName.index(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().VIEWNAMEKEY) || -1) > 0
+                if viewName.indexOf(::Org::Allbinary::Logic::Visual::Transform::Info::CustomizerTransformInfoData::NAME) > 0 && viewName.indexOf(::Org::Allbinary::Globals::GLOBALS2::EDIT) > 0 && viewName.indexOf(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Bodies::BodyData.getInstance().VIEWNAMEKEY) > 0 && viewName.indexOf(::Org::Allbinary::Logic::Visual::Transform::Template::Customizer::Widgets::Title::TitleData.getInstance().VIEWNAMEKEY) > 0
                     unsortedCustomizerViewVector.add(viewName)
                 end
                 index += 1
@@ -71,7 +71,7 @@ class CustomizersView < ::Views::Business::Context::Modules::Storefront::HttpSto
             return nil
         end
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def addDomNodeInterfaces()

@@ -69,19 +69,19 @@ class WindowsHardware
     
 
     def getComponentType(component)
-        if (component.index(@componentFactory.ETHERNET.to_s) || -1) >= 0
+        if component.indexOf(@componentFactory.ETHERNET.to_s) >= 0
             return @componentFactory.ETHERNET.to_s
-        elsif (component.index(@componentFactory.BRIDGE.to_s) || -1) >= 0
+        elsif component.indexOf(@componentFactory.BRIDGE.to_s) >= 0
             return @componentFactory.BRIDGE.to_s
-        elsif (component.index(@componentFactory.IDE.to_s) || -1) >= 0
+        elsif component.indexOf(@componentFactory.IDE.to_s) >= 0
             return @componentFactory.IDE.to_s
-        elsif (component.index(@componentFactory.MULTIMEDIA.to_s) || -1) >= 0
+        elsif component.indexOf(@componentFactory.MULTIMEDIA.to_s) >= 0
             return @componentFactory.MULTIMEDIA.to_s
-        elsif (component.index(@componentFactory.SCSI.to_s) || -1) >= 0
+        elsif component.indexOf(@componentFactory.SCSI.to_s) >= 0
             return @componentFactory.SCSI.to_s
-        elsif (component.index(@componentFactory.USB.to_s) || -1) >= 0
+        elsif component.indexOf(@componentFactory.USB.to_s) >= 0
             return @componentFactory.USB.to_s
-        elsif (component.index(@componentFactory.VGA.to_s) || -1) >= 0
+        elsif component.indexOf(@componentFactory.VGA.to_s) >= 0
             return @componentFactory.VGA.to_s
         else
             return nil

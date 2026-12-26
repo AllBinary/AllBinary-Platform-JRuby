@@ -4,7 +4,6 @@
 
 require "java/lang/Object"
 require "java/lang/JavaArithmetic"
-# require "java/util/TimeZone"
 
 module ::Org; module Allbinary; module TimePackage
 
@@ -110,6 +109,7 @@ class TimeTypeUtil
 end
 
 module ::JavaRuntime; module Util; autoload :Calendar, "java/util/Calendar" unless const_defined?(:Calendar, false); end; end
+module ::JavaRuntime; module Util; autoload :TimeZone, "java/util/TimeZone" unless const_defined?(:TimeZone, false); end; end
 
 begin
     TimeTypeUtil.java_static_fields

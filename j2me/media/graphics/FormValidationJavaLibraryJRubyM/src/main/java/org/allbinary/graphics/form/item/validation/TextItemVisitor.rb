@@ -37,7 +37,7 @@ class TextItemVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
             return ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().FALSE
         end
     end
-    java_overload :visit, 1 do |java_overload_args| true end
+    java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
 end
 
 module ::Org; module Allbinary; module Logic; module Java; module Bool; autoload :BooleanFactory, "org/allbinary/logic/java/bool/BooleanFactory" unless const_defined?(:BooleanFactory, false); end; end; end; end; end

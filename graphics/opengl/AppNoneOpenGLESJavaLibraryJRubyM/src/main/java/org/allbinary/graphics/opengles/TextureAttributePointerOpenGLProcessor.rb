@@ -37,7 +37,7 @@ class TextureAttributePointerOpenGLProcessor < ::Org::Allbinary::Graphics::Three
     def process(gl, anyType)
         raise RuntimeError.new()
     end
-    java_overload :process, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
+    java_overload :process, 2, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) end
 
     def self.instance()
         TextureAttributePointerOpenGLProcessor.java_static_fields unless @java_static_fields_started

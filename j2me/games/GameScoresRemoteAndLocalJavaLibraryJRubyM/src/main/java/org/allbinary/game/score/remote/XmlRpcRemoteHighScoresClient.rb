@@ -44,7 +44,7 @@ class XmlRpcRemoteHighScoresClient < ::Org::Allbinary::Logic::Communication::Xml
         begin
             param = ::Org::Allbinary::Util::BasicArrayListD.new()
             serverUrl = getClientInfo().getLicenseServer(self.getServer())
-            index = (serverUrl.rindex("/") || -1)
+            index = serverUrl.lastIndexOf("/")
             serverUrl = serverUrl[0...((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] + (@page).java_text
             stringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
             stringBuffer.append(TRYING)
@@ -60,7 +60,7 @@ class XmlRpcRemoteHighScoresClient < ::Org::Allbinary::Logic::Communication::Xml
             param.add(hashtable)
             result = xmlRpcClient.executeWithCrypt(self.getRemoteMethod(), param, cryptInterface)
             @logUtil.putF((RESULT).java_text + (result.to_s).java_text, self, @commonStrings.GET)
-            @isOnline = true
+            XmlRpcRemoteHighScoresClient.isOnline = true
             return result
         rescue IOError => e
             @logUtil.put((TRYING_OTHER_SERVERS).java_text + (::Org::Allbinary::Logic::Java::ExceptionPackage::ExceptionUtil.getInstance().getStackTrace(e)).java_text, self, @commonStrings.GET, e)
@@ -77,7 +77,7 @@ class XmlRpcRemoteHighScoresClient < ::Org::Allbinary::Logic::Communication::Xml
             return self.tryAnother(anyType)
         end
     end
-    java_overload :get, 2 do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
+    java_overload :get, 2, -> { [nil, ::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface] } do |java_overload_args| true && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Init::Crypt::Jcehelper::CryptInterface)) end
 end
 
 module ::Org; module Allbinary; module Logic; module StringPackage; autoload :StringUtil, "org/allbinary/logic/string/StringUtil" unless const_defined?(:StringUtil, false); end; end; end; end

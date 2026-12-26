@@ -35,6 +35,7 @@ class NullGL10
     
 
     def glAlphaFunc(func, ref)
+        ref = ref.to_f
         return
     end
     java_overload :glAlphaFunc, 2
@@ -59,12 +60,17 @@ class NullGL10
     
 
     def glClearColor(red, green, blue, alpha)
+        red = red.to_f
+        green = green.to_f
+        blue = blue.to_f
+        alpha = alpha.to_f
         return
     end
     java_overload :glClearColor, 4
     
 
     def glClearDepthf(depth)
+        depth = depth.to_f
         return
     end
     java_overload :glClearDepthf, 1
@@ -83,6 +89,10 @@ class NullGL10
     
 
     def glColor4f(red, green, blue, alpha)
+        red = red.to_f
+        green = green.to_f
+        blue = blue.to_f
+        alpha = alpha.to_f
         return
     end
     java_overload :glColor4f, 4
@@ -138,6 +148,7 @@ class NullGL10
     def glDeleteTextures_j2(n, textures)
         return
     end
+    java_overload_classes(:glDeleteTextures_j2) { [nil, nil] }
 
     def glDeleteTextures(*java_overload_args)
         return glDeleteTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -159,6 +170,8 @@ class NullGL10
     
 
     def glDepthRangef(zNear, zFar)
+        zNear = zNear.to_f
+        zFar = zFar.to_f
         return
     end
     java_overload :glDepthRangef, 2
@@ -213,6 +226,7 @@ class NullGL10
     
 
     def glFogf(pname, param)
+        param = param.to_f
         return
     end
     java_overload :glFogf, 2
@@ -226,6 +240,7 @@ class NullGL10
     def glFogfv_j2(pname, params)
         return
     end
+    java_overload_classes(:glFogfv_j2) { [nil, nil] }
 
     def glFogfv(*java_overload_args)
         return glFogfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -241,6 +256,12 @@ class NullGL10
     
 
     def glFrustumf(left, right, bottom, top, zNear, zFar)
+        left = left.to_f
+        right = right.to_f
+        bottom = bottom.to_f
+        top = top.to_f
+        zNear = zNear.to_f
+        zFar = zFar.to_f
         return
     end
     java_overload :glFrustumf, 6
@@ -254,6 +275,7 @@ class NullGL10
     def glGenTextures_j2(n, textures)
         return
     end
+    java_overload_classes(:glGenTextures_j2) { [nil, nil] }
 
     def glGenTextures(*java_overload_args)
         return glGenTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -276,6 +298,7 @@ class NullGL10
     def glGetIntegerv_j2(pname, params)
         return
     end
+    java_overload_classes(:glGetIntegerv_j2) { [nil, nil] }
 
     def glGetIntegerv(*java_overload_args)
         return glGetIntegerv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -297,6 +320,7 @@ class NullGL10
     
 
     def glLightModelf(pname, param)
+        param = param.to_f
         return
     end
     java_overload :glLightModelf, 2
@@ -310,6 +334,7 @@ class NullGL10
     def glLightModelfv_j2(pname, params)
         return
     end
+    java_overload_classes(:glLightModelfv_j2) { [nil, nil] }
 
     def glLightModelfv(*java_overload_args)
         return glLightModelfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -319,6 +344,7 @@ class NullGL10
     
 
     def glLightf(light, pname, param)
+        param = param.to_f
         return
     end
     java_overload :glLightf, 3
@@ -332,6 +358,7 @@ class NullGL10
     def glLightfv_j3(light, pname, params)
         return
     end
+    java_overload_classes(:glLightfv_j3) { [nil, nil, nil] }
 
     def glLightfv(*java_overload_args)
         return glLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -341,6 +368,7 @@ class NullGL10
     
 
     def glLineWidth(width)
+        width = width.to_f
         return
     end
     java_overload :glLineWidth, 1
@@ -360,6 +388,7 @@ class NullGL10
     def glLoadMatrixf_j1(m)
         return
     end
+    java_overload_classes(:glLoadMatrixf_j1) { [nil] }
 
     def glLoadMatrixf(*java_overload_args)
         return glLoadMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -375,6 +404,7 @@ class NullGL10
     
 
     def glMaterialf(face, pname, param)
+        param = param.to_f
         return
     end
     java_overload :glMaterialf, 3
@@ -388,6 +418,7 @@ class NullGL10
     def glMaterialfv_j3(face, pname, params)
         return
     end
+    java_overload_classes(:glMaterialfv_j3) { [nil, nil, nil] }
 
     def glMaterialfv(*java_overload_args)
         return glMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -410,6 +441,7 @@ class NullGL10
     def glMultMatrixf_j1(m)
         return
     end
+    java_overload_classes(:glMultMatrixf_j1) { [nil] }
 
     def glMultMatrixf(*java_overload_args)
         return glMultMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -419,12 +451,19 @@ class NullGL10
     
 
     def glMultiTexCoord4f(target, s, t, r, q)
+        s = s.to_f
+        t = t.to_f
+        r = r.to_f
+        q = q.to_f
         return
     end
     java_overload :glMultiTexCoord4f, 5
     
 
     def glNormal3f(nx, ny, nz)
+        nx = nx.to_f
+        ny = ny.to_f
+        nz = nz.to_f
         return
     end
     java_overload :glNormal3f, 3
@@ -437,6 +476,12 @@ class NullGL10
     
 
     def glOrthof(left, right, bottom, top, zNear, zFar)
+        left = left.to_f
+        right = right.to_f
+        bottom = bottom.to_f
+        top = top.to_f
+        zNear = zNear.to_f
+        zFar = zFar.to_f
         return
     end
     java_overload :glOrthof, 6
@@ -449,12 +494,15 @@ class NullGL10
     
 
     def glPointSize(size)
+        size = size.to_f
         return
     end
     java_overload :glPointSize, 1
     
 
     def glPolygonOffset(factor, units)
+        factor = factor.to_f
+        units = units.to_f
         return
     end
     java_overload :glPolygonOffset, 2
@@ -479,6 +527,10 @@ class NullGL10
     
 
     def glRotatef(angle, x, y, z)
+        angle = angle.to_f
+        x = x.to_f
+        y = y.to_f
+        z = z.to_f
         return
     end
     java_overload :glRotatef, 4
@@ -491,12 +543,16 @@ class NullGL10
     
 
     def glSampleCoverage(value, invert)
+        value = value.to_f
         return
     end
     java_overload :glSampleCoverage, 2
     
 
     def glScalef(x, y, z)
+        x = x.to_f
+        y = y.to_f
+        z = z.to_f
         return
     end
     java_overload :glScalef, 3
@@ -545,6 +601,7 @@ class NullGL10
     
 
     def glTexEnvf(target, pname, param)
+        param = param.to_f
         return
     end
     java_overload :glTexEnvf, 3
@@ -558,6 +615,7 @@ class NullGL10
     def glTexEnvfv_j3(target, pname, params)
         return
     end
+    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, nil] }
 
     def glTexEnvfv(*java_overload_args)
         return glTexEnvfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -573,6 +631,7 @@ class NullGL10
     
 
     def glTexParameterf(target, pname, param)
+        param = param.to_f
         return
     end
     java_overload :glTexParameterf, 3
@@ -591,6 +650,9 @@ class NullGL10
     
 
     def glTranslatef(x, y, z)
+        x = x.to_f
+        y = y.to_f
+        z = z.to_f
         return
     end
     java_overload :glTranslatef, 3
@@ -621,6 +683,9 @@ class NullGL10
     
 
     def glVertex3f(f, f2, f3)
+        f = f.to_f
+        f2 = f2.to_f
+        f3 = f3.to_f
         return
     end
     java_overload :glVertex3f, 3

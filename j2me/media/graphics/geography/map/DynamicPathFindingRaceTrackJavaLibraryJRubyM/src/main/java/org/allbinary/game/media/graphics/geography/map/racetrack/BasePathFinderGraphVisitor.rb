@@ -45,7 +45,7 @@ class BasePathFinderGraphVisitor < ::Org::Allbinary::Media::Graphics::Geography:
     # throws Exception
     def visit(graph, startPathFindingNodeList, endPathFindingNodeList)
     end
-    java_overload :visit, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::Graph::SimpleWeightedGraph)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :visit, 3, -> { [::Org::Jgrapht::Graph::SimpleWeightedGraph, ::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::Graph::SimpleWeightedGraph)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -58,7 +58,7 @@ class BasePathFinderGraphVisitor < ::Org::Allbinary::Media::Graphics::Geography:
             index = ((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         end
     end
-    java_overload :fixPath, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :fixPath, 3, -> { [::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def isValid(graphPath)
@@ -68,7 +68,7 @@ class BasePathFinderGraphVisitor < ::Org::Allbinary::Media::Graphics::Geography:
             return false
         end
     end
-    java_overload :isValid, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::GraphPath)) end
+    java_overload :isValid, 1, -> { [::Org::Jgrapht::GraphPath] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::GraphPath)) end
     
 
     def getInvalidReason(graphPath)
@@ -84,7 +84,7 @@ class BasePathFinderGraphVisitor < ::Org::Allbinary::Media::Graphics::Geography:
         end
         return stringBuffer.to_s
     end
-    java_overload :getInvalidReason, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::GraphPath)) end
+    java_overload :getInvalidReason, 1, -> { [::Org::Jgrapht::GraphPath] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Jgrapht::GraphPath)) end
 end
 
 module ::Org; module Jgrapht; autoload :GraphPath, "org/jgrapht/GraphPath" unless const_defined?(:GraphPath, false); end; end

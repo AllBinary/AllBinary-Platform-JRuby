@@ -15,6 +15,7 @@
 # package org.allbinary.log
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/io/BufferedWriter"
@@ -105,23 +106,23 @@ class FileLog
                     return String.new("Couldn't Create a Backup file")
                 end
             end
-            className = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+            className = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             if functionName == nil
-                functionName = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                functionName = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             if specialMessage == nil
-                specialMessage = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                specialMessage = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             if anyType.class.java_name != nil
-                className = String.new(anyType.class.java_name)
+                className = JavaSemanticsText.new_string(anyType.class.java_name)
             end
             message = ::Org::Allbinary::Logic::Communication::Log::LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
             @@fileOut.write(message, 0, message.length)
             @@fileOut.newLine()
             @@fileOut.flush()
-            return String.new((ORG_ALLBINARY).java_text + (message).java_text)
+            return JavaSemanticsText.new_string((ORG_ALLBINARY).java_text + (message).java_text)
         rescue StandardError => e
-            return String.new("Error: " + (e).java_text)
+            return JavaSemanticsText.new_string("Error: " + (e).java_text)
         end
         end
     end
@@ -150,18 +151,18 @@ class FileLog
                 end
             end
             if functionName == nil
-                functionName = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                functionName = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             if specialMessage == nil
-                specialMessage = String.new(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
+                specialMessage = JavaSemanticsText.new_string(@@jfields_org_allbinary_log_FileLog_stringUtil.NULL_STRING)
             end
             message = ::Org::Allbinary::Logic::Communication::Log::LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
             @@fileOut.write(message, 0, message.length)
             @@fileOut.newLine()
             @@fileOut.flush()
-            return String.new((ORG_ALLBINARY).java_text + (message).java_text)
+            return JavaSemanticsText.new_string((ORG_ALLBINARY).java_text + (message).java_text)
         rescue StandardError => e
-            return String.new("Error: " + (e).java_text)
+            return JavaSemanticsText.new_string("Error: " + (e).java_text)
         end
         end
     end
@@ -307,7 +308,7 @@ class FileLog
         begin
             @@jfields_org_allbinary_log_FileLog_stringUtil = ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance()
             @@jfields_org_allbinary_log_FileLog_extension = String.new("dat")
-            @@jfields_org_allbinary_log_FileLog_fileName = String.new("log." + (@@jfields_org_allbinary_log_FileLog_extension).java_text)
+            @@jfields_org_allbinary_log_FileLog_fileName = JavaSemanticsText.new_string("log." + (@@jfields_org_allbinary_log_FileLog_extension).java_text)
             @@jfields_org_allbinary_log_FileLog_backupFileName = @@jfields_org_allbinary_log_FileLog_fileName.concat(".bak")
             @@logFile = ::JavaRuntime::Io::File.new(@@jfields_org_allbinary_log_FileLog_logPath, @@jfields_org_allbinary_log_FileLog_fileName)
             @@logFileBak = nil

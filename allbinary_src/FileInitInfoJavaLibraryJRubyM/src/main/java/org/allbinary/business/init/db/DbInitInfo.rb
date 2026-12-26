@@ -104,13 +104,13 @@ class DbInitInfo < DbConnectionInfo
                 iFile = ::Org::Allbinary::Logic::Io::AbFileInputStream.createFromAbFile(file)
                 iData = ::Org::Allbinary::Logic::Io::AbDataInputStream.new(iFile)
                 begin
-                    decryptedJdbcDriver = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedName = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedUserName = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedPassword = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedSchema = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedServer = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                    decryptedPort = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedJdbcDriver = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedName = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedUserName = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedPassword = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedSchema = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedServer = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                    decryptedPort = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
                     self.setJdbcDriver(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(1).decrypt(decryptedJdbcDriver))
                     self.setName(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(2).decrypt(decryptedName))
                     self.setUserName(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(3).decrypt(decryptedUserName))
@@ -140,7 +140,7 @@ class DbInitInfo < DbConnectionInfo
     def setHasRead(value)
         @hasRead = value
     end
-    java_overload :setHasRead, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setHasRead, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def updateIfNeeded()

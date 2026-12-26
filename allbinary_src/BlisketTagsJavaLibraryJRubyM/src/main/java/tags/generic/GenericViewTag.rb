@@ -44,14 +44,14 @@ class GenericViewTag < ::Tags::TransformTag
         @output = value
         self.getPropertiesHashMap().put(::Org::Allbinary::Logic::Io::InputOutputTypeData.getInstance().NAME, @output)
     end
-    java_overload :setOutput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setOutput, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setFile(value)
         @file = value
         self.getPropertiesHashMap().put(::Org::Allbinary::Logic::Io::InputOutputTypeData.getInstance().FILE, @file)
     end
-    java_overload :setFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 end
 
 module ::Org; module Allbinary; module Logic; module Communication; module Log; autoload :LogUtil, "org/allbinary/logic/communication/log/LogUtil" unless const_defined?(:LogUtil, false); end; end; end; end; end

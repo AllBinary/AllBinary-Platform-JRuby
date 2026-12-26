@@ -46,6 +46,7 @@ class MyGraphicItemEventSource
     
 
     def jnew_org_allbinary_graphics_j2me_workarea_tools_event_MyGraphicItemEventSource_3(command, angle, treeNode)
+        angle = angle.to_f
         jfields_org_allbinary_graphics_j2me_workarea_tools_event_MyGraphicItemEventSource
         @command = command
         @treeNode = treeNode
@@ -69,6 +70,7 @@ class MyGraphicItemEventSource
     
 
     def setAngle(angle)
+        angle = angle.to_f
         @angle = angle
     end
 end

@@ -36,7 +36,7 @@ class NullRTSLayer < NullPathFindingLayer
     def processInput(layerManager)
         raise RuntimeError.new()
     end
-    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processInput, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def initInputProcessors()
@@ -60,7 +60,7 @@ class NullRTSLayer < NullPathFindingLayer
     def setCurrentScrollSelectionForm(currentScrollSelectionForm)
         raise RuntimeError.new()
     end
-    java_overload :setCurrentScrollSelectionForm, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::ScrollSelectionForm)) end
+    java_overload :setCurrentScrollSelectionForm, 1, -> { [::Org::Allbinary::Graphics::Form::ScrollSelectionForm] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Form::ScrollSelectionForm)) end
     
 
     def getBuildingScrollSelectionForm()
@@ -78,21 +78,21 @@ class NullRTSLayer < NullPathFindingLayer
     def onEvent(eventObject)
         raise RuntimeError.new()
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
     def onDestroyed(destroyedEvent)
         raise RuntimeError.new()
     end
-    java_overload :onDestroyed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
+    java_overload :onDestroyed, 1, -> { [::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Combat::Destroy::Event::DestroyedEvent)) end
     
 
     # throws Exception
     def processTick(allBinaryLayerManager)
         raise RuntimeError.new()
     end
-    java_overload :processTick, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processTick, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def getCapital()
@@ -110,7 +110,7 @@ class NullRTSLayer < NullPathFindingLayer
     def add(sound)
         raise RuntimeError.new()
     end
-    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Audio::Sound)) end
+    java_overload :add, 1, -> { [::Org::Allbinary::Media::Audio::Sound] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Audio::Sound)) end
     
 
     def getPlayerOwnedRTSLayers()

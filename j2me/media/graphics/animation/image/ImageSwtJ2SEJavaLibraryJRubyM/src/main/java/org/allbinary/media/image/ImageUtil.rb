@@ -74,6 +74,7 @@ class ImageUtil
 
     # throws Exception
     def createBufferedImage2(bufferedImageArray, percent, scale)
+        percent = percent.to_f
         size = bufferedImageArray.length
         scaledBufferedImageArray = Array.new(size, nil)
         bufferedImage = nil

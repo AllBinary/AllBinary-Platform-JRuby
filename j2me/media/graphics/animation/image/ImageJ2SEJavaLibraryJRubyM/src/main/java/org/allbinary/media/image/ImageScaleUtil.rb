@@ -15,6 +15,7 @@
 # package org.allbinary.media.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Graphics2D"
@@ -45,12 +46,20 @@ class ImageScaleUtil
 
     # throws Exception
     def createImage2(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
     end
     
 
     # throws Exception
     def createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable)
+        scaleNominatorX = scaleNominatorX.to_f
+        scaleDenominatorX = scaleDenominatorX.to_f
+        scaleNominatorY = scaleNominatorY.to_f
+        scaleDenominatorY = scaleDenominatorY.to_f
         width = originalImage.getWidth()
         height = originalImage.getHeight()
         scaleX = scaleNominatorX / scaleDenominatorX
@@ -68,6 +77,10 @@ class ImageScaleUtil
 
     # throws Exception
     def scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
         if maxScaleX * originalImage.getWidth() > originalImageArray[0].getWidth() || maxScaleY * originalImage.getHeight() > originalImageArray[0].getHeight()
             originalImageArray[0] = @imageCreationUtil.createImage(originalImage.getWidth(), originalImage.getHeight(), maxScaleX, maxScaleY)
         end
@@ -76,6 +89,8 @@ class ImageScaleUtil
     
 
     def scale(originalImage, newMaxSizeImage, scaleX, scaleY, clear)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
         bufferedImage = @imageUtil.getBufferedImage(originalImage)
         newBufferedImage = @imageUtil.getBufferedImage(newMaxSizeImage)
         at = AffineTransform.getScaleInstance(scaleX, scaleY)

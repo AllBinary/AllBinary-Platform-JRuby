@@ -51,7 +51,7 @@ class AdvertisementAreasEntity < ::Org::Allbinary::Logic::Communication::Sql::Ab
             end
         end
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :delete, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -117,7 +117,7 @@ class AdvertisementAreasEntity < ::Org::Allbinary::Logic::Communication::Sql::Ab
     def update(updatedValues)
         AdvertisementAreasEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Business::Advertisement::Area::AdvertisementAreaData.getInstance().NAME, updatedValues.get(::Org::Allbinary::Business::Advertisement::Area::AdvertisementAreaData.getInstance().NAME), updatedValues)
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def dropTable()
@@ -129,7 +129,7 @@ class AdvertisementAreasEntity < ::Org::Allbinary::Logic::Communication::Sql::Ab
     def insert(values)
         AdvertisementAreasEntity.superclass.java_super_method(:insert, 1).bind(self).call(values)
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

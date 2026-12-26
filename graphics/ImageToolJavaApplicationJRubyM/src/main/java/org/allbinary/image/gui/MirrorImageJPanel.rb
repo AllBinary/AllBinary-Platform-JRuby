@@ -79,17 +79,17 @@ class MirrorImageJPanel < JPanel
                     bufferedImageArray = imageProcessorInput.getBufferedImageArray()
                     index = 0
                     while index < bufferedImageArray.length
-                        @result = ::Org::Allbinary::Media::Image::MirrorImageUtil.getInstance().getImage(bufferedImageArray[index], @verticleJCheckBox.isSelected(), @horizontalJCheckBox.isSelected())
+                        java_outer_self.result = ::Org::Allbinary::Media::Image::MirrorImageUtil.getInstance().getImage(bufferedImageArray[index], java_outer_self.verticleJCheckBox.isSelected(), java_outer_self.horizontalJCheckBox.isSelected())
                         file = imageProcessorInput.getFiles()[index]
-                        if @writeOverOriginalJRadioButton.isSelected()
-                        elsif @renameJRadioButton.isSelected()
+                        if java_outer_self.writeOverOriginalJRadioButton.isSelected()
+                        elsif java_outer_self.renameJRadioButton.isSelected()
                             filePath = file.getAbsolutePath()
-                            extensionIndex = (filePath.index(java_outer_self.imageStrings.PNG_EXTENSION) || -1)
+                            extensionIndex = filePath.indexOf(java_outer_self.imageStrings.PNG_EXTENSION)
                             filePath = filePath[0...extensionIndex] + "_mirror" + (java_outer_self.imageStrings.PNG_EXTENSION).java_text
                             logUtil.putF("Renamed File: " + (filePath).java_text, self, java_outer_self.commonStrings.RUN)
                             file = ::JavaRuntime::Io::File.new(filePath)
                         end
-                        isWritten = ImageIO.write(@result, java_outer_self.imageStrings.PNG, file)
+                        isWritten = ImageIO.write(java_outer_self.result, java_outer_self.imageStrings.PNG, file)
                         logUtil.putF("File: " + (file).java_text + " Wrote: " + (isWritten).to_s, self, java_outer_self.commonStrings.RUN)
                         java_outer_self.getParent().repaint()
                         index += 1
@@ -112,8 +112,8 @@ class MirrorImageJPanel < JPanel
             
 
             define_method(:paint) do |graphics|
-                if @result != nil
-                    graphics.drawImage(@result, 0, 0, @result.getWidth(nil), @result.getHeight(nil), nil)
+                if java_outer_self.result != nil
+                    graphics.drawImage(java_outer_self.result, 0, 0, java_outer_self.result.getWidth(nil), java_outer_self.result.getHeight(nil), nil)
                 end
             end
             java_overload :paint, 1
@@ -176,12 +176,12 @@ class MirrorImageJPanel < JPanel
     def generateJButtonActionPerformed(evt)
         self.process()
     end
-    java_overload :generateJButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :generateJButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def renameJRadioButtonActionPerformed(evt)
     end
-    java_overload :renameJRadioButtonActionPerformed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :renameJRadioButtonActionPerformed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getImageProcessorInput()
@@ -193,7 +193,7 @@ class MirrorImageJPanel < JPanel
     def setImageProcessorInput(imageProcessorInput)
         @imageProcessorInput = imageProcessorInput
     end
-    java_overload :setImageProcessorInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
+    java_overload :setImageProcessorInput, 1, -> { [::Org::Allbinary::Media::Image::ImageProcessorInput] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Image::ImageProcessorInput)) end
 end
 
 module ::JavaRuntime; module Io; autoload :File, "java/io/File" unless const_defined?(:File, false); end; end

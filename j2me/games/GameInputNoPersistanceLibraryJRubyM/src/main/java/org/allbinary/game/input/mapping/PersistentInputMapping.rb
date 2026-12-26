@@ -15,6 +15,7 @@
 # package org.allbinary.game.input.mapping
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Input; module Mapping

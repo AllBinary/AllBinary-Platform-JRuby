@@ -1,0 +1,1 @@
+# Java class path order of G:/mnt/bc/mydev/working/graphics/opengl/AllBinaryJOGLResourcesJavaLibraryM/pom.xml own artifactId AllBinaryJOGLResourcesJavaLibrary (mvn dependency:build-classpath)

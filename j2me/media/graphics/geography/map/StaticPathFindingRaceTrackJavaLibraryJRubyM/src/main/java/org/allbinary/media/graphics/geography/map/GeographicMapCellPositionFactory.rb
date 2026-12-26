@@ -49,7 +49,7 @@ class GeographicMapCellPositionFactory < GeographicMapCellPositionBaseFactory
             return geographicMapCellPositionFactoryCanBeNull
         end
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicGeographicMap)) end
+    java_overload :getInstance, 1, -> { [BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(BasicGeographicMap)) end
     
 
     def self.getHashtable()

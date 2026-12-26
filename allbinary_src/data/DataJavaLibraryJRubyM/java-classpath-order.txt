@@ -1,0 +1,9 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/data/DataJavaLibraryM/pom.xml own artifactId DataJavaLibrary (mvn dependency:build-classpath)
+junit
+LogJ2SEJavaLibrary
+CommonJavaLibrary
+J2SEExceptionLibrary
+BaseDataJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+BasePreloaderFileJavaLibrary
+allbinary_src_designpatterns_src

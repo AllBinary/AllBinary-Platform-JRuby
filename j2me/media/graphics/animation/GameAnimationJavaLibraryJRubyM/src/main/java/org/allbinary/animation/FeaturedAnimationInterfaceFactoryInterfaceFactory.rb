@@ -38,7 +38,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
     def getRectangle(resource)
         return self.getRectangleXY(resource, 0, 0)
     end
-    java_overload :getRectangle, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getRectangle, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -60,21 +60,21 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
         end
         raise StandardError.new(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append("No rectangle available for current feature selection or Resource: ").append(resource).to_s)
     end
-    java_overload :getRectangleXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :getRectangleXY, 3, -> { [nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception
     def getProcedural(resource)
         return self.getBasicAnimationInterfaceFactoryInstance(resource)
     end
-    java_overload :getProcedural, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getProcedural, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
     def get(resource)
         return self.getBasicAnimationInterfaceFactoryInstance(resource)
     end
-    java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :get, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -144,7 +144,7 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory < ::Org::Allbinary::Game
             raise StandardError.new(stringBuffer.append("No feature resource type available for Resource: ").append(resource).append(" Resource Factories Available: ").append(result).to_s)
         end
     end
-    java_overload :getBasicAnimationInterfaceFactoryInstance, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getBasicAnimationInterfaceFactoryInstance, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

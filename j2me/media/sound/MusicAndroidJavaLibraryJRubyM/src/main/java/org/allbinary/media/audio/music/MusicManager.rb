@@ -3,6 +3,7 @@
 # package org.allbinary.media.audio.music
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 

@@ -35,13 +35,13 @@ class GameAdState < ::Org::Allbinary::Business::Advertisement::GameAdStateBase
     # throws Exception
     def onVirtualKeyboardEvent(virtualKeyboardEvent)
     end
-    java_overload :onVirtualKeyboardEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Event::VirtualKeyboardEvent)) end
+    java_overload :onVirtualKeyboardEvent, 1, -> { [::Org::Allbinary::Input::Event::VirtualKeyboardEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Input::Event::VirtualKeyboardEvent)) end
     
 
     def onEvent(eventObject)
         GameAdState.superclass.java_super_method(:onEvent, 1).bind(self).call(eventObject)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
 end
 
 module ::Org; module Allbinary; module Business; module Advertisement; autoload :AdConfiguration, "org/allbinary/business/advertisement/AdConfiguration" unless const_defined?(:AdConfiguration, false); end; end; end; end

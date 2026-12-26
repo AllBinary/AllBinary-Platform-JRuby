@@ -36,35 +36,35 @@ class MidletActivityBase < ::Android::App::Activity
 
     def onGameFeatureChange(gameFeatureEvent)
     end
-    java_overload :onGameFeatureChange, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::Event::GameFeatureEvent)) end
+    java_overload :onGameFeatureChange, 1, -> { [::Org::Allbinary::Game::Configuration::Event::GameFeatureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::Event::GameFeatureEvent)) end
     
 
     def onEvent(eventObject)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def onGameInitialized(gameInitializedEvent)
     end
-    java_overload :onGameInitialized, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::Event::GameInitializedEvent)) end
+    java_overload :onGameInitialized, 1, -> { [::Org::Allbinary::Game::Configuration::Event::GameInitializedEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Configuration::Event::GameInitializedEvent)) end
     
 
     # throws Exception
     def onSetProgress(value, text)
     end
-    java_overload :onSetProgress, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :onSetProgress, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     # throws Exception
     def onDismissProgress(animationSequence)
     end
-    java_overload :onDismissProgress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :onDismissProgress, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     # throws Exception
     def onShowProgress(indeterminate, animationSequence)
     end
-    java_overload :onShowProgress, 2 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[1].empty? || java_overload_args[1][0].is_a?(::Integer)))) end
+    java_overload :onShowProgress, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) && (java_overload_args[1].nil? || (java_overload_args[1].is_a?(::Array) && (java_overload_args[1].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[1].empty? || java_overload_args[1][0].is_a?(::Integer)))) end
     
 
     def getRootView()
@@ -81,13 +81,13 @@ class MidletActivityBase < ::Android::App::Activity
 
     def setKeyInputView(keyInputView)
     end
-    java_overload :setKeyInputView, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::View)) end
+    java_overload :setKeyInputView, 1, -> { [::Android::View::View] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::View)) end
     
 
     def onGenericMotionEvent(event)
         raise RuntimeError.new()
     end
-    java_overload :onGenericMotionEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::MotionEvent)) end
+    java_overload :onGenericMotionEvent, 1, -> { [::Android::View::MotionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::MotionEvent)) end
 end
 
 module ::Android; module View; autoload :MotionEvent, "android/view/MotionEvent" unless const_defined?(:MotionEvent, false); end; end

@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation.actions.script.condition
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 

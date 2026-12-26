@@ -64,7 +64,7 @@ class CollidableCompositeLayer < AllBinaryGameLayer
     def setCollidableInferface(collidableInferface)
         @collidableInferface = collidableInferface
     end
-    java_overload :setCollidableInferface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Collision::CollidableBaseBehavior)) end
+    java_overload :setCollidableInferface, 1, -> { [::Org::Allbinary::Game::Collision::CollidableBaseBehavior] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Collision::CollidableBaseBehavior)) end
     
 
     def implmentsCollidableInterface()
@@ -79,7 +79,7 @@ class CollidableCompositeLayer < AllBinaryGameLayer
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(self.getCollidableInferface().to_s)
     end
-    java_overload :toStringAppend, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::StringPackage::StringMaker)) end
+    java_overload :toStringAppend, 1, -> { [::Org::Allbinary::Logic::StringPackage::StringMaker] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::StringPackage::StringMaker)) end
     
 
     def toString()

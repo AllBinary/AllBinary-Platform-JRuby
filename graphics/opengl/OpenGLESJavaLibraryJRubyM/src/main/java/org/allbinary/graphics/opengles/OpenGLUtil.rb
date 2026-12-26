@@ -3,6 +3,7 @@
 # package org.allbinary.graphics.opengles
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles
@@ -45,6 +46,7 @@ class OpenGLUtil
             @logUtil.put(@commonStrings.EXCEPTION, self, @renderStrings.ON_SURFACE_CREATED, e)
         end
     end
+    java_overload_classes(:onSurfaceCreated_j1) { [::Javax::Microedition::Khronos::Opengles::GL10] }
     
 
     def onSurfaceCreated_j2(gl, loadTextures)
@@ -55,6 +57,7 @@ class OpenGLUtil
             @logUtil.put(@commonStrings.EXCEPTION, self, @renderStrings.ON_SURFACE_CREATED, e)
         end
     end
+    java_overload_classes(:onSurfaceCreated_j2) { [::Javax::Microedition::Khronos::Opengles::GL10, ::Org::Allbinary::Device::LoadTextures] }
 
     def onSurfaceCreated(*java_overload_args)
         return onSurfaceCreated_j1(*java_overload_args) if java_overload_args.length == 1

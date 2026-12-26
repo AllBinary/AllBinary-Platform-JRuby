@@ -42,13 +42,13 @@ class BasicTextEmailTag < ::Tags::CustomTagSupport
     def setSubject(value)
         @subject = value
     end
-    java_overload :setSubject, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSubject, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setBody(value)
         @body = value
     end
-    java_overload :setBody, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setBody, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def send()

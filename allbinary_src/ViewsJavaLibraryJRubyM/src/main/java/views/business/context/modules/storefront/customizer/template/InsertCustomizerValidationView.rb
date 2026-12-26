@@ -74,23 +74,23 @@ class InsertCustomizerValidationView < ::Views::Business::Context::Modules::Stor
                     componentInterface = ::Org::Allbinary::Logic::Visual::Transform::TransformFactory.getInstance().getInstance(@abeClientInformation, transformInfoName, self.getTransformInfoInterface())
                     templateViewObjectConfig = ::Views::Business::Context::Modules::Storefront::Customizer::Template::ObjectConfig::InsertTemplateCustomizerTransformInfoObjectConfig.new(componentInterface.getTransformInfoInterface(), componentInterface.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
                     storeName = self.getTransformInfoInterface().getStoreName()
-                    endIndex = (@viewName.index(storeName) || -1) + storeName.length
+                    endIndex = @viewName.indexOf(storeName) + storeName.length
                     storePrepend = @viewName[0...endIndex]
                     viewNamePostfix = @viewName[endIndex...@viewName.length]
                     newViewNameStringBuffer = ::Org::Allbinary::Logic::StringPackage::StringMaker.new()
                     newViewNameStringBuffer.append(storePrepend)
                     commonSeps = ::Org::Allbinary::StringPackage::CommonSeps.getInstance()
                     transformInfosData = ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfosData.getInstance()
-                    if (transformInfoName.index(transformInfosData.SMALL_PREVIEW) || -1) >= 0
+                    if transformInfoName.indexOf(transformInfosData.SMALL_PREVIEW) >= 0
                         newViewNameStringBuffer.append(commonSeps.SPACE)
                         newViewNameStringBuffer.append(transformInfosData.SMALL_PREVIEW)
-                    elsif (transformInfoName.index(transformInfosData.PREVIEW) || -1) >= 0
+                    elsif transformInfoName.indexOf(transformInfosData.PREVIEW) >= 0
                         newViewNameStringBuffer.append(commonSeps.SPACE)
                         newViewNameStringBuffer.append(transformInfosData.PREVIEW)
                     end
                     newViewNameStringBuffer.append(commonSeps.SPACE)
                     newViewNameStringBuffer.append(viewNamePostfix)
-                    if (transformInfoName.index(::Org::Allbinary::Logic::Visual::Transform::Info::GeneratorTransformInfoData::NAME) || -1) >= 0
+                    if transformInfoName.indexOf(::Org::Allbinary::Logic::Visual::Transform::Info::GeneratorTransformInfoData::NAME) >= 0
                         newViewNameStringBuffer.append(commonSeps.SPACE)
                         newViewNameStringBuffer.append(::Org::Allbinary::Logic::Visual::Transform::Info::GeneratorTransformInfoData::NAME)
                     end
@@ -153,7 +153,7 @@ class InsertCustomizerValidationView < ::Views::Business::Context::Modules::Stor
     def toValidationInfoNode(document)
         return nil
     end
-    java_overload :toValidationInfoNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toValidationInfoNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception

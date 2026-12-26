@@ -15,6 +15,7 @@
 # package org.allbinary.logic.visual.transform.generator
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -61,12 +62,14 @@ class TransformGeneratorUtil
             raise e
         end
     end
+    java_overload_classes(:generate_j3_1) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface] }
     
 
     # throws Exception
     def generate_j3_2(abeClientInformation, transformInfoDomNode, ownerTransformInfoInterface)
         self.generate(abeClientInformation, transformInfoDomNode.getTransformInfoInterface(), ownerTransformInfoInterface)
     end
+    java_overload_classes(:generate_j3_2) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoDomNode, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface] }
 
     def generate(*java_overload_args)
         return generate_j3(*java_overload_args) if java_overload_args.length == 3
@@ -74,7 +77,20 @@ class TransformGeneratorUtil
     end
 
     def generate_j3(*java_overload_args)
-        return generate_j3_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoDomNode)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :generate_j3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoDomNode, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoDomNode)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface))
+                java_p[0]
+            end
+        end
+        return generate_j3_1(*java_overload_args) if java_m == 1
+        return generate_j3_2(*java_overload_args) if java_m == 2
         return generate_j3_2(*java_overload_args)
     end
 

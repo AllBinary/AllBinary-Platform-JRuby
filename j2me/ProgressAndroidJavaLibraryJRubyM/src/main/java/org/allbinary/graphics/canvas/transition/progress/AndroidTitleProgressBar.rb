@@ -151,7 +151,7 @@ class AndroidTitleProgressBar < ProgressCanvas
     def init(activity)
         @progressActivity = activity
     end
-    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Android::Activity::ProgressActivityInterface)) end
+    java_overload :init, 1, -> { [::Org::Allbinary::Android::Activity::ProgressActivityInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Android::Activity::ProgressActivityInterface)) end
     
 
     def isInitialized()
@@ -197,7 +197,7 @@ class AndroidTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @ADD_PORTION, e)
         end
     end
-    java_overload :addPortion, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :addPortion, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) end
     
 
     def addNormalPortion(value, text)
@@ -209,7 +209,7 @@ class AndroidTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, @ADD_PORTION, e)
         end
     end
-    java_overload :addNormalPortion, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
+    java_overload :addNormalPortion, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) end
     
 
     def setValue(value)
@@ -220,7 +220,7 @@ class AndroidTitleProgressBar < ProgressCanvas
             @logUtil.put(@commonStrings.EXCEPTION, self, "setValue", e)
         end
     end
-    java_overload :setValue, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setValue, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def waitUntilDisplayed()
@@ -230,7 +230,7 @@ class AndroidTitleProgressBar < ProgressCanvas
 
     def paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

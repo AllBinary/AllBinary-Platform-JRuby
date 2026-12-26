@@ -54,20 +54,20 @@ class SaveCapturedImageWorker < ::Org::Allbinary::Logic::Util::Event::Handler::B
         @running = running
         end
     end
-    java_overload :setRunning, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setRunning, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def onCaptureEvent(capturedImageEvent)
         @capturedImageWorkerResultsEventVector.add(capturedImageEvent)
         self.run()
     end
-    java_overload :onCaptureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CapturedImageWorkerResultsEvent)) end
+    java_overload :onCaptureEvent, 1, -> { [CapturedImageWorkerResultsEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CapturedImageWorkerResultsEvent)) end
     
 
     def onEvent(allBinaryEventObject)
         self.onCaptureEvent(allBinaryEventObject)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     def run()

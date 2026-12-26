@@ -15,6 +15,7 @@
 # package org.allbinary.business.user.commerce.money.payment
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment

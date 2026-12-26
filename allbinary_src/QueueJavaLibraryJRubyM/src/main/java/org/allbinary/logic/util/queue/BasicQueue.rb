@@ -15,6 +15,7 @@
 # package org.allbinary.logic.util.queue
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Util; module QueuePackage

@@ -67,7 +67,7 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
             self.updateImage()
         end
     end
-    java_overload :setBasicColorP, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :setBasicColorP, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def changeBasicColor(basicColor)
@@ -81,7 +81,7 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
             self.updateImage()
         end
     end
-    java_overload :changeBasicColor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :changeBasicColor, 1, -> { [::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def setAlpha(alpha)
@@ -95,10 +95,12 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
             self.updateImage()
         end
     end
-    java_overload :setAlpha, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setAlpha, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setScale(scaleX, scaleY)
+        scaleX = scaleX.to_f
+        scaleY = scaleY.to_f
         @scaleX = scaleX
         @scaleY = scaleY
         if @scaleX != @lastScaleX || @scaleY != @lastScaleY
@@ -108,16 +110,18 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
         @lastScaleX = @scaleX
         @lastScaleY = @scaleY
     end
-    java_overload :setScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :setScale, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def setMaxScale(maxScaleX, maxScaleY)
+        maxScaleX = maxScaleX.to_f
+        maxScaleY = maxScaleY.to_f
         @maxScaleX = maxScaleX
         @maxScaleY = maxScaleY
         @scaleProcessor.update(@realOriginalImage, @originalImageArray, @twoImages, @bufferedImageIndex, @scaleX, @scaleY, @maxScaleX, @maxScaleY)
         self.updateImage()
     end
-    java_overload :setMaxScale, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :setMaxScale, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def nextRotation()
@@ -148,7 +152,7 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
         AllBinaryJ2SEImageRotationAnimation.superclass.java_super_method(:setFrame, 1).bind(self).call(index)
         self.updateImage()
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def swap()
@@ -165,7 +169,7 @@ class AllBinaryJ2SEImageRotationAnimation < ImageBaseRotationAnimation
     def paintXY(graphics, x, y)
         graphics.drawImage(@imageToShow, x, y, @anchor)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception

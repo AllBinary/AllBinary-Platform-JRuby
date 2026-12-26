@@ -1,0 +1,5 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/input/TouchScreenJavaLibraryM/pom.xml own artifactId TouchScreenJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary

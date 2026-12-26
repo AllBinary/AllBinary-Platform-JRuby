@@ -15,6 +15,7 @@
 # package org.allbinary.android.activity
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Android; module Activity

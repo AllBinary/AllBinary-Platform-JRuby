@@ -3,6 +3,7 @@
 # package org.allbinary.util
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "jsinterop/annotations/JsType"
 # require "jsinterop/annotations/JsMethod"
@@ -46,7 +47,7 @@ class BasicArrayList
 
     def add(anyType)
         self.ensureCapacity(((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-        @objectArray[(jp = @currentIndex; @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = anyType
+        (java_aN66624 = @objectArray; java_iN66624 = (jp = @currentIndex; @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN66624[java_iN66624] = anyType)
         return true
     end
     
@@ -65,7 +66,7 @@ class BasicArrayList
         if numMoved > 0
             ::JavaRuntime::Lang::System.arraycopy(@objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @objectArray, index, numMoved)
         end
-        @objectArray[(@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))] = nil
+        (java_aN67230 = @objectArray; java_iN67230 = (@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)); java_aN67230[java_iN67230] = nil)
         return oldValue
     end
     
@@ -79,7 +80,7 @@ class BasicArrayList
                     if numMoved > 0
                         ::JavaRuntime::Lang::System.arraycopy(@objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @objectArray, index, numMoved)
                     end
-                    @objectArray[(@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))] = nil
+                    (java_aN67991 = @objectArray; java_iN67991 = (@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)); java_aN67991[java_iN67991] = nil)
                     return true
                 end
                 index += 1
@@ -92,7 +93,7 @@ class BasicArrayList
                     if numMoved > 0
                         ::JavaRuntime::Lang::System.arraycopy(@objectArray, ((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @objectArray, index, numMoved)
                     end
-                    @objectArray[(@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))] = nil
+                    (java_aN67641 = @objectArray; java_iN67641 = (@currentIndex = ((((@currentIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)); java_aN67641[java_iN67641] = nil)
                     return true
                 end
                 index += 1
@@ -122,7 +123,7 @@ class BasicArrayList
         listSize = list.currentIndex
         index = 0
         while index < listSize
-            @objectArray[(jp = @currentIndex; @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = list.objectArray[index]
+            (java_aN68585 = @objectArray; java_iN68585 = (jp = @currentIndex; @currentIndex = ((((@currentIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN68585[java_iN68585] = list.objectArray[index])
             index += 1
         end
         return true

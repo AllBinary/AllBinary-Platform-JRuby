@@ -62,13 +62,13 @@ class HttpComponentView < ::Org::Allbinary::Logic::Visual::Transform::Info::Tran
     def setTransformDocumentInterface(transformDocumentInterface)
         @transformDocumentInterface = transformDocumentInterface
     end
-    java_overload :setTransformDocumentInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::DataPackage::TransformDocumentInterface)) end
+    java_overload :setTransformDocumentInterface, 1, -> { [::Org::Allbinary::Logic::Visual::Transform::DataPackage::TransformDocumentInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::DataPackage::TransformDocumentInterface)) end
     
 
     def addDomNodeInterface(domNodeInterface)
         @domNodeInterfaceVector.add(domNodeInterface)
     end
-    java_overload :addDomNodeInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::DataPackage::Tree::Dom::DomNodeInterface)) end
+    java_overload :addDomNodeInterface, 1, -> { [::Org::Allbinary::DataPackage::Tree::Dom::DomNodeInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::DataPackage::Tree::Dom::DomNodeInterface)) end
     
 
     # throws Exception

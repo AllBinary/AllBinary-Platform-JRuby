@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.sql
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 require "java/lang/JavaString"
 # require "java/sql/ResultSet"
@@ -132,7 +133,7 @@ class AbSqlTableUtil
         index = 0
         lastIndex = 0
         while index < value.length
-            index = (value.index(@specialCharArray[0], lastIndex) || -1)
+            index = value.indexOf(@specialCharArray[0], lastIndex)
             if index != -1
                 nextLine = value[lastIndex...((((index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
                 stringBuffer.append(nextLine)
@@ -183,7 +184,7 @@ class AbSqlTableUtil
                 if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
                     @logUtil.putF((@APPENDING).java_text + (sqlStatementLine).java_text, self, @METHOD_BACKUP_TABLE)
                 end
-                outputStream.write(sqlStatementLine.bytes)
+                outputStream.write(sqlStatementLine.unpack("c*"))
             end
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(outputStream)
             return (@TABLE_LABEL).java_text + (tableName).java_text + (@BACKUP_SUCCESS).java_text

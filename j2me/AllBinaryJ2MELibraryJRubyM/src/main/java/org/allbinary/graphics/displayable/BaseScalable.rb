@@ -26,6 +26,7 @@ class BaseScalable
     
 
     def getRatio(ratio)
+        ratio = ratio.to_f
         return 1.0
     end
     java_overload :getRatio, 1
@@ -44,6 +45,7 @@ class BaseScalable
     
 
     def scale(ratio)
+        ratio = ratio.to_f
     end
     java_overload :scale, 1
 end

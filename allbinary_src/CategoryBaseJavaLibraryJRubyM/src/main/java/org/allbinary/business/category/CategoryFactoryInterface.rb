@@ -15,6 +15,7 @@
 # package org.allbinary.business.category
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Category
@@ -32,6 +33,7 @@ module CategoryFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:getRootInstance_j1) { [::Org::Allbinary::Logic::Io::Path::AbPath] }
 
     def getRootInstance(*java_overload_args)
         return getRootInstance_j0(*java_overload_args) if java_overload_args.length == 0
@@ -50,18 +52,21 @@ module CategoryFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:getInstance_j3_1) { [CategoryInterface, CategoryInterface, nil] }
     
 
     def getInstance_j3_2(rootCategoryInterface, parentCategoryInterface, node)
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:getInstance_j3_2) { [CategoryInterface, CategoryInterface, ::Org::W3c::Dom::Node] }
     
 
     def getInstance_j3_3(rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap)
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:getInstance_j3_3) { [CategoryInterface, CategoryInterface, ::JavaRuntime::Util::HashMap] }
 
     def getInstance(*java_overload_args)
         return getInstance_j3(*java_overload_args) if java_overload_args.length == 3
@@ -69,8 +74,23 @@ module CategoryFactoryInterface
     end
 
     def getInstance_j3(*java_overload_args)
-        return getInstance_j3_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
-        return getInstance_j3_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Node))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Node))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :getInstance_j3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [CategoryInterface, CategoryInterface, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+                java_p = JavaOverloadPick.better(java_p, 2, [CategoryInterface, CategoryInterface, ::Org::W3c::Dom::Node]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::W3c::Dom::Node))
+                java_p = JavaOverloadPick.better(java_p, 3, [CategoryInterface, CategoryInterface, ::JavaRuntime::Util::HashMap]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CategoryInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CategoryInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::JavaRuntime::Util::HashMap))
+                java_p[0]
+            end
+        end
+        return getInstance_j3_1(*java_overload_args) if java_m == 1
+        return getInstance_j3_2(*java_overload_args) if java_m == 2
+        return getInstance_j3_3(*java_overload_args) if java_m == 3
         return getInstance_j3_3(*java_overload_args)
     end
 end

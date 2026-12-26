@@ -15,6 +15,7 @@
 # package org.allbinary.android
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/util/List"
 
@@ -53,7 +54,7 @@ class AndroidServicesUtil
             runningServiceInfo = runningServicesList.get(index)
             serviceComponent = runningServiceInfo.service
             serviceName = serviceComponent.to_s
-            if (serviceName.index(name) || -1) >= 0
+            if serviceName.indexOf(name) >= 0
                 return true
             end
             index += 1

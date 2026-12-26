@@ -93,7 +93,7 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor
     # throws Exception
     def init(geographicMapInterface, pathFindingInfo, mapArray)
         # local class RaceTrackGeographicMapCellPositionFactoryInitVisitor is defined in the class body
-        geographicMapInterface.getGeographicMapCellPositionFactory().visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor.new(self, geographicMapInterface, pathFindingInfo, mapArray))
+        geographicMapInterface.getGeographicMapCellPositionFactory().visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor.allocate.tap { |java_inner| java_inner.instance_variable_set(:@java_enclosing_instance, self); java_inner.__send__(:initialize, self, geographicMapInterface, pathFindingInfo, mapArray) })
     end
     
 

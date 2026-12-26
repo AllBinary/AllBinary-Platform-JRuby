@@ -86,7 +86,7 @@ class AllBinarySpriteRotationAnimationFactory < ::Org::Allbinary::Animation::Ima
         @animationFactoryInitializationVisitor.dx = dx
         @animationFactoryInitializationVisitor.dy = dy
     end
-    java_overload :init, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :init, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def initWH(dx, dy)
@@ -94,7 +94,7 @@ class AllBinarySpriteRotationAnimationFactory < ::Org::Allbinary::Animation::Ima
         @animationFactoryInitializationVisitor.dx = ((((@animationFactoryInitializationVisitor.dx + (((((-@animationFactoryInitializationVisitor.width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         @animationFactoryInitializationVisitor.dy = ((((@animationFactoryInitializationVisitor.dy + (((((-@animationFactoryInitializationVisitor.height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_div(5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :initWH, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :initWH, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -106,14 +106,14 @@ class AllBinarySpriteRotationAnimationFactory < ::Org::Allbinary::Animation::Ima
             return AllBinarySpriteRotationAnimation.new(sprite, self.getImage(), @animationBehaviorFactory.getOrCreateInstance())
         end
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getInstance, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
     def getInstanceAnimation(animationInterface)
         return self.getInstance(0)
     end
-    java_overload :getInstanceAnimation, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Animation)) end
+    java_overload :getInstanceAnimation, 1, -> { [::Org::Allbinary::Animation::Animation] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Animation::Animation)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Image, "javax/microedition/lcdui/Image" unless const_defined?(:Image, false); end; end; end

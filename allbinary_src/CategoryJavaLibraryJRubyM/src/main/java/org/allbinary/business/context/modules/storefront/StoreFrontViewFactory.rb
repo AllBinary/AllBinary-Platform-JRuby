@@ -15,6 +15,7 @@
 # package org.allbinary.business.context.modules.storefront
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Context; module Modules; module Storefront

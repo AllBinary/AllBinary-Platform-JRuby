@@ -38,19 +38,19 @@ class NoTimeDelayHelper < TimeDelayHelper
     def isTimeSinceTNT(delay)
         return true
     end
-    java_overload :isTimeSinceTNT, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :isTimeSinceTNT, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isTime(currentTime)
         return true
     end
-    java_overload :isTime, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :isTime, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def isTimeSince(delay, currentTime)
         return true
     end
-    java_overload :isTimeSince, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :isTimeSince, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

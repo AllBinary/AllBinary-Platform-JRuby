@@ -15,6 +15,7 @@
 # package org.allbinary.business.category
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Category

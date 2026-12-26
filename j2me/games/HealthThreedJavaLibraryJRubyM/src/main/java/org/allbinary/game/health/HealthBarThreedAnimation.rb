@@ -85,7 +85,7 @@ class HealthBarThreedAnimation < HealthBarAnimation
         self.updateColor()
         self.updateSize()
     end
-    java_overload :onHealthChange, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :onHealthChange, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paintThreedXYZ(graphics, x, y, z)
@@ -98,7 +98,7 @@ class HealthBarThreedAnimation < HealthBarAnimation
         positionNumber3d.y = viewPosition.getZ() + @allbinaryLayer.getHeight()
         @object3dProcessor.drawObject(gl, @rectangle)
     end
-    java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :paintThreedXYZ, 4, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL10, "javax/microedition/khronos/opengles/GL10" unless const_defined?(:GL10, false); end; end; end; end

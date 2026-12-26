@@ -58,7 +58,7 @@ class Points30kPickedUpLayerInterfaceFactory < ::Org::Allbinary::Game::Layer::Pi
     def process(sourceLayerInterface)
         @pool.visit(sourceLayerInterface)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
+    java_overload :process, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 
     def self.pickedUpLayerInterfaceFactoryInterface()
         Points30kPickedUpLayerInterfaceFactory.java_static_fields unless @java_static_fields_started

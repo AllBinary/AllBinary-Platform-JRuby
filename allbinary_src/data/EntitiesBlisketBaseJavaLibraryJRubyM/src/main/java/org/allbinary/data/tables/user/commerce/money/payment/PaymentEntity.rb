@@ -43,7 +43,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def getLastId(userName)
         return PaymentEntity.superclass.java_super_method(:getLargestIntegerInColumnWhere, 3).bind(self).call(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentData::ID, ::Org::Allbinary::Business::User::UserData::USERNAME, userName)
     end
-    java_overload :getLastId, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getLastId, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDefault(userName, index)
@@ -69,7 +69,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :setDefault, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
+    java_overload :setDefault, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def get(userName)
@@ -96,7 +96,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return nil
         end
     end
-    java_overload :get, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :get, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getDefault(userName)
@@ -122,7 +122,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             return nil
         end
     end
-    java_overload :getDefault, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getDefault, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def remove(userName, index)
@@ -140,7 +140,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
+    java_overload :remove, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Integer)) end
     
 
     def add(userName, paymentInterface)
@@ -156,7 +156,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             vector.add(::Org::Allbinary::Logic::ControlPackage::Crypt::SuperCrypt.new(random).encrypt(paymentInterface.getNumber()))
             vector.add(random.to_s)
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             vector.add(time)
             PaymentEntity.superclass.java_super_method(:insert, 1).bind(self).call(vector)
             if ::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypes::LOGGING.contains(::Org::Allbinary::Logic::Communication::Log::Config::Type::LogConfigTypeFactory.getInstance().SQLLOGGING)
@@ -168,7 +168,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
             end
         end
     end
-    java_overload :add, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentInterface)) end
+    java_overload :add, 2, -> { [nil, ::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::PaymentInterface)) end
     
 
     def createTableStatement()
@@ -195,7 +195,7 @@ class PaymentEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBean
     def insert(values)
         PaymentEntity.superclass.java_super_method(:insert, 1).bind(self).call(values)
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def dropTable()

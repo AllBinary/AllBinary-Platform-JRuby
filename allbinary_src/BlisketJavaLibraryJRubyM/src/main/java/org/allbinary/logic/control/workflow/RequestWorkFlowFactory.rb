@@ -15,6 +15,7 @@
 # package org.allbinary.logic.control.workflow
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/servlet/ServletConfig"
 # require "javax/servlet/ServletContext"
@@ -36,7 +37,7 @@ class RequestWorkFlowFactory
     def self.getInstance_j4(request, response, servletConfig, servletContext)
         httpRequest = request
         requestCommand = httpRequest.getPathInfo()
-        index = (requestCommand.index(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR) || -1)
+        index = requestCommand.indexOf(::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR)
         storeName = requestCommand[0...index]
         requestName = requestCommand[index...requestCommand.length]
         return ::Org::Allbinary::DataPackage::Tables::Workflow::WorkFlowEntityFactory.getInstance().create2().get(requestName, storeName)

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.string.tokens
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module StringPackage; module Tokens
@@ -52,9 +53,9 @@ class Tokenizer
         index = 0
         size = string.length
         while index < size
-            index = (string.index(@sep, index) || -1)
+            index = string.indexOf(@sep, index)
             if index != -1
-                end_ = (string.index(@endSep, ((((index + @sep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) || -1)
+                end_ = string.indexOf(@endSep, ((((index + @sep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 if end_ != -1
                     tokenList.add(string[((((index + @sep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...((((end_ - (@endSep.length - 1)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
                     index = ((((end_ + @endSep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -72,7 +73,7 @@ class Tokenizer
         index = 0
         end_ = 0
         while index < string.length
-            end_ = (string.index(@sep, index) || -1)
+            end_ = string.indexOf(@sep, index)
             if end_ != -1
                 tokenVector.add(string[index...end_])
                 index = ((((end_ + @sep.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -93,7 +94,7 @@ class Tokenizer
         index = 0
         while index < size
             string = stringVector.objectArray[index]
-            end_ = (string.index(@sep) || -1)
+            end_ = string.indexOf(@sep)
             if end_ >= 0
                 tokenHashtable.put(string[0...end_], string[((((end_ + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...string.length])
             end

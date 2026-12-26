@@ -49,7 +49,7 @@ class ViewPositionBase < ::Org::Allbinary::Graphics::GPoint
 
     def setAllbinaryLayer(allbinaryLayer)
     end
-    java_overload :setAllbinaryLayer, 1 do |java_overload_args| true end
+    java_overload :setAllbinaryLayer, 1, -> { [nil] } do |java_overload_args| true end
 
     def self.java_static_fields
         return if @java_static_fields_started

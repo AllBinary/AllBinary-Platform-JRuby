@@ -40,7 +40,7 @@ class Basket
 
     def addItem(id, num)
         if @items.containsKey(id)
-            oldNumStr = String.new(@items.get(id))
+            oldNumStr = JavaSemanticsText.new_string(@items.get(id))
             oldNumInt = (oldNumStr).to_s
             numInt = (num).to_s
             newNumInt = ((((oldNumInt.to_i + numInt.to_i) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -79,7 +79,7 @@ class Basket
             size = itemArray.length
             index = 0
             while index < size
-                product = String.new(itemArray[index])
+                product = JavaSemanticsText.new_string(itemArray[index])
                 weightFloat = ::Org::Allbinary::DataPackage::Tables::User::Commerce::Inventory::Item::InventoryEntity.new().getWeight(product)
                 weightFloat = getNumberOf(product).to_f * weightFloat.to_f
                 totalWeight.add(weightFloat.to_s)
@@ -129,7 +129,7 @@ class Basket
             size = itemArray.length
             index = 0
             while index < size
-                product = String.new(itemArray[index])
+                product = JavaSemanticsText.new_string(itemArray[index])
                 itemInterface = inventoryEntity.getItem(product)
                 productTotal = itemInterface.getPrice()
                 productTotal.multiply(getNumberOf(product).to_i)

@@ -15,6 +15,7 @@
 # package org.allbinary.image
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Image
@@ -45,12 +46,14 @@ class ImageFactory
         image = ::Org::Allbinary::MIDPUtil.getInstance().createImageFromInputStream(inputStream)
         return image
     end
+    java_overload_classes(:createImageFromInputStream_j2) { [nil, ::JavaRuntime::Io::InputStream] }
     
 
     # throws Exception
     def createImageFromInputStream_j1(inputStream)
         return ::Org::Allbinary::MIDPUtil.getInstance().createImageFromInputStream(inputStream)
     end
+    java_overload_classes(:createImageFromInputStream_j1) { [::JavaRuntime::Io::InputStream] }
 
     def createImageFromInputStream(*java_overload_args)
         return createImageFromInputStream_j2(*java_overload_args) if java_overload_args.length == 2

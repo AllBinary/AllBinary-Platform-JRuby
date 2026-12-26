@@ -40,7 +40,7 @@ class AllBinaryEventCircularPool < ::Org::Allbinary::Logic::Util::Cache::BaseCir
             index += 1
         end
     end
-    java_overload :initAllBinaryEventCircularPool, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryEventObjectFactoryInterface)) end
+    java_overload :initAllBinaryEventCircularPool, 1, -> { [AllBinaryEventObjectFactoryInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryEventObjectFactoryInterface)) end
 end
 
 module ::Org; module Allbinary; module Util; autoload :CircularIndexUtil, "org/allbinary/util/CircularIndexUtil" unless const_defined?(:CircularIndexUtil, false); end; end; end

@@ -78,43 +78,43 @@ class Item < BasicItem
         itemHashMap.put(::Org::Allbinary::Business::User::Address::StreetAddressData::COUNTRY, itemHashMap.get(::Org::Allbinary::Business::User::Address::ShippingAddressData::COUNTRY))
         @shippingAddress = ::Org::Allbinary::Business::User::Address::StreetAddress.new(itemHashMap)
     end
-    java_overload :setData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :setData, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def setGroup(value)
         @group = value
     end
-    java_overload :setGroup, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setGroup, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTax(value)
         @tax = value
     end
-    java_overload :setTax, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTax, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setShippingType(value)
         @shippingType = value
     end
-    java_overload :setShippingType, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setShippingType, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setShippingCost(value)
         @shippingCost = value
     end
-    java_overload :setShippingCost, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setShippingCost, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setShippingAddress(value)
         @shippingAddress = value
     end
-    java_overload :setShippingAddress, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
+    java_overload :setShippingAddress, 1, -> { [::Org::Allbinary::Business::User::Address::StreetAddress] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Address::StreetAddress)) end
     
 
     def setSpecial(value)
         @special = value
     end
-    java_overload :setSpecial, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setSpecial, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getGroup()

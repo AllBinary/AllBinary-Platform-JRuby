@@ -53,7 +53,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
         end
         @logUtil.putF(stringBuffer.to_s, self, "onWaypointEvent")
     end
-    java_overload :onWaypointEvent, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :onWaypointEvent, 2, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def addWaypointFromBuilding(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
@@ -67,7 +67,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
         end
         @logUtil.putF(stringBuffer.to_s, self, "selected: onWaypointEvent")
     end
-    java_overload :addWaypointFromBuilding, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :addWaypointFromBuilding, 2, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def addWaypointFromBuildingList(associatedAdvancedRTSGameLayer, advancedRTSGameLayer, list)
@@ -77,7 +77,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
         stringBuffer.append(@stringUtil.toString(list))
         @logUtil.putF(stringBuffer.to_s, self, "selected: onWaypointEvent")
     end
-    java_overload :addWaypointFromBuildingList, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :addWaypointFromBuildingList, 3, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def insertWaypoint(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName)
@@ -90,7 +90,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
         stringBuffer.append(" for Waypoint: ")
         @logUtil.putF(stringBuffer.to_s, self, "selected: insertWaypoint")
     end
-    java_overload :insertWaypoint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String)) end
+    java_overload :insertWaypoint, 4, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, nil, ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String)) end
     
 
     def insertWaypointList(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName, list)
@@ -104,7 +104,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
         stringBuffer.append(@stringUtil.toString(list))
         @logUtil.putF(stringBuffer.to_s, self, "selected: insertWaypoint")
     end
-    java_overload :insertWaypointList, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insertWaypointList, 5, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, nil, ::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer, nil, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && java_overload_args[1].is_a?(::Integer) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Game::Layer::Special::CollidableDestroyableDamageableLayer)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def setRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer, pathsList)
@@ -118,25 +118,25 @@ class WaypointSelectedLogHelper < WaypointLogHelper
         stringBuffer.append(@stringUtil.toString(pathsList))
         @logUtil.putF(stringBuffer.to_s, self, "selected: setRandomGeographicMapCellHistory")
     end
-    java_overload :setRandomGeographicMapCellHistoryList, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :setRandomGeographicMapCellHistoryList, 2, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def moveAwayFromBuilding(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building").to_s, self, "selected: moveAwayFromBuilding")
     end
-    java_overload :moveAwayFromBuilding, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :moveAwayFromBuilding, 1, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def needToMove(associatedAdvancedRTSGameLayer, unitWaypointBehavior)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString()).to_s, self, "needToMove")
     end
-    java_overload :needToMove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) end
+    java_overload :needToMove, 2, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Game::Layer::WaypointBehaviorBase] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Layer::WaypointBehaviorBase)) end
     
 
     def setRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer)
         @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null").to_s, self, "setRandomGeographicMapCellHistory")
     end
-    java_overload :setRandomGeographicMapCellHistory, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
+    java_overload :setRandomGeographicMapCellHistory, 1, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) end
     
 
     def setCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingCurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition)
@@ -144,7 +144,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(@stringUtil.toString(currentPathGeographicMapCellPosition)).to_s, self, "setCurrentPathGeographicMapCellPosition")
         end
     end
-    java_overload :setCurrentPathGeographicMapCellPosition, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :setCurrentPathGeographicMapCellPosition, 3, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
     
 
     def setNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer, existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition)
@@ -152,7 +152,7 @@ class WaypointSelectedLogHelper < WaypointLogHelper
             @logUtil.putF(::Org::Allbinary::Logic::StringPackage::StringMaker.new().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(@stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition)).to_s, self, "setNextUnvisitedPathGeographicMapCellPosition")
         end
     end
-    java_overload :setNextUnvisitedPathGeographicMapCellPosition, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
+    java_overload :setNextUnvisitedPathGeographicMapCellPosition, 3, -> { [::Org::Allbinary::Game::Layer::PathFindingLayerInterface, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition, ::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::PathFindingLayerInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::GeographicMapCellPosition)) end
 
     def self.instanceC()
         WaypointSelectedLogHelper.java_static_fields unless @java_static_fields_started

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.system.security.licensing
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/io/FileReader"
 # require "java/io/LineNumberReader"

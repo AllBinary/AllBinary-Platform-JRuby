@@ -3,6 +3,7 @@
 # package org.allbinary.graphics.opengles.shader
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles; module Shader
@@ -21,10 +22,12 @@ class OpenGLObject3dProcessor
 
     def process_j2(gl, object3d)
     end
+    java_overload_classes(:process_j2) { [::Javax::Microedition::Khronos::Opengles::GL10, nil] }
     
 
     def process_j3(gl, object3d, index)
     end
+    java_overload_classes(:process_j3) { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil] }
 
     def process(*java_overload_args)
         return process_j2(*java_overload_args) if java_overload_args.length == 2

@@ -43,7 +43,7 @@ class AllBinaryJ2METiledLayer < AllBinaryTiledLayer
     def paint(graphics)
         @tiledLayerP.paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintDebug(graphics)
@@ -85,21 +85,21 @@ class AllBinaryJ2METiledLayer < AllBinaryTiledLayer
         end
         graphics.setFont(font)
     end
-    java_overload :paintDebug, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paintDebug, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def moveDXY(dx, dy)
         @tiledLayerP.move(dx, dy)
         AllBinaryJ2METiledLayer.superclass.java_super_method(:moveDXY, 2).bind(self).call(((((-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
-    java_overload :moveDXY, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :moveDXY, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def setPosition(x, y, z)
         @tiledLayerP.setPosition(x, y)
         AllBinaryJ2METiledLayer.superclass.java_super_method(:setPosition, 3).bind(self).call(((((-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
     end
-    java_overload :setPosition, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :setPosition, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getTiledLayer()
@@ -123,7 +123,7 @@ class AllBinaryJ2METiledLayer < AllBinaryTiledLayer
     def getCell(col, row)
         return @tiledLayerP.getCell(col, row)
     end
-    java_overload :getCell, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :getCell, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def getColumns()
@@ -141,13 +141,13 @@ class AllBinaryJ2METiledLayer < AllBinaryTiledLayer
     def setCell(col, row, index)
         @tiledLayerP.setCell(col, row, index)
     end
-    java_overload :setCell, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :setCell, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def getAnimatedTile(animationTileIndex)
         return @tiledLayerP.getAnimatedTile(animationTileIndex)
     end
-    java_overload :getAnimatedTile, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getAnimatedTile, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

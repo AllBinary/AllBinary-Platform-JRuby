@@ -67,7 +67,7 @@ class TweenedImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
     def setFrame(index)
         @circularIndexUtil.setIndex(index)
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFrame()
@@ -84,7 +84,7 @@ class TweenedImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :setSequence, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -99,7 +99,7 @@ class TweenedImageAnimation < ::Org::Allbinary::Animation::IndexedAnimation
         currentY = ((((@dy * frame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         graphics.drawImage(@image, ((((x + currentX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + currentY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), @anchor)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     # throws Exception

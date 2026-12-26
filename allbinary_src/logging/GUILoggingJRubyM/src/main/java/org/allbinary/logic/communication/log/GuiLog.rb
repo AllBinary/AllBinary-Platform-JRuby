@@ -15,6 +15,7 @@
 # package org.allbinary.logic.communication.log
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 # require "java/awt/GridLayout"
@@ -87,6 +88,7 @@ class GuiLog
         end
         end
     end
+    java_overload_classes(:put_j4_1) { [nil, nil, nil, ::Exception] }
     
 
     def put_j3_2(specialMessage, className, functionName)
@@ -109,6 +111,7 @@ class GuiLog
         end
         end
     end
+    java_overload_classes(:put_j4_2) { [nil, nil, nil, ::Exception] }
 
     def put(*java_overload_args)
         return put_j3(*java_overload_args) if java_overload_args.length == 3

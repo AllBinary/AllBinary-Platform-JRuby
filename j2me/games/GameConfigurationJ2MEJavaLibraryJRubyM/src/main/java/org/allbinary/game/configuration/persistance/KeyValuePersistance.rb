@@ -39,7 +39,7 @@ class KeyValuePersistance < BasicPersitance
     def loadAll(abeClientInformation)
         self.loadAllSize(abeClientInformation, 1)
     end
-    java_overload :loadAll, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
+    java_overload :loadAll, 1, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) end
     
 
     # throws Exception
@@ -86,7 +86,7 @@ class KeyValuePersistance < BasicPersitance
             end
         end
     end
-    java_overload :loadAllSize, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :loadAllSize, 2, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -123,14 +123,14 @@ class KeyValuePersistance < BasicPersitance
             end
         end
     end
-    java_overload :save, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::ABHashtable)) end
+    java_overload :save, 2, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Util::ABHashtable] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::ABHashtable)) end
     
 
     def get(index)
         hashtable = @valueList.objectArray[index]
         return hashtable
     end
-    java_overload :get, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :get, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::JavaRuntime; module Io; autoload :ByteArrayInputStream, "java/io/ByteArrayInputStream" unless const_defined?(:ByteArrayInputStream, false); end; end

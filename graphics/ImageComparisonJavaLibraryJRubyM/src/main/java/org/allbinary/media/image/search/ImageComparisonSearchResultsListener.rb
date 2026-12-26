@@ -29,7 +29,7 @@ module ImageComparisonSearchResultsListener
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onImageComparisonResultsEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageComparisonSearchResultsEvent)) end
+    java_overload :onImageComparisonResultsEvent, 1, -> { [ImageComparisonSearchResultsEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageComparisonSearchResultsEvent)) end
 end
 
 autoload :ImageComparisonSearchResultsEvent, "org/allbinary/media/image/search/ImageComparisonSearchResultsEvent" unless const_defined?(:ImageComparisonSearchResultsEvent, false)

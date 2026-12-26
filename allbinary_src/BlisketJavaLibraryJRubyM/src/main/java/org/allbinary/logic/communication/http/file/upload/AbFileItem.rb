@@ -83,7 +83,7 @@ class AbFileItem
 
     # throws UnsupportedEncodingException
     def getString_j1(encoding)
-        return @byteArray, encoding.pack("c*").force_encoding("UTF-8")
+        return (@byteArray).pack("c*").force_encoding("UTF-8")
     end
     
 
@@ -109,12 +109,14 @@ class AbFileItem
     def write_j1_1(file)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
+    java_overload_classes(:write_j1_1) { [::JavaRuntime::Io::File] }
     
 
     # throws Exception
     def write_j1_2(file)
         raise StandardError.new(@commonStrings.NOT_IMPLEMENTED)
     end
+    java_overload_classes(:write_j1_2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
 
     def write(*java_overload_args)
         return write_j1(*java_overload_args) if java_overload_args.length == 1
@@ -122,7 +124,20 @@ class AbFileItem
     end
 
     def write_j1(*java_overload_args)
-        return write_j1_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::File))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::File))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :write_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::JavaRuntime::Io::File]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::File))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Io::FilePackage::AbFile]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::FilePackage::AbFile))
+                java_p[0]
+            end
+        end
+        return write_j1_1(*java_overload_args) if java_m == 1
+        return write_j1_2(*java_overload_args) if java_m == 2
         return write_j1_2(*java_overload_args)
     end
     

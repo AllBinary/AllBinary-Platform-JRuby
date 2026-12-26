@@ -117,7 +117,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
         byteArray = fileItem.get()
         ::Org::Allbinary::Logic::Io::FilePackage::FileUtil.getInstance().write(::JavaRuntime::Io::ByteArrayInputStream.new(byteArray), file)
     end
-    java_overload :processFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem)) end
+    java_overload :processFile, 1, -> { [::Org::Apache::Commons::Fileupload::FileItem] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem)) end
     
 
     # throws Exception
@@ -132,7 +132,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
         @logUtil.putF(file.getPath(), self, "unzip()")
         ::Org::Allbinary::Logic::Io::FilePackage::Zip::ZipFileUtil.getInstance().unzip(fullPath, file, fileName)
     end
-    java_overload :unzip, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem)) end
+    java_overload :unzip, 1, -> { [::Org::Apache::Commons::Fileupload::FileItem] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Apache::Commons::Fileupload::FileItem)) end
     
 
     def getItemFilePath()
@@ -155,7 +155,7 @@ class DownloadableInventoryItemView < ::Views::Business::Context::Modules::Store
     def setRequestHashMap(requestHashMap)
         @requestHashMap = requestHashMap
     end
-    java_overload :setRequestHashMap, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :setRequestHashMap, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def getRequestHashMap()

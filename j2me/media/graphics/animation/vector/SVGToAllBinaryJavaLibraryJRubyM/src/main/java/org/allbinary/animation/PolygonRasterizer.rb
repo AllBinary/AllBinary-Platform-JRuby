@@ -3,6 +3,7 @@
 # package org.allbinary.animation
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Animation
@@ -68,7 +69,7 @@ class PolygonRasterizer
                 if (y1 < scanY && y2 >= scanY) || (y2 < scanY && y1 >= scanY)
                     if y2 != y1
                         interX = ((((x1 + ((((((scanY - y1) * (x2 - x1)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).java_idiv((((((y2 - y1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                        scanlineX[(jp = intersectCount; intersectCount = ((((intersectCount + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp)] = interX
+                        (java_aN67426 = scanlineX; java_iN67426 = (jp = intersectCount; intersectCount = ((((intersectCount + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp); java_aN67426[java_iN67426] = interX)
                     end
                 end
                 i += 1

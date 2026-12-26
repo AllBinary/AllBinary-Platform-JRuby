@@ -40,8 +40,8 @@ class HtmlRow < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
     def initialize(before, after)
         super()
         jfields_org_allbinary_logic_visual_dhtml_html_table_HtmlRow
-        @before = String.new(before)
-        @after = String.new(after)
+        @before = JavaSemanticsText.new_string(before)
+        @after = JavaSemanticsText.new_string(after)
         @htmlCellsVector = ::Org::Allbinary::Util::BasicArrayListD.new()
     end
     
@@ -50,7 +50,7 @@ class HtmlRow < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         @htmlCellsVector.add(htmlCell)
         @numberOfColumns = ((((@numberOfColumns + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     end
-    java_overload :addCell, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HtmlCell)) end
+    java_overload :addCell, 1, -> { [HtmlCell] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(HtmlCell)) end
     
 
     def getNumberOfColumns()
@@ -66,29 +66,29 @@ class HtmlRow < ::Org::Allbinary::Logic::Visual::Dhtml::Html::HtmlTag
         attributeSize = attributeKeys.length
         cellSize = @htmlCellsVector.size()
         result = @before
-        result += (@START).java_text
-        result += (" ").java_text
+        result = (result).java_text + (@START).java_text
+        result = (result).java_text + (" ").java_text
         i = 0
         while i < attributeSize
             key = attributeKeys[i]
             value = @otherAttributes.get(key)
             if value != nil && (value <=> stringUtil.EMPTY_STRING) != 0
-                result += (key).java_text
-                result += ("=\"").java_text
-                result += (value).java_text
-                result += ("\" ").java_text
+                result = (result).java_text + (key).java_text
+                result = (result).java_text + ("=\"").java_text
+                result = (result).java_text + (value).java_text
+                result = (result).java_text + ("\" ").java_text
             end
             i += 1
         end
-        result += (@END).java_text
+        result = (result).java_text + (@END).java_text
         i = 0
         while i < cellSize
-            result += (@htmlCellsVector.get(i).to_s).java_text
-            result += (" ").java_text
+            result = (result).java_text + (@htmlCellsVector.get(i).to_s).java_text
+            result = (result).java_text + (" ").java_text
             i += 1
         end
-        result += (@ENDTAG).java_text
-        result += (@after).java_text
+        result = (result).java_text + (@ENDTAG).java_text
+        result = (result).java_text + (@after).java_text
         return result
     end
     java_overload :toString, 0

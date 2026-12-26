@@ -30,7 +30,7 @@ module InputMappingEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onInputMappingEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(InputMappingEvent)) end
+    java_overload :onInputMappingEvent, 1, -> { [InputMappingEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(InputMappingEvent)) end
 end
 
 autoload :InputMappingEvent, "org/allbinary/game/input/mapping/event/InputMappingEvent" unless const_defined?(:InputMappingEvent, false)

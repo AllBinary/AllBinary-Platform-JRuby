@@ -54,14 +54,14 @@ class LayerManagerLogging < LayerManagerLoggingBase
         @stringBuilder.delete(0, @stringBuilder.length())
         @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@APPEND_).append(layerInterface.getName()).to_s, self, @APPEND)
     end
-    java_overload :append, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
+    java_overload :append, 1, -> { [AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
     
 
     def appendAt(layerInterface, index)
         @stringBuilder.delete(0, @stringBuilder.length())
         @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@APPEND_).append(layerInterface.getName()).append(@_AT_).appendint(index).to_s, self, @APPEND)
     end
-    java_overload :appendAt, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :appendAt, 2, -> { [AllBinaryLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) end
     
 
     def remove(layerInterface)
@@ -73,7 +73,7 @@ class LayerManagerLogging < LayerManagerLoggingBase
             @logUtil.putF(@stringBuilder.appendint(((::Org::Allbinary::TsUtil.getInstance().hashCode(self)).then { |java_value| java_value.is_a?(::String) ? java_value.ord : java_value.java_d2i })).append(@ATTEMPT_REMOVE_).append(layerInterface.getName()).to_s, self, @REMOVE)
         end
     end
-    java_overload :remove, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
+    java_overload :remove, 1, -> { [AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
     
 
     def removeResult(layerManager, layerInterface, result)
@@ -91,7 +91,7 @@ class LayerManagerLogging < LayerManagerLoggingBase
             @@removeFailed = true
         end
     end
-    java_overload :removeResult, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(LayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AllBinaryLayer)) && (java_overload_args[2] == true || java_overload_args[2] == false) end
+    java_overload :removeResult, 3, -> { [LayerManager, AllBinaryLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(LayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AllBinaryLayer)) && (java_overload_args[2] == true || java_overload_args[2] == false) end
     
 
     def log(layerManager)
@@ -109,7 +109,7 @@ class LayerManagerLogging < LayerManagerLoggingBase
         end
         @logUtil.putF(@stringBuilder.to_s, self, @REMOVE)
     end
-    java_overload :log, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(LayerManager)) end
+    java_overload :log, 1, -> { [LayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(LayerManager)) end
     
 
     def clear()

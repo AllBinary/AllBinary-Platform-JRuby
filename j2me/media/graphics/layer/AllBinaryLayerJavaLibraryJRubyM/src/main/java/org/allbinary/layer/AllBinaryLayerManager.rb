@@ -47,7 +47,7 @@ class AllBinaryLayerManager < LayerManager
     def setLayerProcessorArray(layerProcessorArray)
         @basicLayerProcessorArray = layerProcessorArray
     end
-    java_overload :setLayerProcessorArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
+    java_overload :setLayerProcessorArray, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     def log()
@@ -68,7 +68,7 @@ class AllBinaryLayerManager < LayerManager
             AllBinaryLayerManager.superclass.java_super_method(:append, 1).bind(self).call(layerInterface)
         end
     end
-    java_overload :append, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
+    java_overload :append, 1, -> { [AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
     
 
     # throws Exception
@@ -78,7 +78,7 @@ class AllBinaryLayerManager < LayerManager
             AllBinaryLayerManager.superclass.java_super_method(:appendAt, 2).bind(self).call(layerInterface, index)
         end
     end
-    java_overload :appendAt, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :appendAt, 2, -> { [AllBinaryLayer, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) && java_overload_args[1].is_a?(::Integer) end
     
 
     # throws Exception
@@ -94,7 +94,7 @@ class AllBinaryLayerManager < LayerManager
             end
         end
     end
-    java_overload :appendProcessors, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
+    java_overload :appendProcessors, 1, -> { [AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
     
 
     # throws Exception
@@ -111,7 +111,7 @@ class AllBinaryLayerManager < LayerManager
         AllBinaryLayerManager.superclass.java_super_method(:remove, 1).bind(self).call(layerInterface)
         end
     end
-    java_overload :remove, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
+    java_overload :remove, 1, -> { [AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryLayer)) end
     
 
     # throws Exception

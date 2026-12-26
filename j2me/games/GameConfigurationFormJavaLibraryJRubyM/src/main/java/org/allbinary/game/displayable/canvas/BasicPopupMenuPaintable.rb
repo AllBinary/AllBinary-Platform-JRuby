@@ -79,9 +79,13 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
             end
         end
         @offset = ((((((@heightOffset) >> ((1) & 31)) + ((::Org::Allbinary::Graphics::Threed::SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if !(::Org::Allbinary::Animation::Text::TextAnimation.isFontTextureOffset())
+            @BORDER = @rectangle.getWidth() >> 1
+            @offset = (@rectangle.getHeight() - (font.getHeight() * @label.length)) >> 1
+        end
         @myFontProcessor = ::Org::Allbinary::Graphics::Font::MyFontProcessor.getInstance()
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     # throws Exception
@@ -96,7 +100,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
             rectangleFilledAnimation.setHeight(height)
         end
     end
-    java_overload :init, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) end
+    java_overload :init, 1, -> { [::Org::Allbinary::Graphics::Rectangle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::Rectangle)) end
     
 
     def paint(graphics)
@@ -111,7 +115,7 @@ class BasicPopupMenuPaintable < ::Org::Allbinary::Graphics::Paint::Paintable
         @drawStringUtil.paintVerticle(graphics, @label, ((((x + @BORDER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((y + @offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
         graphics.drawRect(x, y, width, height)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started
@@ -140,6 +144,7 @@ module ::Org; module Allbinary; autoload :AndroidUtil, "org/allbinary/AndroidUti
 module ::Org; module Allbinary; autoload :J2MEUtil, "org/allbinary/J2MEUtil" unless const_defined?(:J2MEUtil, false); end; end
 module ::Org; module Allbinary; module Animation; autoload :Animation, "org/allbinary/animation/Animation" unless const_defined?(:Animation, false); end; end; end
 module ::Org; module Allbinary; module Animation; autoload :NullAnimationFactory, "org/allbinary/animation/NullAnimationFactory" unless const_defined?(:NullAnimationFactory, false); end; end; end
+module ::Org; module Allbinary; module Animation; module Text; autoload :TextAnimation, "org/allbinary/animation/text/TextAnimation" unless const_defined?(:TextAnimation, false); end; end; end; end
 module ::Org; module Allbinary; module Animation; module Vector; autoload :RectangleFilledAnimation, "org/allbinary/animation/vector/RectangleFilledAnimation" unless const_defined?(:RectangleFilledAnimation, false); end; end; end; end
 module ::Org; module Allbinary; module Game; module Configuration; module Feature; autoload :Features, "org/allbinary/game/configuration/feature/Features" unless const_defined?(:Features, false); end; end; end; end; end
 module ::Org; module Allbinary; module Game; module Layer; autoload :SWTUtil, "org/allbinary/game/layer/SWTUtil" unless const_defined?(:SWTUtil, false); end; end; end; end

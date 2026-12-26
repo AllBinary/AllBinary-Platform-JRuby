@@ -50,13 +50,13 @@ class CollidableVehicleBehavior < ::Org::Allbinary::Game::Layer::Special::Collid
             self.collideVehicle(ownerLayer, collidableInterfaceCompositeInterface)
         end
     end
-    java_overload :collide, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
+    java_overload :collide, 2, -> { [CollidableCompositeLayer, CollidableCompositeLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(CollidableCompositeLayer)) end
     
 
     def collideInterface(ownerLayer, collidableInterfaceCompositeInterface)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log("Don't Use Interface Version It Is Slower", self)
     end
-    java_overload :collideInterface, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Collision::CollidableInterfaceCompositeInterface)) end
+    java_overload :collideInterface, 2, -> { [CollidableCompositeLayer, ::Org::Allbinary::Game::Collision::CollidableInterfaceCompositeInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Collision::CollidableInterfaceCompositeInterface)) end
     
 
     def collideVehicle(ownerLayer, vehiclePropertiesCompositeInterface)
@@ -81,14 +81,14 @@ class CollidableVehicleBehavior < ::Org::Allbinary::Game::Layer::Special::Collid
         self.collideFriction(vehiclePropertiesCompositeInterface)
         @totalImpactVelocity = ((jw = (impactVelocityX + impactVelocityY)) >= -9223372036854775808 && jw <= 9223372036854775807 ? jw : ((jw + 9223372036854775808) & 18446744073709551615) - 9223372036854775808)
     end
-    java_overload :collideVehicle, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(VehiclePropertiesCompositeInterface)) end
+    java_overload :collideVehicle, 2, -> { [CollidableCompositeLayer, VehiclePropertiesCompositeInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CollidableCompositeLayer)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(VehiclePropertiesCompositeInterface)) end
     
 
     def collideFriction(vehiclePropertiesCompositeInterface)
         vehicleFrictionProperties = vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties()
         vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator())
     end
-    java_overload :collideFriction, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(VehiclePropertiesCompositeInterface)) end
+    java_overload :collideFriction, 1, -> { [VehiclePropertiesCompositeInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(VehiclePropertiesCompositeInterface)) end
 end
 
 module ::Org; module Allbinary; module Game; module Layer; module Pickup; autoload :PickedUpLayerInterface, "org/allbinary/game/layer/pickup/PickedUpLayerInterface" unless const_defined?(:PickedUpLayerInterface, false); end; end; end; end; end

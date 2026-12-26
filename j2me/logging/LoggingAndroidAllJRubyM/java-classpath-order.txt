@@ -1,0 +1,16 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/logging/LoggingAndroidAllM/pom.xml own artifactId LoggingAndroidAll (mvn dependency:build-classpath)
+junit
+TempBaseJavaLibrary
+Log
+CommonJavaLibrary
+LogAndroidJavaLibrary
+J2MEExceptionLibrary
+android
+commons-logging
+httpclient
+httpcore
+commons-codec
+opengl-api
+xmlParserAPIs
+xpp3
+android

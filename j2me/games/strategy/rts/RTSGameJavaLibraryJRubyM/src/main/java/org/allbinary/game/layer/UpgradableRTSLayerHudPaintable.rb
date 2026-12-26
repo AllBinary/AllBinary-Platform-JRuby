@@ -58,7 +58,7 @@ class UpgradableRTSLayerHudPaintable < SelectionHudPaintable
         @charHeight = font.getHeight()
         @charWidth = ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def update()
@@ -109,13 +109,13 @@ class UpgradableRTSLayerHudPaintable < SelectionHudPaintable
         graphics.drawString(@PERCENT, @percentCompleteX2, @costY, 0)
         self.getAnimationInterface().paintXY(graphics, @imageX, @y)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def setRtsLayer(rtsLayer)
         @rtsLayer = rtsLayer
     end
-    java_overload :setRtsLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :setRtsLayer, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
     
 
     def getRtsLayer()

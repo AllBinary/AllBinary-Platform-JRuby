@@ -1,0 +1,1 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/games/platform/android/AndroidResourcesTempJavaLibraryM/pom.xml own artifactId AndroidResourcesTempJavaLibrary (mvn dependency:build-classpath)

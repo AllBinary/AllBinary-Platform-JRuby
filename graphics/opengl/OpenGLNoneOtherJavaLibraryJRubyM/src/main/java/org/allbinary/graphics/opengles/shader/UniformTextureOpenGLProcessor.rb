@@ -31,7 +31,7 @@ class UniformTextureOpenGLProcessor < OpenGLObject3dProcessor
 
     def process(gl, unused, index)
     end
-    java_overload :process, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :process, 3, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && java_overload_args[2].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL10, "javax/microedition/khronos/opengles/GL10" unless const_defined?(:GL10, false); end; end; end; end

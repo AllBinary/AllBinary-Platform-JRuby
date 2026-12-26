@@ -39,13 +39,13 @@ class DemoGameMidletEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEvent
     def init(anyType)
         self.setSource(anyType)
     end
-    java_overload :init, 1 do |java_overload_args| true end
+    java_overload :init, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def setDemoGameMidletState(demoGameMidletState)
         @demoGameMidletState = demoGameMidletState
     end
-    java_overload :setDemoGameMidletState, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(DemoGameMidletState)) end
+    java_overload :setDemoGameMidletState, 1, -> { [DemoGameMidletState] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(DemoGameMidletState)) end
     
 
     def getDemoGameMidletState()

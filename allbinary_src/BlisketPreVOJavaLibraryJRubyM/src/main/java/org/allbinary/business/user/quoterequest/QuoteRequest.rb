@@ -15,6 +15,7 @@
 # package org.allbinary.business.user.quoterequest
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/servlet/http/HttpServletRequest"
 
@@ -148,7 +149,7 @@ class QuoteRequest
         values.add(@timeFrame)
         values.add(@comments)
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         values.add(time)
         values.add(time)
         return values
@@ -165,7 +166,7 @@ class QuoteRequest
         values.put(quoteRequestData.TIMEFRAME, @timeFrame)
         values.put(quoteRequestData.COMMENTS, @comments)
         calendar = ::JavaRuntime::Util::Calendar.getInstance()
-        time = String.new(calendar.getTimeInMillis().to_s)
+        time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
         values.put(::Org::Allbinary::Business::Entry::EntryData.getInstance().LASTMODIFIED, time)
         return values
     end

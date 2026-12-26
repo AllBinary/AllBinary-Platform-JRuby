@@ -37,7 +37,7 @@ module TransformInfoInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :override, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :override, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def getName()
@@ -51,7 +51,7 @@ module TransformInfoInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setStoreName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setStoreName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getStoreName()
@@ -124,21 +124,21 @@ module TransformInfoInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setObjectFile(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setObjectFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setObjectFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setObject(anyType)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setObject, 1 do |java_overload_args| true end
+    java_overload :setObject, 1, -> { [nil] } do |java_overload_args| true end
     
 
     # throws Exception
@@ -146,7 +146,7 @@ module TransformInfoInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setObjectConfigInterface, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigInterface)) end
+    java_overload :setObjectConfigInterface, 1, -> { [::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::ObjectConfig::TransformInfoObjectConfigInterface)) end
     
 
     # throws Exception
@@ -161,28 +161,28 @@ module TransformInfoInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTemplateFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTemplateFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setTemplate(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setTemplate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setTemplate, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setDataFile(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setDataFile, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setDataFile, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setData(value)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setData, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setData, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def setChild()

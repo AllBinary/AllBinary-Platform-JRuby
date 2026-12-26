@@ -61,7 +61,7 @@ class MineCountedPickedUpLayerInterfaceFactory < ::Org::Allbinary::Game::Layer::
         scoreableInterface = sourceLayerInterface
         return @weaponLayerCircularStaticPool.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, angle.to_i, 0, @weaponProperties, scoreableInterface)
     end
-    java_overload :getNextInstance, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :getNextInstance, 4, -> { [::Org::Allbinary::Util::ABHashtable, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::ABHashtable)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
 
     def self.pickedUpLayerInterfaceFactoryInterface()
         MineCountedPickedUpLayerInterfaceFactory.java_static_fields unless @java_static_fields_started

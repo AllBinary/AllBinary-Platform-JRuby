@@ -42,7 +42,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
             @animationInterfaceArray[index].setFrame(frameIndex)
         end
     end
-    java_overload :setFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getFrame()
@@ -103,7 +103,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
 
     def setSequence(sequence)
     end
-    java_overload :setSequence, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
+    java_overload :setSequence, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].instance_variable_get(:@java_component) || :I) == :I && (java_overload_args[0].empty? || java_overload_args[0][0].is_a?(::Integer)))) end
     
 
     def getSequence()
@@ -118,7 +118,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
             @animationInterfaceArray[index].paintXY(graphics, x, y)
         end
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintThreedXYZ(graphics, x, y, z)
@@ -127,7 +127,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
             @animationInterfaceArray[index].paintThreedXYZ(graphics, x, y, z)
         end
     end
-    java_overload :paintThreedXYZ, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :paintThreedXYZ, 4, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def setFrameByDirection(direction)
@@ -136,7 +136,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
             @animationInterfaceArray[index].setFrameByDirection(direction)
         end
     end
-    java_overload :setFrameByDirection, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Direction::Direction)) end
+    java_overload :setFrameByDirection, 1, -> { [::Org::Allbinary::Direction::Direction] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Direction::Direction)) end
     
 
     def setFrameToAngle(angle)
@@ -145,13 +145,13 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
             @animationInterfaceArray[index].setFrameToAngle(angle)
         end
     end
-    java_overload :setFrameToAngle, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
+    java_overload :setFrameToAngle, 1, -> { [::Org::Allbinary::MathPackage::Angle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
     
 
     def adjustFrameToAngle(newAngle)
         self.adjustFrame(newAngle.getValue())
     end
-    java_overload :adjustFrameToAngle, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
+    java_overload :adjustFrameToAngle, 1, -> { [::Org::Allbinary::MathPackage::Angle] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::MathPackage::Angle)) end
     
 
     def adjustFrame(angle)
@@ -160,7 +160,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
             @animationInterfaceArray[index].adjustFrame(angle)
         end
     end
-    java_overload :adjustFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :adjustFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getAngleInfoP()
@@ -178,7 +178,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
     def setAnimationInterfaceArray(animationInterfaceArray)
         @animationInterfaceArray = animationInterfaceArray
     end
-    java_overload :setAnimationInterfaceArray, 1 do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
+    java_overload :setAnimationInterfaceArray, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || (java_overload_args[0].is_a?(::Array) && (java_overload_args[0].empty? || !(java_overload_args[0][0].is_a?(::Numeric) || java_overload_args[0][0].is_a?(::String) || java_overload_args[0][0] == true || java_overload_args[0][0] == false)))) end
     
 
     # throws Exception
@@ -188,7 +188,7 @@ class SimultaneousCompoundRotationAnimation < ::Org::Allbinary::Animation::Rotat
             @animationInterfaceArray[index].set(gl)
         end
     end
-    java_overload :set, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
+    java_overload :set, 1, -> { [::Javax::Microedition::Khronos::Opengles::GL] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL)) end
 end
 
 module ::Javax; module Microedition; module Khronos; module Opengles; autoload :GL, "javax/microedition/khronos/opengles/GL" unless const_defined?(:GL, false); end; end; end; end

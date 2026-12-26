@@ -72,32 +72,32 @@ class GameInputMappingCanvas < GameCommandCanvas
         self.addCommand(GameInputMappingInstructionsCanvas::DISPLAY)
         self.setCommandListener(cmdListener)
     end
-    java_overload :initCommands, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
+    java_overload :initCommands, 1, -> { [::Javax::Microedition::Lcdui::CommandListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::CommandListener)) end
     
 
     def keyPressed(keyCode)
         self.keyPressedByDevice(keyCode, 0)
     end
-    java_overload :keyPressed, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keyPressed, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyReleased(keyCode)
         self.keyReleasedByDevice(keyCode, 0)
     end
-    java_overload :keyReleased, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keyReleased, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyRepeated(keyCode)
         self.keyRepeatedByDevice(keyCode, 0)
     end
-    java_overload :keyRepeated, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keyRepeated, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keyPressedByDevice(keyCode, deviceId)
         self.addGameKey(keyCode, false)
         GameInputMappingCanvas.superclass.java_super_method(:keyPressedByDevice, 2).bind(self).call(keyCode, 0)
     end
-    java_overload :keyPressedByDevice, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :keyPressedByDevice, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def addGameKey(keyCode, repeated)
@@ -110,7 +110,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             @logUtil.put("Key Event Error", self, @gameInputStrings.ADD_KEY_EVENT, e)
         end
     end
-    java_overload :addGameKey, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
+    java_overload :addGameKey, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     # throws Exception
@@ -127,7 +127,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             self.setSelectedAction(gameKey)
         end
     end
-    java_overload :processInputMapping, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
+    java_overload :processInputMapping, 2, -> { [::Org::Allbinary::Game::Input::GameKey, ::Org::Allbinary::Game::Input::Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     def setSelectedAction(gameKey)
@@ -137,7 +137,7 @@ class GameInputMappingCanvas < GameCommandCanvas
         @helpPaintable.update(@selectedGameKey, @selectedInput)
         @repaintBehavior.onChangeRepaint(self)
     end
-    java_overload :setSelectedAction, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) end
+    java_overload :setSelectedAction, 1, -> { [::Org::Allbinary::Game::Input::GameKey] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) end
     
 
     # throws Exception
@@ -165,7 +165,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             self.setSelectedAction(gameKey)
         end
     end
-    java_overload :gameActionCrud, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
+    java_overload :gameActionCrud, 2, -> { [::Org::Allbinary::Game::Input::GameKey, ::Org::Allbinary::Game::Input::Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     # throws Exception
@@ -188,7 +188,7 @@ class GameInputMappingCanvas < GameCommandCanvas
             self.setSelectedAction(gameKey)
         end
     end
-    java_overload :addNewMapping, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
+    java_overload :addNewMapping, 2, -> { [::Org::Allbinary::Game::Input::GameKey, ::Org::Allbinary::Game::Input::Input] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Input::GameKey)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Game::Input::Input)) end
     
 
     # throws Exception
@@ -237,7 +237,7 @@ class GameInputMappingCanvas < GameCommandCanvas
         @paintable.paint(graphics)
         GameInputMappingCanvas.superclass.java_super_method(:paint, 1).bind(self).call(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

@@ -56,7 +56,7 @@ class VelocityWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @offset = ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultStringWidth(font, @primitiveLongUtil.getMaxDigits()) + ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultStringWidth(font, 2)
         @offset2 = @offset - ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultStringWidth(font, @totalDigits) - ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultStringWidth(font, 2)
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def get()
@@ -68,7 +68,7 @@ class VelocityWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     def add(value)
         self.set(((((@velocity + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
-    java_overload :add, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :add, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def set(value)
@@ -87,19 +87,19 @@ class VelocityWidget < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
             @myFontProcessor = @updateMyFontProcessor
         end
     end
-    java_overload :set, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :set, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def reduce(value)
         self.set(((((@velocity - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
-    java_overload :reduce, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :reduce, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint(graphics)
         VelocityWidget.superclass.java_super_method(:paintDXY, 9).bind(self).call(graphics, @string, 0, @totalDigits, @KILOMETERS_PER_HOUR_STR, 0, @totalChars, @offset2, @offset)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

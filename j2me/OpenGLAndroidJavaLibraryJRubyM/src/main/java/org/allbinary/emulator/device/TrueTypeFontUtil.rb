@@ -128,7 +128,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
             return @fontImage
         end
     end
-    java_overload :getFontBitmapGL, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
+    java_overload :getFontBitmapGL, 4, -> { [::Javax::Microedition::Khronos::Opengles::GL10, nil, nil, ::Org::Allbinary::Graphics::Color::BasicColor] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Khronos::Opengles::GL10)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String)) && java_overload_args[2].is_a?(::Integer) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Graphics::Color::BasicColor)) end
     
 
     def getFontWidths(filename, fontSize)
@@ -184,7 +184,7 @@ class TrueTypeFontUtil < TrueTypeFontUtilBase
         @_characterWidth[0] = ((((((fontSize) >> ((1) & 31)) - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return @_characterWidth
     end
-    java_overload :getFontWidths, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :getFontWidths, 2, -> { [nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.instance()
         TrueTypeFontUtil.java_static_fields unless @java_static_fields_started

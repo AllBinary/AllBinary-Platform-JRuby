@@ -53,7 +53,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
         @scrollMapEvent.setDxDy(((((-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ((((-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         ::Org::Allbinary::Layer::Event::ScrollMapEventHandler.getInstance().fireEvent(@scrollMapEvent)
     end
-    java_overload :move, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :move, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def init()
@@ -97,7 +97,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             raise StandardError.new("No Such Anchor Supported")
         end
     end
-    java_overload :scrollY, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :scrollY, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -154,7 +154,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
     def processInputKey(key)
         @inputProcessorArray[key].processEvent(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager.getNullInstance(), ::Org::Allbinary::Game::Input::Event::GameKeyEvent::NONE)
     end
-    java_overload :processInputKey, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :processInputKey, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     # throws Exception
@@ -178,7 +178,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             @logUtil.put(@commonStrings.EXCEPTION, self, @gameInputStrings.PROCESS_INPUT, e)
         end
     end
-    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processInput, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def getSpecialHeight()
@@ -213,7 +213,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             return true
         end
     end
-    java_overload :keepOnMapMaxY, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keepOnMapMaxY, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keepOnMapMinY(newY)
@@ -224,7 +224,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             return true
         end
     end
-    java_overload :keepOnMapMinY, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keepOnMapMinY, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keepOnMapMaxX(newX)
@@ -235,7 +235,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             return true
         end
     end
-    java_overload :keepOnMapMaxX, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keepOnMapMaxX, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def keepOnMapMinX(newX)
@@ -246,7 +246,7 @@ class ScrollMapPlayerGameInput < PlayerGameInput
             return true
         end
     end
-    java_overload :keepOnMapMinX, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :keepOnMapMinX, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Canvas, "javax/microedition/lcdui/Canvas" unless const_defined?(:Canvas, false); end; end; end

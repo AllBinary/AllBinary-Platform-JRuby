@@ -29,7 +29,7 @@ module CapitalEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onCapitalChangeEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CapitalEvent)) end
+    java_overload :onCapitalChangeEvent, 1, -> { [CapitalEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(CapitalEvent)) end
 end
 
 autoload :CapitalEvent, "org/allbinary/game/layer/capital/event/CapitalEvent" unless const_defined?(:CapitalEvent, false)

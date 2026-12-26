@@ -42,7 +42,7 @@ class PaymentGatewayViewAbstract < ::Org::Allbinary::Logic::Visual::Transform::I
         gatewayName = request.getParameter(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayData::NAME.to_s)
         self.setPaymentGatewayPrimaryKey(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayPrimaryKey.new(storeName, gatewayName))
     end
-    java_overload :getFormData, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :getFormData, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getPaymentGatewayPrimaryKey()
@@ -54,7 +54,7 @@ class PaymentGatewayViewAbstract < ::Org::Allbinary::Logic::Visual::Transform::I
     def setPaymentGatewayPrimaryKey(paymentGatewayPrimaryKey)
         @paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
     end
-    java_overload :setPaymentGatewayPrimaryKey, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayPrimaryKey)) end
+    java_overload :setPaymentGatewayPrimaryKey, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayPrimaryKey] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayPrimaryKey)) end
 end
 
 module ::Org; module Allbinary; module Business; module User; module Commerce; module Money; module Payment; module Gateway; autoload :PaymentGatewayData, "org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData" unless const_defined?(:PaymentGatewayData, false); end; end; end; end; end; end; end; end

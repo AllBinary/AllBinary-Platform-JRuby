@@ -15,6 +15,7 @@
 # package org.allbinary.data.tree.category
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Category

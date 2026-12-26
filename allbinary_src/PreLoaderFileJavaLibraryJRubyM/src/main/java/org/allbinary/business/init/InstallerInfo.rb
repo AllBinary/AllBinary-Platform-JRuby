@@ -15,6 +15,7 @@
 # package org.allbinary.business.init
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Business; module Init
@@ -64,8 +65,8 @@ class InstallerInfo
             if file.isFile()
                 iFile = ::Org::Allbinary::Logic::Io::AbFileLocalInputStream.new(file)
                 iData = ::Org::Allbinary::Logic::Io::AbDataInputStream.new(iFile)
-                decryptedUserName = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
-                decryptedPassword = String.new(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                decryptedUserName = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
+                decryptedPassword = JavaSemanticsText.new_string(::Org::Allbinary::Logic::System::Security::Crypt::DatabaseEncoder.decode(iData.readUTF()))
                 self.setUserName(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(1).decrypt(decryptedUserName))
                 self.setPassword(::Org::Allbinary::Logic::System::Security::Crypt::WeakCrypt.new(2).decrypt(decryptedPassword))
             else

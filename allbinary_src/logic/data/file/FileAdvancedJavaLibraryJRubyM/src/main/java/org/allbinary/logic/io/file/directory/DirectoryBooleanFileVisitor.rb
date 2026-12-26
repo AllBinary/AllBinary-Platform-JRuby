@@ -40,6 +40,7 @@ class DirectoryBooleanFileVisitor
         end
         return false
     end
+    java_overload_classes(:visit_j1_2) { [::Org::Allbinary::Logic::Io::FilePackage::AbFile] }
 
     def visit(*java_overload_args)
         return visit_j1(*java_overload_args) if java_overload_args.length == 1

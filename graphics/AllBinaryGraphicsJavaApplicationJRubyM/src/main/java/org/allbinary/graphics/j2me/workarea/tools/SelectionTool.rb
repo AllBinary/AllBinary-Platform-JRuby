@@ -105,21 +105,25 @@ class SelectionTool
     
 
     def setRotate(theta)
+        theta = theta.to_f
     end
     java_overload :setRotate, 1
     
 
     def addRotate(theta)
+        theta = theta.to_f
     end
     java_overload :addRotate, 1
     
 
     def setAngle(angle)
+        angle = angle.to_f
     end
     java_overload :setAngle, 1
     
 
     def addAngle(angle)
+        angle = angle.to_f
     end
     java_overload :addAngle, 1
     

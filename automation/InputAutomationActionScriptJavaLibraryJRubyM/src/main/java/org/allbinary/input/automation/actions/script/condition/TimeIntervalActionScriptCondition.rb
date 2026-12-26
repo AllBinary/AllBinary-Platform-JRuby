@@ -100,7 +100,7 @@ class TimeIntervalActionScriptCondition < BasicProfileActionScriptCondition
         node.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, TimeIntervalActionScriptConditionData::NAME, self.toHashMap()))
         return node
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     def log()
@@ -118,7 +118,7 @@ class TimeIntervalActionScriptCondition < BasicProfileActionScriptCondition
     def setTimeDelayHelper(timeHelper)
         @timeHelper = timeHelper
     end
-    java_overload :setTimeDelayHelper, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::TimePackage::TimeDelayHelper)) end
+    java_overload :setTimeDelayHelper, 1, -> { [::Org::Allbinary::TimePackage::TimeDelayHelper] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::TimePackage::TimeDelayHelper)) end
     
 
     # throws Exception
@@ -130,7 +130,7 @@ class TimeIntervalActionScriptCondition < BasicProfileActionScriptCondition
         end
         return false
     end
-    java_overload :shouldProcess, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :shouldProcess, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

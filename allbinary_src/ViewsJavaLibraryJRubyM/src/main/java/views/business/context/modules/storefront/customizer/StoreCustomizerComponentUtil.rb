@@ -15,6 +15,7 @@
 # package views.business.context.modules.storefront.customizer
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -58,6 +59,7 @@ class StoreCustomizerComponentUtil
         end
         return ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING
     end
+    java_overload_classes(:generate_j2) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface] }
     
 
     # throws Exception
@@ -75,6 +77,7 @@ class StoreCustomizerComponentUtil
             index += 1
         end
     end
+    java_overload_classes(:generate_j3) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::Allbinary::Util::BasicArrayList] }
 
     def generate(*java_overload_args)
         return generate_j2(*java_overload_args) if java_overload_args.length == 2

@@ -15,6 +15,7 @@
 # package org.allbinary.graphics.opengles.renderer
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Graphics; module Opengles; module Renderer

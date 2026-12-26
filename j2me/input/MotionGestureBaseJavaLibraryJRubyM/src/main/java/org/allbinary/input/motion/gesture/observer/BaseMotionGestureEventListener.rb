@@ -29,14 +29,14 @@ module BaseMotionGestureEventListener
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionGestureEvent)) end
+    java_overload :onMotionGestureEvent, 1, -> { [MotionGestureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionGestureEvent)) end
     
 
     def onScrolledMotionGestureEvent(motionGestureEvent)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onScrolledMotionGestureEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionGestureEvent)) end
+    java_overload :onScrolledMotionGestureEvent, 1, -> { [MotionGestureEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionGestureEvent)) end
 end
 
 autoload :MotionGestureEvent, "org/allbinary/input/motion/gesture/observer/MotionGestureEvent" unless const_defined?(:MotionGestureEvent, false)

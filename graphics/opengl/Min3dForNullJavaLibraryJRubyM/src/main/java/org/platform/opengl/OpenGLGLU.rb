@@ -3,6 +3,7 @@
 # package org.platform.opengl
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Platform; module Opengl
@@ -16,21 +17,42 @@ class OpenGLGLU
     
 
     def gluLookAt(gl, eyeX, eyeY, eyeZ, centerX, centerY, centerZ, upX, upY, upZ)
+        eyeX = eyeX.to_f
+        eyeY = eyeY.to_f
+        eyeZ = eyeZ.to_f
+        centerX = centerX.to_f
+        centerY = centerY.to_f
+        centerZ = centerZ.to_f
+        upX = upX.to_f
+        upY = upY.to_f
+        upZ = upZ.to_f
         raise RuntimeError.new()
     end
     
 
     def gluProject(gl, objX, objY, objZ, model, modelOffset, project, projectOffset, view, viewOffset, win, winOffset)
+        objX = objX.to_f
+        objY = objY.to_f
+        objZ = objZ.to_f
         raise RuntimeError.new()
     end
     
 
     def gluUnProject(gl, winX, winY, winZ, model, modelOffset, project, projectOffset, view, viewOffset, obj, objOffset)
+        winX = winX.to_f
+        winY = winY.to_f
+        winZ = winZ.to_f
         raise RuntimeError.new()
     end
     
 
     def glFrustumf(gl, lt, rt, btm, top, zNear, zFar)
+        lt = lt.to_f
+        rt = rt.to_f
+        btm = btm.to_f
+        top = top.to_f
+        zNear = zNear.to_f
+        zFar = zFar.to_f
         raise RuntimeError.new()
     end
 

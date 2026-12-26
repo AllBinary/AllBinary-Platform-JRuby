@@ -28,7 +28,7 @@ class NotificationBuilderAPI23 < NotificationBuilder
         notification = ::Android::App::Notification::Builder.new(context).setSmallIcon(integer.to_i).setTicker(message).setWhen((::Time.now.to_f * 1000).to_i).setContentTitle(command.getLabel()).setContentText(message).setContentIntent(pendingIntent).build()
         return notification
     end
-    java_overload :build, 5 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Context)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Command)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Integer)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Android::App::PendingIntent)) end
+    java_overload :build, 5, -> { [::Android::Content::Context, ::Javax::Microedition::Lcdui::Command, nil, nil, ::Android::App::PendingIntent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::Content::Context)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Javax::Microedition::Lcdui::Command)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Integer)) && (java_overload_args[4].nil? || java_overload_args[4].is_a?(::Android::App::PendingIntent)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Command, "javax/microedition/lcdui/Command" unless const_defined?(:Command, false); end; end; end

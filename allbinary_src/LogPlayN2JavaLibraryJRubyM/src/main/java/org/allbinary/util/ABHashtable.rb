@@ -51,25 +51,25 @@ class ABHashtable < ::JavaRuntime::Util::Hashtable
     def contains(value)
         return ABHashtable.superclass.java_super_method(:contains, 1).bind(self).call(value)
     end
-    java_overload :contains, 1 do |java_overload_args| true end
+    java_overload :contains, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def containsValue(value)
         return ABHashtable.superclass.java_super_method(:containsValue, 1).bind(self).call(value)
     end
-    java_overload :containsValue, 1 do |java_overload_args| true end
+    java_overload :containsValue, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def containsKey(key)
         return ABHashtable.superclass.java_super_method(:containsKey, 1).bind(self).call(key)
     end
-    java_overload :containsKey, 1 do |java_overload_args| true end
+    java_overload :containsKey, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def get(key)
         return ABHashtable.superclass.java_super_method(:get, 1).bind(self).call(key)
     end
-    java_overload :get, 1 do |java_overload_args| true end
+    java_overload :get, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def clear()
@@ -94,12 +94,12 @@ class ABHashtable < ::JavaRuntime::Util::Hashtable
     def equals(obj)
         return ABHashtable.superclass.java_super_method(:equals, 1).bind(self).call(obj)
     end
-    java_overload :equals, 1 do |java_overload_args| true end
+    java_overload :equals, 1, -> { [nil] } do |java_overload_args| true end
     alias_method :==, :equals
     
 
     def hashCode()
-        return super.hash
+        return super.hashCode()
     end
     java_overload :hashCode, 0
     alias_method :hash, :hashCode

@@ -15,6 +15,7 @@
 # package org.allbinary.game.layer.capital.event
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Game; module Layer; module Capital; module Event

@@ -93,7 +93,7 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
     def setPoint(point)
         @point = point
     end
-    java_overload :setPoint, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :setPoint, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getPoint()
@@ -111,7 +111,7 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
     def setButtonClicks(buttons)
         @buttons = buttons
     end
-    java_overload :setButtonClicks, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setButtonClicks, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def showDialog()
@@ -140,14 +140,14 @@ class MouseActionScriptInput < BasicProfileActionScriptInput
         mouseNode.appendChild(::Org::Allbinary::DataPackage::Tree::Dom::ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData::MOVE, hashMap))
         return node
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
     def process(frame)
         MouseInputAutomationProcessor.process(self)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :process, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def log()

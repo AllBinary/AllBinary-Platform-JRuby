@@ -48,8 +48,23 @@ class RootStoreCategoryProperties
     end
 
     def jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2(*java_overload_args)
-        return jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
-        return jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::Allbinary::Logic::Io::Path::AbPath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::Org::W3c::Dom::Node]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::W3c::Dom::Node))
+                java_p = JavaOverloadPick.better(java_p, 3, [::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface, ::JavaRuntime::Util::HashMap]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2_2(*java_overload_args) if java_m == 2
+        return jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2_3(*java_overload_args) if java_m == 3
         return jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2_3(*java_overload_args)
     end
     
@@ -97,7 +112,7 @@ class RootStoreCategoryProperties
     def jnew_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties_2_3(transformInfoInterface, categoryPropertiesHashMap)
         jfields_org_allbinary_business_category_properties_root_store_RootStoreCategoryProperties
         @transformInfoInterface = transformInfoInterface
-        categoryPath = String.new(categoryPropertiesHashMap.get(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME))
+        categoryPath = JavaSemanticsText.new_string(categoryPropertiesHashMap.get(::Org::Allbinary::Business::Category::CategoryData.getInstance().NAME))
         @abPath = ::Org::Allbinary::Logic::Io::Path::AbPath.new(categoryPath, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
         @category = @pathData.getNameFromPath(categoryPath)
         if ::Org::Allbinary::Logic::StringPackage::StringValidationUtil.getInstance().isEmpty(@category)

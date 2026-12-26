@@ -59,7 +59,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             end
         end
     end
-    java_overload :insert, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :insert, 1, -> { [::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     def delete(value)
@@ -74,7 +74,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             end
         end
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :delete, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -87,19 +87,19 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
             anyType = hashMap.get(transformInfoData.OBJECTCONFIG)
             if anyType != nil
                 string = anyType
-                hashMap.put(transformInfoData.OBJECTCONFIG, String.new(::Org::Allbinary::Logic::ControlPackage::Crypt::Encoder.decode(string)))
+                hashMap.put(transformInfoData.OBJECTCONFIG, JavaSemanticsText.new_string(::Org::Allbinary::Logic::ControlPackage::Crypt::Encoder.decode(string)))
             end
             objectData = hashMap.get(transformInfoData.DATA)
             if objectData != nil
                 string = objectData
-                hashMap.put(transformInfoData.DATA, String.new(::Org::Allbinary::Logic::ControlPackage::Crypt::Encoder.decode(string)))
+                hashMap.put(transformInfoData.DATA, JavaSemanticsText.new_string(::Org::Allbinary::Logic::ControlPackage::Crypt::Encoder.decode(string)))
             end
             return @transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext)
         else
             return nil
         end
     end
-    java_overload :get, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) end
+    java_overload :get, 3, -> { [nil, ::JavaRuntime::Util::HashMap, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Util::HashMap)) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) end
     
 
     # throws Exception
@@ -110,13 +110,13 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         i = 0
         while i < size
             objectConfigString = objectConfigColumnVector.get(i)
-            objectConfigString = String.new(::Org::Allbinary::Logic::ControlPackage::Crypt::Encoder.decode(objectConfigString))
+            objectConfigString = JavaSemanticsText.new_string(::Org::Allbinary::Logic::ControlPackage::Crypt::Encoder.decode(objectConfigString))
             objectConfigVector.add(@transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(@abeClientInformation, self, ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(objectConfigString)))
             i += 1
         end
         return objectConfigVector
     end
-    java_overload :getObjectConfigs, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getObjectConfigs, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     # throws Exception
@@ -132,7 +132,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
         end
         return viewNameVector
     end
-    java_overload :getNames, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :getNames, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def createTableStatement()
@@ -181,7 +181,7 @@ class TransformInfoEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlBe
     def update(updatedValues)
         TransformInfoEntity.superclass.java_super_method(:updateWhere, 3).bind(self).call(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME, updatedValues.get(::Org::Allbinary::Logic::Visual::Transform::Info::TransformInfoData.getInstance().NAME), updatedValues)
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
+    java_overload :update, 1, -> { [::JavaRuntime::Util::HashMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Util::HashMap)) end
     
 
     def dropTable()

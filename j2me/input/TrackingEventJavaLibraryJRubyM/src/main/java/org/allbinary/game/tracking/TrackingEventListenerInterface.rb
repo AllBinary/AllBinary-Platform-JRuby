@@ -30,7 +30,7 @@ module TrackingEventListenerInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :onMovement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TrackingEvent)) end
+    java_overload :onMovement, 1, -> { [TrackingEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TrackingEvent)) end
 end
 
 autoload :TrackingEvent, "org/allbinary/game/tracking/TrackingEvent" unless const_defined?(:TrackingEvent, false)

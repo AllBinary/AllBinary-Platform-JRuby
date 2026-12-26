@@ -31,7 +31,7 @@ class ImageFileFilter < FileFilter
             return true
         end
         s = f.getName()
-        i = (s.rindex(".") || -1)
+        i = s.lastIndexOf(".")
         if i > 0 && i < ((((s.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             ext = s[((((i + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..].downcase
             if (ext == "jpg") || (ext == "jpeg")
@@ -40,7 +40,7 @@ class ImageFileFilter < FileFilter
         end
         return false
     end
-    java_overload :accept, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::File)) end
+    java_overload :accept, 1, -> { [::JavaRuntime::Io::File] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::File)) end
     
 
     def getDescription()

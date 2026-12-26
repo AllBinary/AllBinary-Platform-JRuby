@@ -15,6 +15,7 @@
 # package org.allbinary.media.graphics.geography.map.drop
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; module Drop

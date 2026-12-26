@@ -60,7 +60,7 @@ class TrackballGameInputMotionEventProcessor < MotionEventProcessor
             @logUtil.put(@commonStrings.EXCEPTION, self, @commonStrings.PROCESS, e)
         end
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::MotionEvent)) end
+    java_overload :process, 1, -> { [::Android::View::MotionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Android::View::MotionEvent)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

@@ -60,7 +60,7 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
     def onEvent(eventObject)
         ::Org::Allbinary::Logic::Communication::Log::ForcedLogUtil.log(::Org::Allbinary::Logic::Util::Event::EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     end
-    java_overload :onEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
+    java_overload :onEvent, 1, -> { [::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Util::Event::AllBinaryEventObject)) end
     
 
     # throws Exception
@@ -75,7 +75,7 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
         end
         end
     end
-    java_overload :onRemoveGeographicMapCellPositionEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent)) end
+    java_overload :onRemoveGeographicMapCellPositionEvent, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent)) end
     
 
     # throws Exception
@@ -107,7 +107,7 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
         end
         end
     end
-    java_overload :onGeographicMapCellPositionEvent, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent)) end
+    java_overload :onGeographicMapCellPositionEvent, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::Event::GeographicMapCellPositionEvent)) end
     
 
     def paintDots(graphics)
@@ -125,14 +125,14 @@ class MiniMapLayer < ::Org::Allbinary::Layer::AllBinaryLayer
             @animationInterface.paintXY(graphics, point.getX() + @x, point.getY() + @y)
         end
     end
-    java_overload :paintDots, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paintDots, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paint(graphics)
         @allBinaryTiledLayer.paint(graphics)
         self.paintDots(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Graphics, "javax/microedition/lcdui/Graphics" unless const_defined?(:Graphics, false); end; end; end

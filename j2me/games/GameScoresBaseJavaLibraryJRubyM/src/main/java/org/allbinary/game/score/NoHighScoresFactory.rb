@@ -45,7 +45,7 @@ class NoHighScoresFactory < HighScoresBase
         @logUtil.putF("Getting No HighScores", self, "fetchHighScores")
         highScoresResultsListener.setHighScoresArray(@NO_HIGH_SCORES)
     end
-    java_overload :fetchHighScores, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) end
+    java_overload :fetchHighScores, 2, -> { [::Org::Allbinary::Game::GameInfo, HighScoresResultsListener] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::GameInfo)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(HighScoresResultsListener)) end
     
 
     def createHighScoresHelper()

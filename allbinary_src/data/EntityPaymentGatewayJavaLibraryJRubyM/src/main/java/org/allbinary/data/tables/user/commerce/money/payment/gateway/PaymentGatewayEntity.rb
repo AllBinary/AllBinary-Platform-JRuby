@@ -52,7 +52,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             vector.add(::Org::Allbinary::DataPackage::Generator::PaymentGatewayIdGenerator.new().getNext())
             vector.addAllList(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayEncryptedMapping.new(paymentGatewayInterface).toVector())
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             vector.add(time)
             vector.add(time)
             PaymentGatewayEntity.superclass.java_super_method(:insert, 1).bind(self).call(vector)
@@ -65,13 +65,13 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             end
         end
     end
-    java_overload :add, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
+    java_overload :add, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
     
 
     def update(paymentGatewayInterface)
         begin
             calendar = ::JavaRuntime::Util::Calendar.getInstance()
-            time = String.new(calendar.getTimeInMillis().to_s)
+            time = JavaSemanticsText.new_string(calendar.getTimeInMillis().to_s)
             paymentGatewayInterface.setLastModified(time)
             whereKeyValuePairs = ::Org::Allbinary::Logic::StdUtil.getInstance().createHashMap()
             whereKeyValuePairs.put(::Org::Allbinary::Business::Context::Modules::Storefront::StoreFrontData.getInstance().NAME.to_s, paymentGatewayInterface.getStoreName())
@@ -90,7 +90,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             end
         end
     end
-    java_overload :update, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
+    java_overload :update, 1, -> { [::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Gateway::PaymentGatewayInterface)) end
     
 
     def getPaymentGatewayInterface(storeName, paymentType)
@@ -139,7 +139,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             return nil
         end
     end
-    java_overload :getPaymentGatewayInterface, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
+    java_overload :getPaymentGatewayInterface, 2, -> { [nil, ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
     
 
     def findPaymentTypeVectorByStore(storeName)
@@ -170,7 +170,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             return nil
         end
     end
-    java_overload :findPaymentTypeVectorByStore, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :findPaymentTypeVectorByStore, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def remove(storeName, paymentType)
@@ -188,7 +188,7 @@ class PaymentGatewayEntity < ::Org::Allbinary::Logic::Communication::Sql::AbSqlB
             end
         end
     end
-    java_overload :remove, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
+    java_overload :remove, 2, -> { [nil, ::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Business::User::Commerce::Money::Payment::Types::BasicPaymentType)) end
     
 
     def createTableStatement()

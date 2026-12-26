@@ -43,7 +43,7 @@ class PathFinderGraphHackVisitorFactory < ::Org::Allbinary::Media::Graphics::Geo
     def getInstance(geographicMapInterface)
         return PathFinderGraphHackVisitor.new(geographicMapInterface, @edgeMinimum, @minPathWeight, @maxPathWeight)
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
+    java_overload :getInstance, 1, -> { [::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
 end
 
 module ::Org; module Allbinary; module Media; module Graphics; module Geography; module Map; autoload :BasicGeographicMap, "org/allbinary/media/graphics/geography/map/BasicGeographicMap" unless const_defined?(:BasicGeographicMap, false); end; end; end; end; end; end

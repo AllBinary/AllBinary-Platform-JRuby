@@ -15,6 +15,7 @@
 # package org.allbinary.media.image.comparison
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Rectangle"
 # require "java/awt/Color"
@@ -35,12 +36,14 @@ module ImageComparatorConstraintsInterface
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:isCollisionWithAvoidRectangles_j1_1) { [nil] }
     
 
     def isCollisionWithAvoidRectangles_j1_2(point)
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:isCollisionWithAvoidRectangles_j1_2) { [::Org::Allbinary::Graphics::GPoint] }
 
     def isCollisionWithAvoidRectangles(*java_overload_args)
         return isCollisionWithAvoidRectangles_j1(*java_overload_args) if java_overload_args.length == 1
@@ -48,7 +51,20 @@ module ImageComparatorConstraintsInterface
     end
 
     def isCollisionWithAvoidRectangles_j1(*java_overload_args)
-        return isCollisionWithAvoidRectangles_j1_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :isCollisionWithAvoidRectangles_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Graphics::GPoint]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::GPoint))
+                java_p[0]
+            end
+        end
+        return isCollisionWithAvoidRectangles_j1_1(*java_overload_args) if java_m == 1
+        return isCollisionWithAvoidRectangles_j1_2(*java_overload_args) if java_m == 2
         return isCollisionWithAvoidRectangles_j1_2(*java_overload_args)
     end
     

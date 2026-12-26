@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.path
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io; module Path
@@ -134,9 +135,9 @@ class PathUtil
 
     # throws Exception
     def removeNameFromPath(path)
-        endIndex = (path.rindex(@abPathData.SEPARATOR) || -1)
+        endIndex = path.lastIndexOf(@abPathData.SEPARATOR)
         if endIndex < 0
-            endIndex = (path.rindex(@filePathData.SEPARATORCHAR) || -1)
+            endIndex = path.lastIndexOf(@filePathData.SEPARATORCHAR)
         end
         if endIndex < 0
             return AbPath.createAbPath()

@@ -56,7 +56,7 @@ class NullReader < ::JavaRuntime::Io::Reader
     def skip(n)
         return 0
     end
-    java_overload :skip, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :skip, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def close()

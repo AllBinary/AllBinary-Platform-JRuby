@@ -37,7 +37,7 @@ class LifeLayerCircularStaticPool < ::Org::Allbinary::Layer::AllBinaryLayerCircu
         lifeInterface = lifeInterfaceCompositeInterface.getLifeInterface()
         lifeLayer.visit(lifeInterface)
     end
-    java_overload :visit, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
+    java_overload :visit, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayer)) end
 end
 
 module ::Org; module Allbinary; module Game; module Ag; module Life; autoload :Life, "org/allbinary/game/ag/life/Life" unless const_defined?(:Life, false); end; end; end; end; end

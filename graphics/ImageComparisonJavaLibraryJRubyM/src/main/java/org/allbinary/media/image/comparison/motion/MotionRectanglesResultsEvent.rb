@@ -47,7 +47,7 @@ class MotionRectanglesResultsEvent < ::Org::Allbinary::Logic::Util::Event::AllBi
     def setMotionRectangles(motionRectangles)
         @motionRectangles = motionRectangles
     end
-    java_overload :setMotionRectangles, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangles)) end
+    java_overload :setMotionRectangles, 1, -> { [MotionRectangles] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(MotionRectangles)) end
     
 
     def getFrame()

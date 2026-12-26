@@ -58,7 +58,7 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @offset = font.stringWidth(@prependString) + ::Org::Allbinary::Graphics::Font::MyFontProcessor.defaultCharWidth(font)
         NumberStringHud.superclass.java_super_method(:updateMeasurement, 1).bind(self).call(graphics)
     end
-    java_overload :updateMeasurement, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :updateMeasurement, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def get()
@@ -70,7 +70,7 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
     def add(value)
         self.set(((((@value + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
-    java_overload :add, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :add, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def set(value)
@@ -81,19 +81,19 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         @valueString = @primitiveLongUtil.getCharArray(@value)
         @valueTotalDigits = @primitiveLongUtil.getCurrentTotalDigits()
     end
-    java_overload :set, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :set, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def reduce(value)
         self.set(((((@value - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     end
-    java_overload :reduce, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :reduce, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def paint(graphics)
         NumberStringHud.superclass.java_super_method(:paintDX, 8).bind(self).call(graphics, @PREPEND_STRING, 0, @PREPEND_STRING.length, @valueString, 0, @valueTotalDigits, @offset)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def paintXY(graphics, x, y)
@@ -106,12 +106,12 @@ class NumberStringHud < ::Org::Allbinary::Game::Graphics::Hud::BasicHud
         graphics.drawChars(charArray, 0, len, x, y, 0)
         graphics.drawChars(charArray2, 0, len2, ((((x - @offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, 0)
     end
-    java_overload :paintXY, 3 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :paintXY, 3, -> { [::Javax::Microedition::Lcdui::Graphics, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def paintThreed(graphics)
     end
-    java_overload :paintThreed, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paintThreed, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
 end
 
 module ::Javax; module Microedition; module Lcdui; autoload :Font, "javax/microedition/lcdui/Font" unless const_defined?(:Font, false); end; end; end

@@ -46,13 +46,13 @@ class ReviewOrderStoreAdminUser < ::Org::Allbinary::Business::User::Modules::Use
         ReviewOrderStoreAdminUser.superclass.java_super_method(:validateSession, 1).bind(self).call(weblisketSession)
         self.updateSession(weblisketSession)
     end
-    java_overload :validateSession, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
+    java_overload :validateSession, 1, -> { [::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
     
 
     def updateSession(weblisketSession)
         weblisketSession.setStoreName(self.getPermissions())
     end
-    java_overload :updateSession, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
+    java_overload :updateSession, 1, -> { [::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Communication::Http::Request::Session::WeblisketSessionInterface)) end
 end
 
 module ::JavaRuntime; module Util; autoload :HashMap, "java/util/HashMap" unless const_defined?(:HashMap, false); end; end

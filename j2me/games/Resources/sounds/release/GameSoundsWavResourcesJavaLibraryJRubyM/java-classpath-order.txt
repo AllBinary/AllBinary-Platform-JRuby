@@ -1,0 +1,1 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/games/Resources/sounds/release/GameSoundsWavResourcesJavaLibraryM/pom.xml own artifactId GameSoundsWavResourcesJavaLibrary (mvn dependency:build-classpath)

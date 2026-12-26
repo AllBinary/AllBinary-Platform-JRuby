@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io.file
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
 
@@ -51,6 +52,7 @@ class FileUtil
         dataOutputStream = ::Org::Allbinary::Logic::Io::DataOutputStreamFactory.getInstance().getInstanceForAbFile(file)
         self.write(inputStream, dataOutputStream)
     end
+    java_overload_classes(:write_j2_1) { [::JavaRuntime::Io::InputStream, AbFile] }
     
 
     # throws Exception
@@ -62,6 +64,7 @@ class FileUtil
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(dataOutputStream)
         end
     end
+    java_overload_classes(:write_j2_2) { [::JavaRuntime::Io::InputStream, ::Org::Allbinary::Logic::Io::AbDataOutputStream] }
     
 
     # throws Exception
@@ -73,6 +76,7 @@ class FileUtil
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(dataOutputStream)
         end
     end
+    java_overload_classes(:write_j3) { [::JavaRuntime::Io::InputStream, ::Org::Allbinary::Logic::Io::AbDataOutputStream, nil] }
     
 
     # throws Exception
@@ -85,6 +89,7 @@ class FileUtil
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(dataInputStream)
         end
     end
+    java_overload_classes(:copy_j2_1) { [::Org::Allbinary::Logic::Io::AbFileInputStream, ::Org::Allbinary::Logic::Io::AbDataOutputStream] }
     
 
     # throws Exception
@@ -107,6 +112,7 @@ class FileUtil
     def copyToCloud_j4_1(file, path, realPath, cloud)
         self.copyToCloud(file, path, realPath, cloud, false, false)
     end
+    java_overload_classes(:copyToCloud_j4_1) { [AbFile, ::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath, nil] }
     
 
     # throws Exception
@@ -141,12 +147,14 @@ class FileUtil
             raise e
         end
     end
+    java_overload_classes(:copyToCloud_j6) { [AbFile, ::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath, nil, nil, nil] }
     
 
     # throws Exception
     def copyToCloud_j2(file, outFile)
         self.copyToCloud(file, outFile, false, false)
     end
+    java_overload_classes(:copyToCloud_j2) { [AbFile, AbFile] }
     
 
     # throws Exception
@@ -180,6 +188,7 @@ class FileUtil
             raise e
         end
     end
+    java_overload_classes(:copyToCloud_j4_2) { [AbFile, AbFile, nil, nil] }
 
     def copyToCloud(*java_overload_args)
         return copyToCloud_j4(*java_overload_args) if java_overload_args.length == 4
@@ -189,7 +198,20 @@ class FileUtil
     end
 
     def copyToCloud_j4(*java_overload_args)
-        return copyToCloud_j4_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false) && (java_overload_args[3] == true || java_overload_args[3] == false)
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :copyToCloud_j4, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [AbFile, ::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::String))
+                java_p = JavaOverloadPick.better(java_p, 2, [AbFile, AbFile, nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AbFile)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AbFile)) && (java_overload_args[2] == true || java_overload_args[2] == false) && (java_overload_args[3] == true || java_overload_args[3] == false)
+                java_p[0]
+            end
+        end
+        return copyToCloud_j4_1(*java_overload_args) if java_m == 1
+        return copyToCloud_j4_2(*java_overload_args) if java_m == 2
         return copyToCloud_j4_2(*java_overload_args)
     end
     
@@ -245,6 +267,7 @@ class FileUtil
     def copyFile_j2(fromFile, toFile)
         self.copyFile(fromFile, toFile, false, false)
     end
+    java_overload_classes(:copyFile_j2) { [AbFile, AbFile] }
     
 
     # throws Exception
@@ -278,6 +301,7 @@ class FileUtil
             raise e
         end
     end
+    java_overload_classes(:copyFile_j4) { [AbFile, AbFile, nil, nil] }
 
     def copyFile(*java_overload_args)
         return copyFile_j2(*java_overload_args) if java_overload_args.length == 2
@@ -292,10 +316,10 @@ class FileUtil
         if ::Org::Allbinary::Logic::Io::AbIOSystem.getInstance().isType("com.vobject.appengine.java.io")
             separatorChar = ::Org::Allbinary::Logic::Io::Path::AbPathData.getInstance().SEPARATOR
         end
-        lastIndex = (newDirectory.rindex(separatorChar) || -1)
+        lastIndex = newDirectory.lastIndexOf(separatorChar)
         if lastIndex >= newDirectory.length
             newDirectory = newDirectory[0...((((newDirectory.length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
-            lastIndex = (newDirectory.rindex(separatorChar) || -1)
+            lastIndex = newDirectory.lastIndexOf(separatorChar)
         end
         return newDirectory[lastIndex...newDirectory.length]
     end
@@ -495,6 +519,7 @@ class FileUtil
         end
         end
     end
+    java_overload_classes(:copy_j2_2) { [::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath] }
 
     def copy(*java_overload_args)
         return copy_j2(*java_overload_args) if java_overload_args.length == 2
@@ -502,7 +527,20 @@ class FileUtil
     end
 
     def copy_j2(*java_overload_args)
-        return copy_j2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::AbFileInputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::AbDataOutputStream))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::AbFileInputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::AbDataOutputStream))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :copy_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::Org::Allbinary::Logic::Io::AbFileInputStream, ::Org::Allbinary::Logic::Io::AbDataOutputStream]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::AbFileInputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::AbDataOutputStream))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Logic::Io::Path::AbPath, ::Org::Allbinary::Logic::Io::Path::AbPath]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath))
+                java_p[0]
+            end
+        end
+        return copy_j2_1(*java_overload_args) if java_m == 1
+        return copy_j2_2(*java_overload_args) if java_m == 2
         return copy_j2_2(*java_overload_args)
     end
     
@@ -530,7 +568,7 @@ class FileUtil
             fileInputStreamFactory = ::Org::Allbinary::Logic::Io::FileStreamFactory.getInstance()
             fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING, filePath)
             dataOutputStream = ::Org::Allbinary::Logic::Io::AbDataOutputStream.new(fileOutputStream)
-            dataOutputStream.write(string.bytes, 0, string.length)
+            dataOutputStream.write(string.unpack("c*"), 0, string.length)
             dataOutputStream.flush()
         ensure
             ::Org::Allbinary::Logic::Io::StreamUtil.getInstance().close(dataOutputStream)
@@ -544,8 +582,23 @@ class FileUtil
     end
 
     def write_j2(*java_overload_args)
-        return write_j2_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AbFile))
-        return write_j2_2(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::AbDataOutputStream))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AbFile))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::AbDataOutputStream))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :write_j2, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [::JavaRuntime::Io::InputStream, AbFile]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AbFile))
+                java_p = JavaOverloadPick.better(java_p, 2, [::JavaRuntime::Io::InputStream, ::Org::Allbinary::Logic::Io::AbDataOutputStream]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::JavaRuntime::Io::InputStream)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::AbDataOutputStream))
+                java_p = JavaOverloadPick.better(java_p, 3, [nil, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::String))
+                java_p[0]
+            end
+        end
+        return write_j2_1(*java_overload_args) if java_m == 1
+        return write_j2_2(*java_overload_args) if java_m == 2
+        return write_j2_3(*java_overload_args) if java_m == 3
         return write_j2_3(*java_overload_args)
     end
     

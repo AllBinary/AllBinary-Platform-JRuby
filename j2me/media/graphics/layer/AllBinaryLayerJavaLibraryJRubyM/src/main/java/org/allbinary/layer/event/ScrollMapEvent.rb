@@ -39,7 +39,7 @@ class ScrollMapEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObjec
     def setDx(dx)
         @dx = dx
     end
-    java_overload :setDx, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setDx, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getDx()
@@ -51,7 +51,7 @@ class ScrollMapEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObjec
     def setDy(dy)
         @dy = dy
     end
-    java_overload :setDy, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setDy, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getDy()
@@ -64,7 +64,7 @@ class ScrollMapEvent < ::Org::Allbinary::Logic::Util::Event::AllBinaryEventObjec
         @dx = dx
         @dy = dy
     end
-    java_overload :setDxDy, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :setDxDy, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
 end
 
 end; end; end; end

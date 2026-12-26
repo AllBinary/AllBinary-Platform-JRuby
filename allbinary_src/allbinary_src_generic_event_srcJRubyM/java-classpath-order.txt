@@ -1,0 +1,9 @@
+# Java class path order of G:/mnt/bc/mydev/working/allbinary_src/allbinary_src_generic_event_srcM/pom.xml own artifactId allbinary_src_generic_event_src (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+EventJ2MELibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BaseCacheJavaLibrary

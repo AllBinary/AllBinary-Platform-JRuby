@@ -44,7 +44,7 @@ class BaseGameBehavior < DemoGameBehavior
             currentDisplayableFactory.setRunnable(allBinaryGameCanvas.gamePauseRunnable)
         end
     end
-    java_overload :pause, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :pause, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     def unPause(allBinaryGameCanvas)
@@ -54,62 +54,62 @@ class BaseGameBehavior < DemoGameBehavior
             currentDisplayableFactory.setDisplayable(allBinaryGameCanvas)
         end
     end
-    java_overload :unPause, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :unPause, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def updateTouch(allBinaryGameCanvas)
         allBinaryGameCanvas.updateTouch2()
     end
-    java_overload :updateTouch, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :updateTouch, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def updateScreenButtonPaintable(allBinaryGameCanvas)
         allBinaryGameCanvas.updateScreenButtonPaintable2()
     end
-    java_overload :updateScreenButtonPaintable, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :updateScreenButtonPaintable, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def setGameState(allBinaryGameCanvas)
         allBinaryGameCanvas.updateGameState()
     end
-    java_overload :setGameState, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :setGameState, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     def removeAllGameKeyInputListeners(allBinaryGameCanvas)
         allBinaryGameCanvas.removeAllGameKeyInputListeners2()
     end
-    java_overload :removeAllGameKeyInputListeners, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :removeAllGameKeyInputListeners, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def updateEndGameProcessor(allBinaryGameCanvas)
         allBinaryGameCanvas.updateEndGameProcessor2()
     end
-    java_overload :updateEndGameProcessor, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :updateEndGameProcessor, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def buildGame(allBinaryGameCanvas)
         allBinaryGameCanvas.buildGame2()
     end
-    java_overload :buildGame, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :buildGame, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def run(allBinaryGameCanvas)
         allBinaryGameCanvas.run2()
     end
-    java_overload :run, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
+    java_overload :run, 1, -> { [AllBinaryGameCanvas] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(AllBinaryGameCanvas)) end
     
 
     # throws Exception
     def setHighScore(abeClientInformation, allBinaryGameCanvas, name, score, autoSubmit, isLast)
         allBinaryGameCanvas.setHighScore2(abeClientInformation, name, score, autoSubmit, isLast)
     end
-    java_overload :setHighScore, 6 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AllBinaryGameCanvas)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5] == true || java_overload_args[5] == false) end
+    java_overload :setHighScore, 6, -> { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, AllBinaryGameCanvas, nil, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(AllBinaryGameCanvas)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String)) && java_overload_args[3].is_a?(::Integer) && (java_overload_args[4] == true || java_overload_args[4] == false) && (java_overload_args[5] == true || java_overload_args[5] == false) end
 
     def self.instanceC()
         BaseGameBehavior.java_static_fields unless @java_static_fields_started

@@ -15,6 +15,7 @@
 # package org.allbinary.logic.control.workflow
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "javax/servlet/jsp/PageContext"
 
@@ -64,6 +65,7 @@ class NewWorkFlowFactory
             raise e
         end
     end
+    java_overload_classes(:getInstance_j3) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, ::JavaRuntime::Util::HashMap, nil] }
     
 
     # throws Exception, LicensingException
@@ -90,6 +92,7 @@ class NewWorkFlowFactory
             raise e
         end
     end
+    java_overload_classes(:getInstance_j2) { [::Org::Allbinary::Logic::System::Security::Licensing::AbeClientInformationInterface, nil] }
 
     def getInstance(*java_overload_args)
         return getInstance_j3(*java_overload_args) if java_overload_args.length == 3

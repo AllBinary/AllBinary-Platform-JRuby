@@ -15,6 +15,7 @@
 # package org.allbinary.data.tree.dom.document
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module DataPackage; module Tree; module Dom; module Document
@@ -42,9 +43,9 @@ class DocumentToNode
 
     def self.remove(documentString, start, end_)
         startIndex = 0
-        while ((startIndex = (documentString.index(start) || -1))) != -1
+        while ((startIndex = documentString.indexOf(start))) != -1
             if startIndex >= 0
-                endIndex = (documentString.index(end_, startIndex) || -1)
+                endIndex = documentString.indexOf(end_, startIndex)
                 if endIndex >= 0
                     startString = documentString[0...startIndex]
                     resultString = documentString[((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)..]

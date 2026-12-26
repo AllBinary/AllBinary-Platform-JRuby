@@ -40,7 +40,7 @@ class RaceTrackPickupLayer < PickupLayer
         viewPosition.setTiledLayer(tiledLayer)
         @viewPositionEventHandler.addListener(self)
     end
-    java_overload :setTiledLayer, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryTiledLayer)) end
+    java_overload :setTiledLayer, 1, -> { [::Org::Allbinary::Game::Layer::AllBinaryTiledLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryTiledLayer)) end
     
 
     def setDestroyed(destroyed)
@@ -49,7 +49,7 @@ class RaceTrackPickupLayer < PickupLayer
             @viewPositionEventHandler.removeListener(self)
         end
     end
-    java_overload :setDestroyed, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setDestroyed, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
 
     def self.java_static_fields
         return if @java_static_fields_started

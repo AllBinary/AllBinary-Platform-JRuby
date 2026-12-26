@@ -15,6 +15,7 @@
 # package org.allbinary.input.automation
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Point"
 # require "java/awt/Rectangle"
@@ -46,20 +47,23 @@ class AbstractInputRobot
         self.mouseMove(point.x, point.y)
         @logUtil.putF("Moved Mouse To: x: " + (point.x).java_text + " y: " + (point.y).java_text, self, "moveMouse")
     end
+    java_overload_classes(:mouseMove_j1) { [nil] }
     
 
     # throws Exception
     def mouseMoveToTarget_j3(rectangle, x, y)
         point = PointHelper.getCenterPoint(rectangle)
-        self.mouseMove(point.x + x, point.y + y)
+        self.mouseMove(point.x + (x).java_unbox, point.y + (y).java_unbox)
         @logUtil.putF("Moved Mouse To: x: " + (point.x).java_text + " y: " + (point.y).java_text + " in the middle of: " + (rectangle).java_text, self, "moveMouseToTarget")
     end
+    java_overload_classes(:mouseMoveToTarget_j3) { [nil, nil, nil] }
     
 
     # throws Exception
     def mouseMoveToTarget_j1(rectangle)
         self.mouseMoveToTarget(rectangle, 0, 0)
     end
+    java_overload_classes(:mouseMoveToTarget_j1) { [nil] }
 
     def mouseMoveToTarget(*java_overload_args)
         return mouseMoveToTarget_j3(*java_overload_args) if java_overload_args.length == 3

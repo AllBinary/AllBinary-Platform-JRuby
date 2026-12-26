@@ -47,7 +47,20 @@ class GenericProfileActions
     end
 
     def jnew_org_allbinary_input_automation_module_generic_configuration_profile_actions_GenericProfileActions_3(*java_overload_args)
-        return jnew_org_allbinary_input_automation_module_generic_configuration_profile_actions_GenericProfileActions_3_1(*java_overload_args) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActionsJPanel)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActionsJPanel)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActionsJPanel)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::FileInputStream)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :jnew_org_allbinary_input_automation_module_generic_configuration_profile_actions_GenericProfileActions_3, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [GenericProfileActionsJPanel, ::Org::Allbinary::Logic::Io::Path::AbPath, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActionsJPanel)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Logic::Io::Path::AbPath)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+                java_p = JavaOverloadPick.better(java_p, 2, [GenericProfileActionsJPanel, ::JavaRuntime::Io::FileInputStream, nil]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(GenericProfileActionsJPanel)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::JavaRuntime::Io::FileInputStream)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::String))
+                java_p[0]
+            end
+        end
+        return jnew_org_allbinary_input_automation_module_generic_configuration_profile_actions_GenericProfileActions_3_1(*java_overload_args) if java_m == 1
+        return jnew_org_allbinary_input_automation_module_generic_configuration_profile_actions_GenericProfileActions_3_2(*java_overload_args) if java_m == 2
         return jnew_org_allbinary_input_automation_module_generic_configuration_profile_actions_GenericProfileActions_3_2(*java_overload_args)
     end
     
@@ -119,7 +132,7 @@ class GenericProfileActions
         bytes = (Array.new(100000, 0)).tap { |java_array| java_array.instance_variable_set(:@java_component, :B) }
         length = fileInputStream.read(bytes)
         data = bytes.pack("c*").force_encoding("UTF-8")
-        endIndex = (data.rindex(">") || -1)
+        endIndex = data.lastIndexOf(">")
         document = ::Org::Allbinary::DataPackage::Tree::Dom::Document::DomDocumentHelper.create(data[0...((((endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)])
         nameNodeList = document.getElementsByTagName(GenericProfileActionsData::NAME)
         @logUtil.putF("Number Of Profiles Specified: " + (nameNodeList.getLength()).java_text, self, "Contructor")

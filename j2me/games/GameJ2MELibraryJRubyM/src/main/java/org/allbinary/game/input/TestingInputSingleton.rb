@@ -114,7 +114,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
         end.new()
         GameInputProcessorUtil.init(@inputProcessorArray)
     end
-    java_overload :initInputProcessorsForTestInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TestInputInterface)) end
+    java_overload :initInputProcessorsForTestInput, 1, -> { [TestInputInterface] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(TestInputInterface)) end
     
 
     # throws Exception
@@ -132,7 +132,7 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
         end
         end
     end
-    java_overload :processInputList, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
+    java_overload :processInputList, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, ::Org::Allbinary::Util::BasicArrayList] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Util::BasicArrayList)) end
     
 
     # throws Exception
@@ -142,13 +142,13 @@ class TestingInputSingleton < ::Org::Allbinary::Game::Layer::AllBinaryGameLayer
         self.getGameKeyEventList().clear()
         end
     end
-    java_overload :processInput, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
+    java_overload :processInput, 1, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) end
     
 
     def paint(graphics)
         @testInputPaintable.paint(graphics)
     end
-    java_overload :paint, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
+    java_overload :paint, 1, -> { [::Javax::Microedition::Lcdui::Graphics] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) end
     
 
     def implmentsGameInputInterface()

@@ -1,0 +1,2 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/ExceptionNoPlatformLibraryM/pom.xml own artifactId ExceptionNoPlatformLibrary (mvn dependency:build-classpath)
+junit

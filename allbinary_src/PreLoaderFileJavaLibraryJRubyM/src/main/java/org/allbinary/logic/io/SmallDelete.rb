@@ -15,6 +15,7 @@
 # package org.allbinary.logic.io
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 
 module ::Org; module Allbinary; module Logic; module Io
@@ -41,8 +42,8 @@ class SmallDelete
         begin
             beginIndex = 0
             endIndex = 0
-            beginIndex = (@string.index(start) || -1)
-            endIndex = (@string.index(end_) || -1)
+            beginIndex = @string.indexOf(start)
+            endIndex = @string.indexOf(end_)
             if endIndex > beginIndex && beginIndex >= 0 && endIndex >= 0 && beginIndex < 10 && endIndex < 525
                 text = @string[endIndex...@string.length]
                 idFile = ::JavaRuntime::Io::FileOutputStream.new(@fileName)
@@ -64,8 +65,8 @@ class SmallDelete
         begin
             beginIndex = 0
             endIndex = 0
-            beginIndex = (@string.index(start) || -1)
-            endIndex = (@string.index(end_) || -1)
+            beginIndex = @string.indexOf(start)
+            endIndex = @string.indexOf(end_)
             if endIndex > beginIndex && beginIndex >= 0 && endIndex >= 0 && beginIndex < 50 && endIndex < 425
                 newStart = @string[0...beginIndex]
                 text = @string[((((endIndex + end_.length) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)...@string.length]

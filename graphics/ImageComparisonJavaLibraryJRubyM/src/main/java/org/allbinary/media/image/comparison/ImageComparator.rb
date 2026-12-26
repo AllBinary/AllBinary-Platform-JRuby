@@ -15,6 +15,7 @@
 # package org.allbinary.media.image.comparison
 
 require "java/lang/Object"
+require "java/lang/JavaOverload"
 require "java/lang/JavaArithmetic"
 # require "java/awt/Color"
 # require "java/awt/image/BufferedImage"
@@ -65,6 +66,7 @@ class ImageComparator
     def compare_j5(bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance)
         return self.compare(bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance, ::Org::Allbinary::Logic::StringPackage::StringUtil.getInstance().EMPTY_STRING)
     end
+    java_overload_classes(:compare_j5) { [nil, nil, nil, nil, nil] }
     
 
     # throws Exception
@@ -87,6 +89,7 @@ class ImageComparator
         end
         return imageComparisonInfo
     end
+    java_overload_classes(:compare_j6) { [nil, nil, nil, nil, nil, nil] }
 
     def compare(*java_overload_args)
         return compare_j5(*java_overload_args) if java_overload_args.length == 5

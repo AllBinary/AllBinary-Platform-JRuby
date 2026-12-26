@@ -1,0 +1,24 @@
+# Java class path order of G:/mnt/bc/mydev/working/j2me/input/AllBinaryMagneticFieldSensorJavaLibraryM/pom.xml own artifactId AllBinaryMagneticFieldSensorJavaLibrary (mvn dependency:build-classpath)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+AllBinarySensorJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+EventJ2MELibrary
+BaseCacheJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+VectorThreeDimensionalLibrary
+BasicMathLibrary
+TrigBaseLibrary
+android
+commons-logging
+httpclient
+httpcore
+commons-codec
+opengl-api
+xmlParserAPIs
+xpp3
+android

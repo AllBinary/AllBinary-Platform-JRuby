@@ -48,7 +48,7 @@ class SavedCaptureGenericProfileDataWorkerType < GenericProfileDataWorkerType
     def setPath(path)
         @path = path
     end
-    java_overload :setPath, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setPath, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def getLastFrame()
@@ -60,7 +60,7 @@ class SavedCaptureGenericProfileDataWorkerType < GenericProfileDataWorkerType
     def setLastFrame(lastFrame)
         @lastFrame = lastFrame
     end
-    java_overload :setLastFrame, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :setLastFrame, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

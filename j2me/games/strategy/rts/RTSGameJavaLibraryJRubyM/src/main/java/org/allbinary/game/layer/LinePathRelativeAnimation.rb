@@ -32,7 +32,7 @@ class LinePathRelativeAnimation < LinePathAnimation
     def paint(graphics, point, nextPoint, tiledLayer)
         graphics.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP())
     end
-    java_overload :paint, 4 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::GPoint)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::GPoint)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Layer::Layer)) end
+    java_overload :paint, 4, -> { [::Javax::Microedition::Lcdui::Graphics, ::Org::Allbinary::Graphics::GPoint, ::Org::Allbinary::Graphics::GPoint, ::Org::Allbinary::Layer::Layer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Javax::Microedition::Lcdui::Graphics)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Graphics::GPoint)) && (java_overload_args[2].nil? || java_overload_args[2].is_a?(::Org::Allbinary::Graphics::GPoint)) && (java_overload_args[3].nil? || java_overload_args[3].is_a?(::Org::Allbinary::Layer::Layer)) end
 
     def self.instanceC()
         LinePathRelativeAnimation.java_static_fields unless @java_static_fields_started

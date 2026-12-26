@@ -30,7 +30,7 @@ class ObjectPermutationVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
         self.print(@data, @stringBuilder)
         return ::Org::Allbinary::Logic::NullUtil.getInstance().NULL_OBJECT
     end
-    java_overload :visit, 1 do |java_overload_args| true end
+    java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def print_j1(data)
@@ -50,6 +50,7 @@ class ObjectPermutationVisitor < ::Org::Allbinary::Logic::Util::Visitor::Visitor
         end
         puts((stringBuilder.to_s).java_text)
     end
+    java_overload_classes(:print_j2) { [nil, ::Org::Allbinary::Logic::StringPackage::StringMaker] }
 
     def print(*java_overload_args)
         return print_j1(*java_overload_args) if java_overload_args.length == 1

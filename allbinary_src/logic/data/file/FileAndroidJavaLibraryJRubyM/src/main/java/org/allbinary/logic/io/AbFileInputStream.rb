@@ -41,7 +41,7 @@ class AbFileInputStream < ::JavaRuntime::Io::InputStream
     def mark(readlimit)
         @fileInputStream.mark(readlimit)
     end
-    java_overload :mark, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :mark, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def markSupported()
@@ -110,7 +110,7 @@ class AbFileInputStream < ::JavaRuntime::Io::InputStream
     def skip(n)
         return @fileInputStream.skip(n)
     end
-    java_overload :skip, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :skip, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
 end
 
 module ::JavaRuntime; module Io; autoload :FileInputStream, "java/io/FileInputStream" unless const_defined?(:FileInputStream, false); end; end

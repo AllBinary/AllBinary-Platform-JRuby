@@ -1,0 +1,23 @@
+# Java class path order of G:/mnt/bc/mydev/working/graphics/AdvancedImageJ2SEJavaLibraryM/pom.xml own artifactId AdvancedImageJ2SEJavaLibrary (mvn dependency:build-classpath)
+LoggingJ2MEAll
+Log
+OpenGLNoneJavaLibrary
+CommonJavaLibrary
+ImageJavaLibrary
+ColorJavaLibrary
+ImageCacheJ2MEJavaLibrary
+DebugJavaLibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+ImageCacheBaseJ2MEJavaLibrary
+NullJ2MELibrary
+ApplicationStatisticsJavaLibrary
+TimeJavaLibrary
+allbinary_src_designpatterns_src
+BasicMathLibrary
+ImageJ2SEJavaLibrary
+microemu-midp
+microemu-cldc
+microemu-javase-swing
+microemu-javase
+asm

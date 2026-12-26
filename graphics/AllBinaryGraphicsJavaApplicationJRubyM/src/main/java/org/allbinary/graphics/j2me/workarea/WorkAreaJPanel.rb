@@ -151,7 +151,7 @@ class WorkAreaJPanel < JPanel
         @innerJPanel.add(@propertiesJPanel)
         ::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEventService.addListener(self)
     end
-    java_overload :initMyComponents, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :initMyComponents, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def getCanvasHashMap()
@@ -201,7 +201,7 @@ class WorkAreaJPanel < JPanel
     def setName(value)
         @name = value
     end
-    java_overload :setName, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
+    java_overload :setName, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::String)) end
     
 
     def disableCanvas()
@@ -242,7 +242,7 @@ class WorkAreaJPanel < JPanel
             index += 1
         end
     end
-    java_overload :changeZoom, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :changeZoom, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def getCurrentFrame()
@@ -257,7 +257,7 @@ class WorkAreaJPanel < JPanel
             self.select(((((@canvasJPanelList.size() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         end
     end
-    java_overload :initDuplicate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasJPanel)) end
+    java_overload :initDuplicate, 1, -> { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasJPanel] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::CanvasJPanel)) end
     
 
     # throws Exception
@@ -269,6 +269,7 @@ class WorkAreaJPanel < JPanel
             self.initDuplicate(canvasJPanel.duplicate())
         end
     end
+    java_overload_classes(:duplicate_j1_1) { [nil] }
     
 
     # throws Exception
@@ -283,7 +284,7 @@ class WorkAreaJPanel < JPanel
             index += 1
         end
     end
-    java_overload :autoRotate, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :autoRotate, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def explodeAll()
@@ -340,6 +341,7 @@ class WorkAreaJPanel < JPanel
             self.select(frameInteger.to_i)
         end
     end
+    java_overload_classes(:select_j1_2) { [nil] }
     
 
     def self.getDocument()
@@ -402,35 +404,35 @@ class WorkAreaJPanel < JPanel
     def innerJPanelKeyReleased(evt)
         ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Key Pressed1")
     end
-    java_overload :innerJPanelKeyReleased, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :innerJPanelKeyReleased, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def innerJPanelKeyPressed(evt)
         ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Key Pressed2")
     end
-    java_overload :innerJPanelKeyPressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :innerJPanelKeyPressed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def innerJPanelKeyTyped(evt)
         ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Key Pressed3")
     end
-    java_overload :innerJPanelKeyTyped, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :innerJPanelKeyTyped, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyPressed(keyEvent)
         self.getCurrentFrame().keyPressed(keyEvent)
     end
-    java_overload :keyPressed, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :keyPressed, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyReleased(keyEvent)
     end
-    java_overload :keyReleased, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :keyReleased, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def keyTyped(keyEvent)
     end
-    java_overload :keyTyped, 1 do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
+    java_overload :keyTyped, 1, -> { [nil] } do |java_overload_args| true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array)) end
     
 
     def delete(evt)
@@ -442,13 +444,14 @@ class WorkAreaJPanel < JPanel
             self.select(frameInt.to_i)
         end
     end
-    java_overload :delete, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent)) end
+    java_overload :delete, 1, -> { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent)) end
     
 
     # throws Exception
     def duplicate_j1_2(evt)
         self.duplicate(evt.getTreeNode())
     end
+    java_overload_classes(:duplicate_j1_2) { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent] }
 
     def duplicate(*java_overload_args)
         return duplicate_j1(*java_overload_args) if java_overload_args.length == 1
@@ -458,7 +461,20 @@ class WorkAreaJPanel < JPanel
     end
 
     def duplicate_j1(*java_overload_args)
-        return duplicate_j1_1(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        (java_n += 1; java_m = 2) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :duplicate_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 2, [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent))
+                java_p[0]
+            end
+        end
+        return duplicate_j1_1(*java_overload_args) if java_m == 1
+        return duplicate_j1_2(*java_overload_args) if java_m == 2
         return duplicate_j1_2(*java_overload_args)
     end
     
@@ -467,6 +483,7 @@ class WorkAreaJPanel < JPanel
         self.select(evt.getTreeNode())
         ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Frame Selected")
     end
+    java_overload_classes(:select_j1_3) { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent] }
 
     def select(*java_overload_args)
         return select_j0(*java_overload_args) if java_overload_args.length == 0
@@ -477,8 +494,23 @@ class WorkAreaJPanel < JPanel
     end
 
     def select_j1(*java_overload_args)
-        return select_j1_1(*java_overload_args) if true && java_overload_args[0].is_a?(::Integer)
-        return select_j1_2(*java_overload_args) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        java_m = 0
+        java_n = 0
+        (java_n += 1; java_m = 1) if true && java_overload_args[0].is_a?(::Integer)
+        (java_n += 1; java_m = 2) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+        (java_n += 1; java_m = 3) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent))
+        if java_n > 1
+            java_m = JavaOverloadPick.cached((::Module === self ? self : self.class), :select_j1, java_overload_args) do
+                java_p = nil
+                java_p = JavaOverloadPick.better(java_p, 1, [nil]) if true && java_overload_args[0].is_a?(::Integer)
+                java_p = JavaOverloadPick.better(java_p, 2, [nil]) if true && !(java_overload_args[0].is_a?(::Numeric) || java_overload_args[0] == true || java_overload_args[0] == false || java_overload_args[0].is_a?(::Array))
+                java_p = JavaOverloadPick.better(java_p, 3, [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent]) if true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent))
+                java_p[0]
+            end
+        end
+        return select_j1_1(*java_overload_args) if java_m == 1
+        return select_j1_2(*java_overload_args) if java_m == 2
+        return select_j1_3(*java_overload_args) if java_m == 3
         return select_j1_3(*java_overload_args)
     end
     
@@ -494,19 +526,20 @@ class WorkAreaJPanel < JPanel
         end
         ::Org::Allbinary::Graphics::J2me::StatusFactory.getInstance().setStatus("Canvas Rotated")
     end
-    java_overload :rotate, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent)) end
+    java_overload :rotate, 1, -> { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent)) end
     
 
     def explode(evt)
         self.explodeAll()
     end
-    java_overload :explode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent)) end
+    java_overload :explode, 1, -> { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent)) end
     
 
     # throws Exception
     def autoExplode_j1(evt)
         self.autoExplode(10, 0)
     end
+    java_overload_classes(:autoExplode_j1) { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent] }
 
     def autoExplode(*java_overload_args)
         return autoExplode_j2(*java_overload_args) if java_overload_args.length == 2
@@ -528,6 +561,7 @@ class WorkAreaJPanel < JPanel
     def center_j1(evt)
         self.center()
     end
+    java_overload_classes(:center_j1) { [::Org::Allbinary::Graphics::J2me::Workarea::Canvas::Event::MyCanvasEvent] }
 
     def center(*java_overload_args)
         return center_j0(*java_overload_args) if java_overload_args.length == 0

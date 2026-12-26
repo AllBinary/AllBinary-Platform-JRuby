@@ -53,7 +53,7 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
         @cellWidth = (tiledLayer.getCellWidth()).java_div(@cellsPerRowOrColumn)
         @cellHeight = (tiledLayer.getCellHeight()).java_div(@cellsPerRowOrColumn)
     end
-    java_overload :update, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
+    java_overload :update, 2, -> { [::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager, ::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Game::Layer::AllBinaryGameLayerManager)) && (java_overload_args[1].nil? || java_overload_args[1].is_a?(::Org::Allbinary::Media::Graphics::Geography::Map::BasicGeographicMap)) end
     
 
     # throws Exception
@@ -71,7 +71,7 @@ class RaceTrackRandomDropCellPositionGenerator < RaceTrackDropCellPositionGenera
         pickupLayer.setTiledLayer(tiledLayer)
         allBinaryLayerManager.append(pickupLayer)
     end
-    java_overload :drop, 2 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :drop, 2, -> { [::Org::Allbinary::Layer::AllBinaryLayerManager, nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Layer::AllBinaryLayerManager)) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

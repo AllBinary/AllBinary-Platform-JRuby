@@ -107,14 +107,14 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
         node.appendChild(newNode)
         return node
     end
-    java_overload :toXmlNode, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
+    java_overload :toXmlNode, 1, -> { [::Org::W3c::Dom::Document] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::W3c::Dom::Document)) end
     
 
     # throws Exception
     def process(frame)
         ImageActionScriptOutputProcessor.process(self, frame)
     end
-    java_overload :process, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
+    java_overload :process, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Integer)) end
     
 
     def showDialog()
@@ -132,7 +132,7 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
     def setSaved(saved)
         @saved = saved
     end
-    java_overload :setSaved, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setSaved, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def isDisplay()
@@ -144,7 +144,7 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
     def setDisplay(display)
         @display = display
     end
-    java_overload :setDisplay, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :setDisplay, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def future_toString()
@@ -175,7 +175,7 @@ class ImageActionScriptOutput < BasicProfileActionScriptOutput
     def setImageTypes(imageTypes)
         @imageTypes = imageTypes
     end
-    java_overload :setImageTypes, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageTypes)) end
+    java_overload :setImageTypes, 1, -> { [ImageTypes] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(ImageTypes)) end
 
     def self.java_static_fields
         return if @java_static_fields_started

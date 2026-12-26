@@ -20,119 +20,119 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glActiveTexture, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glActiveTexture, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glAlphaFunc(func, ref)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glAlphaFunc, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :glAlphaFunc, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def glBindTexture(target, texture)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBindTexture, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :glBindTexture, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def glBlendFunc(sfactor, dfactor)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBlendFunc, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :glBlendFunc, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def glClear(mask)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glClear, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glClear, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glClearColor(red, green, blue, alpha)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glClearColor, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) end
+    java_overload :glClearColor, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) end
     
 
     def glClearDepthf(depth)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glClearDepthf, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
+    java_overload :glClearDepthf, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def glClearStencil(s)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glClearStencil, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glClearStencil, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glClientActiveTexture(texture)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glClientActiveTexture, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glClientActiveTexture, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glColor4f(red, green, blue, alpha)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glColor4f, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) end
+    java_overload :glColor4f, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) end
     
 
     def glColorMask(red, green, blue, alpha)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glColorMask, 4 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) && (java_overload_args[1] == true || java_overload_args[1] == false) && (java_overload_args[2] == true || java_overload_args[2] == false) && (java_overload_args[3] == true || java_overload_args[3] == false) end
+    java_overload :glColorMask, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) && (java_overload_args[1] == true || java_overload_args[1] == false) && (java_overload_args[2] == true || java_overload_args[2] == false) && (java_overload_args[3] == true || java_overload_args[3] == false) end
     
 
     def glColorPointer(size, type, stride, pointer)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glColorPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glColorPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
     
 
     def glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCompressedTexImage2D, 8 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && !(java_overload_args[7].is_a?(::Numeric) || java_overload_args[7] == true || java_overload_args[7] == false || java_overload_args[7].is_a?(::Array)) end
+    java_overload :glCompressedTexImage2D, 8, -> { [nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && !(java_overload_args[7].is_a?(::Numeric) || java_overload_args[7] == true || java_overload_args[7] == false || java_overload_args[7].is_a?(::Array)) end
     
 
     def glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCompressedTexSubImage2D, 9 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
+    java_overload :glCompressedTexSubImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
     
 
     def glCopyTexImage2D(target, level, internalformat, x, y, width, height, border)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCopyTexImage2D, 8 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) end
+    java_overload :glCopyTexImage2D, 8, -> { [nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) end
     
 
     def glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCopyTexSubImage2D, 8 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) end
+    java_overload :glCopyTexSubImage2D, 8, -> { [nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) end
     
 
     def glCullFace(mode)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glCullFace, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glCullFace, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glDeleteTextures_j3(n, textures, offset)
@@ -145,6 +145,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glDeleteTextures_j2) { [nil, nil] }
 
     def glDeleteTextures(*java_overload_args)
         return glDeleteTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -159,63 +160,63 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDepthFunc, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glDepthFunc, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glDepthMask(flag)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDepthMask, 1 do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
+    java_overload :glDepthMask, 1, -> { [nil] } do |java_overload_args| true && (java_overload_args[0] == true || java_overload_args[0] == false) end
     
 
     def glDepthRangef(zNear, zFar)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDepthRangef, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :glDepthRangef, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def glDisable(cap)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDisable, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glDisable, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glDisableClientState(array)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDisableClientState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glDisableClientState, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glDrawArrays(mode, first, count)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawArrays, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glDrawArrays, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glDrawElements(mode, count, type, indices)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glDrawElements, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glDrawElements, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
     
 
     def glEnable(cap)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glEnable, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glEnable, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glEnableClientState(array)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glEnableClientState, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glEnableClientState, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glFinish()
@@ -236,7 +237,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glFogf, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :glFogf, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def glFogfv_j3(pname, params, offset)
@@ -249,6 +250,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glFogfv_j2) { [nil, nil] }
 
     def glFogfv(*java_overload_args)
         return glFogfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -263,14 +265,14 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glFrontFace, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glFrontFace, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glFrustumf(left, right, bottom, top, zNear, zFar)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glFrustumf, 6 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) end
+    java_overload :glFrustumf, 6, -> { [nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) end
     
 
     def glGenTextures_j3(n, textures, offset)
@@ -283,6 +285,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glGenTextures_j2) { [nil, nil] }
 
     def glGenTextures(*java_overload_args)
         return glGenTextures_j3(*java_overload_args) if java_overload_args.length == 3
@@ -310,6 +313,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glGetIntegerv_j2) { [nil, nil] }
 
     def glGetIntegerv(*java_overload_args)
         return glGetIntegerv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -324,21 +328,21 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glGetString, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glGetString, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glHint(target, mode)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glHint, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :glHint, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def glLightModelf(pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glLightModelf, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :glLightModelf, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def glLightModelfv_j3(pname, params, offset)
@@ -351,6 +355,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glLightModelfv_j2) { [nil, nil] }
 
     def glLightModelfv(*java_overload_args)
         return glLightModelfv_j3(*java_overload_args) if java_overload_args.length == 3
@@ -365,7 +370,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glLightf, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glLightf, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glLightfv_j4(light, pname, params, offset)
@@ -378,6 +383,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glLightfv_j3) { [nil, nil, nil] }
 
     def glLightfv(*java_overload_args)
         return glLightfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -392,7 +398,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glLineWidth, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
+    java_overload :glLineWidth, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def glLoadIdentity()
@@ -412,6 +418,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glLoadMatrixf_j1) { [nil] }
 
     def glLoadMatrixf(*java_overload_args)
         return glLoadMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -426,14 +433,14 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glLogicOp, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glLogicOp, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glMaterialf(face, pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glMaterialf, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glMaterialf, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glMaterialfv_j4(face, pname, params, offset)
@@ -446,6 +453,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glMaterialfv_j3) { [nil, nil, nil] }
 
     def glMaterialfv(*java_overload_args)
         return glMaterialfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -460,7 +468,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glMatrixMode, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glMatrixMode, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glMultMatrixf_j2(m, offset)
@@ -473,6 +481,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glMultMatrixf_j1) { [nil] }
 
     def glMultMatrixf(*java_overload_args)
         return glMultMatrixf_j2(*java_overload_args) if java_overload_args.length == 2
@@ -487,49 +496,49 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glMultiTexCoord4f, 5 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) end
+    java_overload :glMultiTexCoord4f, 5, -> { [nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) end
     
 
     def glNormal3f(nx, ny, nz)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glNormal3f, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glNormal3f, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glNormalPointer(type, stride, pointer)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glNormalPointer, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) end
+    java_overload :glNormalPointer, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && !(java_overload_args[2].is_a?(::Numeric) || java_overload_args[2] == true || java_overload_args[2] == false || java_overload_args[2].is_a?(::Array)) end
     
 
     def glOrthof(left, right, bottom, top, zNear, zFar)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glOrthof, 6 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) end
+    java_overload :glOrthof, 6, -> { [nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) && java_overload_args[4].is_a?(::Numeric) && java_overload_args[5].is_a?(::Numeric) end
     
 
     def glPixelStorei(pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glPixelStorei, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :glPixelStorei, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
     
 
     def glPointSize(size)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glPointSize, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
+    java_overload :glPointSize, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) end
     
 
     def glPolygonOffset(factor, units)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glPolygonOffset, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
+    java_overload :glPolygonOffset, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) end
     
 
     def glPopMatrix()
@@ -550,91 +559,91 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glReadPixels, 7 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && !(java_overload_args[6].is_a?(::Numeric) || java_overload_args[6] == true || java_overload_args[6] == false || java_overload_args[6].is_a?(::Array)) end
+    java_overload :glReadPixels, 7, -> { [nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && !(java_overload_args[6].is_a?(::Numeric) || java_overload_args[6] == true || java_overload_args[6] == false || java_overload_args[6].is_a?(::Array)) end
     
 
     def glRotatef(angle, x, y, z)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glRotatef, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) end
+    java_overload :glRotatef, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) && java_overload_args[3].is_a?(::Numeric) end
     
 
     def glRotatex(angle, x, y, z)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glRotatex, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glRotatex, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glSampleCoverage(value, invert)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glSampleCoverage, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && (java_overload_args[1] == true || java_overload_args[1] == false) end
+    java_overload :glSampleCoverage, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && (java_overload_args[1] == true || java_overload_args[1] == false) end
     
 
     def glScalef(x, y, z)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glScalef, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glScalef, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glScalex(x, y, z)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glScalex, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glScalex, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glScissor(x, y, width, height)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glScissor, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glScissor, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glShadeModel(mode)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glShadeModel, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glShadeModel, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glStencilFunc(func, ref, mask)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glStencilFunc, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glStencilFunc, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glStencilMask(mask)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glStencilMask, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glStencilMask, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glStencilOp(fail, zfail, zpass)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glStencilOp, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glStencilOp, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glTexCoordPointer(size, type, stride, pointer)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexCoordPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glTexCoordPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
     
 
     def glTexEnvf(target, pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexEnvf, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glTexEnvf, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glTexEnvfv_j4(target, pname, params, offset)
@@ -647,6 +656,7 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
+    java_overload_classes(:glTexEnvfv_j3) { [nil, nil, nil] }
 
     def glTexEnvfv(*java_overload_args)
         return glTexEnvfv_j4(*java_overload_args) if java_overload_args.length == 4
@@ -661,56 +671,56 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexImage2D, 9 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
+    java_overload :glTexImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
     
 
     def glTexParameterf(target, pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexParameterf, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glTexParameterf, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glTexParameteri(target, pname, param)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexParameteri, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
+    java_overload :glTexParameteri, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) end
     
 
     def glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTexSubImage2D, 9 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
+    java_overload :glTexSubImage2D, 9, -> { [nil, nil, nil, nil, nil, nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) && java_overload_args[4].is_a?(::Integer) && java_overload_args[5].is_a?(::Integer) && java_overload_args[6].is_a?(::Integer) && java_overload_args[7].is_a?(::Integer) && !(java_overload_args[8].is_a?(::Numeric) || java_overload_args[8] == true || java_overload_args[8] == false || java_overload_args[8].is_a?(::Array)) end
     
 
     def glTranslatef(x, y, z)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glTranslatef, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glTranslatef, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glVertexPointer(size, type, stride, pointer)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glVertexPointer, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
+    java_overload :glVertexPointer, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && !(java_overload_args[3].is_a?(::Numeric) || java_overload_args[3] == true || java_overload_args[3] == false || java_overload_args[3].is_a?(::Array)) end
     
 
     def glViewport(x, y, width, height)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glViewport, 4 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
+    java_overload :glViewport, 4, -> { [nil, nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) && java_overload_args[2].is_a?(::Integer) && java_overload_args[3].is_a?(::Integer) end
     
 
     def glBegin(i)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glBegin, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :glBegin, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def glEnd()
@@ -724,14 +734,14 @@ module GL10
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glVertex3f, 3 do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
+    java_overload :glVertex3f, 3, -> { [nil, nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Numeric) && java_overload_args[1].is_a?(::Numeric) && java_overload_args[2].is_a?(::Numeric) end
     
 
     def glPolygonMode(i, i1)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :glPolygonMode, 2 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
+    java_overload :glPolygonMode, 2, -> { [nil, nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) && java_overload_args[1].is_a?(::Integer) end
 
     def self.java_static_fields
         return if @java_static_fields_started

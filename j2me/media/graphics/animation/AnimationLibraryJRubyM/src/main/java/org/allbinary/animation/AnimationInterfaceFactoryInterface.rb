@@ -30,14 +30,14 @@ module AnimationInterfaceFactoryInterface
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
+    java_overload :getInstance, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::Integer) end
     
 
     def setInitialScale(scaleProperties)
         return super if defined?(super)
         raise NotImplementedError
     end
-    java_overload :setInitialScale, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::ScaleProperties)) end
+    java_overload :setInitialScale, 1, -> { [::Org::Allbinary::Media::ScaleProperties] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(::Org::Allbinary::Media::ScaleProperties)) end
 end
 
 module ::Org; module Allbinary; module Media; autoload :ScaleProperties, "org/allbinary/media/ScaleProperties" unless const_defined?(:ScaleProperties, false); end; end; end

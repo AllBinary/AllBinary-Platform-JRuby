@@ -48,7 +48,7 @@ class AdvancedRTSLayerFormFactory < ::Org::Allbinary::Game::Input::RTSLayerFormF
     def getInstance(rtsLayer)
         return @scrollSelectionForm
     end
-    java_overload :getInstance, 1 do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
+    java_overload :getInstance, 1, -> { [RTSLayer] } do |java_overload_args| true && (java_overload_args[0].nil? || java_overload_args[0].is_a?(RTSLayer)) end
 end
 
 module ::Org; module Allbinary; module Graphics; module Form; module Item; autoload :ABCustomItem, "org/allbinary/graphics/form/item/ABCustomItem" unless const_defined?(:ABCustomItem, false); end; end; end; end; end

@@ -57,14 +57,14 @@ class TextItemUserIdentifierVisitor < ::Org::Allbinary::Logic::Util::Visitor::Vi
             return ::Org::Allbinary::Logic::Java::Bool::BooleanFactory.getInstance().FALSE
         end
     end
-    java_overload :visit, 1 do |java_overload_args| true end
+    java_overload :visit, 1, -> { [nil] } do |java_overload_args| true end
     
 
     def isLetter(charValue)
         value = (charValue).ord
         return (value > 64 && value < 91) || (value > 96 && value < 123)
     end
-    java_overload :isLetter, 1 do |java_overload_args| true && java_overload_args[0].is_a?(::String) && java_overload_args[0].length == 1 end
+    java_overload :isLetter, 1, -> { [nil] } do |java_overload_args| true && java_overload_args[0].is_a?(::String) && java_overload_args[0].length == 1 end
 end
 
 module ::Org; module Allbinary; module Game; module Input; autoload :TextNotificationUtil, "org/allbinary/game/input/TextNotificationUtil" unless const_defined?(:TextNotificationUtil, false); end; end; end; end
