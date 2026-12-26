@@ -243,8 +243,11 @@ end
 # - every copy ranked: the first in the Java order ("java order");
 # - some copies ranked: the first ranked copy; the unranked modules are not on the Java class path, so Java never loads
 #   their copy ("java order (unranked not on the Java class path)", s4, Goose s12 precedent);
-# - no copy ranked, every copy in a Java module, copies differ and none is a superset: no copy is picked and a require of
-#   the feature raises LoadError, so a use fails loudly ("not on the Java class path", s4 t4); it is not a module failure;
+# - no copy ranked, every copy in a Java module, copies differ and none is a superset: the copy with the most method names
+#   ("most names (all copies off the Java class path)", s4 t5); on a tie, or when a J2SE variant exists and the most-names
+#   copy is not one, no copy is picked and a require raises LoadError ("not on the Java class path", s4 t4); on a tie
+#   the replace_these_stub_projects NoneOnly copy ("None - Do not use") is dropped first ("most names (NoneOnly stub
+#   dropped)", s4 t6);
 # - a copy with no Java counterpart (language-only module): the copy whose methods are a superset of every other copy's
 #   ("language-only: superset rule"; identical copies: the first in Java order, else pom order);
 # - no superset: "JRuby duplicate fallback" fails the module. A missing order file fails the module.
@@ -256,6 +259,13 @@ module JRubyBuildClasspathOrder
     # LoadError (JRubyBuildBlockedRequire), so a use fails loudly like Java's NoClassDefFoundError instead of loading a copy
     # in pom order.
     BLOCKED = {}
+    MOST_NAMES = "most names (all copies off the Java class path)"
+    MOST_NAMES_NONE_DROPPED = "most names (NoneOnly stub dropped)"
+
+    # s4 t6: the NoneOnly variant of replace_these_stub_projects (its Java sources say "None - Do not use")
+    def self.none_only_stub?(dir, id)
+        dir.tr("\\", "/").include?("/replace_these_stub_projects/") && id.to_s =~ /\ANoneOnly/
+    end
 
     def self.artifact_id(source_dir)
         dir = source_dir.sub(%r{[/\\]src[/\\]main[/\\]java\z}, "")
@@ -307,7 +317,7 @@ module JRubyBuildClasspathOrder
             Dir.glob("**/*.rb", base: dir).each { |feature| (owners[feature] ||= []) << index }
         end
         own = sources.to_h { |source| [source, true] }
-        picks = { "java order" => 0, "java order (unranked not on the Java class path)" => 0, "language-only: superset rule" => 0, "identical" => 0 }
+        picks = { "java order" => 0, "java order (unranked not on the Java class path)" => 0, "language-only: superset rule" => 0, "identical" => 0, MOST_NAMES => 0, MOST_NAMES_NONE_DROPPED => 0 }
         own_wins = 0
         differ = 0
         fallbacks = 0
@@ -346,7 +356,30 @@ module JRubyBuildClasspathOrder
             end
             names = candidates.map { |index| ids[index] || dependency_dirs[index] }
             if winner.nil? && !no_java && candidates.all? { |index| java_counterpart?(dependency_dirs[index]) }
-                # s4 t4: no copy ranked, every copy in a Java module (none on this module's Java class path), copies differ and
+                # s4 t5 (sibling rule of Jython's "no superset, most names (all copies off the maven class path)"): platform
+                # variants such as TsUtil (TempBase / J2MEOnly / J2SEForJ2ME / NoneOnly) are on no module's compile class
+                # path; the copy with the most method names wins. JRuby runs as a J2SE desktop program: when a J2SE variant
+                # (module name with J2SE) is among the copies and the most-names copy is not one, or on a tie, it blocks.
+                counts = candidates.to_h { |index| [index, members[index].length] }
+                top = ordered.select { |index| counts[index] == counts.values.max }
+                j2se = candidates.any? { |index| ids[index].to_s =~ /J2SE/i }
+                tie_kind = MOST_NAMES
+                if top.length > 1
+                    # s4 t6: on a tie the copy of a replace_these_stub_projects NoneOnly variant (Java source: "None - Do not
+                    # use") is dropped and the rest re-picked; still a tie -> blocked below
+                    kept = top.reject { |index| none_only_stub?(dependency_dirs[index], ids[index]) }
+                    if kept.length < top.length && !kept.empty?
+                        top = kept
+                        tie_kind = MOST_NAMES_NONE_DROPPED
+                    end
+                end
+                if top.length == 1 && (!j2se || ids[top.first].to_s =~ /J2SE/i)
+                    winner = top.first
+                    kind = tie_kind
+                end
+            end
+            if winner.nil? && !no_java && candidates.all? { |index| java_counterpart?(dependency_dirs[index]) }
+                # s4 t4 (t5: only on a most-names tie or a non-J2SE most-names copy): no copy ranked, every copy in a Java module (none on this module's Java class path), copies differ and
                 # none is a superset: which one a program gets depends on the program's class path, not this module's. No
                 # copy is picked and a require of it raises LoadError, so any use in this module's check fails loudly.
                 # (Not-on-class-path is not "unused": a dependency's static initializer may need a class only the program's

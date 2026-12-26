@@ -50,12 +50,23 @@
         </dependency>
         
         <!-- 4.3 is on maven apache server -->
+        <!-- The SWT jar has no JRuby sources so the NoSWT org.eclipse.swt.widgets.Display stub is used like Lua and Go (PlannedLanguageSwtPomFixer) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSWTJavaLibraryJRuby</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+<!-- PlannedLanguageSwtPomFixer: the SWT jar has no planned language version
         <dependency>
             <groupId>org.eclipse.swt</groupId>
             <artifactId>org.eclipse.swt.win32.win32.x86_64JRuby</artifactId>
             <version>4.2.1</version>
             <optional>true</optional>
         </dependency>
+        -->
         
     </dependencies>
 
